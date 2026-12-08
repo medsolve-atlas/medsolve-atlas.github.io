@@ -1,0 +1,1221 @@
+{
+  "source": "UCI Machine Learning Repository",
+  "checked": "2026-12-09",
+  "records": [
+    {
+      "id": "MS-B1000",
+      "uci_id": 14,
+      "doi": "10.24432/C51P4M",
+      "record": "https://archive.ics.uci.edu/dataset/14/breast+cancer",
+      "data": "https://archive.ics.uci.edu/static/public/14/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "a97b0fa611429d057b021b5edda3f9f5791de0e01ddcac76bb045be4199fe749",
+      "mode": "classification",
+      "features": [
+        "tumor-size",
+        "inv-nodes",
+        "node-caps",
+        "deg-malig",
+        "breast",
+        "breast-quad"
+      ],
+      "numeric": [],
+      "target": "Class",
+      "rows": {
+        "eligible": 286,
+        "train": 228,
+        "test": 58
+      },
+      "reference_baseline": {
+        "score": 0.733142037302726,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Matjaz Zwitter",
+        "Milan Soklic"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1001",
+      "uci_id": 17,
+      "doi": "10.24432/C5DW2B",
+      "record": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+      "data": "https://archive.ics.uci.edu/static/public/17/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "3487b754ff02c93cdc8a18afafe223961d9cfbfdb932e57483e52581042767d7",
+      "mode": "classification",
+      "features": [
+        "radius1",
+        "texture1",
+        "perimeter1",
+        "area1",
+        "smoothness1",
+        "compactness1",
+        "concavity1",
+        "concave_points1",
+        "symmetry1",
+        "fractal_dimension1"
+      ],
+      "numeric": [
+        "radius1",
+        "texture1",
+        "perimeter1",
+        "area1",
+        "smoothness1",
+        "compactness1",
+        "concavity1",
+        "concave_points1",
+        "symmetry1",
+        "fractal_dimension1"
+      ],
+      "target": "Diagnosis",
+      "rows": {
+        "eligible": 569,
+        "train": 455,
+        "test": 114
+      },
+      "reference_baseline": {
+        "score": 0.9538461538461538,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "William Wolberg",
+        "Olvi Mangasarian",
+        "Nick Street",
+        "W. Street"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1002",
+      "uci_id": 33,
+      "doi": "10.24432/C5FK5P",
+      "record": "https://archive.ics.uci.edu/dataset/33/dermatology",
+      "data": "https://archive.ics.uci.edu/static/public/33/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "8702228ddfe36a0e816c3982340d70a4a28956024dfdceafdfd808584e949f32",
+      "mode": "classification",
+      "features": [
+        "erythema",
+        "scaling",
+        "definite-borders",
+        "itching",
+        "koebner phenomenon",
+        "polygonal papules",
+        "follicular papules",
+        "oral-mucosal involvement",
+        "knee elbow involvement",
+        "scalp involvement"
+      ],
+      "numeric": [
+        "erythema",
+        "scaling",
+        "definite-borders",
+        "itching",
+        "koebner phenomenon",
+        "polygonal papules",
+        "follicular papules",
+        "oral-mucosal involvement",
+        "knee elbow involvement",
+        "scalp involvement"
+      ],
+      "target": "class",
+      "rows": {
+        "eligible": 366,
+        "train": 287,
+        "test": 79
+      },
+      "reference_baseline": {
+        "score": 0.5631808278867102,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Nilsel Ilter",
+        "H. Guvenir"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1003",
+      "uci_id": 45,
+      "doi": "10.24432/C52P4X",
+      "record": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+      "data": "https://archive.ics.uci.edu/static/public/45/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "868cd646a53ffbc55611192bae7496911a163937c185710f6b8aa11549b88df1",
+      "mode": "classification",
+      "features": [
+        "cp",
+        "trestbps",
+        "chol",
+        "fbs",
+        "restecg",
+        "thalach",
+        "exang",
+        "oldpeak",
+        "slope"
+      ],
+      "numeric": [
+        "trestbps",
+        "chol",
+        "thalach",
+        "oldpeak"
+      ],
+      "target": "num",
+      "label_rule": "presence",
+      "rows": {
+        "eligible": 303,
+        "train": 242,
+        "test": 61
+      },
+      "reference_baseline": {
+        "score": 0.8116883116883117,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Andras Janosi",
+        "William Steinbrunn",
+        "Matthias Pfisterer",
+        "Robert Detrano"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1004",
+      "uci_id": 161,
+      "doi": "10.24432/C53K6Z",
+      "record": "https://archive.ics.uci.edu/dataset/161/mammographic+mass",
+      "data": "https://archive.ics.uci.edu/static/public/161/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "51b86255a47927b721e09f119630be746beb9fd3e729f9c3c86630382a03352f",
+      "mode": "classification",
+      "features": [
+        "Shape",
+        "Margin",
+        "Density"
+      ],
+      "numeric": [],
+      "target": "Severity",
+      "rows": {
+        "eligible": 961,
+        "train": 726,
+        "test": 235
+      },
+      "reference_baseline": {
+        "score": 0.7498473748473748,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Matthias Elter"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1005",
+      "uci_id": 174,
+      "doi": "10.24432/C59C74",
+      "record": "https://archive.ics.uci.edu/dataset/174/parkinsons",
+      "data": "https://archive.ics.uci.edu/static/public/174/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "fe8112d21cb03471d467181cbfe4ab09a0a5b3a9f17cd2e0c9ebe3ef538ce413",
+      "mode": "classification",
+      "features": [
+        "NHR",
+        "HNR",
+        "RPDE",
+        "DFA",
+        "spread1",
+        "spread2",
+        "D2",
+        "PPE"
+      ],
+      "numeric": [
+        "NHR",
+        "HNR",
+        "RPDE",
+        "DFA",
+        "spread1",
+        "spread2",
+        "D2",
+        "PPE"
+      ],
+      "target": "status",
+      "subject": "name",
+      "subject_suffix": true,
+      "rows": {
+        "eligible": 195,
+        "train": 153,
+        "test": 42
+      },
+      "reference_baseline": {
+        "score": 0.3888888888888889,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Max Little"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1006",
+      "uci_id": 189,
+      "doi": "10.24432/C5ZS3N",
+      "record": "https://archive.ics.uci.edu/dataset/189/parkinsons+telemonitoring",
+      "data": "https://archive.ics.uci.edu/static/public/189/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "689fd221159cd78b07a50087992c9d9472a4eb26527cdc8e896a708a2013ebcf",
+      "mode": "regression",
+      "features": [
+        "Jitter(%)",
+        "Jitter(Abs)",
+        "Jitter:RAP",
+        "Jitter:PPQ5",
+        "Jitter:DDP",
+        "Shimmer",
+        "Shimmer(dB)",
+        "NHR",
+        "HNR",
+        "RPDE",
+        "DFA",
+        "PPE"
+      ],
+      "numeric": [
+        "Jitter(%)",
+        "Jitter(Abs)",
+        "Jitter:RAP",
+        "Jitter:PPQ5",
+        "Jitter:DDP",
+        "Shimmer",
+        "Shimmer(dB)",
+        "NHR",
+        "HNR",
+        "RPDE",
+        "DFA",
+        "PPE"
+      ],
+      "target": "motor_UPDRS",
+      "subject": "subject#",
+      "rows": {
+        "eligible": 5875,
+        "train": 4688,
+        "test": 1187
+      },
+      "reference_baseline": {
+        "score": 6.956383136223009,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Athanasios Tsanas",
+        "Max Little"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1007",
+      "uci_id": 193,
+      "doi": "10.24432/C51S4N",
+      "record": "https://archive.ics.uci.edu/dataset/193/cardiotocography",
+      "data": "https://archive.ics.uci.edu/static/public/193/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "4648b5bf338d18f0c7e030a5d2cfb2018c831695cdb90129912cf00367c7d751",
+      "mode": "classification",
+      "features": [
+        "LB",
+        "AC",
+        "FM",
+        "UC",
+        "DL",
+        "DS",
+        "DP",
+        "ASTV",
+        "MSTV",
+        "ALTV",
+        "MLTV",
+        "Width",
+        "Min",
+        "Max",
+        "Nmax",
+        "Nzeros",
+        "Mode",
+        "Mean",
+        "Median",
+        "Variance",
+        "Tendency"
+      ],
+      "numeric": [
+        "LB",
+        "AC",
+        "FM",
+        "UC",
+        "DL",
+        "DS",
+        "DP",
+        "ASTV",
+        "MSTV",
+        "ALTV",
+        "MLTV",
+        "Width",
+        "Min",
+        "Max",
+        "Nmax",
+        "Nzeros",
+        "Mode",
+        "Mean",
+        "Median",
+        "Variance",
+        "Tendency"
+      ],
+      "target": "NSP",
+      "rows": {
+        "eligible": 2126,
+        "train": 1700,
+        "test": 426
+      },
+      "reference_baseline": {
+        "score": 0.7939872764632515,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "D. Campos",
+        "J. Bernardes"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1008",
+      "uci_id": 212,
+      "doi": "10.24432/C5K89B",
+      "record": "https://archive.ics.uci.edu/dataset/212/vertebral+column",
+      "data": "https://archive.ics.uci.edu/static/public/212/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "7b98e6802c824d4c20a97f86174ef47db9171875888775a3884245443f7432d5",
+      "mode": "classification",
+      "features": [
+        "pelvic_incidence",
+        "pelvic_tilt",
+        "lumbar_lordosis_angle",
+        "sacral_slope",
+        "pelvic_radius",
+        "degree_spondylolisthesis"
+      ],
+      "numeric": [
+        "pelvic_incidence",
+        "pelvic_tilt",
+        "lumbar_lordosis_angle",
+        "sacral_slope",
+        "pelvic_radius",
+        "degree_spondylolisthesis"
+      ],
+      "target": "class",
+      "rows": {
+        "eligible": 310,
+        "train": 248,
+        "test": 62
+      },
+      "reference_baseline": {
+        "score": 0.6551328002940906,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Guilherme Barreto",
+        "Ajalmar Neto"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1009",
+      "uci_id": 225,
+      "doi": "10.24432/C5D02C",
+      "record": "https://archive.ics.uci.edu/dataset/225/ilpd+indian+liver+patient+dataset",
+      "data": "https://archive.ics.uci.edu/static/public/225/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "dbb065e6bf2b226b6d9c04f066ddc0b45173861dfb3a4df83f3710d3927ef5de",
+      "mode": "classification",
+      "features": [
+        "TB",
+        "DB",
+        "Alkphos",
+        "Sgpt",
+        "Sgot",
+        "TP",
+        "ALB",
+        "A/G Ratio"
+      ],
+      "numeric": [
+        "TB",
+        "DB",
+        "Alkphos",
+        "Sgpt",
+        "Sgot",
+        "TP",
+        "ALB",
+        "A/G Ratio"
+      ],
+      "target": "Selector",
+      "rows": {
+        "eligible": 583,
+        "train": 463,
+        "test": 120
+      },
+      "reference_baseline": {
+        "score": 0.7130681818181819,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Bendi Ramana",
+        "N. Venkateswarlu"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1010",
+      "uci_id": 264,
+      "doi": "10.24432/C57G7J",
+      "record": "https://archive.ics.uci.edu/dataset/264/eeg+eye+state",
+      "data": "https://archive.ics.uci.edu/static/public/264/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "42ade6611f0fadbc8c15e48bb04e5f20813c9939de21aa5f8204293f623c912a",
+      "mode": "classification",
+      "features": [
+        "AF3",
+        "F7",
+        "F3",
+        "FC5",
+        "T7",
+        "P7",
+        "O1",
+        "O2",
+        "P8",
+        "T8",
+        "FC6",
+        "F4",
+        "F8",
+        "AF4"
+      ],
+      "numeric": [
+        "AF3",
+        "F7",
+        "F3",
+        "FC5",
+        "T7",
+        "P7",
+        "O1",
+        "O2",
+        "P8",
+        "T8",
+        "FC6",
+        "F4",
+        "F8",
+        "AF4"
+      ],
+      "target": "eyeDetection",
+      "chronological": true,
+      "rows": {
+        "eligible": 14980,
+        "train": 11235,
+        "test": 2996
+      },
+      "reference_baseline": {
+        "score": 0.45185935198821797,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Oliver Roesler"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1011",
+      "uci_id": 277,
+      "doi": "10.24432/C5Z60N",
+      "record": "https://archive.ics.uci.edu/dataset/277/thoracic+surgery+data",
+      "data": "https://archive.ics.uci.edu/static/public/277/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "d7856924d2410ab479ae43f38dc62fe0e84d4e428625ceeeb6b269b9233500c9",
+      "mode": "classification",
+      "features": [
+        "DGN",
+        "PRE4",
+        "PRE5",
+        "PRE6",
+        "PRE7",
+        "PRE8",
+        "PRE9",
+        "PRE10",
+        "PRE11",
+        "PRE14"
+      ],
+      "numeric": [
+        "PRE4",
+        "PRE5"
+      ],
+      "target": "Risk1Yr",
+      "rows": {
+        "eligible": 470,
+        "train": 374,
+        "test": 96
+      },
+      "reference_baseline": {
+        "score": 0.4703703703703703,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Marek Lubicz",
+        "Konrad Pawelczyk",
+        "Adam Rzechonek",
+        "Jerzy Kolodziej"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1012",
+      "uci_id": 336,
+      "doi": "10.24432/C5G020",
+      "record": "https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease",
+      "data": "https://archive.ics.uci.edu/static/public/336/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "0eeea8d17f5ad8792d854999d6ddf1602ec4e116616f6ccdfdaef0ba8109e694",
+      "mode": "classification",
+      "features": [
+        "bp",
+        "sg",
+        "al",
+        "su",
+        "bgr",
+        "bu",
+        "sc",
+        "sod",
+        "pot",
+        "hemo",
+        "pcv",
+        "wbcc",
+        "rbcc"
+      ],
+      "numeric": [
+        "bp",
+        "bgr",
+        "bu",
+        "sc",
+        "sod",
+        "pot",
+        "hemo",
+        "pcv",
+        "wbcc",
+        "rbcc"
+      ],
+      "target": "class",
+      "rows": {
+        "eligible": 400,
+        "train": 320,
+        "test": 80
+      },
+      "reference_baseline": {
+        "score": 0.9316569954867827,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "L. Rubini",
+        "P. Soundarapandian",
+        "P. Eswaran"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1013",
+      "uci_id": 451,
+      "doi": "10.24432/C52P59",
+      "record": "https://archive.ics.uci.edu/dataset/451/breast+cancer+coimbra",
+      "data": "https://archive.ics.uci.edu/static/public/451/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "68c56c7e7a38dfff1046a8b35e5b3afc17229eff7fb9d8dca7053442b1c37e7e",
+      "mode": "classification",
+      "features": [
+        "Glucose",
+        "Insulin",
+        "HOMA",
+        "Leptin",
+        "Adiponectin",
+        "Resistin",
+        "MCP.1"
+      ],
+      "numeric": [
+        "Glucose",
+        "Insulin",
+        "HOMA",
+        "Leptin",
+        "Adiponectin",
+        "Resistin",
+        "MCP.1"
+      ],
+      "target": "Classification",
+      "rows": {
+        "eligible": 116,
+        "train": 92,
+        "test": 24
+      },
+      "reference_baseline": {
+        "score": 0.7285714285714285,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Miguel Patrcio",
+        "Jos Pereira",
+        "Joana Crisstomo",
+        "Paulo Matafome",
+        "Raquel Seia",
+        "Francisco Caramelo"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1014",
+      "uci_id": 519,
+      "doi": "10.24432/C5Z89R",
+      "record": "https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records",
+      "data": "https://archive.ics.uci.edu/static/public/519/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "54349729933cffdde5c92068572a89761bb53df50cc28250b0915fd18066976c",
+      "mode": "classification",
+      "features": [
+        "ejection_fraction",
+        "serum_creatinine",
+        "serum_sodium",
+        "platelets",
+        "creatinine_phosphokinase",
+        "anaemia"
+      ],
+      "numeric": [
+        "ejection_fraction",
+        "serum_creatinine",
+        "serum_sodium",
+        "platelets",
+        "creatinine_phosphokinase"
+      ],
+      "target": "death_event",
+      "label_rule": "horizon",
+      "label_aux": [
+        "time"
+      ],
+      "horizon": 90,
+      "rows": {
+        "eligible": 256,
+        "train": 205,
+        "test": 51
+      },
+      "reference_baseline": {
+        "score": 0.5205357142857143,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1015",
+      "uci_id": 529,
+      "doi": "10.24432/C5VG8H",
+      "record": "https://archive.ics.uci.edu/dataset/529/early+stage+diabetes+risk+prediction+dataset",
+      "data": "https://archive.ics.uci.edu/static/public/529/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "f6bf14c5d2e939feccd78750da2542f131b78d80355ccf35f29554b1f03fcb97",
+      "mode": "classification",
+      "features": [
+        "polyuria",
+        "polydipsia",
+        "sudden_weight_loss",
+        "weakness",
+        "polyphagia",
+        "visual_blurring",
+        "itching",
+        "irritability",
+        "delayed_healing",
+        "partial_paresis",
+        "muscle_stiffness"
+      ],
+      "numeric": [],
+      "target": "class",
+      "rows": {
+        "eligible": 520,
+        "train": 432,
+        "test": 88
+      },
+      "reference_baseline": {
+        "score": 0.6948051948051948,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1016",
+      "uci_id": 565,
+      "doi": "10.24432/C5NP6Z",
+      "record": "https://archive.ics.uci.edu/dataset/565/bone+marrow+transplant+children",
+      "data": "https://archive.ics.uci.edu/static/public/565/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "acf520cabe1d8594ef80ed396ef8ac1623aa1392a243ad2bf2a138d234900b70",
+      "mode": "classification",
+      "features": [
+        "Stemcellsource",
+        "Donorage35",
+        "Gendermatch",
+        "ABOmatch",
+        "Disease",
+        "Riskgroup",
+        "Txpostrelapse",
+        "HLAmatch",
+        "HLAmismatch",
+        "Recipientage10"
+      ],
+      "numeric": [],
+      "target": "survival_status",
+      "label_rule": "horizon",
+      "label_aux": [
+        "survival_time"
+      ],
+      "horizon": 365,
+      "rows": {
+        "eligible": 187,
+        "train": 151,
+        "test": 36
+      },
+      "reference_baseline": {
+        "score": 0.48125,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Marek Sikora",
+        "Łukasz Wróbel",
+        "Adam Gudyś"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1017",
+      "uci_id": 732,
+      "doi": "10.24432/C55D0K",
+      "record": "https://archive.ics.uci.edu/dataset/732/darwin",
+      "data": "https://archive.ics.uci.edu/static/public/732/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "5497e2daaa8a0c5a975d5f647c1181b8a26447acd296f02765f52aead8224d82",
+      "mode": "classification",
+      "features": [
+        "air_time1",
+        "paper_time1",
+        "mean_speed_in_air1",
+        "mean_speed_on_paper1",
+        "air_time2",
+        "paper_time2",
+        "mean_speed_in_air2",
+        "mean_speed_on_paper2",
+        "air_time3",
+        "paper_time3",
+        "mean_speed_in_air3",
+        "mean_speed_on_paper3",
+        "air_time4",
+        "paper_time4",
+        "mean_speed_in_air4",
+        "mean_speed_on_paper4",
+        "air_time5",
+        "paper_time5",
+        "mean_speed_in_air5",
+        "mean_speed_on_paper5",
+        "air_time6",
+        "paper_time6",
+        "mean_speed_in_air6",
+        "mean_speed_on_paper6",
+        "air_time7",
+        "paper_time7",
+        "mean_speed_in_air7",
+        "mean_speed_on_paper7",
+        "air_time8",
+        "paper_time8",
+        "mean_speed_in_air8",
+        "mean_speed_on_paper8",
+        "air_time9",
+        "paper_time9",
+        "mean_speed_in_air9",
+        "mean_speed_on_paper9",
+        "air_time10",
+        "paper_time10",
+        "mean_speed_in_air10",
+        "mean_speed_on_paper10",
+        "air_time11",
+        "paper_time11",
+        "mean_speed_in_air11",
+        "mean_speed_on_paper11",
+        "air_time12",
+        "paper_time12",
+        "mean_speed_in_air12",
+        "mean_speed_on_paper12",
+        "air_time13",
+        "paper_time13",
+        "mean_speed_in_air13",
+        "mean_speed_on_paper13",
+        "air_time14",
+        "paper_time14",
+        "mean_speed_in_air14",
+        "mean_speed_on_paper14",
+        "air_time15",
+        "paper_time15",
+        "mean_speed_in_air15",
+        "mean_speed_on_paper15",
+        "air_time16",
+        "paper_time16",
+        "mean_speed_in_air16",
+        "mean_speed_on_paper16",
+        "air_time17",
+        "paper_time17",
+        "mean_speed_in_air17",
+        "mean_speed_on_paper17",
+        "air_time18",
+        "paper_time18",
+        "mean_speed_in_air18",
+        "mean_speed_on_paper18",
+        "air_time19",
+        "paper_time19",
+        "mean_speed_in_air19",
+        "mean_speed_on_paper19",
+        "air_time20",
+        "paper_time20",
+        "mean_speed_in_air20",
+        "mean_speed_on_paper20",
+        "air_time21",
+        "paper_time21",
+        "mean_speed_in_air21",
+        "mean_speed_on_paper21",
+        "air_time22",
+        "paper_time22",
+        "mean_speed_in_air22",
+        "mean_speed_on_paper22",
+        "air_time23",
+        "paper_time23",
+        "mean_speed_in_air23",
+        "mean_speed_on_paper23",
+        "air_time24",
+        "paper_time24",
+        "mean_speed_in_air24",
+        "mean_speed_on_paper24",
+        "air_time25",
+        "paper_time25",
+        "mean_speed_in_air25",
+        "mean_speed_on_paper25"
+      ],
+      "numeric": [
+        "air_time1",
+        "paper_time1",
+        "mean_speed_in_air1",
+        "mean_speed_on_paper1",
+        "air_time2",
+        "paper_time2",
+        "mean_speed_in_air2",
+        "mean_speed_on_paper2",
+        "air_time3",
+        "paper_time3",
+        "mean_speed_in_air3",
+        "mean_speed_on_paper3",
+        "air_time4",
+        "paper_time4",
+        "mean_speed_in_air4",
+        "mean_speed_on_paper4",
+        "air_time5",
+        "paper_time5",
+        "mean_speed_in_air5",
+        "mean_speed_on_paper5",
+        "air_time6",
+        "paper_time6",
+        "mean_speed_in_air6",
+        "mean_speed_on_paper6",
+        "air_time7",
+        "paper_time7",
+        "mean_speed_in_air7",
+        "mean_speed_on_paper7",
+        "air_time8",
+        "paper_time8",
+        "mean_speed_in_air8",
+        "mean_speed_on_paper8",
+        "air_time9",
+        "paper_time9",
+        "mean_speed_in_air9",
+        "mean_speed_on_paper9",
+        "air_time10",
+        "paper_time10",
+        "mean_speed_in_air10",
+        "mean_speed_on_paper10",
+        "air_time11",
+        "paper_time11",
+        "mean_speed_in_air11",
+        "mean_speed_on_paper11",
+        "air_time12",
+        "paper_time12",
+        "mean_speed_in_air12",
+        "mean_speed_on_paper12",
+        "air_time13",
+        "paper_time13",
+        "mean_speed_in_air13",
+        "mean_speed_on_paper13",
+        "air_time14",
+        "paper_time14",
+        "mean_speed_in_air14",
+        "mean_speed_on_paper14",
+        "air_time15",
+        "paper_time15",
+        "mean_speed_in_air15",
+        "mean_speed_on_paper15",
+        "air_time16",
+        "paper_time16",
+        "mean_speed_in_air16",
+        "mean_speed_on_paper16",
+        "air_time17",
+        "paper_time17",
+        "mean_speed_in_air17",
+        "mean_speed_on_paper17",
+        "air_time18",
+        "paper_time18",
+        "mean_speed_in_air18",
+        "mean_speed_on_paper18",
+        "air_time19",
+        "paper_time19",
+        "mean_speed_in_air19",
+        "mean_speed_on_paper19",
+        "air_time20",
+        "paper_time20",
+        "mean_speed_in_air20",
+        "mean_speed_on_paper20",
+        "air_time21",
+        "paper_time21",
+        "mean_speed_in_air21",
+        "mean_speed_on_paper21",
+        "air_time22",
+        "paper_time22",
+        "mean_speed_in_air22",
+        "mean_speed_on_paper22",
+        "air_time23",
+        "paper_time23",
+        "mean_speed_in_air23",
+        "mean_speed_on_paper23",
+        "air_time24",
+        "paper_time24",
+        "mean_speed_in_air24",
+        "mean_speed_on_paper24",
+        "air_time25",
+        "paper_time25",
+        "mean_speed_in_air25",
+        "mean_speed_on_paper25"
+      ],
+      "target": "class",
+      "rows": {
+        "eligible": 174,
+        "train": 139,
+        "test": 35
+      },
+      "reference_baseline": {
+        "score": 0.7325174825174825,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Francesco Fontanella"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1018",
+      "uci_id": 759,
+      "doi": "10.24432/C5R62J",
+      "record": "https://archive.ics.uci.edu/dataset/759/glioma+grading+clinical+and+mutation+features+dataset",
+      "data": "https://archive.ics.uci.edu/static/public/759/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "5d1ebd8485790b691744e756774bd00f810b545d0c754bfa42996c5e56d0ad25",
+      "mode": "classification",
+      "features": [
+        "IDH1",
+        "TP53",
+        "ATRX",
+        "PTEN",
+        "EGFR",
+        "CIC",
+        "MUC16",
+        "PIK3CA",
+        "NF1",
+        "PIK3R1",
+        "FUBP1",
+        "RB1",
+        "NOTCH1",
+        "BCOR",
+        "CSMD3",
+        "SMARCA4",
+        "GRIN2A",
+        "IDH2",
+        "FAT4",
+        "PDGFRA"
+      ],
+      "numeric": [],
+      "target": "Grade",
+      "rows": {
+        "eligible": 839,
+        "train": 632,
+        "test": 207
+      },
+      "reference_baseline": {
+        "score": 0.889288120368291,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Erdal Tasci",
+        "Kevin Camphausen",
+        "Andra Valentina Krauze",
+        "Ying Zhuge"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1019",
+      "uci_id": 863,
+      "doi": "10.24432/C5DP5D",
+      "record": "https://archive.ics.uci.edu/dataset/863/maternal+health+risk",
+      "data": "https://archive.ics.uci.edu/static/public/863/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "a1f7025719f84715096e0d1f95ae2e56b57809b9b15449e1836c96a7d976ae9b",
+      "mode": "classification",
+      "features": [
+        "SystolicBP",
+        "DiastolicBP",
+        "BS",
+        "BodyTemp",
+        "HeartRate"
+      ],
+      "numeric": [
+        "SystolicBP",
+        "DiastolicBP",
+        "BS",
+        "BodyTemp",
+        "HeartRate"
+      ],
+      "target": "RiskLevel",
+      "rows": {
+        "eligible": 1014,
+        "train": 824,
+        "test": 190
+      },
+      "reference_baseline": {
+        "score": 0.6667247184488564,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Marzia Ahmed"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1020",
+      "uci_id": 915,
+      "doi": "10.24432/C5632J",
+      "record": "https://archive.ics.uci.edu/dataset/915/differentiated+thyroid+cancer+recurrence",
+      "data": "https://archive.ics.uci.edu/static/public/915/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "a2c65f7c8fa0e78a65aa4946961aafd45218c92760d10375fe2c778045c97b44",
+      "mode": "classification",
+      "features": [
+        "Adenopathy",
+        "Pathology",
+        "Focality",
+        "T",
+        "N",
+        "M"
+      ],
+      "numeric": [],
+      "target": "Recurred",
+      "rows": {
+        "eligible": 383,
+        "train": 329,
+        "test": 54
+      },
+      "reference_baseline": {
+        "score": 0.5076923076923077,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [
+        "Shiva Borzooei",
+        "Aidin Tarokhian"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "MS-B1021",
+      "uci_id": 936,
+      "doi": "10.3886/ICPSR37305.v1",
+      "record": "https://archive.ics.uci.edu/dataset/936/national+poll+on+healthy+aging+(npha)",
+      "data": "https://archive.ics.uci.edu/static/public/936/data.csv",
+      "license": "CC BY 4.0",
+      "sha256": "cfb2663734619366c85634a8c8356521f6efc29291c2bff0fab2d6e460d3cc58",
+      "mode": "classification",
+      "features": [
+        "Physical_Health",
+        "Mental_Health",
+        "Dental_Health",
+        "Trouble_Sleeping",
+        "Prescription_Sleep_Medication",
+        "Stress_Keeps_Patient_from_Sleeping",
+        "Pain_Keeps_Patient_from_Sleeping",
+        "Bathroom_Needs_Keeps_Patient_from_Sleeping"
+      ],
+      "numeric": [],
+      "target": "Number_of_Doctors_Visited",
+      "rows": {
+        "eligible": 714,
+        "train": 573,
+        "test": 141
+      },
+      "reference_baseline": {
+        "score": 0.3799671477999511,
+        "sklearn": "1.8.0",
+        "numpy": "2.3.5"
+      },
+      "checked": "2026-12-09",
+      "creators": [],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
+}

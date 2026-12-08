@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12-09",
+  "source": "NHA000162",
+  "scope": "Live bounded HTTP range reads of each named ZIP. Inspected ZIP and gzip prefixes, autosomal member names and TSV headers. No complete GWAS was downloaded or analysed.",
+  "manifest_sha256": "ee573715fbad285c163897c4f7bb2c012345e726e72aa171e1f997b921b95101",
+  "archives_checked": 188,
+  "autosomal_members_confirmed": 188,
+  "matching_discovery_headers": 94,
+  "matching_validation_headers": 94,
+  "replication_results_generated": 0
+}

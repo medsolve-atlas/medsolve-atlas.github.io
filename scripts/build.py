@@ -94,6 +94,13 @@ def build(as_of):
         if not p.get('verificationCode'):
             p['verificationCode']= 'api/verification.md'
     write_json(WEB/'api/v1/index.json',[{k:p[k] for k in ('id','title','type','origin','status','difficulty','disease','field')} for p in rows])
+    browse_fields=('id','title','type','origin','status','difficulty','disease','field','definition')
+    write_json(WEB/'data/browse.json',[{k:p[k] for k in browse_fields} for p in rows])
+    gap_links={p['intakeSourceId']:p['id'] for p in rows if p.get('intakeSourceId')}
+    if gap_links:
+        known={r['id'] for r in read(WEB/'api/v1/evidence-gaps/records.json', 32_000_000)}
+        assert set(gap_links)<=known, 'formalization references a missing discovery record'
+    write_json(WEB/'api/v1/evidence-gaps/formulations.json',gap_links)
     id_map={p['id']:p for p in rows}
     checks={s['id']:assess(s,id_map,ROOT) for s in submissions}
     for name,data in [('data/problems',rows),('data/formulas',formulas),('data/activity',events),('data/statuses',states),('api/submissions',submissions),('api/reviews',reviews),('api/checks',checks)]:

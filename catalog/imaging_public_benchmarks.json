@@ -1,0 +1,2004 @@
+[
+  {
+    "id": "MS-I1001",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "低解像度の網膜OCTで浮腫・新生血管・ドルーゼンを識別できるか",
+      "en": "Distinguishing edema, neovascularization and drusen on low-resolution retinal OCT"
+    },
+    "disease": {
+      "ja": "黄斑疾患",
+      "en": "Macular disease"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "OCTMNISTは低解像度で脈絡膜新生血管・糖尿病黄斑浮腫・ドルーゼン・正常の4分類を調べるための公開資料。",
+      "en": "OCTMNIST is an existing low-resolution benchmark for four OCT labels covering neovascularization, diabetic macular edema, drusen and normal."
+    },
+    "definition": {
+      "ja": "OCTMNISTの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+      "en": "Using only the 28-pixel release of OCTMNIST (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+    },
+    "assumptions": {
+      "ja": "学習/検証/テストは 97477/10832/1000 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 帰属表示を行う。",
+      "en": "Train/validation/test contain 97477/10832/1000 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Attribute the data creators."
+    },
+    "known": {
+      "ja": "MedMNISTは原資料の検証セットをテストに転用した。1回の撮像から複数の断層像を得られるため、画像数は患者数ではない。",
+      "en": "The upstream validation set became the MedMNIST test set. Multiple B-scans can come from one acquisition. The number of images does not establish the number of patients."
+    },
+    "gap": {
+      "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+      "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+    },
+    "criteria": {
+      "ja": "事前登録後、同じ評価例でクラス別再現率の平均が基準を0.02以上上回り、独立の実行者が同じ予測・集計を再現する。",
+      "en": "After preregistration, improve mean per-class recall by at least 0.02 on the same evaluable items. An independent reviewer must reproduce predictions and scores."
+    },
+    "metrics": {
+      "ja": "全クラスの再現率の算術平均、混同行列、重複除外数。各クラスに評価例が必要。",
+      "en": "Unweighted mean recall over all classes, confusion matrix and excluded duplicate count. Every class needs test support."
+    },
+    "formula": "B=\\frac{1}{K}\\sum_{k=1}^{K}\\frac{C_{kk}}{\\sum_j C_{kj}}",
+    "verification": {
+      "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+      "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+    },
+    "importance": {
+      "ja": "脈絡膜新生血管・糖尿病黄斑浮腫・ドルーゼン・正常の4分類の判別が単純な画素基準でどこまで説明できるか定量化する。",
+      "en": "Measures how much discrimination of four OCT labels covering neovascularization, diabetic macular edema, drusen and normal is gained beyond a simple pixel baseline."
+    },
+    "datasets": [
+      {
+        "name": "OCTMNIST (28) · CC BY 4.0 · MD5 c68d92d5b585d8d81f7112f81e2d0842",
+        "url": "https://zenodo.org/records/10519652/files/octmnist.npz?download=1"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Yang et al. · MedMNIST v2",
+        "url": "https://doi.org/10.1038/s41597-022-01721-8",
+        "doi": "10.1038/s41597-022-01721-8"
+      },
+      {
+        "title": "MedMNIST+ v3.0 · official data release",
+        "url": "https://zenodo.org/records/10519652"
+      },
+      {
+        "title": "MedMNIST distribution metadata and per-dataset terms",
+        "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "octmnist",
+      "size": 28,
+      "classes": 4,
+      "licence": "CC BY 4.0",
+      "archiveMD5": "c68d92d5b585d8d81f7112f81e2d0842",
+      "splitCounts": [
+        97477,
+        10832,
+        1000
+      ],
+      "metric": "balanced_accuracy"
+    }
+  },
+  {
+    "id": "MS-I1002",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "糖尿病網膜症の重症度を何段階の誤差で推定できるか",
+      "en": "Estimating ordinal diabetic retinopathy grade from fundus thumbnails"
+    },
+    "disease": {
+      "ja": "糖尿病網膜症",
+      "en": "Diabetic retinopathy"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "RetinaMNISTは低解像度で0–4の順序付き重症度を調べるための公開資料。",
+      "en": "RetinaMNIST is an existing low-resolution benchmark for ordered grades zero through four."
+    },
+    "definition": {
+      "ja": "RetinaMNISTの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+      "en": "Using only the 28-pixel release of RetinaMNIST (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+    },
+    "assumptions": {
+      "ja": "学習/検証/テストは 1080/120/400 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 帰属表示を行う。",
+      "en": "Train/validation/test contain 1080/120/400 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Attribute the data creators."
+    },
+    "known": {
+      "ja": "DeepDRiDの検証用画像がテストセット。左右眼や同一眼の別画像が独立であるとは仮定しない。",
+      "en": "The DeepDRiD validation images serve as test data. Fellow eyes and repeated photographs need not be independent."
+    },
+    "gap": {
+      "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+      "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+    },
+    "criteria": {
+      "ja": "事前登録後、同じ評価例で平均絶対誤差を基準より0.10段階以上下げ、独立の実行者が同じ予測・集計を再現する。",
+      "en": "After preregistration, reduce mean absolute grade error by at least 0.10 and obtain an independent rerun of predictions and scores."
+    },
+    "metrics": {
+      "ja": "0–4のグレードの平均絶対誤差、混同行列、重複除外数。",
+      "en": "Mean absolute grade error on 0–4, confusion matrix and excluded duplicate count."
+    },
+    "formula": "E=\\frac{1}{n}\\sum_{i=1}^{n}|y_i-\\hat{y}_i|",
+    "verification": {
+      "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+      "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+    },
+    "importance": {
+      "ja": "0–4の順序付き重症度の判別が単純な画素基準でどこまで説明できるか定量化する。",
+      "en": "Measures how much discrimination of ordered grades zero through four is gained beyond a simple pixel baseline."
+    },
+    "datasets": [
+      {
+        "name": "RetinaMNIST (28) · CC BY 4.0 · MD5 bd4c0672f1bba3e3a89f0e4e876791e4",
+        "url": "https://zenodo.org/records/10519652/files/retinamnist.npz?download=1"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Yang et al. · MedMNIST v2",
+        "url": "https://doi.org/10.1038/s41597-022-01721-8",
+        "doi": "10.1038/s41597-022-01721-8"
+      },
+      {
+        "title": "MedMNIST+ v3.0 · official data release",
+        "url": "https://zenodo.org/records/10519652"
+      },
+      {
+        "title": "MedMNIST distribution metadata and per-dataset terms",
+        "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "retinamnist",
+      "size": 28,
+      "classes": 5,
+      "licence": "CC BY 4.0",
+      "archiveMD5": "bd4c0672f1bba3e3a89f0e4e876791e4",
+      "splitCounts": [
+        1080,
+        120,
+        400
+      ],
+      "metric": "mean_absolute_error"
+    }
+  },
+  {
+    "id": "MS-I1003",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "乳房超音波の縮小画像から悪性ラベルをどこまで区別できるか",
+      "en": "Separating malignant-labeled breast ultrasound images from the pooled comparison group"
+    },
+    "disease": {
+      "ja": "乳がん",
+      "en": "Breast cancer"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "BreastMNISTは低解像度で悪性（コード0）と正常・良性（コード1）を調べるための公開資料。",
+      "en": "BreastMNIST is an existing low-resolution benchmark for malignant (code 0) versus normal or benign (code 1)."
+    },
+    "definition": {
+      "ja": "BreastMNISTの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+      "en": "Using only the 28-pixel release of BreastMNIST (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+    },
+    "assumptions": {
+      "ja": "学習/検証/テストは 546/78/156 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 帰属表示を行う。",
+      "en": "Train/validation/test contain 546/78/156 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Attribute the data creators."
+    },
+    "known": {
+      "ja": "原データの正常・良性が一群に統合される。悪性は数値0であり、公開テスト画像は同じ資料由来。",
+      "en": "The release merges normal and benign into one class. Malignancy has label zero. The test is drawn from the same collection."
+    },
+    "gap": {
+      "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+      "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+    },
+    "criteria": {
+      "ja": "事前登録後、同じ評価例でクラス別再現率の平均が基準を0.02以上上回り、独立の実行者が同じ予測・集計を再現する。",
+      "en": "After preregistration, improve mean per-class recall by at least 0.02 on the same evaluable items. An independent reviewer must reproduce predictions and scores."
+    },
+    "metrics": {
+      "ja": "全クラスの再現率の算術平均、混同行列、重複除外数。各クラスに評価例が必要。",
+      "en": "Unweighted mean recall over all classes, confusion matrix and excluded duplicate count. Every class needs test support."
+    },
+    "formula": "B=\\frac{1}{K}\\sum_{k=1}^{K}\\frac{C_{kk}}{\\sum_j C_{kj}}",
+    "verification": {
+      "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+      "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+    },
+    "importance": {
+      "ja": "悪性（コード0）と正常・良性（コード1）の判別が単純な画素基準でどこまで説明できるか定量化する。",
+      "en": "Measures how much discrimination of malignant (code 0) versus normal or benign (code 1) is gained beyond a simple pixel baseline."
+    },
+    "datasets": [
+      {
+        "name": "BreastMNIST (28) · CC BY 4.0 · MD5 750601b1f35ba3300ea97c75c52ff8f6",
+        "url": "https://zenodo.org/records/10519652/files/breastmnist.npz?download=1"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Yang et al. · MedMNIST v2",
+        "url": "https://doi.org/10.1038/s41597-022-01721-8",
+        "doi": "10.1038/s41597-022-01721-8"
+      },
+      {
+        "title": "MedMNIST+ v3.0 · official data release",
+        "url": "https://zenodo.org/records/10519652"
+      },
+      {
+        "title": "MedMNIST distribution metadata and per-dataset terms",
+        "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "breastmnist",
+      "size": 28,
+      "classes": 2,
+      "licence": "CC BY 4.0",
+      "archiveMD5": "750601b1f35ba3300ea97c75c52ff8f6",
+      "splitCounts": [
+        546,
+        78,
+        156
+      ],
+      "metric": "balanced_accuracy"
+    }
+  },
+  {
+    "id": "MS-I1004",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "血液塗抹像で出現頻度の低い細胞形態も識別できるか",
+      "en": "Recognizing peripheral blood cell morphologies across imbalanced classes"
+    },
+    "disease": {
+      "ja": "血液形態学",
+      "en": "Hematology"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "BloodMNISTは低解像度で正常末梢血の8細胞形態を調べるための公開資料。",
+      "en": "BloodMNIST is an existing low-resolution benchmark for eight peripheral blood cell morphologies."
+    },
+    "definition": {
+      "ja": "BloodMNISTの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+      "en": "Using only the 28-pixel release of BloodMNIST (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+    },
+    "assumptions": {
+      "ja": "学習/検証/テストは 11959/1712/3421 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 帰属表示を行う。",
+      "en": "Train/validation/test contain 11959/1712/3421 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Attribute the data creators."
+    },
+    "known": {
+      "ja": "健康な提供者の細胞画像を分類する。細胞分類の成績から血液疾患の検出精度は推定できない。",
+      "en": "The data contain morphology labels from healthy donors. Cell classification does not measure detection of a hematological disease."
+    },
+    "gap": {
+      "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+      "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+    },
+    "criteria": {
+      "ja": "事前登録後、同じ評価例でクラス別再現率の平均が基準を0.02以上上回り、独立の実行者が同じ予測・集計を再現する。",
+      "en": "After preregistration, improve mean per-class recall by at least 0.02 on the same evaluable items. An independent reviewer must reproduce predictions and scores."
+    },
+    "metrics": {
+      "ja": "全クラスの再現率の算術平均、混同行列、重複除外数。各クラスに評価例が必要。",
+      "en": "Unweighted mean recall over all classes, confusion matrix and excluded duplicate count. Every class needs test support."
+    },
+    "formula": "B=\\frac{1}{K}\\sum_{k=1}^{K}\\frac{C_{kk}}{\\sum_j C_{kj}}",
+    "verification": {
+      "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+      "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+    },
+    "importance": {
+      "ja": "正常末梢血の8細胞形態の判別が単純な画素基準でどこまで説明できるか定量化する。",
+      "en": "Measures how much discrimination of eight peripheral blood cell morphologies is gained beyond a simple pixel baseline."
+    },
+    "datasets": [
+      {
+        "name": "BloodMNIST (28) · CC BY 4.0 · MD5 7053d0359d879ad8a5505303e11de1dc",
+        "url": "https://zenodo.org/records/10519652/files/bloodmnist.npz?download=1"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Yang et al. · MedMNIST v2",
+        "url": "https://doi.org/10.1038/s41597-022-01721-8",
+        "doi": "10.1038/s41597-022-01721-8"
+      },
+      {
+        "title": "MedMNIST+ v3.0 · official data release",
+        "url": "https://zenodo.org/records/10519652"
+      },
+      {
+        "title": "MedMNIST distribution metadata and per-dataset terms",
+        "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "bloodmnist",
+      "size": 28,
+      "classes": 8,
+      "licence": "CC BY 4.0",
+      "archiveMD5": "7053d0359d879ad8a5505303e11de1dc",
+      "splitCounts": [
+        11959,
+        1712,
+        3421
+      ],
+      "metric": "balanced_accuracy"
+    }
+  },
+  {
+    "id": "MS-I1005",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "腎皮質の細胞像は8つの細胞区分をどこまで保つか",
+      "en": "Recognizing eight kidney cortex cell categories in projected microscopy crops"
+    },
+    "disease": {
+      "ja": "腎組織学",
+      "en": "Renal histology"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "TissueMNISTは低解像度で8種類の腎皮質細胞区分を調べるための公開資料。",
+      "en": "TissueMNIST is an existing low-resolution benchmark for eight renal cortex cell categories."
+    },
+    "definition": {
+      "ja": "TissueMNISTの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+      "en": "Using only the 28-pixel release of TissueMNIST (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+    },
+    "assumptions": {
+      "ja": "学習/検証/テストは 165466/23640/47280 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 帰属表示を行う。",
+      "en": "Train/validation/test contain 165466/23640/47280 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Attribute the data creators."
+    },
+    "known": {
+      "ja": "元のBBBC051は3標本から細胞を切り出した。多数の細胞を判別しても、未見の提供者への精度を示す設計ではない。",
+      "en": "BBBC051 supplies cells from three source specimens. A large number of cell crops does not demonstrate transfer to a new donor."
+    },
+    "gap": {
+      "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+      "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+    },
+    "criteria": {
+      "ja": "事前登録後、同じ評価例でクラス別再現率の平均が基準を0.02以上上回り、独立の実行者が同じ予測・集計を再現する。",
+      "en": "After preregistration, improve mean per-class recall by at least 0.02 on the same evaluable items. An independent reviewer must reproduce predictions and scores."
+    },
+    "metrics": {
+      "ja": "全クラスの再現率の算術平均、混同行列、重複除外数。各クラスに評価例が必要。",
+      "en": "Unweighted mean recall over all classes, confusion matrix and excluded duplicate count. Every class needs test support."
+    },
+    "formula": "B=\\frac{1}{K}\\sum_{k=1}^{K}\\frac{C_{kk}}{\\sum_j C_{kj}}",
+    "verification": {
+      "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+      "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+    },
+    "importance": {
+      "ja": "8種類の腎皮質細胞区分の判別が単純な画素基準でどこまで説明できるか定量化する。",
+      "en": "Measures how much discrimination of eight renal cortex cell categories is gained beyond a simple pixel baseline."
+    },
+    "datasets": [
+      {
+        "name": "TissueMNIST (28) · CC BY 4.0 · MD5 ebe78ee8b05294063de985d821c1c34b",
+        "url": "https://zenodo.org/records/10519652/files/tissuemnist.npz?download=1"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Yang et al. · MedMNIST v2",
+        "url": "https://doi.org/10.1038/s41597-022-01721-8",
+        "doi": "10.1038/s41597-022-01721-8"
+      },
+      {
+        "title": "MedMNIST+ v3.0 · official data release",
+        "url": "https://zenodo.org/records/10519652"
+      },
+      {
+        "title": "MedMNIST distribution metadata and per-dataset terms",
+        "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "tissuemnist",
+      "size": 28,
+      "classes": 8,
+      "licence": "CC BY 4.0",
+      "archiveMD5": "ebe78ee8b05294063de985d821c1c34b",
+      "splitCounts": [
+        165466,
+        23640,
+        47280
+      ],
+      "metric": "balanced_accuracy"
+    }
+  },
+  {
+    "id": "MS-I1006",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "腹部CTの3次元切り出しから11器官を同定できるか",
+      "en": "Identifying eleven anatomical structures in volumetric CT crops"
+    },
+    "disease": {
+      "ja": "画像解剖学",
+      "en": "Imaging anatomy"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "OrganMNIST3Dは低解像度で左右を区別する11器官を調べるための公開資料。",
+      "en": "OrganMNIST3D is an existing low-resolution benchmark for eleven organ categories including laterality."
+    },
+    "definition": {
+      "ja": "OrganMNIST3Dの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+      "en": "Using only the 28-pixel release of OrganMNIST3D (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+    },
+    "assumptions": {
+      "ja": "学習/検証/テストは 971/161/610 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 帰属表示を行う。",
+      "en": "Train/validation/test contain 971/161/610 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Attribute the data creators."
+    },
+    "known": {
+      "ja": "LiTSの撮像を115件の学習、16件の検証、70件のテストに分けた3次元切り出し。2次元の3断面版と同じ撮像を共有するため、併用しない。",
+      "en": "The 3D crops derive from 115 training, 16 validation and 70 test LiTS CT scans. The three 2D views share scans with this release and are excluded as training sources."
+    },
+    "gap": {
+      "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+      "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+    },
+    "criteria": {
+      "ja": "事前登録後、同じ評価例でクラス別再現率の平均が基準を0.02以上上回り、独立の実行者が同じ予測・集計を再現する。",
+      "en": "After preregistration, improve mean per-class recall by at least 0.02 on the same evaluable items. An independent reviewer must reproduce predictions and scores."
+    },
+    "metrics": {
+      "ja": "全クラスの再現率の算術平均、混同行列、重複除外数。各クラスに評価例が必要。",
+      "en": "Unweighted mean recall over all classes, confusion matrix and excluded duplicate count. Every class needs test support."
+    },
+    "formula": "B=\\frac{1}{K}\\sum_{k=1}^{K}\\frac{C_{kk}}{\\sum_j C_{kj}}",
+    "verification": {
+      "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+      "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+    },
+    "importance": {
+      "ja": "左右を区別する11器官の判別が単純な画素基準でどこまで説明できるか定量化する。",
+      "en": "Measures how much discrimination of eleven organ categories including laterality is gained beyond a simple pixel baseline."
+    },
+    "datasets": [
+      {
+        "name": "OrganMNIST3D (28) · CC BY 4.0 · MD5 a0c5a1ff56af4f155c46d46fbb45a2fe",
+        "url": "https://zenodo.org/records/10519652/files/organmnist3d.npz?download=1"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Yang et al. · MedMNIST v2",
+        "url": "https://doi.org/10.1038/s41597-022-01721-8",
+        "doi": "10.1038/s41597-022-01721-8"
+      },
+      {
+        "title": "MedMNIST+ v3.0 · official data release",
+        "url": "https://zenodo.org/records/10519652"
+      },
+      {
+        "title": "MedMNIST distribution metadata and per-dataset terms",
+        "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "organmnist3d",
+      "size": 28,
+      "classes": 11,
+      "licence": "CC BY 4.0",
+      "archiveMD5": "a0c5a1ff56af4f155c46d46fbb45a2fe",
+      "splitCounts": [
+        971,
+        161,
+        610
+      ],
+      "metric": "balanced_accuracy"
+    }
+  },
+  {
+    "id": "MS-I1007",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "肺結節CTで読影者の高・低悪性度評価を識別できるか",
+      "en": "Distinguishing high versus low radiologist suspicion on lung nodule CT crops"
+    },
+    "disease": {
+      "ja": "肺結節",
+      "en": "Pulmonary nodules"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "NoduleMNIST3Dは低解像度で読影評価1–2対4–5（3は除外）を調べるための公開資料。",
+      "en": "NoduleMNIST3D is an existing low-resolution benchmark for low suspicion scores 1–2 versus high scores 4–5, excluding 3."
+    },
+    "definition": {
+      "ja": "NoduleMNIST3Dの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+      "en": "Using only the 28-pixel release of NoduleMNIST3D (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+    },
+    "assumptions": {
+      "ja": "学習/検証/テストは 1158/165/310 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 帰属表示を行う。",
+      "en": "Train/validation/test contain 1158/165/310 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Attribute the data creators."
+    },
+    "known": {
+      "ja": "LIDC-IDRIの読影評価を二値化した対象。病理診断による良悪性を評価したものではない。",
+      "en": "The labels binarize LIDC-IDRI malignancy suspicion scores. Pathology-confirmed cancer is a different outcome."
+    },
+    "gap": {
+      "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+      "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+    },
+    "criteria": {
+      "ja": "事前登録後、同じ評価例でクラス別再現率の平均が基準を0.02以上上回り、独立の実行者が同じ予測・集計を再現する。",
+      "en": "After preregistration, improve mean per-class recall by at least 0.02 on the same evaluable items. An independent reviewer must reproduce predictions and scores."
+    },
+    "metrics": {
+      "ja": "全クラスの再現率の算術平均、混同行列、重複除外数。各クラスに評価例が必要。",
+      "en": "Unweighted mean recall over all classes, confusion matrix and excluded duplicate count. Every class needs test support."
+    },
+    "formula": "B=\\frac{1}{K}\\sum_{k=1}^{K}\\frac{C_{kk}}{\\sum_j C_{kj}}",
+    "verification": {
+      "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+      "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+    },
+    "importance": {
+      "ja": "読影評価1–2対4–5（3は除外）の判別が単純な画素基準でどこまで説明できるか定量化する。",
+      "en": "Measures how much discrimination of low suspicion scores 1–2 versus high scores 4–5, excluding 3 is gained beyond a simple pixel baseline."
+    },
+    "datasets": [
+      {
+        "name": "NoduleMNIST3D (28) · CC BY 4.0 · MD5 8755a7e9e05a4d9ce80a24c3e7a256f3",
+        "url": "https://zenodo.org/records/10519652/files/nodulemnist3d.npz?download=1"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Yang et al. · MedMNIST v2",
+        "url": "https://doi.org/10.1038/s41597-022-01721-8",
+        "doi": "10.1038/s41597-022-01721-8"
+      },
+      {
+        "title": "MedMNIST+ v3.0 · official data release",
+        "url": "https://zenodo.org/records/10519652"
+      },
+      {
+        "title": "MedMNIST distribution metadata and per-dataset terms",
+        "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "nodulemnist3d",
+      "size": 28,
+      "classes": 2,
+      "licence": "CC BY 4.0",
+      "archiveMD5": "8755a7e9e05a4d9ce80a24c3e7a256f3",
+      "splitCounts": [
+        1158,
+        165,
+        310
+      ],
+      "metric": "balanced_accuracy"
+    }
+  },
+  {
+    "id": "MS-I1008",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "副腎の3次元形状のみから過形成ラベルを識別できるか",
+      "en": "Recognizing the adrenal hyperplasia label using shape masks alone"
+    },
+    "disease": {
+      "ja": "副腎過形成",
+      "en": "Adrenal hyperplasia"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "AdrenalMNIST3Dは低解像度で公開された正常・過形成ラベルを調べるための公開資料。",
+      "en": "AdrenalMNIST3D is an existing low-resolution benchmark for the published normal and hyperplasia labels."
+    },
+    "definition": {
+      "ja": "AdrenalMNIST3Dの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+      "en": "Using only the 28-pixel release of AdrenalMNIST3D (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+    },
+    "assumptions": {
+      "ja": "学習/検証/テストは 1188/98/298 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 帰属表示を行う。",
+      "en": "Train/validation/test contain 1188/98/298 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Attribute the data creators."
+    },
+    "known": {
+      "ja": "左右副腎の形状を患者単位で分割した同一施設の資料。元CTは配布されず、利用するのはマスクのみ。",
+      "en": "The single-center release partitions paired adrenal glands by patient and provides shapes rather than source CT scans."
+    },
+    "gap": {
+      "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+      "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+    },
+    "criteria": {
+      "ja": "事前登録後、同じ評価例でクラス別再現率の平均が基準を0.02以上上回り、独立の実行者が同じ予測・集計を再現する。",
+      "en": "After preregistration, improve mean per-class recall by at least 0.02 on the same evaluable items. An independent reviewer must reproduce predictions and scores."
+    },
+    "metrics": {
+      "ja": "全クラスの再現率の算術平均、混同行列、重複除外数。各クラスに評価例が必要。",
+      "en": "Unweighted mean recall over all classes, confusion matrix and excluded duplicate count. Every class needs test support."
+    },
+    "formula": "B=\\frac{1}{K}\\sum_{k=1}^{K}\\frac{C_{kk}}{\\sum_j C_{kj}}",
+    "verification": {
+      "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+      "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+    },
+    "importance": {
+      "ja": "公開された正常・過形成ラベルの判別が単純な画素基準でどこまで説明できるか定量化する。",
+      "en": "Measures how much discrimination of the published normal and hyperplasia labels is gained beyond a simple pixel baseline."
+    },
+    "datasets": [
+      {
+        "name": "AdrenalMNIST3D (28) · CC BY 4.0 · MD5 bbd3c5a5576322bc4cdfea780653b1ce",
+        "url": "https://zenodo.org/records/10519652/files/adrenalmnist3d.npz?download=1"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Yang et al. · MedMNIST v2",
+        "url": "https://doi.org/10.1038/s41597-022-01721-8",
+        "doi": "10.1038/s41597-022-01721-8"
+      },
+      {
+        "title": "MedMNIST+ v3.0 · official data release",
+        "url": "https://zenodo.org/records/10519652"
+      },
+      {
+        "title": "MedMNIST distribution metadata and per-dataset terms",
+        "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "adrenalmnist3d",
+      "size": 28,
+      "classes": 2,
+      "licence": "CC BY 4.0",
+      "archiveMD5": "bbd3c5a5576322bc4cdfea780653b1ce",
+      "splitCounts": [
+        1188,
+        98,
+        298
+      ],
+      "metric": "balanced_accuracy"
+    }
+  },
+  {
+    "id": "MS-I1009",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "肋骨CTで隆起・非転位・転位骨折を識別できるか",
+      "en": "Distinguishing buckle, nondisplaced and displaced rib fractures in CT crops"
+    },
+    "disease": {
+      "ja": "肋骨骨折",
+      "en": "Rib fractures"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "FractureMNIST3Dは低解像度でRibFracの3つの骨折形態を調べるための公開資料。",
+      "en": "FractureMNIST3D is an existing low-resolution benchmark for three RibFrac fracture categories."
+    },
+    "definition": {
+      "ja": "FractureMNIST3Dの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+      "en": "Using only the 28-pixel release of FractureMNIST3D (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+    },
+    "assumptions": {
+      "ja": "学習/検証/テストは 1027/103/240 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 帰属表示を行う。",
+      "en": "Train/validation/test contain 1027/103/240 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Attribute the data creators."
+    },
+    "known": {
+      "ja": "位置が既知の骨折を切り出した資料で、分節骨折は対象外。分類精度から骨折を発見する精度は推定できない。",
+      "en": "RibFrac crops center on already localized fractures and omit segmental fractures. This endpoint measures classification of known sites."
+    },
+    "gap": {
+      "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+      "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+    },
+    "criteria": {
+      "ja": "事前登録後、同じ評価例でクラス別再現率の平均が基準を0.02以上上回り、独立の実行者が同じ予測・集計を再現する。",
+      "en": "After preregistration, improve mean per-class recall by at least 0.02 on the same evaluable items. An independent reviewer must reproduce predictions and scores."
+    },
+    "metrics": {
+      "ja": "全クラスの再現率の算術平均、混同行列、重複除外数。各クラスに評価例が必要。",
+      "en": "Unweighted mean recall over all classes, confusion matrix and excluded duplicate count. Every class needs test support."
+    },
+    "formula": "B=\\frac{1}{K}\\sum_{k=1}^{K}\\frac{C_{kk}}{\\sum_j C_{kj}}",
+    "verification": {
+      "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+      "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+    },
+    "importance": {
+      "ja": "RibFracの3つの骨折形態の判別が単純な画素基準でどこまで説明できるか定量化する。",
+      "en": "Measures how much discrimination of three RibFrac fracture categories is gained beyond a simple pixel baseline."
+    },
+    "datasets": [
+      {
+        "name": "FractureMNIST3D (28) · CC BY 4.0 · MD5 6aa7b0143a6b42da40027a9dda61302f",
+        "url": "https://zenodo.org/records/10519652/files/fracturemnist3d.npz?download=1"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Yang et al. · MedMNIST v2",
+        "url": "https://doi.org/10.1038/s41597-022-01721-8",
+        "doi": "10.1038/s41597-022-01721-8"
+      },
+      {
+        "title": "MedMNIST+ v3.0 · official data release",
+        "url": "https://zenodo.org/records/10519652"
+      },
+      {
+        "title": "MedMNIST distribution metadata and per-dataset terms",
+        "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "fracturemnist3d",
+      "size": 28,
+      "classes": 3,
+      "licence": "CC BY 4.0",
+      "archiveMD5": "6aa7b0143a6b42da40027a9dda61302f",
+      "splitCounts": [
+        1027,
+        103,
+        240
+      ],
+      "metric": "balanced_accuracy"
+    }
+  },
+  {
+    "id": "MS-I1010",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "局所血管の3次元形状から脳動脈瘤を識別できるか",
+      "en": "Recognizing aneurysm segments in localized vascular shape masks"
+    },
+    "disease": {
+      "ja": "脳動脈瘤",
+      "en": "Intracranial aneurysm"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "VesselMNIST3Dは低解像度で血管片と動脈瘤片を調べるための公開資料。",
+      "en": "VesselMNIST3D is an existing low-resolution benchmark for vessel segments versus aneurysm segments."
+    },
+    "definition": {
+      "ja": "VesselMNIST3Dの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+      "en": "Using only the 28-pixel release of VesselMNIST3D (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+    },
+    "assumptions": {
+      "ja": "学習/検証/テストは 1335/191/382 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 帰属表示を行う。",
+      "en": "Train/validation/test contain 1335/191/382 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Attribute the data creators."
+    },
+    "known": {
+      "ja": "IntrAの血管メッシュを局所ボクセルに変換したもので、同じ血管樹から複数片が得られる。全頭部画像を扱わない。",
+      "en": "The arrays are voxelized local segments of IntrA vessel meshes. Multiple segments can come from one vascular tree."
+    },
+    "gap": {
+      "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+      "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+    },
+    "criteria": {
+      "ja": "事前登録後、同じ評価例でクラス別再現率の平均が基準を0.02以上上回り、独立の実行者が同じ予測・集計を再現する。",
+      "en": "After preregistration, improve mean per-class recall by at least 0.02 on the same evaluable items. An independent reviewer must reproduce predictions and scores."
+    },
+    "metrics": {
+      "ja": "全クラスの再現率の算術平均、混同行列、重複除外数。各クラスに評価例が必要。",
+      "en": "Unweighted mean recall over all classes, confusion matrix and excluded duplicate count. Every class needs test support."
+    },
+    "formula": "B=\\frac{1}{K}\\sum_{k=1}^{K}\\frac{C_{kk}}{\\sum_j C_{kj}}",
+    "verification": {
+      "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+      "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+    },
+    "importance": {
+      "ja": "血管片と動脈瘤片の判別が単純な画素基準でどこまで説明できるか定量化する。",
+      "en": "Measures how much discrimination of vessel segments versus aneurysm segments is gained beyond a simple pixel baseline."
+    },
+    "datasets": [
+      {
+        "name": "VesselMNIST3D (28) · CC BY 4.0 · MD5 b41fd4f7e7e2feedddb201585ecafa1b",
+        "url": "https://zenodo.org/records/10519652/files/vesselmnist3d.npz?download=1"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Yang et al. · MedMNIST v2",
+        "url": "https://doi.org/10.1038/s41597-022-01721-8",
+        "doi": "10.1038/s41597-022-01721-8"
+      },
+      {
+        "title": "MedMNIST+ v3.0 · official data release",
+        "url": "https://zenodo.org/records/10519652"
+      },
+      {
+        "title": "MedMNIST distribution metadata and per-dataset terms",
+        "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "vesselmnist3d",
+      "size": 28,
+      "classes": 2,
+      "licence": "CC BY 4.0",
+      "archiveMD5": "b41fd4f7e7e2feedddb201585ecafa1b",
+      "splitCounts": [
+        1335,
+        191,
+        382
+      ],
+      "metric": "balanced_accuracy"
+    }
+  },
+  {
+    "id": "MS-I1011",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "ラットの電子顕微鏡像で興奮性・抑制性シナプスを区別できるか",
+      "en": "Distinguishing excitatory and inhibitory synapses in rat electron microscopy"
+    },
+    "disease": {
+      "ja": "基礎神経科学",
+      "en": "Basic neuroscience"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "SynapseMNIST3Dは低解像度で興奮性・抑制性シナプスを調べるための公開資料。",
+      "en": "SynapseMNIST3D is an existing low-resolution benchmark for excitatory and inhibitory synapses."
+    },
+    "definition": {
+      "ja": "SynapseMNIST3Dの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+      "en": "Using only the 28-pixel release of SynapseMNIST3D (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+    },
+    "assumptions": {
+      "ja": "学習/検証/テストは 1230/177/352 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 帰属表示を行う。",
+      "en": "Train/validation/test contain 1230/177/352 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Attribute the data creators."
+    },
+    "known": {
+      "ja": "1匹のラットの電子顕微鏡体積内の錐体細胞で注釈されたシナプス。分割の単位は別個体や別生物種ではない。",
+      "en": "The annotated synapses come from a pyramidal neuron within one rat microscopy volume. The split tests neither new animals nor new species."
+    },
+    "gap": {
+      "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+      "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+    },
+    "criteria": {
+      "ja": "事前登録後、同じ評価例でクラス別再現率の平均が基準を0.02以上上回り、独立の実行者が同じ予測・集計を再現する。",
+      "en": "After preregistration, improve mean per-class recall by at least 0.02 on the same evaluable items. An independent reviewer must reproduce predictions and scores."
+    },
+    "metrics": {
+      "ja": "全クラスの再現率の算術平均、混同行列、重複除外数。各クラスに評価例が必要。",
+      "en": "Unweighted mean recall over all classes, confusion matrix and excluded duplicate count. Every class needs test support."
+    },
+    "formula": "B=\\frac{1}{K}\\sum_{k=1}^{K}\\frac{C_{kk}}{\\sum_j C_{kj}}",
+    "verification": {
+      "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+      "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+    },
+    "importance": {
+      "ja": "興奮性・抑制性シナプスの判別が単純な画素基準でどこまで説明できるか定量化する。",
+      "en": "Measures how much discrimination of excitatory and inhibitory synapses is gained beyond a simple pixel baseline."
+    },
+    "datasets": [
+      {
+        "name": "SynapseMNIST3D (28) · CC BY 4.0 · MD5 1235b78a3cd6280881dd7850a78eadb6",
+        "url": "https://zenodo.org/records/10519652/files/synapsemnist3d.npz?download=1"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Yang et al. · MedMNIST v2",
+        "url": "https://doi.org/10.1038/s41597-022-01721-8",
+        "doi": "10.1038/s41597-022-01721-8"
+      },
+      {
+        "title": "MedMNIST+ v3.0 · official data release",
+        "url": "https://zenodo.org/records/10519652"
+      },
+      {
+        "title": "MedMNIST distribution metadata and per-dataset terms",
+        "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "synapsemnist3d",
+      "size": 28,
+      "classes": 2,
+      "licence": "CC BY 4.0",
+      "archiveMD5": "1235b78a3cd6280881dd7850a78eadb6",
+      "splitCounts": [
+        1230,
+        177,
+        352
+      ],
+      "metric": "balanced_accuracy"
+    }
+  },
+  {
+    "id": "MS-I1012",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "同じ病変の画像を分離した条件で皮膚病変を分類できるか",
+      "en": "Classifying dermoscopic lesions on the corrected lesion-disjoint split"
+    },
+    "disease": {
+      "ja": "色素性皮膚病変",
+      "en": "Pigmented skin lesions"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "DermaMNIST-Cは低解像度で7種類の皮膚病変ラベルを調べるための公開資料。",
+      "en": "DermaMNIST-C is an existing low-resolution benchmark for seven dermoscopic lesion classes."
+    },
+    "definition": {
+      "ja": "DermaMNIST-Cの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+      "en": "Using only the 28-pixel release of DermaMNIST-C (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+    },
+    "assumptions": {
+      "ja": "学習/検証/テストは 8215/573/1227 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 DermaMNIST-Cの病変単位の分割を使う。非商用、帰属表示が条件。",
+      "en": "Train/validation/test contain 8215/573/1227 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Use the corrected lesion-level partition, with attribution and noncommercial use."
+    },
+    "known": {
+      "ja": "公開元が元のDermaMNISTで同じ病変の分割越境を検出し、DermaMNIST-Cで対処した。同一患者や別施設への一般化は確立しない。",
+      "en": "A dataset audit documented shared lesions across the original splits and released DermaMNIST-C. Lesion grouping alone does not establish transfer across patients or centers."
+    },
+    "gap": {
+      "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+      "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+    },
+    "criteria": {
+      "ja": "事前登録後、同じ評価例でクラス別再現率の平均が基準を0.02以上上回り、独立の実行者が同じ予測・集計を再現する。",
+      "en": "After preregistration, improve mean per-class recall by at least 0.02 on the same evaluable items. An independent reviewer must reproduce predictions and scores."
+    },
+    "metrics": {
+      "ja": "全クラスの再現率の算術平均、混同行列、重複除外数。各クラスに評価例が必要。",
+      "en": "Unweighted mean recall over all classes, confusion matrix and excluded duplicate count. Every class needs test support."
+    },
+    "formula": "B=\\frac{1}{K}\\sum_{k=1}^{K}\\frac{C_{kk}}{\\sum_j C_{kj}}",
+    "verification": {
+      "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+      "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+    },
+    "importance": {
+      "ja": "7種類の皮膚病変ラベルの判別が単純な画素基準でどこまで説明できるか定量化する。",
+      "en": "Measures how much discrimination of seven dermoscopic lesion classes is gained beyond a simple pixel baseline."
+    },
+    "datasets": [
+      {
+        "name": "DermaMNIST-C (28) · CC BY-NC 4.0 · MD5 96e2862980877d45d9cacb5c25de6950",
+        "url": "https://zenodo.org/records/11101338/files/dermamnist_corrected_28.npz?download=1"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Yang et al. · MedMNIST v2",
+        "url": "https://doi.org/10.1038/s41597-022-01721-8",
+        "doi": "10.1038/s41597-022-01721-8"
+      },
+      {
+        "title": "MedMNIST+ v3.0 · official data release",
+        "url": "https://zenodo.org/records/10519652"
+      },
+      {
+        "title": "MedMNIST distribution metadata and per-dataset terms",
+        "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+      },
+      {
+        "title": "Abhishek et al. · Investigating the Quality of DermaMNIST and Fitzpatrick17k Dermatological Image Datasets",
+        "url": "https://doi.org/10.1038/s41597-025-04382-5",
+        "doi": "10.1038/s41597-025-04382-5"
+      },
+      {
+        "title": "Corrected partition, license and checksum",
+        "url": "https://zenodo.org/records/11101338"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "dermacorrected",
+      "size": 28,
+      "classes": 7,
+      "licence": "CC BY-NC 4.0",
+      "archiveMD5": "96e2862980877d45d9cacb5c25de6950",
+      "splitCounts": [
+        8215,
+        573,
+        1227
+      ],
+      "metric": "balanced_accuracy"
+    }
+  },
+  {
+    "id": "MS-I1020",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "脳腫瘍MRIで浮腫・造影部・非造影部を区分できるか",
+      "en": "Delineating edema, enhancing and nonenhancing brain tumor subregions"
+    },
+    "disease": {
+      "ja": "神経膠腫",
+      "en": "Glioma"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "Medical Segmentation Decathlonは頭蓋除去済みの4系列MRIにおける3つの腫瘍関連ラベルの匿名化済み画像と訓練用輪郭を公開した。",
+      "en": "The Medical Segmentation Decathlon supplies de-identified scans and labeled training cases for three tumor-associated labels in skull-stripped four-sequence MRI."
+    },
+    "definition": {
+      "ja": "Task01_BrainTumourのラベル付き全症例から固定分割を作り、頭蓋除去済みの4系列MRIにおける3つの腫瘍関連ラベルを推定する。画像を使う候補法と、学習マスクを32³の相対座標で多数決した位置のみのアトラスを比較する。",
+      "en": "Predict three tumor-associated labels in skull-stripped four-sequence MRI on a frozen partition of all labeled cases in Task01_BrainTumour. Compare the submitted method to a position-only majority atlas built from training masks on a normalized 32-cubed grid."
+    },
+    "assumptions": {
+      "ja": "公開された匿名化済みNIfTIだけを各自の端末で使用し、CC BY-SA 4.0の帰属・継承条件に従う。外部モデル・追加画像を使わない。重複、同一人物の再撮像を点検し、独立性が不明なら症例単位の記述に限る。",
+      "en": "Use only the released de-identified NIfTI locally under CC BY-SA 4.0 attribution/share-alike terms. Exclude external weights and extra images. Audit repeated scans and duplicate cases. When patient independence is unknown, report case-level descriptive performance only."
+    },
+    "known": {
+      "ja": "元の競技は訓練画像と正解を公開したが、公式テストの正解は競技側が保持する。既報の順位との直接比較には使わない。",
+      "en": "The challenge released labeled training cases but withheld official test masks. Scores on this local holdout are not the original leaderboard scores."
+    },
+    "gap": {
+      "ja": "ラベル付き公開部を患者情報なしで再解析し、この条件で輪郭が画像情報からどれだけ改善するかを問う。",
+      "en": "Quantify the gain from image content over anatomy represented by relative coordinates on the registered holdout."
+    },
+    "criteria": {
+      "ja": "未使用テストにおける全前景クラス平均Diceを位置アトラスより0.02以上改善し、各クラスの値と件数を開示。事前登録と独立再実行を要する。別施設検証はこの判定の対象外。",
+      "en": "Preregister and improve foreground macro Dice by at least 0.02 over the positional atlas. Report every class score and support, with an independent rerun. The decision applies only to this internal holdout."
+    },
+    "metrics": {
+      "ja": "クラスごとに真値・予測の一方以上が存在する症例のDiceを平均し、両方空の組は除外する。全前景クラスを等重みとし、評価不能なクラスがあれば未判定。",
+      "en": "For each class average case Dice over cases with nonempty prediction or reference. Omit double-empty pairs. Weight foreground classes equally and declare the comparison unevaluable if any class lacks support."
+    },
+    "formula": "D_k=\\operatorname{mean}_{i:\\,|P_{ik}|+|G_{ik}|>0}\\frac{2|P_{ik}\\cap G_{ik}|}{|P_{ik}|+|G_{ik}|}",
+    "verification": {
+      "ja": "公式dataset.jsonの全訓練IDをSHA-256(task:ID)で整列し、先頭1/5をテスト、次の1/5を検証、残りを学習とする（端数切捨て）。実行コードは予測の欠落、ラベル範囲、座標変換も照合する。",
+      "en": "Order all labeled case IDs in dataset.json by SHA-256(task:ID). Assign floor(n/5) to test, the next floor(n/5) to validation and the rest to training. The scorer checks complete predictions, allowed labels and voxel-to-world alignment."
+    },
+    "importance": {
+      "ja": "頭蓋除去済みの4系列MRIにおける3つの腫瘍関連ラベルの重なりを位置の事前分布だけで得られる成績と比較できる。",
+      "en": "Separates the gain in delineating three tumor-associated labels in skull-stripped four-sequence MRI from what a position prior can recover."
+    },
+    "datasets": [
+      {
+        "name": "MSD Task01_BrainTumour · CC BY-SA 4.0 · MD5 240a19d752f0d9e9101544901065d872",
+        "url": "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task01_BrainTumour.tar"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Antonelli et al. · The Medical Segmentation Decathlon",
+        "url": "https://doi.org/10.1038/s41467-022-30695-9",
+        "doi": "10.1038/s41467-022-30695-9"
+      },
+      {
+        "title": "Simpson et al. · A large annotated medical image dataset for the development and evaluation of segmentation algorithms",
+        "url": "https://doi.org/10.48550/arXiv.1902.09063",
+        "doi": "10.48550/arXiv.1902.09063"
+      },
+      {
+        "title": "MONAI · archive URLs and checksums",
+        "url": "https://github.com/Project-MONAI/MONAI/blob/718e4befda6262aed0f1e2d41985b0a7edd8b011/monai/apps/datasets.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "Task01_BrainTumour",
+      "foregroundClasses": 3,
+      "licence": "CC BY-SA 4.0",
+      "archiveMD5": "240a19d752f0d9e9101544901065d872",
+      "metric": "macro_foreground_dice"
+    }
+  },
+  {
+    "id": "MS-I1021",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "心臓MRIにおける左房の輪郭を推定できるか",
+      "en": "Delineating the left atrium on cardiac MRI"
+    },
+    "disease": {
+      "ja": "心臓画像",
+      "en": "Cardiac anatomy"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "Medical Segmentation Decathlonは心臓MRIの左房の匿名化済み画像と訓練用輪郭を公開した。",
+      "en": "The Medical Segmentation Decathlon supplies de-identified scans and labeled training cases for the left atrium in cardiac MRI."
+    },
+    "definition": {
+      "ja": "Task02_Heartのラベル付き全症例から固定分割を作り、心臓MRIの左房を推定する。画像を使う候補法と、学習マスクを32³の相対座標で多数決した位置のみのアトラスを比較する。",
+      "en": "Predict the left atrium in cardiac MRI on a frozen partition of all labeled cases in Task02_Heart. Compare the submitted method to a position-only majority atlas built from training masks on a normalized 32-cubed grid."
+    },
+    "assumptions": {
+      "ja": "公開された匿名化済みNIfTIだけを各自の端末で使用し、CC BY-SA 4.0の帰属・継承条件に従う。外部モデル・追加画像を使わない。重複、同一人物の再撮像を点検し、独立性が不明なら症例単位の記述に限る。",
+      "en": "Use only the released de-identified NIfTI locally under CC BY-SA 4.0 attribution/share-alike terms. Exclude external weights and extra images. Audit repeated scans and duplicate cases. When patient independence is unknown, report case-level descriptive performance only."
+    },
+    "known": {
+      "ja": "元の競技は訓練画像と正解を公開したが、公式テストの正解は競技側が保持する。既報の順位との直接比較には使わない。",
+      "en": "The challenge released labeled training cases but withheld official test masks. Scores on this local holdout are not the original leaderboard scores."
+    },
+    "gap": {
+      "ja": "ラベル付き公開部を患者情報なしで再解析し、この条件で輪郭が画像情報からどれだけ改善するかを問う。",
+      "en": "Quantify the gain from image content over anatomy represented by relative coordinates on the registered holdout."
+    },
+    "criteria": {
+      "ja": "未使用テストにおける全前景クラス平均Diceを位置アトラスより0.02以上改善し、各クラスの値と件数を開示。事前登録と独立再実行を要する。別施設検証はこの判定の対象外。",
+      "en": "Preregister and improve foreground macro Dice by at least 0.02 over the positional atlas. Report every class score and support, with an independent rerun. The decision applies only to this internal holdout."
+    },
+    "metrics": {
+      "ja": "クラスごとに真値・予測の一方以上が存在する症例のDiceを平均し、両方空の組は除外する。全前景クラスを等重みとし、評価不能なクラスがあれば未判定。",
+      "en": "For each class average case Dice over cases with nonempty prediction or reference. Omit double-empty pairs. Weight foreground classes equally and declare the comparison unevaluable if any class lacks support."
+    },
+    "formula": "D_k=\\operatorname{mean}_{i:\\,|P_{ik}|+|G_{ik}|>0}\\frac{2|P_{ik}\\cap G_{ik}|}{|P_{ik}|+|G_{ik}|}",
+    "verification": {
+      "ja": "公式dataset.jsonの全訓練IDをSHA-256(task:ID)で整列し、先頭1/5をテスト、次の1/5を検証、残りを学習とする（端数切捨て）。実行コードは予測の欠落、ラベル範囲、座標変換も照合する。",
+      "en": "Order all labeled case IDs in dataset.json by SHA-256(task:ID). Assign floor(n/5) to test, the next floor(n/5) to validation and the rest to training. The scorer checks complete predictions, allowed labels and voxel-to-world alignment."
+    },
+    "importance": {
+      "ja": "心臓MRIの左房の重なりを位置の事前分布だけで得られる成績と比較できる。",
+      "en": "Separates the gain in delineating the left atrium in cardiac MRI from what a position prior can recover."
+    },
+    "datasets": [
+      {
+        "name": "MSD Task02_Heart · CC BY-SA 4.0 · MD5 06ee59366e1e5124267b774dbd654057",
+        "url": "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task02_Heart.tar"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Antonelli et al. · The Medical Segmentation Decathlon",
+        "url": "https://doi.org/10.1038/s41467-022-30695-9",
+        "doi": "10.1038/s41467-022-30695-9"
+      },
+      {
+        "title": "Simpson et al. · A large annotated medical image dataset for the development and evaluation of segmentation algorithms",
+        "url": "https://doi.org/10.48550/arXiv.1902.09063",
+        "doi": "10.48550/arXiv.1902.09063"
+      },
+      {
+        "title": "MONAI · archive URLs and checksums",
+        "url": "https://github.com/Project-MONAI/MONAI/blob/718e4befda6262aed0f1e2d41985b0a7edd8b011/monai/apps/datasets.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "Task02_Heart",
+      "foregroundClasses": 1,
+      "licence": "CC BY-SA 4.0",
+      "archiveMD5": "06ee59366e1e5124267b774dbd654057",
+      "metric": "macro_foreground_dice"
+    }
+  },
+  {
+    "id": "MS-I1022",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "造影CTで肝実質と肝腫瘍を別々に描出できるか",
+      "en": "Separating liver parenchyma and hepatic tumors on contrast CT"
+    },
+    "disease": {
+      "ja": "肝腫瘍",
+      "en": "Liver tumors"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "Medical Segmentation Decathlonは腹部CTの肝臓・腫瘍ラベルの匿名化済み画像と訓練用輪郭を公開した。",
+      "en": "The Medical Segmentation Decathlon supplies de-identified scans and labeled training cases for liver and tumor labels in abdominal CT."
+    },
+    "definition": {
+      "ja": "Task03_Liverのラベル付き全症例から固定分割を作り、腹部CTの肝臓・腫瘍ラベルを推定する。画像を使う候補法と、学習マスクを32³の相対座標で多数決した位置のみのアトラスを比較する。",
+      "en": "Predict liver and tumor labels in abdominal CT on a frozen partition of all labeled cases in Task03_Liver. Compare the submitted method to a position-only majority atlas built from training masks on a normalized 32-cubed grid."
+    },
+    "assumptions": {
+      "ja": "公開された匿名化済みNIfTIだけを各自の端末で使用し、CC BY-SA 4.0の帰属・継承条件に従う。外部モデル・追加画像を使わない。重複、同一人物の再撮像を点検し、独立性が不明なら症例単位の記述に限る。",
+      "en": "Use only the released de-identified NIfTI locally under CC BY-SA 4.0 attribution/share-alike terms. Exclude external weights and extra images. Audit repeated scans and duplicate cases. When patient independence is unknown, report case-level descriptive performance only."
+    },
+    "known": {
+      "ja": "元の競技は訓練画像と正解を公開したが、公式テストの正解は競技側が保持する。既報の順位との直接比較には使わない。",
+      "en": "The challenge released labeled training cases but withheld official test masks. Scores on this local holdout are not the original leaderboard scores."
+    },
+    "gap": {
+      "ja": "ラベル付き公開部を患者情報なしで再解析し、この条件で輪郭が画像情報からどれだけ改善するかを問う。",
+      "en": "Quantify the gain from image content over anatomy represented by relative coordinates on the registered holdout."
+    },
+    "criteria": {
+      "ja": "未使用テストにおける全前景クラス平均Diceを位置アトラスより0.02以上改善し、各クラスの値と件数を開示。事前登録と独立再実行を要する。別施設検証はこの判定の対象外。",
+      "en": "Preregister and improve foreground macro Dice by at least 0.02 over the positional atlas. Report every class score and support, with an independent rerun. The decision applies only to this internal holdout."
+    },
+    "metrics": {
+      "ja": "クラスごとに真値・予測の一方以上が存在する症例のDiceを平均し、両方空の組は除外する。全前景クラスを等重みとし、評価不能なクラスがあれば未判定。",
+      "en": "For each class average case Dice over cases with nonempty prediction or reference. Omit double-empty pairs. Weight foreground classes equally and declare the comparison unevaluable if any class lacks support."
+    },
+    "formula": "D_k=\\operatorname{mean}_{i:\\,|P_{ik}|+|G_{ik}|>0}\\frac{2|P_{ik}\\cap G_{ik}|}{|P_{ik}|+|G_{ik}|}",
+    "verification": {
+      "ja": "公式dataset.jsonの全訓練IDをSHA-256(task:ID)で整列し、先頭1/5をテスト、次の1/5を検証、残りを学習とする（端数切捨て）。実行コードは予測の欠落、ラベル範囲、座標変換も照合する。",
+      "en": "Order all labeled case IDs in dataset.json by SHA-256(task:ID). Assign floor(n/5) to test, the next floor(n/5) to validation and the rest to training. The scorer checks complete predictions, allowed labels and voxel-to-world alignment."
+    },
+    "importance": {
+      "ja": "腹部CTの肝臓・腫瘍ラベルの重なりを位置の事前分布だけで得られる成績と比較できる。",
+      "en": "Separates the gain in delineating liver and tumor labels in abdominal CT from what a position prior can recover."
+    },
+    "datasets": [
+      {
+        "name": "MSD Task03_Liver · CC BY-SA 4.0 · MD5 a90ec6c4aa7f6a3d087205e23d4e6397",
+        "url": "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task03_Liver.tar"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Antonelli et al. · The Medical Segmentation Decathlon",
+        "url": "https://doi.org/10.1038/s41467-022-30695-9",
+        "doi": "10.1038/s41467-022-30695-9"
+      },
+      {
+        "title": "Simpson et al. · A large annotated medical image dataset for the development and evaluation of segmentation algorithms",
+        "url": "https://doi.org/10.48550/arXiv.1902.09063",
+        "doi": "10.48550/arXiv.1902.09063"
+      },
+      {
+        "title": "MONAI · archive URLs and checksums",
+        "url": "https://github.com/Project-MONAI/MONAI/blob/718e4befda6262aed0f1e2d41985b0a7edd8b011/monai/apps/datasets.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "Task03_Liver",
+      "foregroundClasses": 2,
+      "licence": "CC BY-SA 4.0",
+      "archiveMD5": "a90ec6c4aa7f6a3d087205e23d4e6397",
+      "metric": "macro_foreground_dice"
+    }
+  },
+  {
+    "id": "MS-I1023",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "多系列MRIで前立腺の領域境界を推定できるか",
+      "en": "Distinguishing prostate zones on multiparametric MRI"
+    },
+    "disease": {
+      "ja": "前立腺画像",
+      "en": "Prostate imaging"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "Medical Segmentation DecathlonはT2・ADCのMRIにおける2つの前立腺領域の匿名化済み画像と訓練用輪郭を公開した。",
+      "en": "The Medical Segmentation Decathlon supplies de-identified scans and labeled training cases for two prostate zones using T2-weighted MRI and ADC."
+    },
+    "definition": {
+      "ja": "Task05_Prostateのラベル付き全症例から固定分割を作り、T2・ADCのMRIにおける2つの前立腺領域を推定する。画像を使う候補法と、学習マスクを32³の相対座標で多数決した位置のみのアトラスを比較する。",
+      "en": "Predict two prostate zones using T2-weighted MRI and ADC on a frozen partition of all labeled cases in Task05_Prostate. Compare the submitted method to a position-only majority atlas built from training masks on a normalized 32-cubed grid."
+    },
+    "assumptions": {
+      "ja": "公開された匿名化済みNIfTIだけを各自の端末で使用し、CC BY-SA 4.0の帰属・継承条件に従う。外部モデル・追加画像を使わない。重複、同一人物の再撮像を点検し、独立性が不明なら症例単位の記述に限る。",
+      "en": "Use only the released de-identified NIfTI locally under CC BY-SA 4.0 attribution/share-alike terms. Exclude external weights and extra images. Audit repeated scans and duplicate cases. When patient independence is unknown, report case-level descriptive performance only."
+    },
+    "known": {
+      "ja": "元の競技は訓練画像と正解を公開したが、公式テストの正解は競技側が保持する。既報の順位との直接比較には使わない。",
+      "en": "The challenge released labeled training cases but withheld official test masks. Scores on this local holdout are not the original leaderboard scores."
+    },
+    "gap": {
+      "ja": "ラベル付き公開部を患者情報なしで再解析し、この条件で輪郭が画像情報からどれだけ改善するかを問う。",
+      "en": "Quantify the gain from image content over anatomy represented by relative coordinates on the registered holdout."
+    },
+    "criteria": {
+      "ja": "未使用テストにおける全前景クラス平均Diceを位置アトラスより0.02以上改善し、各クラスの値と件数を開示。事前登録と独立再実行を要する。別施設検証はこの判定の対象外。",
+      "en": "Preregister and improve foreground macro Dice by at least 0.02 over the positional atlas. Report every class score and support, with an independent rerun. The decision applies only to this internal holdout."
+    },
+    "metrics": {
+      "ja": "クラスごとに真値・予測の一方以上が存在する症例のDiceを平均し、両方空の組は除外する。全前景クラスを等重みとし、評価不能なクラスがあれば未判定。",
+      "en": "For each class average case Dice over cases with nonempty prediction or reference. Omit double-empty pairs. Weight foreground classes equally and declare the comparison unevaluable if any class lacks support."
+    },
+    "formula": "D_k=\\operatorname{mean}_{i:\\,|P_{ik}|+|G_{ik}|>0}\\frac{2|P_{ik}\\cap G_{ik}|}{|P_{ik}|+|G_{ik}|}",
+    "verification": {
+      "ja": "公式dataset.jsonの全訓練IDをSHA-256(task:ID)で整列し、先頭1/5をテスト、次の1/5を検証、残りを学習とする（端数切捨て）。実行コードは予測の欠落、ラベル範囲、座標変換も照合する。",
+      "en": "Order all labeled case IDs in dataset.json by SHA-256(task:ID). Assign floor(n/5) to test, the next floor(n/5) to validation and the rest to training. The scorer checks complete predictions, allowed labels and voxel-to-world alignment."
+    },
+    "importance": {
+      "ja": "T2・ADCのMRIにおける2つの前立腺領域の重なりを位置の事前分布だけで得られる成績と比較できる。",
+      "en": "Separates the gain in delineating two prostate zones using T2-weighted MRI and ADC from what a position prior can recover."
+    },
+    "datasets": [
+      {
+        "name": "MSD Task05_Prostate · CC BY-SA 4.0 · MD5 35138f08b1efaef89d7424d2bcc928db",
+        "url": "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task05_Prostate.tar"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Antonelli et al. · The Medical Segmentation Decathlon",
+        "url": "https://doi.org/10.1038/s41467-022-30695-9",
+        "doi": "10.1038/s41467-022-30695-9"
+      },
+      {
+        "title": "Simpson et al. · A large annotated medical image dataset for the development and evaluation of segmentation algorithms",
+        "url": "https://doi.org/10.48550/arXiv.1902.09063",
+        "doi": "10.48550/arXiv.1902.09063"
+      },
+      {
+        "title": "MONAI · archive URLs and checksums",
+        "url": "https://github.com/Project-MONAI/MONAI/blob/718e4befda6262aed0f1e2d41985b0a7edd8b011/monai/apps/datasets.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "Task05_Prostate",
+      "foregroundClasses": 2,
+      "licence": "CC BY-SA 4.0",
+      "archiveMD5": "35138f08b1efaef89d7424d2bcc928db",
+      "metric": "macro_foreground_dice"
+    }
+  },
+  {
+    "id": "MS-I1024",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "胸部CTの注釈範囲で肺原発腫瘍を描出できるか",
+      "en": "Delineating annotated primary lung tumor tissue on thoracic CT"
+    },
+    "disease": {
+      "ja": "非小細胞肺がん",
+      "en": "Non-small-cell lung cancer"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "Medical Segmentation Decathlonは術前胸部CTの肺腫瘍注釈の匿名化済み画像と訓練用輪郭を公開した。",
+      "en": "The Medical Segmentation Decathlon supplies de-identified scans and labeled training cases for annotated lung tumor tissue on preoperative chest CT."
+    },
+    "definition": {
+      "ja": "Task06_Lungのラベル付き全症例から固定分割を作り、術前胸部CTの肺腫瘍注釈を推定する。画像を使う候補法と、学習マスクを32³の相対座標で多数決した位置のみのアトラスを比較する。",
+      "en": "Predict annotated lung tumor tissue on preoperative chest CT on a frozen partition of all labeled cases in Task06_Lung. Compare the submitted method to a position-only majority atlas built from training masks on a normalized 32-cubed grid."
+    },
+    "assumptions": {
+      "ja": "公開された匿名化済みNIfTIだけを各自の端末で使用し、CC BY-SA 4.0の帰属・継承条件に従う。外部モデル・追加画像を使わない。重複、同一人物の再撮像を点検し、独立性が不明なら症例単位の記述に限る。",
+      "en": "Use only the released de-identified NIfTI locally under CC BY-SA 4.0 attribution/share-alike terms. Exclude external weights and extra images. Audit repeated scans and duplicate cases. When patient independence is unknown, report case-level descriptive performance only."
+    },
+    "known": {
+      "ja": "元の競技は訓練画像と正解を公開したが、公式テストの正解は競技側が保持する。既報の順位との直接比較には使わない。",
+      "en": "The challenge released labeled training cases but withheld official test masks. Scores on this local holdout are not the original leaderboard scores."
+    },
+    "gap": {
+      "ja": "ラベル付き公開部を患者情報なしで再解析し、この条件で輪郭が画像情報からどれだけ改善するかを問う。",
+      "en": "Quantify the gain from image content over anatomy represented by relative coordinates on the registered holdout."
+    },
+    "criteria": {
+      "ja": "未使用テストにおける全前景クラス平均Diceを位置アトラスより0.02以上改善し、各クラスの値と件数を開示。事前登録と独立再実行を要する。別施設検証はこの判定の対象外。",
+      "en": "Preregister and improve foreground macro Dice by at least 0.02 over the positional atlas. Report every class score and support, with an independent rerun. The decision applies only to this internal holdout."
+    },
+    "metrics": {
+      "ja": "クラスごとに真値・予測の一方以上が存在する症例のDiceを平均し、両方空の組は除外する。全前景クラスを等重みとし、評価不能なクラスがあれば未判定。",
+      "en": "For each class average case Dice over cases with nonempty prediction or reference. Omit double-empty pairs. Weight foreground classes equally and declare the comparison unevaluable if any class lacks support."
+    },
+    "formula": "D_k=\\operatorname{mean}_{i:\\,|P_{ik}|+|G_{ik}|>0}\\frac{2|P_{ik}\\cap G_{ik}|}{|P_{ik}|+|G_{ik}|}",
+    "verification": {
+      "ja": "公式dataset.jsonの全訓練IDをSHA-256(task:ID)で整列し、先頭1/5をテスト、次の1/5を検証、残りを学習とする（端数切捨て）。実行コードは予測の欠落、ラベル範囲、座標変換も照合する。",
+      "en": "Order all labeled case IDs in dataset.json by SHA-256(task:ID). Assign floor(n/5) to test, the next floor(n/5) to validation and the rest to training. The scorer checks complete predictions, allowed labels and voxel-to-world alignment."
+    },
+    "importance": {
+      "ja": "術前胸部CTの肺腫瘍注釈の重なりを位置の事前分布だけで得られる成績と比較できる。",
+      "en": "Separates the gain in delineating annotated lung tumor tissue on preoperative chest CT from what a position prior can recover."
+    },
+    "datasets": [
+      {
+        "name": "MSD Task06_Lung · CC BY-SA 4.0 · MD5 8afd997733c7fc0432f71255ba4e52dc",
+        "url": "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task06_Lung.tar"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Antonelli et al. · The Medical Segmentation Decathlon",
+        "url": "https://doi.org/10.1038/s41467-022-30695-9",
+        "doi": "10.1038/s41467-022-30695-9"
+      },
+      {
+        "title": "Simpson et al. · A large annotated medical image dataset for the development and evaluation of segmentation algorithms",
+        "url": "https://doi.org/10.48550/arXiv.1902.09063",
+        "doi": "10.48550/arXiv.1902.09063"
+      },
+      {
+        "title": "MONAI · archive URLs and checksums",
+        "url": "https://github.com/Project-MONAI/MONAI/blob/718e4befda6262aed0f1e2d41985b0a7edd8b011/monai/apps/datasets.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "Task06_Lung",
+      "foregroundClasses": 1,
+      "licence": "CC BY-SA 4.0",
+      "archiveMD5": "8afd997733c7fc0432f71255ba4e52dc",
+      "metric": "macro_foreground_dice"
+    }
+  },
+  {
+    "id": "MS-I1025",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "CTで膵臓と膵腫瘤の境界を区別できるか",
+      "en": "Distinguishing pancreatic parenchyma from masses on CT"
+    },
+    "disease": {
+      "ja": "膵腫瘤",
+      "en": "Pancreatic masses"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "Medical Segmentation DecathlonはCT上の膵臓と腫瘤（嚢胞を含みうる）の匿名化済み画像と訓練用輪郭を公開した。",
+      "en": "The Medical Segmentation Decathlon supplies de-identified scans and labeled training cases for pancreas and mass labels, which may include cysts."
+    },
+    "definition": {
+      "ja": "Task07_Pancreasのラベル付き全症例から固定分割を作り、CT上の膵臓と腫瘤（嚢胞を含みうる）を推定する。画像を使う候補法と、学習マスクを32³の相対座標で多数決した位置のみのアトラスを比較する。",
+      "en": "Predict pancreas and mass labels, which may include cysts on a frozen partition of all labeled cases in Task07_Pancreas. Compare the submitted method to a position-only majority atlas built from training masks on a normalized 32-cubed grid."
+    },
+    "assumptions": {
+      "ja": "公開された匿名化済みNIfTIだけを各自の端末で使用し、CC BY-SA 4.0の帰属・継承条件に従う。外部モデル・追加画像を使わない。重複、同一人物の再撮像を点検し、独立性が不明なら症例単位の記述に限る。",
+      "en": "Use only the released de-identified NIfTI locally under CC BY-SA 4.0 attribution/share-alike terms. Exclude external weights and extra images. Audit repeated scans and duplicate cases. When patient independence is unknown, report case-level descriptive performance only."
+    },
+    "known": {
+      "ja": "元の競技は訓練画像と正解を公開したが、公式テストの正解は競技側が保持する。既報の順位との直接比較には使わない。",
+      "en": "The challenge released labeled training cases but withheld official test masks. Scores on this local holdout are not the original leaderboard scores."
+    },
+    "gap": {
+      "ja": "ラベル付き公開部を患者情報なしで再解析し、この条件で輪郭が画像情報からどれだけ改善するかを問う。",
+      "en": "Quantify the gain from image content over anatomy represented by relative coordinates on the registered holdout."
+    },
+    "criteria": {
+      "ja": "未使用テストにおける全前景クラス平均Diceを位置アトラスより0.02以上改善し、各クラスの値と件数を開示。事前登録と独立再実行を要する。別施設検証はこの判定の対象外。",
+      "en": "Preregister and improve foreground macro Dice by at least 0.02 over the positional atlas. Report every class score and support, with an independent rerun. The decision applies only to this internal holdout."
+    },
+    "metrics": {
+      "ja": "クラスごとに真値・予測の一方以上が存在する症例のDiceを平均し、両方空の組は除外する。全前景クラスを等重みとし、評価不能なクラスがあれば未判定。",
+      "en": "For each class average case Dice over cases with nonempty prediction or reference. Omit double-empty pairs. Weight foreground classes equally and declare the comparison unevaluable if any class lacks support."
+    },
+    "formula": "D_k=\\operatorname{mean}_{i:\\,|P_{ik}|+|G_{ik}|>0}\\frac{2|P_{ik}\\cap G_{ik}|}{|P_{ik}|+|G_{ik}|}",
+    "verification": {
+      "ja": "公式dataset.jsonの全訓練IDをSHA-256(task:ID)で整列し、先頭1/5をテスト、次の1/5を検証、残りを学習とする（端数切捨て）。実行コードは予測の欠落、ラベル範囲、座標変換も照合する。",
+      "en": "Order all labeled case IDs in dataset.json by SHA-256(task:ID). Assign floor(n/5) to test, the next floor(n/5) to validation and the rest to training. The scorer checks complete predictions, allowed labels and voxel-to-world alignment."
+    },
+    "importance": {
+      "ja": "CT上の膵臓と腫瘤（嚢胞を含みうる）の重なりを位置の事前分布だけで得られる成績と比較できる。",
+      "en": "Separates the gain in delineating pancreas and mass labels, which may include cysts from what a position prior can recover."
+    },
+    "datasets": [
+      {
+        "name": "MSD Task07_Pancreas · CC BY-SA 4.0 · MD5 4f7080cfca169fa8066d17ce6eb061e4",
+        "url": "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task07_Pancreas.tar"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Antonelli et al. · The Medical Segmentation Decathlon",
+        "url": "https://doi.org/10.1038/s41467-022-30695-9",
+        "doi": "10.1038/s41467-022-30695-9"
+      },
+      {
+        "title": "Simpson et al. · A large annotated medical image dataset for the development and evaluation of segmentation algorithms",
+        "url": "https://doi.org/10.48550/arXiv.1902.09063",
+        "doi": "10.48550/arXiv.1902.09063"
+      },
+      {
+        "title": "MONAI · archive URLs and checksums",
+        "url": "https://github.com/Project-MONAI/MONAI/blob/718e4befda6262aed0f1e2d41985b0a7edd8b011/monai/apps/datasets.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "Task07_Pancreas",
+      "foregroundClasses": 2,
+      "licence": "CC BY-SA 4.0",
+      "archiveMD5": "4f7080cfca169fa8066d17ce6eb061e4",
+      "metric": "macro_foreground_dice"
+    }
+  },
+  {
+    "id": "MS-I1026",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "肝臓CTで血管と腫瘍を区分できるか",
+      "en": "Distinguishing intrahepatic vessels and tumors on liver CT"
+    },
+    "disease": {
+      "ja": "肝血管・肝腫瘍",
+      "en": "Hepatic vessels and tumors"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "Medical Segmentation Decathlonは門脈相CTの肝血管・腫瘍の匿名化済み画像と訓練用輪郭を公開した。",
+      "en": "The Medical Segmentation Decathlon supplies de-identified scans and labeled training cases for hepatic vessel and tumor labels in portal-venous CT."
+    },
+    "definition": {
+      "ja": "Task08_HepaticVesselのラベル付き全症例から固定分割を作り、門脈相CTの肝血管・腫瘍を推定する。画像を使う候補法と、学習マスクを32³の相対座標で多数決した位置のみのアトラスを比較する。",
+      "en": "Predict hepatic vessel and tumor labels in portal-venous CT on a frozen partition of all labeled cases in Task08_HepaticVessel. Compare the submitted method to a position-only majority atlas built from training masks on a normalized 32-cubed grid."
+    },
+    "assumptions": {
+      "ja": "公開された匿名化済みNIfTIだけを各自の端末で使用し、CC BY-SA 4.0の帰属・継承条件に従う。外部モデル・追加画像を使わない。重複、同一人物の再撮像を点検し、独立性が不明なら症例単位の記述に限る。",
+      "en": "Use only the released de-identified NIfTI locally under CC BY-SA 4.0 attribution/share-alike terms. Exclude external weights and extra images. Audit repeated scans and duplicate cases. When patient independence is unknown, report case-level descriptive performance only."
+    },
+    "known": {
+      "ja": "元の競技は訓練画像と正解を公開したが、公式テストの正解は競技側が保持する。既報の順位との直接比較には使わない。",
+      "en": "The challenge released labeled training cases but withheld official test masks. Scores on this local holdout are not the original leaderboard scores."
+    },
+    "gap": {
+      "ja": "ラベル付き公開部を患者情報なしで再解析し、この条件で輪郭が画像情報からどれだけ改善するかを問う。",
+      "en": "Quantify the gain from image content over anatomy represented by relative coordinates on the registered holdout."
+    },
+    "criteria": {
+      "ja": "未使用テストにおける全前景クラス平均Diceを位置アトラスより0.02以上改善し、各クラスの値と件数を開示。事前登録と独立再実行を要する。別施設検証はこの判定の対象外。",
+      "en": "Preregister and improve foreground macro Dice by at least 0.02 over the positional atlas. Report every class score and support, with an independent rerun. The decision applies only to this internal holdout."
+    },
+    "metrics": {
+      "ja": "クラスごとに真値・予測の一方以上が存在する症例のDiceを平均し、両方空の組は除外する。全前景クラスを等重みとし、評価不能なクラスがあれば未判定。",
+      "en": "For each class average case Dice over cases with nonempty prediction or reference. Omit double-empty pairs. Weight foreground classes equally and declare the comparison unevaluable if any class lacks support."
+    },
+    "formula": "D_k=\\operatorname{mean}_{i:\\,|P_{ik}|+|G_{ik}|>0}\\frac{2|P_{ik}\\cap G_{ik}|}{|P_{ik}|+|G_{ik}|}",
+    "verification": {
+      "ja": "公式dataset.jsonの全訓練IDをSHA-256(task:ID)で整列し、先頭1/5をテスト、次の1/5を検証、残りを学習とする（端数切捨て）。実行コードは予測の欠落、ラベル範囲、座標変換も照合する。",
+      "en": "Order all labeled case IDs in dataset.json by SHA-256(task:ID). Assign floor(n/5) to test, the next floor(n/5) to validation and the rest to training. The scorer checks complete predictions, allowed labels and voxel-to-world alignment."
+    },
+    "importance": {
+      "ja": "門脈相CTの肝血管・腫瘍の重なりを位置の事前分布だけで得られる成績と比較できる。",
+      "en": "Separates the gain in delineating hepatic vessel and tumor labels in portal-venous CT from what a position prior can recover."
+    },
+    "datasets": [
+      {
+        "name": "MSD Task08_HepaticVessel · CC BY-SA 4.0 · MD5 641d79e80ec66453921d997fbf12a29c",
+        "url": "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task08_HepaticVessel.tar"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Antonelli et al. · The Medical Segmentation Decathlon",
+        "url": "https://doi.org/10.1038/s41467-022-30695-9",
+        "doi": "10.1038/s41467-022-30695-9"
+      },
+      {
+        "title": "Simpson et al. · A large annotated medical image dataset for the development and evaluation of segmentation algorithms",
+        "url": "https://doi.org/10.48550/arXiv.1902.09063",
+        "doi": "10.48550/arXiv.1902.09063"
+      },
+      {
+        "title": "MONAI · archive URLs and checksums",
+        "url": "https://github.com/Project-MONAI/MONAI/blob/718e4befda6262aed0f1e2d41985b0a7edd8b011/monai/apps/datasets.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "Task08_HepaticVessel",
+      "foregroundClasses": 2,
+      "licence": "CC BY-SA 4.0",
+      "archiveMD5": "641d79e80ec66453921d997fbf12a29c",
+      "metric": "macro_foreground_dice"
+    }
+  },
+  {
+    "id": "MS-I1027",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "腹部CTで脾臓の輪郭を再現できるか",
+      "en": "Recovering splenic contours on abdominal CT"
+    },
+    "disease": {
+      "ja": "脾臓画像",
+      "en": "Splenic anatomy"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "Medical Segmentation Decathlonは腹部CTの脾臓の匿名化済み画像と訓練用輪郭を公開した。",
+      "en": "The Medical Segmentation Decathlon supplies de-identified scans and labeled training cases for spleen contours in abdominal CT."
+    },
+    "definition": {
+      "ja": "Task09_Spleenのラベル付き全症例から固定分割を作り、腹部CTの脾臓を推定する。画像を使う候補法と、学習マスクを32³の相対座標で多数決した位置のみのアトラスを比較する。",
+      "en": "Predict spleen contours in abdominal CT on a frozen partition of all labeled cases in Task09_Spleen. Compare the submitted method to a position-only majority atlas built from training masks on a normalized 32-cubed grid."
+    },
+    "assumptions": {
+      "ja": "公開された匿名化済みNIfTIだけを各自の端末で使用し、CC BY-SA 4.0の帰属・継承条件に従う。外部モデル・追加画像を使わない。重複、同一人物の再撮像を点検し、独立性が不明なら症例単位の記述に限る。",
+      "en": "Use only the released de-identified NIfTI locally under CC BY-SA 4.0 attribution/share-alike terms. Exclude external weights and extra images. Audit repeated scans and duplicate cases. When patient independence is unknown, report case-level descriptive performance only."
+    },
+    "known": {
+      "ja": "元の競技は訓練画像と正解を公開したが、公式テストの正解は競技側が保持する。既報の順位との直接比較には使わない。",
+      "en": "The challenge released labeled training cases but withheld official test masks. Scores on this local holdout are not the original leaderboard scores."
+    },
+    "gap": {
+      "ja": "ラベル付き公開部を患者情報なしで再解析し、この条件で輪郭が画像情報からどれだけ改善するかを問う。",
+      "en": "Quantify the gain from image content over anatomy represented by relative coordinates on the registered holdout."
+    },
+    "criteria": {
+      "ja": "未使用テストにおける全前景クラス平均Diceを位置アトラスより0.02以上改善し、各クラスの値と件数を開示。事前登録と独立再実行を要する。別施設検証はこの判定の対象外。",
+      "en": "Preregister and improve foreground macro Dice by at least 0.02 over the positional atlas. Report every class score and support, with an independent rerun. The decision applies only to this internal holdout."
+    },
+    "metrics": {
+      "ja": "クラスごとに真値・予測の一方以上が存在する症例のDiceを平均し、両方空の組は除外する。全前景クラスを等重みとし、評価不能なクラスがあれば未判定。",
+      "en": "For each class average case Dice over cases with nonempty prediction or reference. Omit double-empty pairs. Weight foreground classes equally and declare the comparison unevaluable if any class lacks support."
+    },
+    "formula": "D_k=\\operatorname{mean}_{i:\\,|P_{ik}|+|G_{ik}|>0}\\frac{2|P_{ik}\\cap G_{ik}|}{|P_{ik}|+|G_{ik}|}",
+    "verification": {
+      "ja": "公式dataset.jsonの全訓練IDをSHA-256(task:ID)で整列し、先頭1/5をテスト、次の1/5を検証、残りを学習とする（端数切捨て）。実行コードは予測の欠落、ラベル範囲、座標変換も照合する。",
+      "en": "Order all labeled case IDs in dataset.json by SHA-256(task:ID). Assign floor(n/5) to test, the next floor(n/5) to validation and the rest to training. The scorer checks complete predictions, allowed labels and voxel-to-world alignment."
+    },
+    "importance": {
+      "ja": "腹部CTの脾臓の重なりを位置の事前分布だけで得られる成績と比較できる。",
+      "en": "Separates the gain in delineating spleen contours in abdominal CT from what a position prior can recover."
+    },
+    "datasets": [
+      {
+        "name": "MSD Task09_Spleen · CC BY-SA 4.0 · MD5 410d4a301da4e5b2f6f86ec3ddba524e",
+        "url": "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task09_Spleen.tar"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Antonelli et al. · The Medical Segmentation Decathlon",
+        "url": "https://doi.org/10.1038/s41467-022-30695-9",
+        "doi": "10.1038/s41467-022-30695-9"
+      },
+      {
+        "title": "Simpson et al. · A large annotated medical image dataset for the development and evaluation of segmentation algorithms",
+        "url": "https://doi.org/10.48550/arXiv.1902.09063",
+        "doi": "10.48550/arXiv.1902.09063"
+      },
+      {
+        "title": "MONAI · archive URLs and checksums",
+        "url": "https://github.com/Project-MONAI/MONAI/blob/718e4befda6262aed0f1e2d41985b0a7edd8b011/monai/apps/datasets.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "Task09_Spleen",
+      "foregroundClasses": 1,
+      "licence": "CC BY-SA 4.0",
+      "archiveMD5": "410d4a301da4e5b2f6f86ec3ddba524e",
+      "metric": "macro_foreground_dice"
+    }
+  },
+  {
+    "id": "MS-I1028",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "腹部CTで結腸がん原発巣の輪郭を推定できるか",
+      "en": "Delineating primary colon tumors on abdominal CT"
+    },
+    "disease": {
+      "ja": "結腸がん",
+      "en": "Colon cancer"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "Medical Segmentation DecathlonはCT上の結腸がん原発巣の匿名化済み画像と訓練用輪郭を公開した。",
+      "en": "The Medical Segmentation Decathlon supplies de-identified scans and labeled training cases for primary colon tumor labels on CT."
+    },
+    "definition": {
+      "ja": "Task10_Colonのラベル付き全症例から固定分割を作り、CT上の結腸がん原発巣を推定する。画像を使う候補法と、学習マスクを32³の相対座標で多数決した位置のみのアトラスを比較する。",
+      "en": "Predict primary colon tumor labels on CT on a frozen partition of all labeled cases in Task10_Colon. Compare the submitted method to a position-only majority atlas built from training masks on a normalized 32-cubed grid."
+    },
+    "assumptions": {
+      "ja": "公開された匿名化済みNIfTIだけを各自の端末で使用し、CC BY-SA 4.0の帰属・継承条件に従う。外部モデル・追加画像を使わない。重複、同一人物の再撮像を点検し、独立性が不明なら症例単位の記述に限る。",
+      "en": "Use only the released de-identified NIfTI locally under CC BY-SA 4.0 attribution/share-alike terms. Exclude external weights and extra images. Audit repeated scans and duplicate cases. When patient independence is unknown, report case-level descriptive performance only."
+    },
+    "known": {
+      "ja": "元の競技は訓練画像と正解を公開したが、公式テストの正解は競技側が保持する。既報の順位との直接比較には使わない。",
+      "en": "The challenge released labeled training cases but withheld official test masks. Scores on this local holdout are not the original leaderboard scores."
+    },
+    "gap": {
+      "ja": "ラベル付き公開部を患者情報なしで再解析し、この条件で輪郭が画像情報からどれだけ改善するかを問う。",
+      "en": "Quantify the gain from image content over anatomy represented by relative coordinates on the registered holdout."
+    },
+    "criteria": {
+      "ja": "未使用テストにおける全前景クラス平均Diceを位置アトラスより0.02以上改善し、各クラスの値と件数を開示。事前登録と独立再実行を要する。別施設検証はこの判定の対象外。",
+      "en": "Preregister and improve foreground macro Dice by at least 0.02 over the positional atlas. Report every class score and support, with an independent rerun. The decision applies only to this internal holdout."
+    },
+    "metrics": {
+      "ja": "クラスごとに真値・予測の一方以上が存在する症例のDiceを平均し、両方空の組は除外する。全前景クラスを等重みとし、評価不能なクラスがあれば未判定。",
+      "en": "For each class average case Dice over cases with nonempty prediction or reference. Omit double-empty pairs. Weight foreground classes equally and declare the comparison unevaluable if any class lacks support."
+    },
+    "formula": "D_k=\\operatorname{mean}_{i:\\,|P_{ik}|+|G_{ik}|>0}\\frac{2|P_{ik}\\cap G_{ik}|}{|P_{ik}|+|G_{ik}|}",
+    "verification": {
+      "ja": "公式dataset.jsonの全訓練IDをSHA-256(task:ID)で整列し、先頭1/5をテスト、次の1/5を検証、残りを学習とする（端数切捨て）。実行コードは予測の欠落、ラベル範囲、座標変換も照合する。",
+      "en": "Order all labeled case IDs in dataset.json by SHA-256(task:ID). Assign floor(n/5) to test, the next floor(n/5) to validation and the rest to training. The scorer checks complete predictions, allowed labels and voxel-to-world alignment."
+    },
+    "importance": {
+      "ja": "CT上の結腸がん原発巣の重なりを位置の事前分布だけで得られる成績と比較できる。",
+      "en": "Separates the gain in delineating primary colon tumor labels on CT from what a position prior can recover."
+    },
+    "datasets": [
+      {
+        "name": "MSD Task10_Colon · CC BY-SA 4.0 · MD5 bad7a188931dc2f6acf72b08eb6202d0",
+        "url": "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task10_Colon.tar"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Antonelli et al. · The Medical Segmentation Decathlon",
+        "url": "https://doi.org/10.1038/s41467-022-30695-9",
+        "doi": "10.1038/s41467-022-30695-9"
+      },
+      {
+        "title": "Simpson et al. · A large annotated medical image dataset for the development and evaluation of segmentation algorithms",
+        "url": "https://doi.org/10.48550/arXiv.1902.09063",
+        "doi": "10.48550/arXiv.1902.09063"
+      },
+      {
+        "title": "MONAI · archive URLs and checksums",
+        "url": "https://github.com/Project-MONAI/MONAI/blob/718e4befda6262aed0f1e2d41985b0a7edd8b011/monai/apps/datasets.py"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "Task10_Colon",
+      "foregroundClasses": 1,
+      "licence": "CC BY-SA 4.0",
+      "archiveMD5": "bad7a188931dc2f6acf72b08eb6202d0",
+      "metric": "macro_foreground_dice"
+    }
+  },
+  {
+    "id": "MS-I1040",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "別の病院のリンパ節標本でも乳がん転移巣のパッチを識別できるか",
+      "en": "Recognizing metastatic tissue in lymph-node patches from a held-out hospital"
+    },
+    "disease": {
+      "ja": "乳がんリンパ節転移",
+      "en": "Breast cancer nodal metastasis"
+    },
+    "field": {
+      "ja": "デジタル病理",
+      "en": "Digital pathology"
+    },
+    "checked": "2026-12-09",
+    "history": [],
+    "verificationCode": "api/imaging_metrics.py",
+    "background": {
+      "ja": "CAMELYON17-WILDSはオランダ5施設のリンパ節病理画像から作ったパッチの分類課題である。",
+      "en": "CAMELYON17-WILDS provides lymph-node histology patches from five Dutch hospitals."
+    },
+    "definition": {
+      "ja": "96×96のパッチの中央32×32に腫瘍組織があるか判定する。公式trainで学習し、施設1を検証、施設2を未使用テストに固定する（配布コードの0始まり番号）。中央領域を4×4区画に分けた各RGB平均による最近傍クラス重心と比較する。",
+      "en": "Predict whether the central 32×32 region of each 96×96 patch contains tumor. Use official training rows, zero-indexed hospital 1 for validation and hospital 2 for final testing. Compare to nearest class centroids using mean RGB in a 4×4 grid of central-region blocks."
+    },
+    "assumptions": {
+      "ja": "v1.0のラベル付きパッチとofficial分割のみを使う。外部学習、混合分割、テスト施設での適応は禁止。個人やスライドの対応表、画像を提出しない。",
+      "en": "Use only labeled v1.0 patches with the official split. Exclude external pretraining, mixed-to-test and adaptation to the test hospital. Share neither linked subject/slide tables nor images."
+    },
+    "known": {
+      "ja": "公開者は少数スライドから多数の関連パッチを切り出し、異なる病院への分布変化を評価する設計を提供した。",
+      "en": "The WILDS authors define a hospital-level domain shift with many correlated patches from a small number of slides."
+    },
+    "gap": {
+      "ja": "単純な色特徴よりも、未見施設で良い組織判別が得られるかを検証する。",
+      "en": "Test whether a locked method improves beyond the color-feature baseline at the held-out site."
+    },
+    "criteria": {
+      "ja": "事前登録した単一の手法が未使用施設の平均クラス再現率を基準より0.02以上改善し、第三者が再現。判定は施設2のパッチ分類まで。",
+      "en": "Preregister one method, improve balanced accuracy by at least 0.02 on hospital 2, and obtain an independent reproduction. The comparison concerns patch labels at this hospital."
+    },
+    "metrics": {
+      "ja": "2クラスの再現率の平均、混同行列、評価パッチ数・スライド数。同じスライドのパッチを独立標本とした推測は禁止。",
+      "en": "Balanced accuracy over both classes, confusion matrix, evaluated patches and slides. Avoid inference treating same-slide patches as independent."
+    },
+    "formula": "B=\\frac{1}{2}\\left(\\frac{TP}{TP+FN}+\\frac{TN}{TN+FP}\\right)",
+    "verification": {
+      "ja": "公式metadata.csv順のテスト予測をローカルで採点する。アーカイブSHA-256を照合し、スライド・患者が学習とテストをまたがないことを確認する。",
+      "en": "Score predictions in the order of test rows in the official metadata.csv. Verify the archive SHA-256 and audit training/test slide and patient disjointness."
+    },
+    "importance": {
+      "ja": "施設間で染色条件が変わる病理において、公開資料だけで外部施設の評価ができる。",
+      "en": "A site-held-out assessment quantifies transfer under staining and acquisition differences."
+    },
+    "datasets": [
+      {
+        "name": "CAMELYON17-WILDS v1.0 · labeled patches · CC0 1.0",
+        "url": "https://huggingface.co/datasets/pangwei/wilds-camelyon17/tree/2ed40cf44d4e63de0e89f756e5ef95108127c1df"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Koh et al. · WILDS: A Benchmark of in-the-Wild Distribution Shifts",
+        "url": "https://proceedings.mlr.press/v139/koh21a.html"
+      },
+      {
+        "title": "WILDS · official split, labels and license",
+        "url": "https://github.com/p-lambda/wilds/blob/b2c6f9e9b96518f3fcaa0bf0219c6241c9cbf6de/wilds/datasets/camelyon17_dataset.py"
+      },
+      {
+        "title": "CAMELYON17 · original challenge data description",
+        "url": "https://camelyon17.grand-challenge.org/Data/"
+      }
+    ],
+    "evaluation": {
+      "datasetKey": "camelyon17-wilds-v1.0",
+      "licence": "CC0 1.0",
+      "archiveSHA256": "9895fa1f425cf4bc3454ca48dc18bd0a861c893d22df2b80cbd0d0e6d9cfe0b0",
+      "metric": "balanced_accuracy"
+    }
+  }
+]

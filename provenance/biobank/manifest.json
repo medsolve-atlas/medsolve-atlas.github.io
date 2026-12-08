@@ -1,0 +1,2359 @@
+{
+  "checked": "2026-12-09",
+  "doi": "10.1038/s41588-021-00931-x",
+  "atlas": "https://pheweb.jp/downloads",
+  "dataset": "https://humandbs.dbcls.jp/en/dataset/NHA000162",
+  "atlas_sha256": "0a5cf006a3fe2ffcdeb40d35068d4cd78aebe21cb6933a8f4f756e1c5fc132ae",
+  "records": [
+    {
+      "id": "MS-G1000",
+      "code": "BC",
+      "ja": "乳がん",
+      "en": "Breast cancer",
+      "bbj_icd10": "C50",
+      "discovery": {
+        "label": "Breast cancer",
+        "cohort": "BBJ",
+        "n": 79550,
+        "cases": 6325,
+        "controls": 73225,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.BC.v1.zip"
+      },
+      "validation": {
+        "label": "Breast cancer",
+        "cohort": "UKB+FG",
+        "n": 257730,
+        "cases": 17389,
+        "controls": 240341,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.BC.v1.zip",
+        "phecode": "174.1",
+        "finngen": "C3_BREAST"
+      }
+    },
+    {
+      "id": "MS-G1001",
+      "code": "BT",
+      "ja": "脳腫瘍",
+      "en": "Brain tumor",
+      "bbj_icd10": "C71",
+      "discovery": {
+        "label": "Brain tumor",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 405,
+        "controls": 178321,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.BT.v1.zip"
+      },
+      "validation": {
+        "label": "Brain tumor",
+        "cohort": "UKB+FG",
+        "n": 491542,
+        "cases": 833,
+        "controls": 490709,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.BT.v1.zip",
+        "phecode": "191.11",
+        "finngen": "C3_BRAIN"
+      }
+    },
+    {
+      "id": "MS-G1002",
+      "code": "CC",
+      "ja": "大腸がん",
+      "en": "Colorectal cancer",
+      "bbj_icd10": "C18",
+      "discovery": {
+        "label": "Colorectal cancer",
+        "cohort": "BBJ",
+        "n": 167691,
+        "cases": 8305,
+        "controls": 159386,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.CC.v1.zip"
+      },
+      "validation": {
+        "label": "Colorectal cancer",
+        "cohort": "UKB+FG",
+        "n": 470002,
+        "cases": 6581,
+        "controls": 463421,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.CC.v1.zip",
+        "phecode": "153",
+        "finngen": "C3_COLON"
+      }
+    },
+    {
+      "id": "MS-G1003",
+      "code": "CeC",
+      "ja": "子宮頸がん",
+      "en": "Cervical cancer",
+      "bbj_icd10": "C53",
+      "discovery": {
+        "label": "Cervical cancer",
+        "cohort": "BBJ",
+        "n": 61581,
+        "cases": 967,
+        "controls": 60614,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.CeC.v1.zip"
+      },
+      "validation": {
+        "label": "Cervical cancer",
+        "cohort": "UKB+FG",
+        "n": 239158,
+        "cases": 909,
+        "controls": 238249,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.CeC.v1.zip",
+        "phecode": "180.1",
+        "finngen": "C3_CERVIX_UTERI"
+      }
+    },
+    {
+      "id": "MS-G1004",
+      "code": "EnC",
+      "ja": "子宮内膜がん",
+      "en": "Endometrial cancer",
+      "bbj_icd10": "C54",
+      "discovery": {
+        "label": "Endometrial cancer",
+        "cohort": "BBJ",
+        "n": 61814,
+        "cases": 1200,
+        "controls": 60614,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.EnC.v1.zip"
+      },
+      "validation": {
+        "label": "Endometrial cancer",
+        "cohort": "UKB+FG",
+        "n": 240027,
+        "cases": 2188,
+        "controls": 237839,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.EnC.v1.zip",
+        "phecode": "182",
+        "finngen": "C3_CORPUS_UTERI"
+      }
+    },
+    {
+      "id": "MS-G1005",
+      "code": "EC",
+      "ja": "食道がん",
+      "en": "Esophageal cancer",
+      "bbj_icd10": "C15",
+      "discovery": {
+        "label": "Esophageal cancer",
+        "cohort": "BBJ",
+        "n": 160589,
+        "cases": 1388,
+        "controls": 159201,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.EC.v1.zip"
+      },
+      "validation": {
+        "label": "Esophageal cancer",
+        "cohort": "UKB+FG",
+        "n": 476306,
+        "cases": 998,
+        "controls": 475308,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.EC.v1.zip",
+        "phecode": "150",
+        "finngen": "C3_OESOPHAGUS"
+      }
+    },
+    {
+      "id": "MS-G1006",
+      "code": "GC",
+      "ja": "胃がん",
+      "en": "Gastric cancer",
+      "bbj_icd10": "C16",
+      "discovery": {
+        "label": "Gastric cancer",
+        "cohort": "BBJ",
+        "n": 167122,
+        "cases": 7921,
+        "controls": 159201,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.GC.v1.zip"
+      },
+      "validation": {
+        "label": "Gastric cancer",
+        "cohort": "UKB+FG",
+        "n": 476116,
+        "cases": 1029,
+        "controls": 475087,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.GC.v1.zip",
+        "phecode": "151",
+        "finngen": "C3_STOMACH"
+      }
+    },
+    {
+      "id": "MS-G1007",
+      "code": "LuC",
+      "ja": "肺がん",
+      "en": "Lung cancer",
+      "bbj_icd10": "C34",
+      "discovery": {
+        "label": "Lung cancer",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 4444,
+        "controls": 174282,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.LuC.v1.zip"
+      },
+      "validation": {
+        "label": "Lung cancer",
+        "cohort": "UKB+FG",
+        "n": 492803,
+        "cases": 3791,
+        "controls": 489012,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.LuC.v1.zip",
+        "phecode": "165.1",
+        "finngen": "C3_BRONCHUS_LUNG"
+      }
+    },
+    {
+      "id": "MS-G1008",
+      "code": "OC",
+      "ja": "卵巣がん",
+      "en": "Ovarian cancer",
+      "bbj_icd10": "C56",
+      "discovery": {
+        "label": "Ovarian cancer",
+        "cohort": "BBJ",
+        "n": 61457,
+        "cases": 843,
+        "controls": 60614,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.OC.v1.zip"
+      },
+      "validation": {
+        "label": "Ovarian cancer",
+        "cohort": "UKB+FG",
+        "n": 246520,
+        "cases": 1588,
+        "controls": 244932,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.OC.v1.zip",
+        "phecode": "184.11",
+        "finngen": "C3_OVARY"
+      }
+    },
+    {
+      "id": "MS-G1009",
+      "code": "PaC",
+      "ja": "膵がん",
+      "en": "Pancreatic cancer",
+      "bbj_icd10": "C25",
+      "discovery": {
+        "label": "Pancreatic cancer",
+        "cohort": "BBJ",
+        "n": 159700,
+        "cases": 499,
+        "controls": 159201,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.PaC.v1.zip"
+      },
+      "validation": {
+        "label": "Pancreatic cancer",
+        "cohort": "UKB+FG",
+        "n": 476245,
+        "cases": 1196,
+        "controls": 475049,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.PaC.v1.zip",
+        "phecode": "157",
+        "finngen": "C3_PANCREAS"
+      }
+    },
+    {
+      "id": "MS-G1010",
+      "code": "PrC",
+      "ja": "前立腺がん",
+      "en": "Prostate cancer",
+      "bbj_icd10": "C61",
+      "discovery": {
+        "label": "Prostate cancer",
+        "cohort": "BBJ",
+        "n": 90332,
+        "cases": 5672,
+        "controls": 84660,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.PrC.v1.zip"
+      },
+      "validation": {
+        "label": "Prostate cancer",
+        "cohort": "UKB+FG",
+        "n": 211227,
+        "cases": 11599,
+        "controls": 199628,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.PrC.v1.zip",
+        "phecode": "185",
+        "finngen": "C3_PROSTATE"
+      }
+    },
+    {
+      "id": "MS-G1011",
+      "code": "ThC",
+      "ja": "甲状腺がん",
+      "en": "Thyroid cancer",
+      "bbj_icd10": "C73",
+      "discovery": {
+        "label": "Thyroid cancer",
+        "cohort": "BBJ",
+        "n": 178723,
+        "cases": 361,
+        "controls": 178362,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.ThC.v1.zip"
+      },
+      "validation": {
+        "label": "Thyroid cancer",
+        "cohort": "UKB+FG",
+        "n": 491974,
+        "cases": 1054,
+        "controls": 490920,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.ThC.v1.zip",
+        "phecode": "193",
+        "finngen": "C3_THYROID_GLAND"
+      }
+    },
+    {
+      "id": "MS-G1012",
+      "code": "ITP",
+      "ja": "免疫性血小板減少症",
+      "en": "Idiopathic thrombocytopenic purpura",
+      "bbj_icd10": "D69.3",
+      "discovery": {
+        "label": "Idiopathic thrombocytopenic purpura",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 168,
+        "controls": 178558,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.ITP.v1.zip"
+      },
+      "validation": {
+        "label": "Idiopathic thrombocytopenic purpura",
+        "cohort": "UKB+FG",
+        "n": 489424,
+        "cases": 675,
+        "controls": 488749,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.ITP.v1.zip",
+        "phecode": "287.31",
+        "finngen": "D3_ITP"
+      }
+    },
+    {
+      "id": "MS-G1013",
+      "code": "IDA",
+      "ja": "鉄欠乏性貧血",
+      "en": "Iron deficiency anemia",
+      "bbj_icd10": "D50",
+      "discovery": {
+        "label": "Iron deficiency anemia",
+        "cohort": "BBJ",
+        "n": 178675,
+        "cases": 4618,
+        "controls": 174057,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.IDA.v1.zip"
+      },
+      "validation": {
+        "label": "Iron deficiency anemia",
+        "cohort": "UKB+FG",
+        "n": 480941,
+        "cases": 12317,
+        "controls": 468624,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.IDA.v1.zip",
+        "phecode": "280.1",
+        "finngen": "D3_ANAEMIA_IRONDEF"
+      }
+    },
+    {
+      "id": "MS-G1014",
+      "code": "Sar",
+      "ja": "サルコイドーシス",
+      "en": "Sarcoidosis",
+      "bbj_icd10": "D86",
+      "discovery": {
+        "label": "Sarcoidosis",
+        "cohort": "BBJ",
+        "n": 177887,
+        "cases": 220,
+        "controls": 177667,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Sar.v1.zip"
+      },
+      "validation": {
+        "label": "Sarcoidosis",
+        "cohort": "UKB+FG",
+        "n": 486673,
+        "cases": 1718,
+        "controls": 484955,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Sar.v1.zip",
+        "phecode": "697",
+        "finngen": "D3_SARCOIDOSIS"
+      }
+    },
+    {
+      "id": "MS-G1015",
+      "code": "UF",
+      "ja": "子宮筋腫",
+      "en": "Uterine fibroid",
+      "bbj_icd10": "D25",
+      "discovery": {
+        "label": "Uterine fibroid",
+        "cohort": "BBJ",
+        "n": 80208,
+        "cases": 14475,
+        "controls": 65733,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.UF.v1.zip"
+      },
+      "validation": {
+        "label": "Uterine fibroid",
+        "cohort": "UKB+FG",
+        "n": 258718,
+        "cases": 21024,
+        "controls": 237694,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.UF.v1.zip",
+        "phecode": "218.1",
+        "finngen": "CD2_BENIGN_LEIOMYOMA_UTERI"
+      }
+    },
+    {
+      "id": "MS-G1016",
+      "code": "DN",
+      "ja": "糖尿病性腎症",
+      "en": "Diabetic nephropathy",
+      "bbj_icd10": "E11.2",
+      "discovery": {
+        "label": "Diabetic nephropathy",
+        "cohort": "BBJ",
+        "n": 132984,
+        "cases": 220,
+        "controls": 132764,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.DN.v1.zip"
+      },
+      "validation": {
+        "label": "Diabetic nephropathy",
+        "cohort": "UKB+FG",
+        "n": 452280,
+        "cases": 1032,
+        "controls": 451248,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.DN.v1.zip",
+        "phecode": "250.22",
+        "finngen": "E4_DM2REN"
+      }
+    },
+    {
+      "id": "MS-G1017",
+      "code": "GD",
+      "ja": "バセドウ病",
+      "en": "Graves’ disease",
+      "bbj_icd10": "E05.0",
+      "discovery": {
+        "label": "Grave's disease",
+        "cohort": "BBJ",
+        "n": 175465,
+        "cases": 2809,
+        "controls": 172656,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.GD.v1.zip"
+      },
+      "validation": {
+        "label": "Grave's disease",
+        "cohort": "UKB+FG",
+        "n": 458620,
+        "cases": 1678,
+        "controls": 456942,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.GD.v1.zip",
+        "phecode": "242.1",
+        "finngen": "E4_THYTOXGOITDIF"
+      }
+    },
+    {
+      "id": "MS-G1018",
+      "code": "Hype",
+      "ja": "甲状腺機能亢進症",
+      "en": "Hyperthyroidism",
+      "bbj_icd10": "E05",
+      "discovery": {
+        "label": "Hyperthyroidism",
+        "cohort": "BBJ",
+        "n": 173650,
+        "cases": 994,
+        "controls": 172656,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Hype.v1.zip"
+      },
+      "validation": {
+        "label": "Hyperthyroidism",
+        "cohort": "UKB+FG",
+        "n": 460499,
+        "cases": 3557,
+        "controls": 456942,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Hype.v1.zip",
+        "phecode": "242",
+        "finngen": "E4_THYTOXNAS"
+      }
+    },
+    {
+      "id": "MS-G1019",
+      "code": "Hypo",
+      "ja": "甲状腺機能低下症",
+      "en": "Hypothyroidism",
+      "bbj_icd10": "E03",
+      "discovery": {
+        "label": "Hypothyroidism",
+        "cohort": "BBJ",
+        "n": 173770,
+        "cases": 1114,
+        "controls": 172656,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Hypo.v1.zip"
+      },
+      "validation": {
+        "label": "Hypothyroidism",
+        "cohort": "UKB+FG",
+        "n": 410141,
+        "cases": 30155,
+        "controls": 379986,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Hypo.v1.zip",
+        "phecode": "244.4",
+        "finngen": "HYPOTHYROIDISM"
+      }
+    },
+    {
+      "id": "MS-G1020",
+      "code": "T1D",
+      "ja": "1型糖尿病",
+      "en": "Type 1 diabetes",
+      "bbj_icd10": "E10",
+      "discovery": {
+        "label": "Type 1 diabetes",
+        "cohort": "BBJ",
+        "n": 133251,
+        "cases": 1219,
+        "controls": 132032,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.T1D.v1.zip"
+      },
+      "validation": {
+        "label": "Type 1 diabetes",
+        "cohort": "UKB+FG",
+        "n": 457695,
+        "cases": 6447,
+        "controls": 451248,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.T1D.v1.zip",
+        "phecode": "250.1",
+        "finngen": "E4_DM1"
+      }
+    },
+    {
+      "id": "MS-G1021",
+      "code": "Dep",
+      "ja": "うつ病",
+      "en": "Depression",
+      "bbj_icd10": "F33",
+      "discovery": {
+        "label": "Depression",
+        "cohort": "BBJ",
+        "n": 178630,
+        "cases": 836,
+        "controls": 177794,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Dep.v1.zip"
+      },
+      "validation": {
+        "label": "Depression",
+        "cohort": "UKB+FG",
+        "n": 449414,
+        "cases": 13559,
+        "controls": 435855,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Dep.v1.zip",
+        "phecode": "296.22",
+        "finngen": "F5_DEPRESSIO"
+      }
+    },
+    {
+      "id": "MS-G1022",
+      "code": "CTS",
+      "ja": "手根管症候群",
+      "en": "Carpal tunnel syndrome",
+      "bbj_icd10": "G56.0",
+      "discovery": {
+        "label": "Carpal tunnel syndrome",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 192,
+        "controls": 178534,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.CTS.v1.zip"
+      },
+      "validation": {
+        "label": "Carpal tunnel syndrome",
+        "cohort": "UKB+FG",
+        "n": 480201,
+        "cases": 18855,
+        "controls": 461346,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.CTS.v1.zip",
+        "phecode": "351",
+        "finngen": "G6_CARPTU"
+      }
+    },
+    {
+      "id": "MS-G1023",
+      "code": "Ep",
+      "ja": "てんかん",
+      "en": "Epilepsy",
+      "bbj_icd10": "G40/G41",
+      "discovery": {
+        "label": "Epilepsy",
+        "cohort": "BBJ",
+        "n": 178254,
+        "cases": 2466,
+        "controls": 175788,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Ep.v1.zip"
+      },
+      "validation": {
+        "label": "Epilepsy",
+        "cohort": "UKB+FG",
+        "n": 458310,
+        "cases": 4382,
+        "controls": 453928,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Ep.v1.zip",
+        "phecode": "345.1",
+        "finngen": "G6_EPLEPSY"
+      }
+    },
+    {
+      "id": "MS-G1024",
+      "code": "FNP",
+      "ja": "顔面神経麻痺（ベル麻痺）",
+      "en": "Facial nerve palsy (Bell's palsy)",
+      "bbj_icd10": "G51.0",
+      "discovery": {
+        "label": "Facial nerve palsy (Bell's palsy)",
+        "cohort": "BBJ",
+        "n": 178534,
+        "cases": 343,
+        "controls": 178191,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.FNP.v1.zip"
+      },
+      "validation": {
+        "label": "Facial nerve palsy (Bell's palsy)",
+        "cohort": "UKB+FG",
+        "n": 463240,
+        "cases": 1894,
+        "controls": 461346,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.FNP.v1.zip",
+        "phecode": "352.2",
+        "finngen": "G6_BELLPA"
+      }
+    },
+    {
+      "id": "MS-G1025",
+      "code": "PD",
+      "ja": "パーキンソン病",
+      "en": "Parkinson's disease",
+      "bbj_icd10": "G20",
+      "discovery": {
+        "label": "Parkinson's disease",
+        "cohort": "BBJ",
+        "n": 176128,
+        "cases": 340,
+        "controls": 175788,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.PD.v1.zip"
+      },
+      "validation": {
+        "label": "Parkinson's disease",
+        "cohort": "UKB+FG",
+        "n": 480018,
+        "cases": 2638,
+        "controls": 477380,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.PD.v1.zip",
+        "phecode": "332",
+        "finngen": "G6_PARKINSON"
+      }
+    },
+    {
+      "id": "MS-G1026",
+      "code": "SAS",
+      "ja": "睡眠時無呼吸症候群",
+      "en": "Sleep apnea syndrome",
+      "bbj_icd10": "G47.3",
+      "discovery": {
+        "label": "Sleep apnea syndrome",
+        "cohort": "BBJ",
+        "n": 178337,
+        "cases": 473,
+        "controls": 177864,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.SAS.v1.zip"
+      },
+      "validation": {
+        "label": "Sleep apnea syndrome",
+        "cohort": "UKB+FG",
+        "n": 476853,
+        "cases": 13818,
+        "controls": 463035,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.SAS.v1.zip",
+        "phecode": "327.3",
+        "finngen": "G6_SLEEPAPNO"
+      }
+    },
+    {
+      "id": "MS-G1027",
+      "code": "AC",
+      "ja": "アレルギー性結膜炎",
+      "en": "Allergic conjunctivitis",
+      "bbj_icd10": "H10.1",
+      "discovery": {
+        "label": "Allergic conjunctivitis",
+        "cohort": "BBJ",
+        "n": 178619,
+        "cases": 3900,
+        "controls": 174719,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.AC.v1.zip"
+      },
+      "validation": {
+        "label": "Allergic conjunctivitis",
+        "cohort": "UKB+FG",
+        "n": 475270,
+        "cases": 613,
+        "controls": 474657,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.AC.v1.zip",
+        "phecode": "369.5",
+        "finngen": "H7_CONJUNCTIVITISATOPIC"
+      }
+    },
+    {
+      "id": "MS-G1028",
+      "code": "Cat",
+      "ja": "白内障",
+      "en": "Cataract",
+      "bbj_icd10": "H25/H26",
+      "discovery": {
+        "label": "Cataract",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 38194,
+        "controls": 140532,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Cat.v1.zip"
+      },
+      "validation": {
+        "label": "Cataract",
+        "cohort": "UKB+FG",
+        "n": 491877,
+        "cases": 39519,
+        "controls": 452358,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Cat.v1.zip",
+        "phecode": "366",
+        "finngen": "H7_CATARACTSENILE"
+      }
+    },
+    {
+      "id": "MS-G1029",
+      "code": "Gla",
+      "ja": "緑内障",
+      "en": "Glaucoma",
+      "bbj_icd10": "H40",
+      "discovery": {
+        "label": "Glaucoma",
+        "cohort": "BBJ",
+        "n": 177351,
+        "cases": 8448,
+        "controls": 168903,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Gla.v1.zip"
+      },
+      "validation": {
+        "label": "Glaucoma",
+        "cohort": "UKB+FG",
+        "n": 484979,
+        "cases": 10411,
+        "controls": 474568,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Gla.v1.zip",
+        "phecode": "365",
+        "finngen": "H7_GLAUCOMA"
+      }
+    },
+    {
+      "id": "MS-G1030",
+      "code": "HL",
+      "ja": "難聴",
+      "en": "Hearing loss, difficulty in hearing",
+      "bbj_icd10": "H90",
+      "discovery": {
+        "label": "Hearing loss, difficulty in hearing",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 3400,
+        "controls": 175326,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.HL.v1.zip"
+      },
+      "validation": {
+        "label": "Hearing loss, difficulty in hearing",
+        "cohort": "UKB+FG",
+        "n": 489493,
+        "cases": 14654,
+        "controls": 474839,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.HL.v1.zip",
+        "phecode": "389",
+        "finngen": "H8_HL_SEN_NAS"
+      }
+    },
+    {
+      "id": "MS-G1031",
+      "code": "Iri",
+      "ja": "虹彩炎",
+      "en": "Iritis",
+      "bbj_icd10": "H20",
+      "discovery": {
+        "label": "Iritis",
+        "cohort": "BBJ",
+        "n": 175653,
+        "cases": 110,
+        "controls": 175543,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Iri.v1.zip"
+      },
+      "validation": {
+        "label": "Iritis",
+        "cohort": "UKB+FG",
+        "n": 480742,
+        "cases": 2616,
+        "controls": 478126,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Iri.v1.zip",
+        "phecode": "371.1",
+        "finngen": "H7_IRIDOCYCLITIS"
+      }
+    },
+    {
+      "id": "MS-G1032",
+      "code": "Men",
+      "ja": "メニエール病",
+      "en": "Ménière’s disease",
+      "bbj_icd10": "H81.0",
+      "discovery": {
+        "label": "Meniere's disease",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 1290,
+        "controls": 177436,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Men.v1.zip"
+      },
+      "validation": {
+        "label": "Meniere's disease",
+        "cohort": "UKB+FG",
+        "n": 482774,
+        "cases": 1526,
+        "controls": 481248,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Men.v1.zip",
+        "phecode": "386.1",
+        "finngen": "H8_MENIERE"
+      }
+    },
+    {
+      "id": "MS-G1033",
+      "code": "RD",
+      "ja": "網膜剝離",
+      "en": "Retinal detachment",
+      "bbj_icd10": "H33",
+      "discovery": {
+        "label": "Retinal detachment",
+        "cohort": "BBJ",
+        "n": 170292,
+        "cases": 1389,
+        "controls": 168903,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.RD.v1.zip"
+      },
+      "validation": {
+        "label": "Retinal detachment",
+        "cohort": "UKB+FG",
+        "n": 477031,
+        "cases": 6591,
+        "controls": 470440,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.RD.v1.zip",
+        "phecode": "361",
+        "finngen": "H7_RETINALDETACH"
+      }
+    },
+    {
+      "id": "MS-G1034",
+      "code": "AA",
+      "ja": "大動脈瘤",
+      "en": "Aortic aneurysm",
+      "bbj_icd10": "I71.1/I71.2/I71.3/I71.4/I71.5/ I71.6/I71.8/I71.9",
+      "discovery": {
+        "label": "Aortic aneurysm",
+        "cohort": "BBJ",
+        "n": 174756,
+        "cases": 1155,
+        "controls": 173601,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.AA.v1.zip"
+      },
+      "validation": {
+        "label": "Aortic aneurysm",
+        "cohort": "UKB+FG",
+        "n": 479194,
+        "cases": 3230,
+        "controls": 475964,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.AA.v1.zip",
+        "phecode": "442.1",
+        "finngen": "I9_AORTANEUR"
+      }
+    },
+    {
+      "id": "MS-G1035",
+      "code": "Ang",
+      "ja": "狭心症",
+      "en": "Angina pectoris",
+      "bbj_icd10": "I20",
+      "discovery": {
+        "label": "Angina pectoris",
+        "cohort": "BBJ",
+        "n": 159165,
+        "cases": 14007,
+        "controls": 145158,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Ang.v1.zip"
+      },
+      "validation": {
+        "label": "Angina pectoris",
+        "cohort": "UKB+FG",
+        "n": 470931,
+        "cases": 30025,
+        "controls": 440906,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Ang.v1.zip",
+        "phecode": "411.3",
+        "finngen": "I9_ANGINA"
+      }
+    },
+    {
+      "id": "MS-G1036",
+      "code": "CHF",
+      "ja": "慢性心不全",
+      "en": "Chronic heart failure",
+      "bbj_icd10": "I50.0",
+      "discovery": {
+        "label": "Chronic heart failure",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 10540,
+        "controls": 168186,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.CHF.v1.zip"
+      },
+      "validation": {
+        "label": "Chronic heart failure",
+        "cohort": "UKB+FG",
+        "n": 486160,
+        "cases": 14262,
+        "controls": 471898,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.CHF.v1.zip",
+        "phecode": "428.1/428.2",
+        "finngen": "I9_HEARTFAIL"
+      }
+    },
+    {
+      "id": "MS-G1037",
+      "code": "CVD",
+      "ja": "心臓弁膜症",
+      "en": "Cardiac valvular disease",
+      "bbj_icd10": "I34/I35",
+      "discovery": {
+        "label": "Cardiac valvular disease",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 1995,
+        "controls": 176731,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.CVD.v1.zip"
+      },
+      "validation": {
+        "label": "Cardiac valvular disease",
+        "cohort": "UKB+FG",
+        "n": 465527,
+        "cases": 25070,
+        "controls": 440457,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.CVD.v1.zip",
+        "phecode": "394",
+        "finngen": "I9_VHD"
+      }
+    },
+    {
+      "id": "MS-G1038",
+      "code": "Car",
+      "ja": "心拡大",
+      "en": "Cardiomegaly",
+      "bbj_icd10": "I51.7",
+      "discovery": {
+        "label": "Cardiomegaly",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 743,
+        "controls": 177983,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Car.v1.zip"
+      },
+      "validation": {
+        "label": "Cardiomegaly",
+        "cohort": "UKB",
+        "n": 353126,
+        "cases": 3233,
+        "controls": 349893,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Car.v1.zip",
+        "phecode": "416",
+        "finngen": "-"
+      }
+    },
+    {
+      "id": "MS-G1039",
+      "code": "CeAn",
+      "ja": "脳動脈瘤",
+      "en": "Cerebral aneurysm",
+      "bbj_icd10": "I67.1",
+      "discovery": {
+        "label": "Cerebral aneurysm",
+        "cohort": "BBJ",
+        "n": 155154,
+        "cases": 3132,
+        "controls": 152022,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.CeAn.v1.zip"
+      },
+      "validation": {
+        "label": "Cerebral aneurysm",
+        "cohort": "UKB+FG",
+        "n": 473683,
+        "cases": 945,
+        "controls": 472738,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.CeAn.v1.zip",
+        "phecode": "433.5",
+        "finngen": "I9_ANEURYSM"
+      }
+    },
+    {
+      "id": "MS-G1040",
+      "code": "DC",
+      "ja": "拡張型心筋症",
+      "en": "Dilated cardiomyopathy",
+      "bbj_icd10": "I42.0",
+      "discovery": {
+        "label": "Dilated cardiomyopathy",
+        "cohort": "BBJ",
+        "n": 178162,
+        "cases": 417,
+        "controls": 177745,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.DC.v1.zip"
+      },
+      "validation": {
+        "label": "Dilated cardiomyopathy",
+        "cohort": "UKB",
+        "n": 355381,
+        "cases": 1444,
+        "controls": 353937,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.DC.v1.zip",
+        "phecode": "425.1",
+        "finngen": "-"
+      }
+    },
+    {
+      "id": "MS-G1041",
+      "code": "EV",
+      "ja": "食道静脈瘤",
+      "en": "Esophageal varix",
+      "bbj_icd10": "I85",
+      "discovery": {
+        "label": "Esophageal varix",
+        "cohort": "BBJ",
+        "n": 177780,
+        "cases": 264,
+        "controls": 177516,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.EV.v1.zip"
+      },
+      "validation": {
+        "label": "Esophageal varix",
+        "cohort": "UKB+FG",
+        "n": 436154,
+        "cases": 2135,
+        "controls": 434019,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.EV.v1.zip",
+        "phecode": "530.2",
+        "finngen": "I9_VARICVEOES"
+      }
+    },
+    {
+      "id": "MS-G1042",
+      "code": "HC",
+      "ja": "肥大型心筋症",
+      "en": "Hypertrophic cardiomyopathy",
+      "bbj_icd10": "I42.1/I42.2",
+      "discovery": {
+        "label": "Hypertrophic cardiomyopathy",
+        "cohort": "BBJ",
+        "n": 178128,
+        "cases": 383,
+        "controls": 177745,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.HC.v1.zip"
+      },
+      "validation": {
+        "label": "Hypertrophic cardiomyopathy",
+        "cohort": "UKB+FG",
+        "n": 489727,
+        "cases": 507,
+        "controls": 489220,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.HC.v1.zip",
+        "phecode": "425.11",
+        "finngen": "I9_HYPERTROCARDMYOP"
+      }
+    },
+    {
+      "id": "MS-G1043",
+      "code": "IS",
+      "ja": "虚血性脳卒中",
+      "en": "Ischemic stroke",
+      "bbj_icd10": "I63",
+      "discovery": {
+        "label": "Ischemic stroke",
+        "cohort": "BBJ",
+        "n": 174686,
+        "cases": 22664,
+        "controls": 152022,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.IS.v1.zip"
+      },
+      "validation": {
+        "label": "Ischemic stroke",
+        "cohort": "UKB+FG",
+        "n": 484121,
+        "cases": 11929,
+        "controls": 472192,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.IS.v1.zip",
+        "phecode": "433.1/433.2",
+        "finngen": "I9_STR_EXH"
+      }
+    },
+    {
+      "id": "MS-G1044",
+      "code": "IH",
+      "ja": "脳内出血",
+      "en": "Intracerebral hemorrhage",
+      "bbj_icd10": "I61",
+      "discovery": {
+        "label": "Intracerebral hemorrhage",
+        "cohort": "BBJ",
+        "n": 153478,
+        "cases": 1456,
+        "controls": 152022,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.IH.v1.zip"
+      },
+      "validation": {
+        "label": "Intracerebral hemorrhage",
+        "cohort": "UKB+FG",
+        "n": 473513,
+        "cases": 1935,
+        "controls": 471578,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.IH.v1.zip",
+        "phecode": "430.2",
+        "finngen": "I9_ICH"
+      }
+    },
+    {
+      "id": "MS-G1045",
+      "code": "MI",
+      "ja": "心筋梗塞",
+      "en": "Myocardial infarction",
+      "bbj_icd10": "I21/I22/I23/I24/I25",
+      "discovery": {
+        "label": "Myocardial infarction",
+        "cohort": "BBJ",
+        "n": 161206,
+        "cases": 14992,
+        "controls": 146214,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.MI.v1.zip"
+      },
+      "validation": {
+        "label": "Myocardial infarction",
+        "cohort": "UKB+FG",
+        "n": 461823,
+        "cases": 20917,
+        "controls": 440906,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.MI.v1.zip",
+        "phecode": "411.2",
+        "finngen": "I9_MI"
+      }
+    },
+    {
+      "id": "MS-G1046",
+      "code": "PAD",
+      "ja": "末梢動脈疾患",
+      "en": "Peripheral arterial disease",
+      "bbj_icd10": "I73.9",
+      "discovery": {
+        "label": "Peripheral arterial disease",
+        "cohort": "BBJ",
+        "n": 177713,
+        "cases": 4112,
+        "controls": 173601,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.PAD.v1.zip"
+      },
+      "validation": {
+        "label": "Peripheral arterial disease",
+        "cohort": "UKB+FG",
+        "n": 483078,
+        "cases": 7114,
+        "controls": 475964,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.PAD.v1.zip",
+        "phecode": "443.9",
+        "finngen": "I9_PAD"
+      }
+    },
+    {
+      "id": "MS-G1047",
+      "code": "SH",
+      "ja": "くも膜下出血",
+      "en": "Subarachnoid hemorrhage",
+      "bbj_icd10": "I60",
+      "discovery": {
+        "label": "Subarachnoid hemorrhage",
+        "cohort": "BBJ",
+        "n": 153225,
+        "cases": 1203,
+        "controls": 152022,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.SH.v1.zip"
+      },
+      "validation": {
+        "label": "Subarachnoid hemorrhage",
+        "cohort": "UKB+FG",
+        "n": 473255,
+        "cases": 1693,
+        "controls": 471562,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.SH.v1.zip",
+        "phecode": "430.1",
+        "finngen": "I9_SAH"
+      }
+    },
+    {
+      "id": "MS-G1048",
+      "code": "UAP",
+      "ja": "不安定狭心症",
+      "en": "Unstable angina pectoris",
+      "bbj_icd10": "I20.0",
+      "discovery": {
+        "label": "Unstable angina pectoris",
+        "cohort": "BBJ",
+        "n": 152105,
+        "cases": 5891,
+        "controls": 146214,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.UAP.v1.zip"
+      },
+      "validation": {
+        "label": "Unstable angina pectoris",
+        "cohort": "UKB+FG",
+        "n": 456468,
+        "cases": 9481,
+        "controls": 446987,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.UAP.v1.zip",
+        "phecode": "411.1",
+        "finngen": "I9_UAP"
+      }
+    },
+    {
+      "id": "MS-G1049",
+      "code": "Var",
+      "ja": "静脈瘤",
+      "en": "Varicose veins",
+      "bbj_icd10": "I83",
+      "discovery": {
+        "label": "Varicose",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 474,
+        "controls": 178252,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Var.v1.zip"
+      },
+      "validation": {
+        "label": "Varicose",
+        "cohort": "UKB+FG",
+        "n": 459702,
+        "cases": 22037,
+        "controls": 437665,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Var.v1.zip",
+        "phecode": "454.1",
+        "finngen": "I9_VARICVE"
+      }
+    },
+    {
+      "id": "MS-G1050",
+      "code": "VA",
+      "ja": "心室性不整脈",
+      "en": "Ventricular arrhythmia",
+      "bbj_icd10": "I47.2/I49.0/I49.3",
+      "discovery": {
+        "label": "Ventricular arrhythmia",
+        "cohort": "BBJ",
+        "n": 157213,
+        "cases": 1673,
+        "controls": 155540,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.VA.v1.zip"
+      },
+      "validation": {
+        "label": "Ventricular arrhythmia",
+        "cohort": "UKB",
+        "n": 328216,
+        "cases": 1018,
+        "controls": 327198,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.VA.v1.zip",
+        "phecode": "427.12/427.41",
+        "finngen": "-"
+      }
+    },
+    {
+      "id": "MS-G1051",
+      "code": "AR",
+      "ja": "アレルギー性鼻炎",
+      "en": "Allergic rhinitis",
+      "bbj_icd10": "J30",
+      "discovery": {
+        "label": "Allergic rhinitis",
+        "cohort": "BBJ",
+        "n": 161563,
+        "cases": 7897,
+        "controls": 153666,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.AR.v1.zip"
+      },
+      "validation": {
+        "label": "Allergic rhinitis",
+        "cohort": "UKB+FG",
+        "n": 475660,
+        "cases": 4387,
+        "controls": 471273,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.AR.v1.zip",
+        "phecode": "476",
+        "finngen": "ALLERG_RHINITIS"
+      }
+    },
+    {
+      "id": "MS-G1052",
+      "code": "As",
+      "ja": "喘息",
+      "en": "Asthma",
+      "bbj_icd10": "J45",
+      "discovery": {
+        "label": "Asthma",
+        "cohort": "BBJ",
+        "n": 175948,
+        "cases": 13015,
+        "controls": 162933,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.As.v1.zip"
+      },
+      "validation": {
+        "label": "Asthma",
+        "cohort": "UKB+FG",
+        "n": 449500,
+        "cases": 38369,
+        "controls": 411131,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.As.v1.zip",
+        "phecode": "495",
+        "finngen": "J10_ASTHMA"
+      }
+    },
+    {
+      "id": "MS-G1053",
+      "code": "Bro",
+      "ja": "気管支拡張症",
+      "en": "Bronchiectasis",
+      "bbj_icd10": "J47",
+      "discovery": {
+        "label": "Bronchiectasis",
+        "cohort": "BBJ",
+        "n": 162044,
+        "cases": 241,
+        "controls": 161803,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Bro.v1.zip"
+      },
+      "validation": {
+        "label": "Bronchiectasis",
+        "cohort": "UKB+FG",
+        "n": 443151,
+        "cases": 2888,
+        "controls": 440263,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Bro.v1.zip",
+        "phecode": "496.3",
+        "finngen": "J10_BRONCHIECTASIS"
+      }
+    },
+    {
+      "id": "MS-G1054",
+      "code": "COPD",
+      "ja": "慢性閉塞性肺疾患",
+      "en": "Chronic obstructive pulmonary disease",
+      "bbj_icd10": "J44",
+      "discovery": {
+        "label": "Chronic obstructive pulmonary disease",
+        "cohort": "BBJ",
+        "n": 166670,
+        "cases": 4017,
+        "controls": 162653,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.COPD.v1.zip"
+      },
+      "validation": {
+        "label": "Chronic obstructive pulmonary disease",
+        "cohort": "UKB+FG",
+        "n": 468475,
+        "cases": 13530,
+        "controls": 454945,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.COPD.v1.zip",
+        "phecode": "496.21",
+        "finngen": "COPD_EARLYANDLATER"
+      }
+    },
+    {
+      "id": "MS-G1055",
+      "code": "CB",
+      "ja": "慢性気管支炎",
+      "en": "Chronic bronchitis",
+      "bbj_icd10": "J41",
+      "discovery": {
+        "label": "Chronic bronchitis",
+        "cohort": "BBJ",
+        "n": 162074,
+        "cases": 271,
+        "controls": 161803,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.CB.v1.zip"
+      },
+      "validation": {
+        "label": "Chronic bronchitis",
+        "cohort": "UKB+FG",
+        "n": 450422,
+        "cases": 10159,
+        "controls": 440263,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.CB.v1.zip",
+        "phecode": "496.2",
+        "finngen": "J10_SIMPLBRONCH"
+      }
+    },
+    {
+      "id": "MS-G1056",
+      "code": "ILD",
+      "ja": "間質性肺疾患",
+      "en": "Interstitial lung disease",
+      "bbj_icd10": "J84.1/J84.8/J84.9",
+      "discovery": {
+        "label": "Interstitial lung disease",
+        "cohort": "BBJ",
+        "n": 178020,
+        "cases": 1046,
+        "controls": 176974,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.ILD.v1.zip"
+      },
+      "validation": {
+        "label": "Interstitial lung disease",
+        "cohort": "UKB+FG",
+        "n": 469827,
+        "cases": 2267,
+        "controls": 467560,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.ILD.v1.zip",
+        "phecode": "502/504",
+        "finngen": "ILD"
+      }
+    },
+    {
+      "id": "MS-G1057",
+      "code": "NP",
+      "ja": "鼻ポリープ",
+      "en": "Nasal polyp",
+      "bbj_icd10": "J33",
+      "discovery": {
+        "label": "Nasal polyp",
+        "cohort": "BBJ",
+        "n": 152006,
+        "cases": 160,
+        "controls": 151846,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.NP.v1.zip"
+      },
+      "validation": {
+        "label": "Nasal polyp",
+        "cohort": "UKB+FG",
+        "n": 450059,
+        "cases": 5093,
+        "controls": 444966,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.NP.v1.zip",
+        "phecode": "471",
+        "finngen": "J10_NASALPOLYP"
+      }
+    },
+    {
+      "id": "MS-G1058",
+      "code": "Pneu",
+      "ja": "気胸",
+      "en": "Pneumothorax",
+      "bbj_icd10": "J93",
+      "discovery": {
+        "label": "Pneumothorax",
+        "cohort": "BBJ",
+        "n": 176990,
+        "cases": 692,
+        "controls": 176298,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Pneu.v1.zip"
+      },
+      "validation": {
+        "label": "Pneumothorax",
+        "cohort": "UKB+FG",
+        "n": 477734,
+        "cases": 1747,
+        "controls": 475987,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Pneu.v1.zip",
+        "phecode": "506",
+        "finngen": "J10_PNEUMOTHORAX"
+      }
+    },
+    {
+      "id": "MS-G1059",
+      "code": "AP",
+      "ja": "急性膵炎",
+      "en": "Acute pancreatitis",
+      "bbj_icd10": "K85",
+      "discovery": {
+        "label": "Acute pancreatitis",
+        "cohort": "BBJ",
+        "n": 178298,
+        "cases": 827,
+        "controls": 177471,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.AP.v1.zip"
+      },
+      "validation": {
+        "label": "Acute pancreatitis",
+        "cohort": "UKB+FG",
+        "n": 479902,
+        "cases": 3798,
+        "controls": 476104,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.AP.v1.zip",
+        "phecode": "577.1",
+        "finngen": "K11_ACUTPANC"
+      }
+    },
+    {
+      "id": "MS-G1060",
+      "code": "Cho",
+      "ja": "胆嚢炎",
+      "en": "Cholecystitis",
+      "bbj_icd10": "K80.0/K80.1/K80.4/K81",
+      "discovery": {
+        "label": "Cholecystitis",
+        "cohort": "BBJ",
+        "n": 170113,
+        "cases": 1860,
+        "controls": 168253,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Cho.v1.zip"
+      },
+      "validation": {
+        "label": "Cholecystitis",
+        "cohort": "UKB+FG",
+        "n": 471251,
+        "cases": 9820,
+        "controls": 461431,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Cho.v1.zip",
+        "phecode": "574.11/574.12/574.3",
+        "finngen": "K11_CHOLECYST"
+      }
+    },
+    {
+      "id": "MS-G1061",
+      "code": "CL",
+      "ja": "胆石症",
+      "en": "Cholelithiasis",
+      "bbj_icd10": "K80",
+      "discovery": {
+        "label": "Cholelithiasis",
+        "cohort": "BBJ",
+        "n": 177558,
+        "cases": 9305,
+        "controls": 168253,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.CL.v1.zip"
+      },
+      "validation": {
+        "label": "Cholelithiasis",
+        "cohort": "UKB+FG",
+        "n": 487553,
+        "cases": 26122,
+        "controls": 461431,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.CL.v1.zip",
+        "phecode": "574.1",
+        "finngen": "K11_CHOLELITH"
+      }
+    },
+    {
+      "id": "MS-G1062",
+      "code": "ChP",
+      "ja": "慢性膵炎",
+      "en": "Chronic pancreatitis",
+      "bbj_icd10": "K86",
+      "discovery": {
+        "label": "Chronic pancreatitis",
+        "cohort": "BBJ",
+        "n": 177928,
+        "cases": 457,
+        "controls": 177471,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.ChP.v1.zip"
+      },
+      "validation": {
+        "label": "Chronic pancreatitis",
+        "cohort": "UKB+FG",
+        "n": 477528,
+        "cases": 1424,
+        "controls": 476104,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.ChP.v1.zip",
+        "phecode": "577.2",
+        "finngen": "K11_CHRONPANC"
+      }
+    },
+    {
+      "id": "MS-G1063",
+      "code": "Cir",
+      "ja": "肝硬変",
+      "en": "Cirrhosis",
+      "bbj_icd10": "K74.6",
+      "discovery": {
+        "label": "Cirrhosis",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 2551,
+        "controls": 176175,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Cir.v1.zip"
+      },
+      "validation": {
+        "label": "Cirrhosis",
+        "cohort": "UKB",
+        "n": 347406,
+        "cases": 122,
+        "controls": 347284,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Cir.v1.zip",
+        "phecode": "571.51",
+        "finngen": "-"
+      }
+    },
+    {
+      "id": "MS-G1064",
+      "code": "GBP",
+      "ja": "胆嚢ポリープ",
+      "en": "Gall bladder polyp",
+      "bbj_icd10": "K82.8",
+      "discovery": {
+        "label": "Gall bladder polyp",
+        "cohort": "BBJ",
+        "n": 168302,
+        "cases": 843,
+        "controls": 167459,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.GBP.v1.zip"
+      },
+      "validation": {
+        "label": "Gall bladder polyp",
+        "cohort": "UKB",
+        "n": 340541,
+        "cases": 458,
+        "controls": 340083,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.GBP.v1.zip",
+        "phecode": "575.6",
+        "finngen": "NA"
+      }
+    },
+    {
+      "id": "MS-G1065",
+      "code": "GERD",
+      "ja": "胃食道逆流症",
+      "en": "Gastroesophageal reflux disease",
+      "bbj_icd10": "K21",
+      "discovery": {
+        "label": "Gastroesophageal reflux disease",
+        "cohort": "BBJ",
+        "n": 178464,
+        "cases": 948,
+        "controls": 177516,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.GERD.v1.zip"
+      },
+      "validation": {
+        "label": "Gastroesophageal reflux disease",
+        "cohort": "UKB+FG",
+        "n": 467253,
+        "cases": 32957,
+        "controls": 434296,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.GERD.v1.zip",
+        "phecode": "530.11",
+        "finngen": "K11_REFLUX"
+      }
+    },
+    {
+      "id": "MS-G1066",
+      "code": "Ile",
+      "ja": "イレウス",
+      "en": "Ileus",
+      "bbj_icd10": "K56",
+      "discovery": {
+        "label": "Ileus",
+        "cohort": "BBJ",
+        "n": 178003,
+        "cases": 1771,
+        "controls": 176232,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Ile.v1.zip"
+      },
+      "validation": {
+        "label": "Ileus",
+        "cohort": "UKB+FG",
+        "n": 398632,
+        "cases": 2911,
+        "controls": 395721,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Ile.v1.zip",
+        "phecode": "560.1",
+        "finngen": "K11_ILEUS"
+      }
+    },
+    {
+      "id": "MS-G1067",
+      "code": "UC",
+      "ja": "潰瘍性大腸炎",
+      "en": "Ulcerative colitis",
+      "bbj_icd10": "K51",
+      "discovery": {
+        "label": "Ulcerative colitis",
+        "cohort": "BBJ",
+        "n": 178689,
+        "cases": 314,
+        "controls": 178375,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.UC.v1.zip"
+      },
+      "validation": {
+        "label": "Ulcerative colitis",
+        "cohort": "UKB+FG",
+        "n": 417932,
+        "cases": 5371,
+        "controls": 412561,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.UC.v1.zip",
+        "phecode": "555.2",
+        "finngen": "K11_ULCER"
+      }
+    },
+    {
+      "id": "MS-G1068",
+      "code": "AD",
+      "ja": "アトピー性皮膚炎",
+      "en": "Atopic dermatitis",
+      "bbj_icd10": "L20",
+      "discovery": {
+        "label": "Atopic dermatitis",
+        "cohort": "BBJ",
+        "n": 168103,
+        "cases": 4296,
+        "controls": 163807,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.AD.v1.zip"
+      },
+      "validation": {
+        "label": "Atopic dermatitis",
+        "cohort": "UKB+FG",
+        "n": 481299,
+        "cases": 6224,
+        "controls": 475075,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.AD.v1.zip",
+        "phecode": "939",
+        "finngen": "L12_ATOPIC"
+      }
+    },
+    {
+      "id": "MS-G1069",
+      "code": "CD",
+      "ja": "接触皮膚炎",
+      "en": "Contact dermatitis",
+      "bbj_icd10": "L23",
+      "discovery": {
+        "label": "Contact dermatitis",
+        "cohort": "BBJ",
+        "n": 162024,
+        "cases": 247,
+        "controls": 161777,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.CD.v1.zip"
+      },
+      "validation": {
+        "label": "Contact dermatitis",
+        "cohort": "UKB+FG",
+        "n": 478766,
+        "cases": 3691,
+        "controls": 475075,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.CD.v1.zip",
+        "phecode": "939",
+        "finngen": "L12_ALLERGICCONTACT"
+      }
+    },
+    {
+      "id": "MS-G1070",
+      "code": "PsV",
+      "ja": "尋常性乾癬",
+      "en": "Psoriasis vulgaris",
+      "bbj_icd10": "L40",
+      "discovery": {
+        "label": "Psoriasis vulgaris",
+        "cohort": "BBJ",
+        "n": 172495,
+        "cases": 206,
+        "controls": 172289,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.PsV.v1.zip"
+      },
+      "validation": {
+        "label": "Psoriasis vulgaris",
+        "cohort": "UKB+FG",
+        "n": 483174,
+        "cases": 5072,
+        "controls": 478102,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.PsV.v1.zip",
+        "phecode": "696.4",
+        "finngen": "L12_PSORIASIS"
+      }
+    },
+    {
+      "id": "MS-G1071",
+      "code": "Urt",
+      "ja": "蕁麻疹",
+      "en": "Urticaria",
+      "bbj_icd10": "L50",
+      "discovery": {
+        "label": "Urticaria",
+        "cohort": "BBJ",
+        "n": 172083,
+        "cases": 9893,
+        "controls": 162190,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Urt.v1.zip"
+      },
+      "validation": {
+        "label": "Urticaria",
+        "cohort": "UKB+FG",
+        "n": 483949,
+        "cases": 1057,
+        "controls": 482892,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Urt.v1.zip",
+        "phecode": "947",
+        "finngen": "L12_URTICA_ALLERG"
+      }
+    },
+    {
+      "id": "MS-G1072",
+      "code": "BP",
+      "ja": "腰背部痛",
+      "en": "Back pain",
+      "bbj_icd10": "M54.5",
+      "discovery": {
+        "label": "Back pain",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 1732,
+        "controls": 176994,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.BP.v1.zip"
+      },
+      "validation": {
+        "label": "Back pain",
+        "cohort": "UKB+FG",
+        "n": 468269,
+        "cases": 22413,
+        "controls": 445856,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.BP.v1.zip",
+        "phecode": "760",
+        "finngen": "M13_LOWBACKPAIN"
+      }
+    },
+    {
+      "id": "MS-G1073",
+      "code": "JRA",
+      "ja": "若年性関節リウマチ",
+      "en": "Juvenile rheumatoid arthritis",
+      "bbj_icd10": "M08",
+      "discovery": {
+        "label": "Juvenile rheumatoid arthritis",
+        "cohort": "BBJ",
+        "n": 173378,
+        "cases": 110,
+        "controls": 173268,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.JRA.v1.zip"
+      },
+      "validation": {
+        "label": "Juvenile rheumatoid arthritis",
+        "cohort": "UKB+FG",
+        "n": 409217,
+        "cases": 216,
+        "controls": 409001,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.JRA.v1.zip",
+        "phecode": "714.2",
+        "finngen": "M13_JUVERHEU"
+      }
+    },
+    {
+      "id": "MS-G1074",
+      "code": "RA",
+      "ja": "関節リウマチ",
+      "en": "Rheumatoid arthritis",
+      "bbj_icd10": "M06",
+      "discovery": {
+        "label": "Rheumatoid arthritis",
+        "cohort": "BBJ",
+        "n": 178616,
+        "cases": 5348,
+        "controls": 173268,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.RA.v1.zip"
+      },
+      "validation": {
+        "label": "Rheumatoid arthritis",
+        "cohort": "UKB+FG",
+        "n": 417256,
+        "cases": 8255,
+        "controls": 409001,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.RA.v1.zip",
+        "phecode": "714.1",
+        "finngen": "M13_RHEUMA"
+      }
+    },
+    {
+      "id": "MS-G1075",
+      "code": "SLE",
+      "ja": "全身性エリテマトーデス",
+      "en": "Systemic lupus erythematosus",
+      "bbj_icd10": "M32",
+      "discovery": {
+        "label": "Systemic lupus erythematoss",
+        "cohort": "BBJ",
+        "n": 176254,
+        "cases": 317,
+        "controls": 175937,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.SLE.v1.zip"
+      },
+      "validation": {
+        "label": "Systemic lupus erythematoss",
+        "cohort": "UKB+FG",
+        "n": 482911,
+        "cases": 647,
+        "controls": 482264,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.SLE.v1.zip",
+        "phecode": "695.42",
+        "finngen": "M13_SLE"
+      }
+    },
+    {
+      "id": "MS-G1076",
+      "code": "SS",
+      "ja": "シェーグレン症候群",
+      "en": "Sjögren’s syndrome",
+      "bbj_icd10": "M35.0",
+      "discovery": {
+        "label": "Sjogren's syndrome",
+        "cohort": "BBJ",
+        "n": 175902,
+        "cases": 303,
+        "controls": 175599,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.SS.v1.zip"
+      },
+      "validation": {
+        "label": "Sjogren's syndrome",
+        "cohort": "UKB+FG",
+        "n": 484013,
+        "cases": 1296,
+        "controls": 482717,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.SS.v1.zip",
+        "phecode": "709.2",
+        "finngen": "M13_SJOGREN"
+      }
+    },
+    {
+      "id": "MS-G1077",
+      "code": "SCS",
+      "ja": "脊柱管狭窄症",
+      "en": "Spinal canal stenosis",
+      "bbj_icd10": "M48.0",
+      "discovery": {
+        "label": "Spinal canal stenosis",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 661,
+        "controls": 178065,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.SCS.v1.zip"
+      },
+      "validation": {
+        "label": "Spinal canal stenosis",
+        "cohort": "UKB+FG",
+        "n": 454787,
+        "cases": 9660,
+        "controls": 445127,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.SCS.v1.zip",
+        "phecode": "720",
+        "finngen": "M13_SPINSTENOSIS"
+      }
+    },
+    {
+      "id": "MS-G1078",
+      "code": "AG",
+      "ja": "急性糸球体腎炎",
+      "en": "Acute glomerulonephritis",
+      "bbj_icd10": "N00",
+      "discovery": {
+        "label": "Acute glomerulonephritis",
+        "cohort": "BBJ",
+        "n": 174788,
+        "cases": 443,
+        "controls": 174345,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.AG.v1.zip"
+      },
+      "validation": {
+        "label": "Acute glomerulonephritis",
+        "cohort": "UKB+FG",
+        "n": 475529,
+        "cases": 274,
+        "controls": 475255,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.AG.v1.zip",
+        "phecode": "580.11",
+        "finngen": "N14_ACUTENEPHRITIC"
+      }
+    },
+    {
+      "id": "MS-G1079",
+      "code": "ARF",
+      "ja": "急性腎不全",
+      "en": "Acute renal failure",
+      "bbj_icd10": "N17",
+      "discovery": {
+        "label": "Acute renal failure",
+        "cohort": "BBJ",
+        "n": 174810,
+        "cases": 465,
+        "controls": 174345,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.ARF.v1.zip"
+      },
+      "validation": {
+        "label": "Acute renal failure",
+        "cohort": "UKB+FG",
+        "n": 482266,
+        "cases": 7695,
+        "controls": 474571,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.ARF.v1.zip",
+        "phecode": "585.1",
+        "finngen": "N14_ACUTERENFAIL"
+      }
+    },
+    {
+      "id": "MS-G1080",
+      "code": "ChG",
+      "ja": "慢性糸球体腎炎",
+      "en": "Chronic glomerulonephritis",
+      "bbj_icd10": "N03",
+      "discovery": {
+        "label": "Chronic glomerulonephritis",
+        "cohort": "BBJ",
+        "n": 174555,
+        "cases": 210,
+        "controls": 174345,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.ChG.v1.zip"
+      },
+      "validation": {
+        "label": "Chronic glomerulonephritis",
+        "cohort": "UKB+FG",
+        "n": 475821,
+        "cases": 566,
+        "controls": 475255,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.ChG.v1.zip",
+        "phecode": "580.12",
+        "finngen": "N14_CHRONEPHROPATH"
+      }
+    },
+    {
+      "id": "MS-G1081",
+      "code": "CRF",
+      "ja": "慢性腎不全",
+      "en": "Chronic renal failure",
+      "bbj_icd10": "N18",
+      "discovery": {
+        "label": "Chronic renal failure",
+        "cohort": "BBJ",
+        "n": 176462,
+        "cases": 2117,
+        "controls": 174345,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.CRF.v1.zip"
+      },
+      "validation": {
+        "label": "Chronic renal failure",
+        "cohort": "UKB+FG",
+        "n": 482858,
+        "cases": 8287,
+        "controls": 474571,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.CRF.v1.zip",
+        "phecode": "585.3",
+        "finngen": "N14_CHRONKIDNEYDIS"
+      }
+    },
+    {
+      "id": "MS-G1082",
+      "code": "EM",
+      "ja": "子宮内膜症",
+      "en": "Endometriosis",
+      "bbj_icd10": "N80",
+      "discovery": {
+        "label": "Endometriosis",
+        "cohort": "BBJ",
+        "n": 82761,
+        "cases": 1786,
+        "controls": 80975,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.EM.v1.zip"
+      },
+      "validation": {
+        "label": "Endometriosis",
+        "cohort": "UKB+FG",
+        "n": 231771,
+        "cases": 4511,
+        "controls": 227260,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.EM.v1.zip",
+        "phecode": "615",
+        "finngen": "N14_ENDOMETRIOSIS_NOS"
+      }
+    },
+    {
+      "id": "MS-G1083",
+      "code": "Mas",
+      "ja": "乳腺症",
+      "en": "Mastopathy",
+      "bbj_icd10": "N60.1/N60.2/N60.3",
+      "discovery": {
+        "label": "Mastopathy",
+        "cohort": "BBJ",
+        "n": 82761,
+        "cases": 575,
+        "controls": 82186,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Mas.v1.zip"
+      },
+      "validation": {
+        "label": "Mastopathy",
+        "cohort": "UKB+FG",
+        "n": 259849,
+        "cases": 2541,
+        "controls": 257308,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Mas.v1.zip",
+        "phecode": "610.1",
+        "finngen": "N14_BENIGNMAMDYSP"
+      }
+    },
+    {
+      "id": "MS-G1084",
+      "code": "NS",
+      "ja": "ネフローゼ症候群",
+      "en": "Nephrotic syndrome",
+      "bbj_icd10": "N04",
+      "discovery": {
+        "label": "Nephrotic syndrome",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 1314,
+        "controls": 177412,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.NS.v1.zip"
+      },
+      "validation": {
+        "label": "Nephrotic syndrome",
+        "cohort": "UKB+FG",
+        "n": 476030,
+        "cases": 775,
+        "controls": 475255,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.NS.v1.zip",
+        "phecode": "580.2",
+        "finngen": "N14_NEPHROTICSYND"
+      }
+    },
+    {
+      "id": "MS-G1085",
+      "code": "NB",
+      "ja": "神経因性膀胱",
+      "en": "Neuropathic bladder",
+      "bbj_icd10": "N31",
+      "discovery": {
+        "label": "Neuropathic bladder",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 308,
+        "controls": 178418,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.NB.v1.zip"
+      },
+      "validation": {
+        "label": "Neuropathic bladder",
+        "cohort": "UKB+FG",
+        "n": 467030,
+        "cases": 2237,
+        "controls": 464793,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.NB.v1.zip",
+        "phecode": "596.5",
+        "finngen": "N14_NEUROMUSCDYSBLADD"
+      }
+    },
+    {
+      "id": "MS-G1086",
+      "code": "OvC",
+      "ja": "卵巣嚢胞",
+      "en": "Ovarian cyst",
+      "bbj_icd10": "N83.0",
+      "discovery": {
+        "label": "Ovarian cyst",
+        "cohort": "BBJ",
+        "n": 82761,
+        "cases": 2896,
+        "controls": 79865,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.OvC.v1.zip"
+      },
+      "validation": {
+        "label": "Ovarian cyst",
+        "cohort": "UKB+FG",
+        "n": 218469,
+        "cases": 10847,
+        "controls": 207622,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.OvC.v1.zip",
+        "phecode": "628",
+        "finngen": "N14_OVARYCYST"
+      }
+    },
+    {
+      "id": "MS-G1087",
+      "code": "Uro",
+      "ja": "尿路結石症",
+      "en": "Urolithiasis",
+      "bbj_icd10": "N20.0/N20.2",
+      "discovery": {
+        "label": "Urolithiasis",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 11699,
+        "controls": 167027,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Uro.v1.zip"
+      },
+      "validation": {
+        "label": "Urolithiasis",
+        "cohort": "UKB+FG",
+        "n": 488346,
+        "cases": 6223,
+        "controls": 482123,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Uro.v1.zip",
+        "phecode": "594.1",
+        "finngen": "N14_CALCUKIDUR"
+      }
+    },
+    {
+      "id": "MS-G1088",
+      "code": "UP",
+      "ja": "子宮脱",
+      "en": "Uterine prolapse",
+      "bbj_icd10": "N81.2/N81.3/N81.4",
+      "discovery": {
+        "label": "Uterine prolapse",
+        "cohort": "BBJ",
+        "n": 82761,
+        "cases": 423,
+        "controls": 82338,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.UP.v1.zip"
+      },
+      "validation": {
+        "label": "Uterine prolapse",
+        "cohort": "UKB+FG",
+        "n": 234822,
+        "cases": 10647,
+        "controls": 224175,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.UP.v1.zip",
+        "phecode": "618.2",
+        "finngen": "N14_FEMGENPROL"
+      }
+    },
+    {
+      "id": "MS-G1089",
+      "code": "EcP",
+      "ja": "異所性妊娠",
+      "en": "Ectopic pregnancy",
+      "bbj_icd10": "O00",
+      "discovery": {
+        "label": "Ectopic pregnancy",
+        "cohort": "BBJ",
+        "n": 82761,
+        "cases": 605,
+        "controls": 82156,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.EcP.v1.zip"
+      },
+      "validation": {
+        "label": "Ectopic pregnancy",
+        "cohort": "UKB+FG",
+        "n": 252006,
+        "cases": 1514,
+        "controls": 250492,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.EcP.v1.zip",
+        "phecode": "634.3",
+        "finngen": "O15_PREG_ECTOP"
+      }
+    },
+    {
+      "id": "MS-G1090",
+      "code": "PE",
+      "ja": "子癇前症",
+      "en": "Pre-eclampsia",
+      "bbj_icd10": "O14",
+      "discovery": {
+        "label": "Pre-eclampsia",
+        "cohort": "BBJ",
+        "n": 82085,
+        "cases": 123,
+        "controls": 81962,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.PE.v1.zip"
+      },
+      "validation": {
+        "label": "Pre-eclampsia",
+        "cohort": "UKB+FG",
+        "n": 267242,
+        "cases": 2355,
+        "controls": 264887,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.PE.v1.zip",
+        "phecode": "642",
+        "finngen": "O15_PREECLAMPS"
+      }
+    },
+    {
+      "id": "MS-G1091",
+      "code": "PKD",
+      "ja": "多発性囊胞腎",
+      "en": "Polycystic kidney disease",
+      "bbj_icd10": "Q61",
+      "discovery": {
+        "label": "Polycystic kidney disease",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 510,
+        "controls": 178216,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.PKD.v1.zip"
+      },
+      "validation": {
+        "label": "Polycystic kidney disease",
+        "cohort": "UKB",
+        "n": 355855,
+        "cases": 424,
+        "controls": 355431,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.PKD.v1.zip",
+        "phecode": "751.21",
+        "finngen": "-"
+      }
+    },
+    {
+      "id": "MS-G1092",
+      "code": "CF",
+      "ja": "圧迫骨折",
+      "en": "Compression fracture",
+      "bbj_icd10": "S32.0",
+      "discovery": {
+        "label": "Compression_ fracture",
+        "cohort": "BBJ",
+        "n": 178726,
+        "cases": 2856,
+        "controls": 175870,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.CF.v1.zip"
+      },
+      "validation": {
+        "label": "Compression_ fracture",
+        "cohort": "UKB",
+        "n": 337779,
+        "cases": 1796,
+        "controls": 335983,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.CF.v1.zip",
+        "phecode": "805",
+        "finngen": "-"
+      }
+    },
+    {
+      "id": "MS-G1093",
+      "code": "FA",
+      "ja": "食物アレルギー",
+      "en": "Food allergy",
+      "bbj_icd10": "Z91.01",
+      "discovery": {
+        "label": "Food allergy",
+        "cohort": "BBJ",
+        "n": 169716,
+        "cases": 3777,
+        "controls": 165939,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.FA.v1.zip"
+      },
+      "validation": {
+        "label": "Food allergy",
+        "cohort": "UKB",
+        "n": 351086,
+        "cases": 182,
+        "controls": 350904,
+        "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.FA.v1.zip",
+        "phecode": "930",
+        "finngen": "-"
+      }
+    }
+  ]
+}

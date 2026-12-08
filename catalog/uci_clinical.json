@@ -1,0 +1,1616 @@
+[
+  {
+    "id": "MS-B1000",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "原発乳がんの病理区分から観察期間中の再発ラベルを推定する",
+      "en": "Predict recorded breast cancer recurrence from tumor categories"
+    },
+    "disease": {
+      "ja": "乳がん",
+      "en": "Breast cancer"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "追跡期間が行ごとに定義されないため、一定年数での再発率は評価しない。",
+      "en": "Recurrence is recorded without a uniform time horizon in this table."
+    },
+    "definition": {
+      "ja": "公開表の目的列 Class を推定する。許可する入力は tumor-size, inv-nodes, node-caps, deg-malig, breast, breast-quad。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public Class column with allowed inputs tumor-size, inv-nodes, node-caps, deg-malig, breast, breast-quad. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Breast Cancer に測定値と観察ラベルが公開されている。固定版で本規約の対象は286行、開発228行、評価58行。",
+      "en": "The Breast Cancer release provides observations and annotations. Under this protocol 286 rows are eligible, with 228 for development and 58 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "乳がんの研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for breast cancer under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1000 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1000 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Breast Cancer — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/14/breast+cancer",
+        "doi": "10.24432/C51P4M"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Breast Cancer · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/14/breast+cancer"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1001",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "穿刺吸引細胞診の核形態で乳房腫瘤の良悪性を識別する",
+      "en": "Distinguish benign and malignant breast masses from cytology measurements"
+    },
+    "disease": {
+      "ja": "乳房腫瘤",
+      "en": "Breast masses"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "入力は穿刺吸引検体の核形態をまとめた10種類の平均値。",
+      "en": "The ten input measurements summarize average cell-nucleus morphology from fine-needle aspirates."
+    },
+    "definition": {
+      "ja": "公開表の目的列 Diagnosis を推定する。許可する入力は radius1, texture1, perimeter1, area1, smoothness1, compactness1, concavity1, concave_points1, symmetry1, fractal_dimension1。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public Diagnosis column with allowed inputs radius1, texture1, perimeter1, area1, smoothness1, compactness1, concavity1, concave_points1, symmetry1, fractal_dimension1. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Breast Cancer Wisconsin (Diagnostic) に測定値と観察ラベルが公開されている。固定版で本規約の対象は569行、開発455行、評価114行。",
+      "en": "The Breast Cancer Wisconsin (Diagnostic) release provides observations and annotations. Under this protocol 569 rows are eligible, with 455 for development and 114 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "乳房腫瘤の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for breast masses under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1001 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1001 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Breast Cancer Wisconsin (Diagnostic) — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+        "doi": "10.24432/C5DW2B"
+      },
+      {
+        "title": "Nuclear feature extraction for breast tumor diagnosis",
+        "url": "https://doi.org/10.1117/12.148698",
+        "doi": "10.1117/12.148698"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Breast Cancer Wisconsin (Diagnostic) · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1002",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "皮膚生検を使わず紅斑鱗屑性疾患6群の記録分類を再現する",
+      "en": "Recover six erythemato-squamous disease labels from clinical signs alone"
+    },
+    "disease": {
+      "ja": "紅斑鱗屑性疾患",
+      "en": "Erythemato-squamous disorders"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "皮膚所見だけを使い、組織病理の採点欄は入力から外す。",
+      "en": "Use observable skin findings. Histopathology scores are excluded from predictors."
+    },
+    "definition": {
+      "ja": "公開表の目的列 class を推定する。許可する入力は erythema, scaling, definite-borders, itching, koebner phenomenon, polygonal papules, follicular papules, oral-mucosal involvement, knee elbow involvement, scalp involvement。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public class column with allowed inputs erythema, scaling, definite-borders, itching, koebner phenomenon, polygonal papules, follicular papules, oral-mucosal involvement, knee elbow involvement, scalp involvement. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Dermatology に測定値と観察ラベルが公開されている。固定版で本規約の対象は366行、開発287行、評価79行。",
+      "en": "The Dermatology release provides observations and annotations. Under this protocol 366 rows are eligible, with 287 for development and 79 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "紅斑鱗屑性疾患の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for erythemato-squamous disorders under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1002 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1002 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Dermatology — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/33/dermatology",
+        "doi": "10.24432/C5FK5P"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Dermatology · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/33/dermatology"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1003",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "症状・安静時検査・運動負荷所見で冠動脈疾患の収載区分を予測する",
+      "en": "Predict the recorded coronary disease category from symptoms and noninvasive measurements"
+    },
+    "disease": {
+      "ja": "冠動脈疾患",
+      "en": "Coronary artery disease"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "Cleveland公開表のnum>0を陽性、0を陰性とする。造影下の血管数は入力から外す。",
+      "en": "Use the Cleveland release and binarize num at greater than zero. Exclude the fluoroscopic vessel count."
+    },
+    "definition": {
+      "ja": "公開表の目的列 num を推定する。許可する入力は cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public num column with allowed inputs cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Heart Disease に測定値と観察ラベルが公開されている。固定版で本規約の対象は303行、開発242行、評価61行。",
+      "en": "The Heart Disease release provides observations and annotations. Under this protocol 303 rows are eligible, with 242 for development and 61 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "冠動脈疾患の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for coronary artery disease under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1003 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1003 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Heart Disease — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+        "doi": "10.24432/C52P4X"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Heart Disease · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/45/heart+disease"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1004",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "BI-RADS判定を伏せて乳房腫瘤の形状・辺縁・濃度から病理区分を推定する",
+      "en": "Predict mammographic mass severity from shape, margin and density without BI-RADS"
+    },
+    "disease": {
+      "ja": "乳房腫瘤",
+      "en": "Breast masses"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "医師のBI-RADS評価を使用せず、3種類の所見コードの情報量を測る。",
+      "en": "Three descriptor codes are available. The radiologist’s BI-RADS assessment is withheld."
+    },
+    "definition": {
+      "ja": "公開表の目的列 Severity を推定する。許可する入力は Shape, Margin, Density。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public Severity column with allowed inputs Shape, Margin, Density. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Mammographic Mass に測定値と観察ラベルが公開されている。固定版で本規約の対象は961行、開発726行、評価235行。",
+      "en": "The Mammographic Mass release provides observations and annotations. Under this protocol 961 rows are eligible, with 726 for development and 235 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "乳房腫瘤の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for breast masses under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1004 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1004 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Mammographic Mass — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/161/mammographic+mass",
+        "doi": "10.24432/C53K6Z"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Mammographic Mass · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/161/mammographic+mass"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1005",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "発声のゆらぎから未知話者のパーキンソン病研究群を識別する",
+      "en": "Classify Parkinson study-group membership in held-out speakers from phonation features"
+    },
+    "disease": {
+      "ja": "パーキンソン病",
+      "en": "Parkinson disease"
+    },
+    "field": {
+      "ja": "生体信号解析",
+      "en": "Biomedical signal analysis"
+    },
+    "background": {
+      "ja": "複数発声を収録した同一話者の全記録を同じ分割に置く。音声や個人識別情報を公開しない。",
+      "en": "Multiple phonations belong to each speaker. Keep all recordings from the same speaker together and use only derived measurements."
+    },
+    "definition": {
+      "ja": "公開表の目的列 status を推定する。許可する入力は NHR, HNR, RPDE, DFA, spread1, spread2, D2, PPE。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public status column with allowed inputs NHR, HNR, RPDE, DFA, spread1, spread2, D2, PPE. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Parkinsons に測定値と観察ラベルが公開されている。固定版で本規約の対象は195行、開発153行、評価42行。",
+      "en": "The Parkinsons release provides observations and annotations. Under this protocol 195 rows are eligible, with 153 for development and 42 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "パーキンソン病の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for parkinson disease under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1005 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1005 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Parkinsons — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/174/parkinsons",
+        "doi": "10.24432/C59C74"
+      },
+      {
+        "title": "Exploiting Nonlinear Recurrence and Fractal Scaling Properties for Voice Disorder Detection",
+        "url": "https://doi.org/10.1186/1475-925X-6-23",
+        "doi": "10.1186/1475-925X-6-23"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Parkinsons · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/174/parkinsons"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1006",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "発声の音響特徴だけで未知話者のパーキンソン病運動スコアを推定する",
+      "en": "Estimate motor UPDRS in previously unseen speakers using voice-derived measures"
+    },
+    "disease": {
+      "ja": "パーキンソン病",
+      "en": "Parkinson disease"
+    },
+    "field": {
+      "ja": "生体信号解析",
+      "en": "Biomedical signal analysis"
+    },
+    "background": {
+      "ja": "目的変数は補間された運動UPDRS。総UPDRS・観測時刻・対象者コードを説明変数に含めない。",
+      "en": "The motor UPDRS values are interpolated. Total UPDRS, observation time and subject codes are excluded as predictors."
+    },
+    "definition": {
+      "ja": "公開表の目的列 motor_UPDRS を推定する。許可する入力は Jitter(%), Jitter(Abs), Jitter:RAP, Jitter:PPQ5, Jitter:DDP, Shimmer, Shimmer(dB), NHR, HNR, RPDE, DFA, PPE。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public motor_UPDRS column with allowed inputs Jitter(%), Jitter(Abs), Jitter:RAP, Jitter:PPQ5, Jitter:DDP, Shimmer, Shimmer(dB), NHR, HNR, RPDE, DFA, PPE. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Parkinsons Telemonitoring に測定値と観察ラベルが公開されている。固定版で本規約の対象は5875行、開発4688行、評価1187行。",
+      "en": "The Parkinsons Telemonitoring release provides observations and annotations. Under this protocol 5875 rows are eligible, with 4688 for development and 1187 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{MAE}=n^{-1}\\sum_i|y_i-\\hat y_i|",
+    "criteria": {
+      "ja": "基準木のMAEより5%以上小さい。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require MAE ≤0.95 times the reference tree MAE. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "平均絶対誤差（運動UPDRS点）",
+      "en": "Mean absolute error in motor UPDRS points"
+    },
+    "importance": {
+      "ja": "パーキンソン病の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for parkinson disease under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1006 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1006 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Parkinsons Telemonitoring — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/189/parkinsons+telemonitoring",
+        "doi": "10.24432/C5ZS3N"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Parkinsons Telemonitoring · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/189/parkinsons+telemonitoring"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1007",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "胎児心拍陣痛図の計測特徴から3段階の胎児状態判定を再現する",
+      "en": "Predict three fetal-state annotations from cardiotocogram measurements"
+    },
+    "disease": {
+      "ja": "胎児状態評価",
+      "en": "Fetal monitoring"
+    },
+    "field": {
+      "ja": "生体信号解析",
+      "en": "Biomedical signal analysis"
+    },
+    "background": {
+      "ja": "専門家の正常・疑い・病的の分類を対象とし、別の判定列CLASSは入力から外す。",
+      "en": "Use the normal, suspect and pathological expert categories. Exclude the alternative annotation CLASS."
+    },
+    "definition": {
+      "ja": "公開表の目的列 NSP を推定する。許可する入力は LB, AC, FM, UC, DL, DS, DP, ASTV, MSTV, ALTV, MLTV, Width, Min, Max, Nmax, Nzeros, Mode, Mean, Median, Variance, Tendency。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public NSP column with allowed inputs LB, AC, FM, UC, DL, DS, DP, ASTV, MSTV, ALTV, MLTV, Width, Min, Max, Nmax, Nzeros, Mode, Mean, Median, Variance, Tendency. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Cardiotocography に測定値と観察ラベルが公開されている。固定版で本規約の対象は2126行、開発1700行、評価426行。",
+      "en": "The Cardiotocography release provides observations and annotations. Under this protocol 2126 rows are eligible, with 1700 for development and 426 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "胎児状態評価の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for fetal monitoring under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1007 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1007 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Cardiotocography — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/193/cardiotocography",
+        "doi": "10.24432/C51S4N"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Cardiotocography · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/193/cardiotocography"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1008",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "骨盤・脊柱の6計測値から椎間板ヘルニアとすべり症を識別する",
+      "en": "Distinguish hernia, spondylolisthesis and normal labels from six biomechanical measurements"
+    },
+    "disease": {
+      "ja": "脊椎疾患",
+      "en": "Spinal disorders"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "観測値は骨盤と腰椎の形態を表す。正常を含む3群を評価する。",
+      "en": "Pelvic and lumbar measurements are used to distinguish the two disorders and a normal category."
+    },
+    "definition": {
+      "ja": "公開表の目的列 class を推定する。許可する入力は pelvic_incidence, pelvic_tilt, lumbar_lordosis_angle, sacral_slope, pelvic_radius, degree_spondylolisthesis。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public class column with allowed inputs pelvic_incidence, pelvic_tilt, lumbar_lordosis_angle, sacral_slope, pelvic_radius, degree_spondylolisthesis. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Vertebral Column に測定値と観察ラベルが公開されている。固定版で本規約の対象は310行、開発248行、評価62行。",
+      "en": "The Vertebral Column release provides observations and annotations. Under this protocol 310 rows are eligible, with 248 for development and 62 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "脊椎疾患の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for spinal disorders under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1008 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1008 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Vertebral Column — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/212/vertebral+column",
+        "doi": "10.24432/C5K89B"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Vertebral Column · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/212/vertebral+column"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1009",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "血清生化学の8項目から肝疾患群と対照群の登録ラベルを識別する",
+      "en": "Distinguish the recorded liver-disease group from controls using eight serum tests"
+    },
+    "disease": {
+      "ja": "肝疾患",
+      "en": "Liver disease"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "ビリルビン・肝酵素・血清蛋白から、収載時の群ラベルを予測する。病型や将来の発症は評価しない。",
+      "en": "Bilirubin, enzymes and serum proteins are used to predict the recorded group, without a subtype or future-onset endpoint."
+    },
+    "definition": {
+      "ja": "公開表の目的列 Selector を推定する。許可する入力は TB, DB, Alkphos, Sgpt, Sgot, TP, ALB, A/G Ratio。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public Selector column with allowed inputs TB, DB, Alkphos, Sgpt, Sgot, TP, ALB, A/G Ratio. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "ILPD (Indian Liver Patient Dataset) に測定値と観察ラベルが公開されている。固定版で本規約の対象は583行、開発463行、評価120行。",
+      "en": "The ILPD (Indian Liver Patient Dataset) release provides observations and annotations. Under this protocol 583 rows are eligible, with 463 for development and 120 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "肝疾患の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for liver disease under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1009 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1009 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "ILPD (Indian Liver Patient Dataset) — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/225/ilpd+indian+liver+patient+dataset",
+        "doi": "10.24432/C5D02C"
+      },
+      {
+        "title": "Investigating for bias in healthcare algorithms: a sex-stratified analysis of supervised machine learning models in liver disease prediction",
+        "url": "https://doi.org/10.1136/bmjhci-2021-100457",
+        "doi": "10.1136/bmjhci-2021-100457"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "ILPD (Indian Liver Patient Dataset) · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/225/ilpd+indian+liver+patient+dataset"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1010",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "連続脳波の先行区間で学習し後半の開眼・閉眼を判定する",
+      "en": "Predict eye-open versus eye-closed state on a later segment of a continuous EEG"
+    },
+    "disease": {
+      "ja": "脳波計測",
+      "en": "EEG methods"
+    },
+    "field": {
+      "ja": "生体信号解析",
+      "en": "Biomedical signal analysis"
+    },
+    "background": {
+      "ja": "単一連続記録。隣接サンプルの漏洩を抑えるため開発区間と評価区間の間を空ける。",
+      "en": "This is one continuous recording. A chronological gap separates development and evaluation to limit adjacency leakage."
+    },
+    "definition": {
+      "ja": "公開表の目的列 eyeDetection を推定する。許可する入力は AF3, F7, F3, FC5, T7, P7, O1, O2, P8, T8, FC6, F4, F8, AF4。先頭75%で開発し、続く5%を空け、末尾20%から開発側と同一の特徴行を除いた集合で評価する。",
+      "en": "Predict the endpoint from the public eyeDetection column with allowed inputs AF3, F7, F3, FC5, T7, P7, O1, O2, P8, T8, FC6, F4, F8, AF4. Develop on the first 75%, leave a 5% gap, and evaluate the last 20% after removing rows identical to development features."
+    },
+    "known": {
+      "ja": "EEG Eye State に測定値と観察ラベルが公開されている。固定版で本規約の対象は14980行、開発11235行、評価2996行。",
+      "en": "The EEG Eye State release provides observations and annotations. Under this protocol 14980 rows are eligible, with 11235 for development and 2996 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "脳波計測の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for eeg methods under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1010 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1010 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "EEG Eye State — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/264/eeg+eye+state",
+        "doi": "10.24432/C57G7J"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "EEG Eye State · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/264/eeg+eye+state"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1011",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "肺がん手術前の機能・症状で術後1年の生存区分を推定する",
+      "en": "Predict the one-year mortality label after lung cancer surgery from preoperative findings"
+    },
+    "disease": {
+      "ja": "肺がん",
+      "en": "Lung cancer"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "術前に記録された呼吸機能、症状、腫瘍区分を使用する。対象は実際に切除術を受けた標本。",
+      "en": "Preoperative respiratory function, symptoms and tumor category describe a cohort already selected for resection."
+    },
+    "definition": {
+      "ja": "公開表の目的列 Risk1Yr を推定する。許可する入力は DGN, PRE4, PRE5, PRE6, PRE7, PRE8, PRE9, PRE10, PRE11, PRE14。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public Risk1Yr column with allowed inputs DGN, PRE4, PRE5, PRE6, PRE7, PRE8, PRE9, PRE10, PRE11, PRE14. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Thoracic Surgery Data に測定値と観察ラベルが公開されている。固定版で本規約の対象は470行、開発374行、評価96行。",
+      "en": "The Thoracic Surgery Data release provides observations and annotations. Under this protocol 470 rows are eligible, with 374 for development and 96 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "肺がんの研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for lung cancer under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1011 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1011 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Thoracic Surgery Data — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/277/thoracic+surgery+data",
+        "doi": "10.24432/C5Z60N"
+      },
+      {
+        "title": "Boosted SVM for extracting rules from imbalanced data in application to prediction of the post-operative life expectancy in the lung cancer patients",
+        "url": "https://doi.org/10.1016/j.asoc.2013.07.016",
+        "doi": "10.1016/j.asoc.2013.07.016"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Thoracic Surgery Data · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/277/thoracic+surgery+data"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1012",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "腎機能と血算の計測値で慢性腎臓病データセットの登録区分を識別する",
+      "en": "Identify the recorded CKD label from kidney function and hematology measures"
+    },
+    "disease": {
+      "ja": "慢性腎臓病",
+      "en": "Chronic kidney disease"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "診断に用いられ得る検査が含まれるため、評価対象を同時点のラベル再現に限定する。",
+      "en": "Some laboratory measurements can contribute to diagnosis. This evaluates concurrent label reconstruction."
+    },
+    "definition": {
+      "ja": "公開表の目的列 class を推定する。許可する入力は bp, sg, al, su, bgr, bu, sc, sod, pot, hemo, pcv, wbcc, rbcc。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public class column with allowed inputs bp, sg, al, su, bgr, bu, sc, sod, pot, hemo, pcv, wbcc, rbcc. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Chronic Kidney Disease に測定値と観察ラベルが公開されている。固定版で本規約の対象は400行、開発320行、評価80行。",
+      "en": "The Chronic Kidney Disease release provides observations and annotations. Under this protocol 400 rows are eligible, with 320 for development and 80 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "慢性腎臓病の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for chronic kidney disease under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1012 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1012 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Chronic Kidney Disease — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease",
+        "doi": "10.24432/C5G020"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Chronic Kidney Disease · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1013",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "血中代謝・脂肪組織マーカーは乳がん症例対照ラベルを識別できるか",
+      "en": "Discriminate breast cancer case-control labels using circulating metabolic markers"
+    },
+    "disease": {
+      "ja": "乳がん",
+      "en": "Breast cancer"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "Coimbraの小規模症例対照標本を対象とする。住民検診での陽性的中率は推定できない。",
+      "en": "The Coimbra cohort is a small case-control sample. Its class proportions do not measure population screening prevalence."
+    },
+    "definition": {
+      "ja": "公開表の目的列 Classification を推定する。許可する入力は Glucose, Insulin, HOMA, Leptin, Adiponectin, Resistin, MCP.1。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public Classification column with allowed inputs Glucose, Insulin, HOMA, Leptin, Adiponectin, Resistin, MCP.1. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Breast Cancer Coimbra に測定値と観察ラベルが公開されている。固定版で本規約の対象は116行、開発92行、評価24行。",
+      "en": "The Breast Cancer Coimbra release provides observations and annotations. Under this protocol 116 rows are eligible, with 92 for development and 24 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "乳がんの研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for breast cancer under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1013 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1013 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Breast Cancer Coimbra — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/451/breast+cancer+coimbra",
+        "doi": "10.24432/C52P59"
+      },
+      {
+        "title": "Using Resistin, glucose, age and BMI to predict the presence of breast cancer",
+        "url": "https://doi.org/10.1186/s12885-017-3877-1",
+        "doi": "10.1186/s12885-017-3877-1"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Breast Cancer Coimbra · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/451/breast+cancer+coimbra"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1014",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "左室駆出率と基礎検査で心不全の観測可能な90日死亡を予測する",
+      "en": "Predict observable 90-day mortality in heart failure from baseline clinical tests"
+    },
+    "disease": {
+      "ja": "心不全",
+      "en": "Heart failure"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "90日以内の死亡を1、90日後の死亡または90日以上の生存観察を0とし、90日未満で生存打切りは除外する。追跡時間を入力に使わない。",
+      "en": "Death by day 90 counts as 1; later death or survival observed through day 90 counts as 0. Exclude people censored alive earlier and withhold follow-up time from predictors."
+    },
+    "definition": {
+      "ja": "公開表の目的列 death_event を推定する。許可する入力は ejection_fraction, serum_creatinine, serum_sodium, platelets, creatinine_phosphokinase, anaemia。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public death_event column with allowed inputs ejection_fraction, serum_creatinine, serum_sodium, platelets, creatinine_phosphokinase, anaemia. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Heart Failure Clinical Records に測定値と観察ラベルが公開されている。固定版で本規約の対象は256行、開発205行、評価51行。",
+      "en": "The Heart Failure Clinical Records release provides observations and annotations. Under this protocol 256 rows are eligible, with 205 for development and 51 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "心不全の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for heart failure under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1014 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1014 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Heart Failure Clinical Records — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records",
+        "doi": "10.24432/C5Z89R"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Heart Failure Clinical Records · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1015",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "自覚症状から糖尿病調査の陽性・陰性ラベルを推定する",
+      "en": "Predict the recorded diabetes survey label from reported symptoms"
+    },
+    "disease": {
+      "ja": "糖尿病",
+      "en": "Diabetes"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "多尿・口渇などの回答から収載時の区分を再現する。将来の発症予測とは区別する。",
+      "en": "Symptoms including polyuria and thirst were recorded at enrollment. The label describes that assessment."
+    },
+    "definition": {
+      "ja": "公開表の目的列 class を推定する。許可する入力は polyuria, polydipsia, sudden_weight_loss, weakness, polyphagia, visual_blurring, itching, irritability, delayed_healing, partial_paresis, muscle_stiffness。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public class column with allowed inputs polyuria, polydipsia, sudden_weight_loss, weakness, polyphagia, visual_blurring, itching, irritability, delayed_healing, partial_paresis, muscle_stiffness. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Early Stage Diabetes Risk Prediction に測定値と観察ラベルが公開されている。固定版で本規約の対象は520行、開発432行、評価88行。",
+      "en": "The Early Stage Diabetes Risk Prediction release provides observations and annotations. Under this protocol 520 rows are eligible, with 432 for development and 88 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "糖尿病の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for diabetes under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1015 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1015 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Early Stage Diabetes Risk Prediction — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/529/early+stage+diabetes+risk+prediction+dataset",
+        "doi": "10.24432/C5VG8H"
+      },
+      {
+        "title": "Likelihood Prediction of Diabetes at Early Stage Using Data Mining Techniques",
+        "url": "https://doi.org/10.1007/978-981-13-8798-2_12",
+        "doi": "10.1007/978-981-13-8798-2_12"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Early Stage Diabetes Risk Prediction · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/529/early+stage+diabetes+risk+prediction+dataset"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1016",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "移植前の情報で小児造血幹細胞移植後の観測可能な1年死亡を予測する",
+      "en": "Predict observable one-year mortality after pediatric stem-cell transplant from pretransplant features"
+    },
+    "disease": {
+      "ja": "小児造血器疾患",
+      "en": "Pediatric hematology"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "移植後の合併症や再発は入力から除外。365日以内の死亡を1、以後の死亡・365日以上観察中の生存を0とし、それ以前で生存打切りは除く。",
+      "en": "Exclude post-transplant complications and relapse. Count death by day 365 as 1 and later death or survival observed through day 365 as 0. Exclude earlier censoring while alive."
+    },
+    "definition": {
+      "ja": "公開表の目的列 survival_status を推定する。許可する入力は Stemcellsource, Donorage35, Gendermatch, ABOmatch, Disease, Riskgroup, Txpostrelapse, HLAmatch, HLAmismatch, Recipientage10。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public survival_status column with allowed inputs Stemcellsource, Donorage35, Gendermatch, ABOmatch, Disease, Riskgroup, Txpostrelapse, HLAmatch, HLAmismatch, Recipientage10. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Bone marrow transplant: children に測定値と観察ラベルが公開されている。固定版で本規約の対象は187行、開発151行、評価36行。",
+      "en": "The Bone marrow transplant: children release provides observations and annotations. Under this protocol 187 rows are eligible, with 151 for development and 36 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "小児造血器疾患の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for pediatric hematology under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1016 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1016 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Bone marrow transplant: children — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/565/bone+marrow+transplant+children",
+        "doi": "10.24432/C5NP6Z"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Bone marrow transplant: children · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/565/bone+marrow+transplant+children"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1017",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "筆記課題の速度・所要時間でアルツハイマー病研究群を識別する",
+      "en": "Distinguish Alzheimer study-group membership using handwriting times and speeds"
+    },
+    "disease": {
+      "ja": "アルツハイマー病",
+      "en": "Alzheimer disease"
+    },
+    "field": {
+      "ja": "生体信号解析",
+      "en": "Biomedical signal analysis"
+    },
+    "background": {
+      "ja": "筆跡線・氏名を使用せず25課題の時間・速度の集計だけを用いる。群の識別成績は認知症診断性能を保証しない。",
+      "en": "Use only time and speed summaries across 25 tasks, with no handwritten traces or names. This evaluates group membership in the source cohort."
+    },
+    "definition": {
+      "ja": "公開表の目的列 class を推定する。許可する入力は air_time, paper_time, mean_speed_in_air, mean_speed_on_paper × tasks 1–25。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public class column with allowed inputs air_time, paper_time, mean_speed_in_air, mean_speed_on_paper × tasks 1–25. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "DARWIN に測定値と観察ラベルが公開されている。固定版で本規約の対象は174行、開発139行、評価35行。",
+      "en": "The DARWIN release provides observations and annotations. Under this protocol 174 rows are eligible, with 139 for development and 35 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "アルツハイマー病の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for alzheimer disease under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1017 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1017 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "DARWIN — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/732/darwin",
+        "doi": "10.24432/C55D0K"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "DARWIN · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/732/darwin"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1018",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "ヒト神経膠腫の既報体細胞変異の有無から登録グレード群を識別する",
+      "en": "Distinguish recorded glioma grade groups using published tumor mutation indicators"
+    },
+    "disease": {
+      "ja": "神経膠腫",
+      "en": "Glioma"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "公開表の遺伝子別の有無フラグを用いる。配列・個人属性・症例番号を入力にせず、低グレード群と膠芽腫の記録区分を予測する。",
+      "en": "Predict the recorded lower-grade versus glioblastoma grouping from released binary mutation indicators. Omit sequences, demographics and case codes from inputs."
+    },
+    "definition": {
+      "ja": "公開表の目的列 Grade を推定する。許可する入力は IDH1, TP53, ATRX, PTEN, EGFR, CIC, MUC16, PIK3CA, NF1, PIK3R1, FUBP1, RB1, NOTCH1, BCOR, CSMD3, SMARCA4, GRIN2A, IDH2, FAT4, PDGFRA。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public Grade column with allowed inputs IDH1, TP53, ATRX, PTEN, EGFR, CIC, MUC16, PIK3CA, NF1, PIK3R1, FUBP1, RB1, NOTCH1, BCOR, CSMD3, SMARCA4, GRIN2A, IDH2, FAT4, PDGFRA. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Glioma Grading Clinical and Mutation Features に測定値と観察ラベルが公開されている。固定版で本規約の対象は839行、開発632行、評価207行。",
+      "en": "The Glioma Grading Clinical and Mutation Features release provides observations and annotations. Under this protocol 839 rows are eligible, with 632 for development and 207 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "神経膠腫の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for glioma under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1018 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1018 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Glioma Grading Clinical and Mutation Features — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/759/glioma+grading+clinical+and+mutation+features+dataset",
+        "doi": "10.24432/C5R62J"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Glioma Grading Clinical and Mutation Features · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/759/glioma+grading+clinical+and+mutation+features+dataset"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1019",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "妊娠中の血圧・血糖・体温・心拍数から登録リスク3群を区別する",
+      "en": "Classify three recorded maternal risk levels from vital signs and blood glucose"
+    },
+    "disease": {
+      "ja": "妊娠期のリスク評価",
+      "en": "Maternal health"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "測定値が完全一致する行を同じ分割に置く。3群は配布先の評価であり、産科転帰の観察値ではない。",
+      "en": "Identical measurement profiles are grouped. The three labels are source-assigned risk categories, rather than observed obstetric outcomes."
+    },
+    "definition": {
+      "ja": "公開表の目的列 RiskLevel を推定する。許可する入力は SystolicBP, DiastolicBP, BS, BodyTemp, HeartRate。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public RiskLevel column with allowed inputs SystolicBP, DiastolicBP, BS, BodyTemp, HeartRate. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Maternal Health Risk に測定値と観察ラベルが公開されている。固定版で本規約の対象は1014行、開発824行、評価190行。",
+      "en": "The Maternal Health Risk release provides observations and annotations. Under this protocol 1014 rows are eligible, with 824 for development and 190 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "妊娠期のリスク評価の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for maternal health under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1019 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1019 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Maternal Health Risk — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/863/maternal+health+risk",
+        "doi": "10.24432/C5DP5D"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Maternal Health Risk · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/863/maternal+health+risk"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1020",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "初回評価の病理・TNMから分化型甲状腺がんの記録再発を予測する",
+      "en": "Predict recorded differentiated thyroid cancer recurrence using pathology and TNM findings"
+    },
+    "disease": {
+      "ja": "分化型甲状腺がん",
+      "en": "Differentiated thyroid cancer"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "治療反応・既成リスク判定は入力に含めず、固定年数の再発時点は仮定しない。",
+      "en": "Withhold treatment response and the assigned risk score. The published recurrence category has no imposed fixed-year horizon."
+    },
+    "definition": {
+      "ja": "公開表の目的列 Recurred を推定する。許可する入力は Adenopathy, Pathology, Focality, T, N, M。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public Recurred column with allowed inputs Adenopathy, Pathology, Focality, T, N, M. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "Differentiated Thyroid Cancer Recurrence に測定値と観察ラベルが公開されている。固定版で本規約の対象は383行、開発329行、評価54行。",
+      "en": "The Differentiated Thyroid Cancer Recurrence release provides observations and annotations. Under this protocol 383 rows are eligible, with 329 for development and 54 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "分化型甲状腺がんの研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for differentiated thyroid cancer under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1020 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1020 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "Differentiated Thyroid Cancer Recurrence — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/915/differentiated+thyroid+cancer+recurrence",
+        "doi": "10.24432/C5632J"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Differentiated Thyroid Cancer Recurrence · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/915/differentiated+thyroid+cancer+recurrence"
+      }
+    ]
+  },
+  {
+    "id": "MS-B1021",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "difficulty": "advanced",
+    "title": {
+      "ja": "健康状態・睡眠負担から高齢者が回答した受診医師数の区分を予測する",
+      "en": "Predict survey categories of number of doctors seen from older adults’ health and sleep burdens"
+    },
+    "disease": {
+      "ja": "高齢者保健",
+      "en": "Geriatric health services"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    },
+    "background": {
+      "ja": "自記式調査の受診医師数区分を対象とする。適切な受診回数を推奨する目的ではない。",
+      "en": "The target is the participant-reported category of doctors seen. It describes utilization in the survey."
+    },
+    "definition": {
+      "ja": "公開表の目的列 Number_of_Doctors_Visited を推定する。許可する入力は Physical_Health, Mental_Health, Dental_Health, Trouble_Sleeping, Prescription_Sleep_Medication, Stress_Keeps_Patient_from_Sleeping, Pain_Keeps_Patient_from_Sleeping, Bathroom_Needs_Keeps_Patient_from_Sleeping。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+      "en": "Predict the endpoint from the public Number_of_Doctors_Visited column with allowed inputs Physical_Health, Mental_Health, Dental_Health, Trouble_Sleeping, Prescription_Sleep_Medication, Stress_Keeps_Patient_from_Sleeping, Pain_Keeps_Patient_from_Sleeping, Bathroom_Needs_Keeps_Patient_from_Sleeping. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+    },
+    "known": {
+      "ja": "National Poll on Healthy Aging (NPHA) に測定値と観察ラベルが公開されている。固定版で本規約の対象は714行、開発573行、評価141行。",
+      "en": "The National Poll on Healthy Aging (NPHA) release provides observations and annotations. Under this protocol 714 rows are eligible, with 573 for development and 141 for evaluation."
+    },
+    "gap": {
+      "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+      "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+    },
+    "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+    "criteria": {
+      "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+      "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+    },
+    "assumptions": {
+      "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+      "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+    },
+    "metrics": {
+      "ja": "均衡正解率（クラス別再現率の単純平均）",
+      "en": "Balanced accuracy (the unweighted mean of class recalls)"
+    },
+    "importance": {
+      "ja": "高齢者保健の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+      "en": "The protocol measures the information in specific variables for geriatric health services under auditable input and comparison rules."
+    },
+    "verification": {
+      "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1021 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+      "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1021 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+    },
+    "verificationCode": "verification/uci-clinical.py",
+    "sources": [
+      {
+        "title": "National Poll on Healthy Aging (NPHA) — UCI dataset and study documentation",
+        "url": "https://archive.ics.uci.edu/dataset/936/national+poll+on+healthy+aging+(npha)",
+        "doi": "10.3886/ICPSR37305.v1"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "National Poll on Healthy Aging (NPHA) · UCI · CC BY 4.0",
+        "url": "https://archive.ics.uci.edu/dataset/936/national+poll+on+healthy+aging+(npha)"
+      }
+    ]
+  }
+]

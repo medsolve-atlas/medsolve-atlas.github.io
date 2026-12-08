@@ -263,6 +263,60 @@
           }
         }
       }
+    },
+    "/api/v1/evidence-gaps/manifest.json": {
+      "get": {
+        "summary": "Source snapshots, dates, selection counts and attribution",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/evidence-gaps/records.json": {
+      "get": {
+        "summary": "Explore source-identified evidence gaps, including historical UK DUETs",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/evidence-gaps/pico.json": {
+      "get": {
+        "summary": "Available source population, exposure, intervention, comparator and outcome metadata keyed by SBU ID",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

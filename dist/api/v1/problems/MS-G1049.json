@@ -1,0 +1,102 @@
+{
+  "id": "MS-G1049",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-09",
+  "history": [],
+  "verificationCode": "docs/check-biobank.py",
+  "title": {
+    "ja": "静脈瘤の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+    "en": "For varicose veins, how many chromosome-level lead associations replicate from Japan to Europe?"
+  },
+  "disease": {
+    "ja": "静脈瘤",
+    "en": "Varicose veins"
+  },
+  "field": {
+    "ja": "統計遺伝学",
+    "en": "Statistical genetics"
+  },
+  "background": {
+    "ja": "Sakaueらが発表した静脈瘤の集団別GWASを再解析する。日本側は474症例、欧州側（UK Biobank + FinnGen）は22,037症例。各染色体で最も強い関連が別集団でも検出される割合を調べる。",
+    "en": "The atlas reports 474 Japanese cases and 22,037 European cases (UK Biobank + FinnGen) for Varicose veins. Determine how often each chromosome’s strongest eligible Japanese association transfers."
+  },
+  "definition": {
+    "ja": "NHA000162の表現型Var、v1のBBJとEURを固定する。BBJの各常染色体で適格な一塩基変異のp.valueが最小の1個を選ぶ。同率時は位置、REF、ALTの昇順。欧州で同じhg19位置・REF・ALTが照合でき、効果方向が一致し、両側p値のHolm補正値が0.05以下となる染色体数Rを求める。",
+    "en": "Fix phenotype Var, v1 BBJ and EUR in NHA000162. Per autosome select the eligible BBJ SNP with lowest reported p.value, breaking ties by position, REF, ALT. Count chromosomes R with an exact hg19 position and allele match in Europe, agreeing effect sign, and a Holm-adjusted two-sided p-value ≤0.05."
+  },
+  "formula": "R=\\sum_{c=1}^{22}\\mathbf{1}\\{M_c=1,\\ \\hat\\beta_{J,c}\\hat\\beta_{E,c}>0,\\ p^{\\mathrm{Holm}}_{E,c}\\le 0.05\\}",
+  "assumptions": {
+    "ja": "GRCh37で非回文型の二アレルSNVを照合する。BBJでALT頻度0.01～0.99、補完精度0.8～1、有限かつ非ゼロの効果量と有効p値を要求。発見時に欧州データを参照しない。日本側の定義（BBJ ICD-10 I83）と欧州側（UKB 454.1 / FinnGen I9_VARICVE）の症例および対照の選定を照合する。",
+    "en": "Use nonpalindromic biallelic SNVs on GRCh37, BBJ ALT frequency 0.01–0.99, imputation quality 0.8–1, finite nonzero effect and valid p. Select without consulting Europe. Compare case and control ascertainment for the Japanese definition (BBJ ICD-10 I83) against UKB 454.1 / FinnGen I9_VARICVE."
+  },
+  "known": {
+    "ja": "対応する登録定義はBBJ ICD-10 I83とUKB 454.1 / FinnGen I9_VARICVE。BBJは対照178,252人、欧州は対照437,665人。原著は集団ごとの関連統計量を公開した。",
+    "en": "The release maps BBJ ICD-10 I83 to UKB 454.1 / FinnGen I9_VARICVE, with 178,252 Japanese controls and 437,665 European controls. The paper provides cohort-specific association statistics."
+  },
+  "gap": {
+    "ja": "MedSolve独自の事前固定手順に対する再現性監査。独立再実行済みの証明書は現時点で未登録。既報の関連の新規発見を意味しない。",
+    "en": "This project-defined retrospective replication benchmark awaits an independently reproduced certificate. It does not claim a novel disease association."
+  },
+  "criteria": {
+    "ja": "22行の結果、両アーカイブのSHA-256、コードの版、採用・照合・再現の各件数を提出する。欠測はHolmの22検定族でp=1として残す。ゼロ件も有効。第三者が元データで完全一致を確認し、症例コード差を査読する。",
+    "en": "Submit 22 chromosome rows, both archive digests, code revision and selection, coverage and replication counts. Retain missing values at p=1 in the 22-test Holm family. Zero replications is a valid outcome. Independent rerun and phenotype review are required."
+  },
+  "metrics": {
+    "ja": "22本中のBBJ選択数、欧州照合数、方向一致かつHolm補正を通過した数R。各染色体の効果量とp値。",
+    "en": "BBJ leads, European matches and sign-concordant Holm discoveries R out of 22, plus per-chromosome effects and p-values."
+  },
+  "verification": {
+    "ja": "参加者のPCで2個のZIPを取得し、Python 3.11以上で check-biobank.py Var にBBJ、EURの順に元のファイル名を渡す。BBJを含むMETAは使用しない。公開済みの歴史的検証群のため盲検の予測試験ではない。",
+    "en": "On participant hardware run Python 3.11+ check-biobank.py Var with the original BBJ then EUR ZIP paths. Reject the META file, which includes discovery participants. This is a historical, publicly observable holdout."
+  },
+  "importance": {
+    "ja": "静脈瘤について、同一変異の関連が表現型定義や集団をまたいで再現する範囲を定量化する。照合欠落、検出力、連鎖不平衡の差を説明に含める。",
+    "en": "Quantifies cross-cohort reproducibility for varicose veins. Interpret missing matches, limited power and linkage disequilibrium differences when explaining discordance."
+  },
+  "sources": [
+    {
+      "title": "Sakaue, Kanai et al. A cross-population atlas of genetic associations for 220 human phenotypes (2021)",
+      "url": "https://doi.org/10.1038/s41588-021-00931-x",
+      "doi": "10.1038/s41588-021-00931-x"
+    },
+    {
+      "title": "PheWeb.jp phenotype and cohort crosswalk",
+      "url": "https://pheweb.jp/downloads"
+    },
+    {
+      "title": "NBDC Human Database, unrestricted-access dataset NHA000162",
+      "url": "https://humandbs.dbcls.jp/en/dataset/NHA000162"
+    },
+    {
+      "title": "NBDC human data sharing guidelines, access and attribution",
+      "url": "https://humandbs.dbcls.jp/en/guidelines/data-sharing-guidelines"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "BBJ discovery · Var · 474 cases · v1 ZIP",
+      "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.BBJ.Var.v1.zip"
+    },
+    {
+      "name": "UK Biobank + FinnGen validation · Var · 22,037 cases · v1 ZIP",
+      "url": "https://humandbs.dbcls.jp/files/hum0197/hum0197.v3.EUR.Var.v1.zip"
+    },
+    {
+      "name": "BBJ file and allele coding dictionary",
+      "url": "https://humandbs.dbcls.jp/files/hum0197/Dictfile_BBJ.html"
+    },
+    {
+      "name": "European file and allele coding dictionary",
+      "url": "https://humandbs.dbcls.jp/files/hum0197/Dictfile_EUR.html"
+    }
+  ],
+  "benchmarkFamily": "PheWeb.jp cross-cohort GWAS replication",
+  "inputAccess": {
+    "ja": "NHA000162の非制限公開ファイルを配布元から取得し、最新版か確認する。研究開発に利用し、個人特定・軍事利用・兵器開発を行わない。結果公開時は原著・NHA000162・提供元を明記する。MedSolveは集計ファイルを再配布しない。",
+    "en": "Retrieve the current unrestricted NHA000162 archives at the source for research and development. Reidentification, military use and weapons development are prohibited. Credit the source group, paper, accession and NBDC when publishing results. MedSolve links the files without redistributing them."
+  },
+  "endpointCode": "Var"
+}

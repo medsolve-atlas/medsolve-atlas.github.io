@@ -4,7 +4,7 @@ from pathlib import Path
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-ALLOWED_DIRS={'catalog','dist','protocols','scripts','tests','reviews','submissions','trust','evidence','registrations'}
+ALLOWED_DIRS={'catalog','provenance','dist','protocols','scripts','tests','reviews','submissions','trust','evidence','registrations'}
 ALLOWED_FILES={'README.md','LICENSE','AGENTS.md','SKILL.md','.gitignore','SECURITY.md'}
 
 def files():

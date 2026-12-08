@@ -1,0 +1,77 @@
+{
+  "id": "MS-Q1016",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-09",
+  "history": [],
+  "title": {
+    "ja": "心房細動の除細動後の洞調律維持に用いる抗不整脈薬の文献を順位付け",
+    "en": "Rank eligible publications — Antiarrhythmics for maintaining sinus rhythm after cardioversion of atrial fibrillation"
+  },
+  "disease": {
+    "ja": "心房細動",
+    "en": "Atrial fibrillation"
+  },
+  "field": {
+    "ja": "系統的レビュー・文献検索",
+    "en": "Systematic review and information retrieval"
+  },
+  "background": {
+    "ja": "「心房細動の除細動後の洞調律維持に用いる抗不整脈薬」のCochraneレビューには採択文献と全文審査後の除外文献がある。元レビューの適格基準に沿って、候補をどの順に読めば採択文献に早く到達できるかを調べる。",
+    "en": "The archived Cochrane review “Antiarrhythmics for maintaining sinus rhythm after cardioversion of atrial fibrillation” supplies an eligibility question and citation decisions. The task concerns screening order for that historical review."
+  },
+  "definition": {
+    "ja": "Chanらのバージョン1の 20240827_heart_test_set.csv から 10.1002/14651858.CD005049.pub5 のみを取り出す。論文タイトルと抄録、レビューのタイトル・目的・選択基準を用い、105件を順位付けする。正例は採択文献28件、負例は全文審査後の除外文献77件。",
+    "en": "In version 1, select 10.1002/14651858.CD005049.pub5 from 20240827_heart_test_set.csv. Rank its 105 distinct records using citation title and abstract, and the review title, objective and eligibility criteria. There are 28 included references and 77 excluded after full-text assessment."
+  },
+  "formula": "\\mathrm{AP}=\\frac{1}{P}\\sum_{r=1}^{N} y_r\\frac{\\sum_{i=1}^{r}y_i}{r},\\quad k_{95}=\\min\\{r:\\sum_{i=1}^{r}y_i\\geq0.95P\\}",
+  "assumptions": {
+    "ja": "ラベル1と0.5を使い、追加参考文献（0）を除外。正規化タイトルが12文字以上、抄録が空白区切りで20語以上の文献を対象とする。同じ正規化タイトルは1件とし、ラベルが矛盾する場合は除く。出版物を単位とし、試験数とは区別する。",
+    "en": "Use source labels 1 and 0.5. Omit additional references labelled 0. Require ≥12 normalized title characters and ≥20 whitespace-delimited abstract tokens. Collapse identical normalized titles and discard conflicting labels. Each unit is a publication, and one trial may have multiple publications."
+  },
+  "known": {
+    "ja": "公開データ上で基準のBM25を再計算した。平均適合率は0.3972。採択文献の95%に到達するには上位98/105件の閲覧を要した。",
+    "en": "The supplied title-query BM25 implementation gives AP 0.3972 on this frozen case and reaches 95% recall after 98 of 105 publications."
+  },
+  "gap": {
+    "ja": "この公開ベンチマークの固定文献集合で、適格文献の抽出順位を基準手法より改善できるか。原レビューが扱った治療や診断の有効性は、この課題の判定対象に含まれない。",
+    "en": "Can a frozen ranker improve the reference ordering on this archived collection? Search performance is the endpoint. The case does not establish clinical efficacy, safety, or diagnostic accuracy."
+  },
+  "criteria": {
+    "ja": "モデルと前処理を事前固定し、試験対象のラベル・原レビュー本文・引用一覧・解答表を参照せず、全候補に一意な順位を提出する。未丸め平均適合率がBM25以上かつ95%到達順位がBM25以下で、少なくとも一方を厳密に改善。独立査読者がコード・入力ハッシュ・両指標を再現する。",
+    "en": "Freeze the model and preprocessing before evaluation. Rank every ID exactly once without consulting target labels, review full text, its reference lists, or answer keys. Match or improve unrounded BM25 AP and depth at 95% recall, with at least one strict improvement. An independent reviewer reproduces order, hashes and both metrics."
+  },
+  "metrics": {
+    "ja": "平均適合率（AP）、再現率95%に初めて到達する閲覧件数と割合。固定された有限集合での記述値を報告する。",
+    "en": "Average precision (AP), first rank reaching 95% recall and fraction reviewed. These are descriptive metrics on the frozen pool."
+  },
+  "verification": {
+    "ja": "検証スクリプトで指定CSVのSHA-256を照合し、prepareで入力を作る。評価はscore、比較はbaseline。独立評価者がラベルを分離し、学習中の同一レビュー・重複引用・同一試験報告の有無、モデルの既知の事前学習汚染を点検する。汚染を否定できない結果に外部一般化を認めない。",
+    "en": "Use the verifier to check the CSV SHA-256, prepare blinded inputs, score the submitted ordering and rerun the baseline. An independent evaluator checks review, duplicate citation and trial-family overlap in training, and documents possible pretraining exposure. Public-label results cannot by themselves support prospective or clinical claims."
+  },
+  "importance": {
+    "ja": "心房細動に関するレビューで、採択文献を見落とさずに読む順序を工夫できるかを比較できる。候補集合は過去の全文審査対象から構成される。",
+    "en": "Measures how efficiently eligible publications can be located for a review in Atrial fibrillation. The pool comes from a historical full-text screening stage."
+  },
+  "sources": [
+    {
+      "title": "Antiarrhythmics for maintaining sinus rhythm after cardioversion of atrial fibrillation",
+      "url": "https://doi.org/10.1002/14651858.CD005049.pub5",
+      "doi": "10.1002/14651858.CD005049.pub5"
+    },
+    {
+      "title": "Chan et al. (2025). A comprehensive systematic review dataset is a rich resource for training and evaluation of AI systems for title and abstract screening",
+      "url": "https://doi.org/10.1017/rsm.2025.1",
+      "doi": "10.1017/rsm.2025.1"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Chan, He, Leung & Verspoor, v1 (CC BY 4.0) — 20240827_heart_test_set.csv, 10.1002/14651858.CD005049.pub5",
+      "url": "https://data.mendeley.com/datasets/7sgmg89zb6/1"
+    }
+  ],
+  "verificationCode": "verification/review_screening.py"
+}

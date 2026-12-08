@@ -1,0 +1,1498 @@
+[
+  {
+    "id": "MS-J1001",
+    "panel": "t1",
+    "rank": 2,
+    "measure": "corr",
+    "english": "Correlation between time in range and HbA1c measured over the same 90 days in adults",
+    "japanese": "成人の同じ90日間における目標血糖範囲内時間とHbA1cの相関",
+    "search_terms": [
+      "time in range"
+    ],
+    "readings": [
+      {
+        "title": "Discordance between mean glucose and time in range in relation to HbA1c in individuals with type 1 diabetes: results from the GOLD and SILVER trials",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38668761/"
+      },
+      {
+        "title": "Estimation of Hemoglobin A1c from Continuous Glucose Monitoring Data in Individuals with Type 1 Diabetes: Is Time In Range All We Need?",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7336887/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1002",
+    "panel": "t1",
+    "rank": 3,
+    "measure": "paired",
+    "english": "Within-person difference in time in glucose range between luteal and follicular phases",
+    "japanese": "黄体期と卵胞期の目標血糖範囲内時間の個人内差",
+    "search_terms": [
+      "menstrual cycle",
+      "luteal"
+    ],
+    "readings": [
+      {
+        "title": "Effects of Menstrual Cycle on Insulin Sensitivity in Type 1 Diabetes: An Observational Study of Individuals Using an Automated Insulin Delivery System",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13493352/"
+      },
+      {
+        "title": "Variation of glucose time in range in type 1 diabetes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9659659/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1003",
+    "panel": "t1",
+    "rank": 4,
+    "measure": "md",
+    "english": "Diabetes Distress Scale score after structured psychosocial support versus usual care at six months",
+    "japanese": "体系的な心理社会的支援と通常ケアを比較した6か月時の糖尿病負担感尺度の差",
+    "search_terms": [
+      "diabetes distress"
+    ],
+    "readings": [
+      {
+        "title": "EMBARK: A Randomized, Controlled Trial Comparing Three Approaches to Reducing Diabetes Distress and Improving HbA1c in Adults With Type 1 Diabetes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272976/"
+      },
+      {
+        "title": "Interventions to reduce diabetes-related distress among adults with type 1 or type 2 diabetes: a systematic review and meta-analysis of randomised controlled trials",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13714115/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1008",
+    "panel": "ibs",
+    "rank": 1,
+    "measure": "rate",
+    "english": "Proportion of adults who change Rome-defined bowel habit subtype within one year",
+    "japanese": "Rome基準の便通サブタイプが1年以内に変化した成人の割合",
+    "search_terms": [
+      "subtype stability",
+      "subtype change",
+      "subtype switching"
+    ],
+    "readings": [
+      {
+        "title": "Stability of Classification Systems for Irritable Bowel Syndrome",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13021291/"
+      },
+      {
+        "title": "Short-term stability of subtypes in the irritable bowel syndrome: prospective evaluation using the Rome III classification",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22176384/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1009",
+    "panel": "ibs",
+    "rank": 2,
+    "measure": "md",
+    "english": "Difference in weekly urgency days with ondansetron versus placebo in diarrhoea-predominant IBS",
+    "japanese": "下痢型でオンダンセトロン群とプラセボ群を比較した1週間の便意切迫日数の差",
+    "search_terms": [
+      "ondansetron"
+    ],
+    "readings": [
+      {
+        "title": "Ondansetron for irritable bowel syndrome with diarrhoea: randomised controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37931046/"
+      },
+      {
+        "title": "A randomised trial of ondansetron for the treatment of irritable bowel syndrome with diarrhoea",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173656/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1010",
+    "panel": "ibs",
+    "rank": 3,
+    "measure": "md",
+    "english": "Rectal pain threshold on balloon distension in adults with IBS versus healthy controls",
+    "japanese": "患者群と健康対照群で比較した直腸バルーン拡張時の疼痛閾値",
+    "search_terms": [
+      "rectal distension",
+      "rectal distention",
+      "barostat"
+    ],
+    "readings": [
+      {
+        "title": "Brain functional magnetic resonance imaging of rectal pain and activation of endogenous inhibitory mechanisms in irritable bowel syndrome patient subgroups and healthy controls",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1774298/"
+      },
+      {
+        "title": "Functional brain imaging in irritable bowel syndrome with rectal balloon-distention by using fMRI",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4611816/"
+      },
+      {
+        "title": "Phenotyping Increased Urge to Defecate in Irritable Bowel Syndrome: Analysis of Symptom, Sensory, and Psychological Profiles",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13539618/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1011",
+    "panel": "ibs",
+    "rank": 4,
+    "measure": "rd",
+    "english": "Difference in adequate symptom relief at the end of gut-directed hypnotherapy versus a control intervention",
+    "japanese": "腸に焦点を当てた催眠療法と対照介入で比較した終了時の十分な症状軽減の割合差",
+    "search_terms": [
+      "hypnotherapy"
+    ],
+    "readings": [
+      {
+        "title": "The treatment of irritable bowel syndrome with hypnotherapy",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10457813/"
+      },
+      {
+        "title": "Gut-directed hypnotherapy for irritable bowel syndrome: piloting a primary care-based randomised controlled trial",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1828217/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1012",
+    "panel": "ibs",
+    "rank": 5,
+    "measure": "paired",
+    "english": "Difference in daily abdominal pain between menstrual and non-menstrual days within the same participants",
+    "japanese": "同一参加者の月経日と非月経日で比較した腹痛日誌得点の差",
+    "search_terms": [
+      "menstrual cycle",
+      "menses"
+    ],
+    "readings": [
+      {
+        "title": "The menstrual cycle affects rectal sensitivity in patients with irritable bowel syndrome but not healthy volunteers",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1773170/"
+      },
+      {
+        "title": "Daily gastrointestinal symptoms in women with and without a diagnosis of IBS",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7628275/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1013",
+    "panel": "ibs",
+    "rank": 6,
+    "measure": "corr",
+    "english": "Correlation between baseline anxiety and IBS symptom severity in adults",
+    "japanese": "成人のベースライン不安得点とIBS症状重症度の相関",
+    "search_terms": [
+      "anxiety"
+    ],
+    "readings": [
+      {
+        "title": "Psychiatric Co-Morbidities and Profile of Patients with Irritable Bowel Syndrome in Northern India",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11048679/"
+      },
+      {
+        "title": "Bidirectional associations between irritable bowel syndrome and psychological distress: a longitudinal population-based study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12902173/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1015",
+    "panel": "ibs",
+    "rank": 8,
+    "measure": "accuracy",
+    "english": "Sensitivity and specificity of Rome IV criteria against an independently adjudicated clinical diagnosis",
+    "japanese": "独立判定された臨床診断を参照基準とするRome IV基準の感度と特異度",
+    "search_terms": [
+      "diagnostic accuracy",
+      "sensitivity and specificity"
+    ],
+    "readings": [
+      {
+        "title": "Validating Simple Modifications to the Rome IV Criteria for the Diagnosis of Irritable Bowel Syndrome in Secondary Care",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11671724/"
+      },
+      {
+        "title": "Comparison of the Rome IV criteria with the Rome III criteria for the diagnosis of irritable bowel syndrome in secondary care",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32973070/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1016",
+    "panel": "ibs",
+    "rank": 9,
+    "measure": "rate",
+    "english": "Proportion reporting sustained symptom relief at 12 months after a low-FODMAP dietary programme",
+    "japanese": "低FODMAP食プログラム開始から12か月時に症状軽減が持続した人の割合",
+    "search_terms": [
+      "low FODMAP",
+      "low-FODMAP"
+    ],
+    "readings": [
+      {
+        "title": "A service evaluation of FODMAP restriction, FODMAP reintroduction and long‐term follow‐up in the dietary management of irritable bowel syndrome",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11589392/"
+      },
+      {
+        "title": "A Low-FODMAP Diet for Irritable Bowel Syndrome: Some Answers to the Doubts from a Long-Term Follow-Up",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7468924/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1018",
+    "panel": "bone",
+    "rank": 2,
+    "measure": "corr",
+    "english": "Correlation of pain intensity with skeletal burden score in adults with fibrous dysplasia",
+    "japanese": "成人線維性骨異形成症での疼痛強度と骨病変負荷スコアの相関",
+    "search_terms": [
+      "skeletal burden",
+      "pain"
+    ],
+    "readings": [
+      {
+        "title": "Pain in fibrous dysplasia of bone: age-related changes and the anatomical distribution of skeletal lesions",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17622477/"
+      },
+      {
+        "title": "The Natural Course of Pain in Fibrous Dysplasia/McCune Albright Syndrome: A Prospective Follow Up Study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41326696/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1019",
+    "panel": "bone",
+    "rank": 3,
+    "measure": "md",
+    "english": "Mental health component score in adults with X-linked hypophosphataemia versus population norms",
+    "japanese": "成人X連鎖性低リン血症の精神的健康サマリースコアと一般集団基準値の差",
+    "search_terms": [
+      "mental health",
+      "quality of life"
+    ],
+    "readings": [
+      {
+        "title": "The Lifelong Impact of X-Linked Hypophosphatemia: Results From a Burden of Disease Survey",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6595532/"
+      },
+      {
+        "title": "Health-related quality of life in French adults with X-linked hypophosphatemia: real-world data from the International XLH Registry",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13108448/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1020",
+    "panel": "bone",
+    "rank": 5,
+    "measure": "md",
+    "english": "Brief Fatigue Inventory score after burosumab versus placebo at 24 weeks in adults with X-linked hypophosphataemia",
+    "japanese": "成人X連鎖性低リン血症でブロスマブ群とプラセボ群を比較した24週の疲労尺度得点の差",
+    "search_terms": [
+      "burosumab"
+    ],
+    "readings": [
+      {
+        "title": "Systematic Review: Efficacy of Medical Therapy on Outcomes Important to Adult Patients With X-Linked Hypophosphatemia",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12086399/"
+      },
+      {
+        "title": "Pharmacological management of X‐linked hypophosphataemia",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6533442/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1022",
+    "panel": "bone",
+    "rank": 7,
+    "measure": "rd",
+    "english": "Difference in incident fracture by 24 months for bisphosphonate versus placebo in adults with osteogenesis imperfecta",
+    "japanese": "成人骨形成不全症でビスホスホネート群とプラセボ群を比較した24か月以内の新規骨折割合差",
+    "search_terms": [
+      "bisphosphonate",
+      "alendronate"
+    ],
+    "readings": [
+      {
+        "title": "Bone mineral density and fracture rate in response to intravenous and oral bisphosphonates in adult osteogenesis imperfecta",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20544187/"
+      },
+      {
+        "title": "A Systematic Review on the Efficacy of Bisphosphonates on Osteogenesis Imperfecta",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283130/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1023",
+    "panel": "bone",
+    "rank": 8,
+    "measure": "corr",
+    "english": "Correlation between age and six-minute walking distance among adults with X-linked hypophosphataemia",
+    "japanese": "成人X連鎖性低リン血症での年齢と6分間歩行距離の相関",
+    "search_terms": [
+      "walking",
+      "mobility"
+    ],
+    "readings": [
+      {
+        "title": "Benefit of burosumab in adults with X-linked hypophosphataemia (XLH) is maintained with long-term treatment",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9980374/"
+      },
+      {
+        "title": "Factors associated with impaired physical functionality in X-linked hypophosphatemia",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11910016/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1024",
+    "panel": "bone",
+    "rank": 9,
+    "measure": "rate",
+    "english": "Prevalence of audiometry-confirmed hearing impairment in adults with osteogenesis imperfecta",
+    "japanese": "成人骨形成不全症において聴力検査で確認された難聴の割合",
+    "search_terms": [
+      "hearing",
+      "audiometry"
+    ],
+    "readings": [
+      {
+        "title": "The PATCH study: Prevalence of Hearing Loss During Ageing and Treatment Choices in Osteogenesis Imperfecta: A Danish Nationwide Register-Based Cohort Study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333522/"
+      },
+      {
+        "title": "Type III Osteogenesis Imperfecta and COL1A1 Pathological Variants Are Associated With Higher Incidence and Progression of Hearing Loss",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13498850/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1027",
+    "panel": "strokeA",
+    "rank": 2,
+    "measure": "accuracy",
+    "english": "Sensitivity and specificity of the FAST prehospital screen in unselected suspected stroke presentations",
+    "japanese": "脳卒中を疑った連続受診例における病院前FAST評価の感度と特異度",
+    "search_terms": [
+      "face arm speech",
+      "prehospital FAST"
+    ],
+    "readings": [
+      {
+        "title": "Presenting symptoms and diagnostic accuracy of prehospital stroke scales for patients with suspected mild minor stroke",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12339492/"
+      },
+      {
+        "title": "Early Recognition and Referral of Acute Stroke in Primary and Emergency Care: A Systematic Review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13246193/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1028",
+    "panel": "strokeA",
+    "rank": 3,
+    "measure": "rd",
+    "english": "Ninety-day functional independence after minimally invasive evacuation versus medical care for spontaneous intracerebral haemorrhage",
+    "japanese": "自発性脳内出血で低侵襲血腫除去と内科的治療を比較した90日後の機能的自立割合差",
+    "search_terms": [
+      "minimally invasive evacuation",
+      "minimally invasive surgery"
+    ],
+    "readings": [
+      {
+        "title": "Trial of Early Minimally Invasive Removal of Intracerebral Hemorrhage",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38598795/"
+      },
+      {
+        "title": "Efficacy and safety of minimally invasive surgery with thrombolysis in intracerebral haemorrhage evacuation (MISTIE III): a randomised, controlled, open-label, blinded endpoint phase 3 trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30739747/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1030",
+    "panel": "strokeA",
+    "rank": 5,
+    "measure": "rate",
+    "english": "One-year recurrent ischaemic stroke proportion after a first ischaemic stroke",
+    "japanese": "初回虚血性脳卒中後1年以内の虚血性脳卒中再発割合",
+    "search_terms": [
+      "stroke recurrence",
+      "recurrent ischemic stroke",
+      "recurrent ischaemic stroke"
+    ],
+    "readings": [
+      {
+        "title": "Time to recurrence after first-ever ischaemic stroke within 3 years and its risk factors in Chinese population: a prospective cohort study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6936994/"
+      },
+      {
+        "title": "Risk of recurrent ischemic stroke after non-cardioembolic ischemic stroke in England and Denmark",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13198466/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1032",
+    "panel": "strokeA",
+    "rank": 7,
+    "measure": "rate",
+    "english": "Incidence of imaging-confirmed delayed cerebral infarction following aneurysmal subarachnoid haemorrhage",
+    "japanese": "動脈瘤性くも膜下出血後の画像で確認された遅発性脳梗塞の割合",
+    "search_terms": [
+      "delayed cerebral ischemia",
+      "delayed cerebral ischaemia"
+    ],
+    "readings": [
+      {
+        "title": "Delayed cerebral infarction in poor grade subarachnoid hemorrhage. Features, predictors, and clinical impact",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40856875/"
+      },
+      {
+        "title": "Analysis of delayed cerebral ischemia incidence after treatment for aneurysmal subarachnoid hemorrhage in young adults: A cohort study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704440/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1033",
+    "panel": "strokeA",
+    "rank": 9,
+    "measure": "rd",
+    "english": "Ninety-day recurrent stroke in dual versus single antiplatelet trial arms after minor stroke or high-risk TIA",
+    "japanese": "軽症脳卒中または高リスクTIA後の抗血小板薬2剤群と単剤群における90日再発割合差",
+    "search_terms": [
+      "dual antiplatelet"
+    ],
+    "readings": [
+      {
+        "title": "Dual antiplatelet therapy after minor strokes or high‐risk TIA: Evidence from the Austrian stroke registry",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11658963/"
+      },
+      {
+        "title": "Outcomes Associated With Clopidogrel-Aspirin Use in Minor Stroke or Transient Ischemic Attack: A Pooled Analysis of Clopidogrel in High-Risk Patients With Acute Non-Disabling Cerebrovascular Events (CHANCE) and Platelet-Oriented Inhibition in New TIA and Minor Ischemic Stroke (POINT) Trials",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31424481/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1034",
+    "panel": "strokeA",
+    "rank": 10,
+    "measure": "rd",
+    "english": "Ninety-day disability in people with versus without pre-stroke frailty after ischaemic stroke",
+    "japanese": "虚血性脳卒中前のフレイルの有無で比較した90日時点の障害割合差",
+    "search_terms": [
+      "frailty"
+    ],
+    "readings": [
+      {
+        "title": "Association between the coexistence of premorbid sarcopenia, frailty, and disability and functional outcome in older patients with acute stroke",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35848637/"
+      },
+      {
+        "title": "Association between Pre-stroke Frailty and Clinical Outcomes: A Systematic Review and Meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41510346/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1035",
+    "panel": "strokeR",
+    "rank": 1,
+    "measure": "rate",
+    "english": "Six-month prevalence of depression defined by a structured interview after stroke",
+    "japanese": "脳卒中後6か月時に構造化面接で確認したうつ病の割合",
+    "search_terms": [
+      "depression"
+    ],
+    "readings": [
+      {
+        "title": "Prevalence, predictors, and patterns of patient reported non-motor outcomes six months after stroke: a prospective cohort study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11532962/"
+      },
+      {
+        "title": "Incidence and predictors of depression after stroke (DAS)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24941358/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1037",
+    "panel": "strokeR",
+    "rank": 3,
+    "measure": "md",
+    "english": "Functional communication score after speech-language therapy versus no therapy for post-stroke aphasia",
+    "japanese": "脳卒中後失語症で言語療法群と無介入群を比較した実用コミュニケーション得点の差",
+    "search_terms": [
+      "aphasia speech therapy",
+      "aphasia language therapy"
+    ],
+    "readings": [
+      {
+        "title": "Speech therapy for poststroke aphasia: a network meta-analysis of randomized controlled trials",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13091577/"
+      },
+      {
+        "title": "A randomized control trial of intensive aphasia therapy after acute stroke: The Very Early Rehabilitation for SpEech (VERSE) study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33019888/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1038",
+    "panel": "strokeR",
+    "rank": 4,
+    "measure": "rate",
+    "english": "Six-month post-stroke fatigue prevalence using a stated Fatigue Severity Scale threshold",
+    "japanese": "脳卒中後6か月時に明記された疲労重症度尺度カットオフを満たす割合",
+    "search_terms": [
+      "fatigue severity scale"
+    ],
+    "readings": [
+      {
+        "title": "Prevalence of fatigue after stroke: A systematic review and meta-analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8948505/"
+      },
+      {
+        "title": "Factors Associated With Early and Late Post-stroke Fatigue in Patients With Mild Impairment. Results From the Stroke Cohort Study Augsburg",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8964017/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1039",
+    "panel": "strokeR",
+    "rank": 5,
+    "measure": "rd",
+    "english": "Living at home six months after early supported discharge versus standard stroke services",
+    "japanese": "脳卒中後の早期退院支援と通常ケアで比較した6か月時点の在宅生活割合差",
+    "search_terms": [
+      "early supported discharge"
+    ],
+    "readings": [
+      {
+        "title": "Controlled trial of a home-care service for acute stroke patients",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2857372/"
+      },
+      {
+        "title": "Effect of very early supported discharge versus usual care on activi-ties of daily living ability after mild stroke: a randomized controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37615492/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1040",
+    "panel": "strokeR",
+    "rank": 6,
+    "measure": "rate",
+    "english": "Return to paid work within a year among people in paid employment before stroke",
+    "japanese": "脳卒中発症前に就業していた人の1年以内の有給就労復帰割合",
+    "search_terms": [
+      "return to work"
+    ],
+    "readings": [
+      {
+        "title": "Returning to Paid Employment after Stroke: The Psychosocial Outcomes In StrokE (POISE) Cohort Study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3405015/"
+      },
+      {
+        "title": "Factors associated with paid employment 12 months after stroke in A Very Early Rehabilitation Trial (AVERT)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34325037/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1042",
+    "panel": "strokeR",
+    "rank": 8,
+    "measure": "md",
+    "english": "Caregiver burden after structured family-carer training versus standard stroke discharge preparation",
+    "japanese": "脳卒中の退院時に家族介護者向け訓練と通常の退院準備を比較した介護負担得点の差",
+    "search_terms": [
+      "caregiver training",
+      "carer training"
+    ],
+    "readings": [
+      {
+        "title": "CAREGIVER WELL-BEING OUTCOMES IN A STROKE TRANSITIONS TRIAL: THE EFFECTS OF CAREGIVER BURDEN AND PREPARATION",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10737228/"
+      },
+      {
+        "title": "Effectiveness of e-share intervention for caregivers of elderly people after stroke: a pragmatic randomized trial*",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835008/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1043",
+    "panel": "strokeR",
+    "rank": 9,
+    "measure": "md",
+    "english": "Six-minute walk distance after aerobic training versus usual rehabilitation in stroke survivors",
+    "japanese": "脳卒中後の有酸素運動群と通常リハビリ群で比較した6分間歩行距離の差",
+    "search_terms": [
+      "aerobic training",
+      "cardiorespiratory training"
+    ],
+    "readings": [
+      {
+        "title": "Optimal Intensity and Duration of Walking Rehabilitation in Patients With Chronic Stroke: A Randomized Clinical Trial",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9951105/"
+      },
+      {
+        "title": "Associations Between Time After Stroke and Exercise Training Outcomes: A Meta‐Regression Analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9075264/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1046",
+    "panel": "renal",
+    "rank": 2,
+    "measure": "md",
+    "english": "One-year peak oxygen uptake after supervised exercise versus usual care in kidney transplant recipients",
+    "japanese": "腎移植後の監督下運動と通常ケアで比較した1年時の最高酸素摂取量の差",
+    "search_terms": [
+      "kidney transplant exercise",
+      "renal transplant exercise"
+    ],
+    "readings": [
+      {
+        "title": "Renal function and physical fitness after 12-mo supervised training in kidney transplant recipients",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5829451/"
+      },
+      {
+        "title": "A randomized trial of exercise training after renal transplantation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12134097/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1047",
+    "panel": "renal",
+    "rank": 3,
+    "measure": "rate",
+    "english": "Family authorisation proportion among approached families of potential deceased kidney donors",
+    "japanese": "死後腎提供を打診された家族のうち同意した家族の割合",
+    "search_terms": [
+      "family consent",
+      "family authorization",
+      "family authorisation"
+    ],
+    "readings": [
+      {
+        "title": "Do trained specialists solicit familial authorization at equal frequency, regardless of deceased donor characteristics?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23996950/"
+      },
+      {
+        "title": "Family Initiated Discussions About Organ Donation at the Time of Death",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2888774/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1048",
+    "panel": "renal",
+    "rank": 4,
+    "measure": "rate",
+    "english": "Twelve-month retention of paid employment among people working when maintenance haemodialysis began",
+    "japanese": "維持血液透析開始時に就業していた患者での12か月後の有給就労継続割合",
+    "search_terms": [
+      "employment",
+      "work participation"
+    ],
+    "readings": [
+      {
+        "title": "Employment before and after initiation of dialysis or kidney transplantation- a Danish nationwide registry-based cohort study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39885398/"
+      },
+      {
+        "title": "Employment among Patients Starting Dialysis in the United States",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5967428/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1049",
+    "panel": "renal",
+    "rank": 6,
+    "measure": "md",
+    "english": "Post-dialysis recovery time in minutes following cooled versus standard-temperature haemodialysis",
+    "japanese": "低温透析液と通常温度の透析液を比較した透析後回復時間の分単位の差",
+    "search_terms": [
+      "dialysis recovery time",
+      "postdialysis fatigue"
+    ],
+    "readings": [
+      {
+        "title": "Effect of different dialysate temperatures on post dialysis fatigue in patients undergoing haemodialysis: a quasi-experimental study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39407378/"
+      },
+      {
+        "title": "Evaluation of effect of cooled haemodialysis on cognition in patients with end-stage kidney disease (ECHECKED) feasibility randomised controlled trial results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657600/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1051",
+    "panel": "renal",
+    "rank": 9,
+    "measure": "md",
+    "english": "Decisional Conflict Scale after a dialysis modality decision aid versus standard education",
+    "japanese": "透析方式の意思決定支援と通常教育で比較した意思決定葛藤尺度得点の差",
+    "search_terms": [
+      "dialysis decision aid",
+      "dialysis decision support"
+    ],
+    "readings": [
+      {
+        "title": "Evaluation of a Decision Aid in Kidney Care Counseling for Older Adults",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13019926/"
+      },
+      {
+        "title": "Interactive decision aid on therapy decision making for patients with chronic kidney disease: A prospective exploratory pilot study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11963785/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1054",
+    "panel": "renal",
+    "rank": 16,
+    "measure": "md",
+    "english": "Interdialytic weight gain in kilograms after fluid-management education versus standard advice",
+    "japanese": "透析患者向け水分管理教育と通常指導で比較した透析間体重増加量の差",
+    "search_terms": [
+      "interdialytic weight gain"
+    ],
+    "readings": [
+      {
+        "title": "Effects of salt reduction education from a salt questionnaire on inter-dialysis weight gain in patients on hemodialysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39068295/"
+      },
+      {
+        "title": "Impact of stepped verbal and written reinforcement of fluid balance advice within an outpatient haemodialysis unit: a pilot study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11903789/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1055",
+    "panel": "renal",
+    "rank": 19,
+    "measure": "md",
+    "english": "Six-minute walk distance after a structured exercise programme versus usual care during peritoneal dialysis",
+    "japanese": "腹膜透析中の運動プログラム群と通常ケア群における6分間歩行距離の差",
+    "search_terms": [
+      "peritoneal dialysis exercise"
+    ],
+    "readings": [
+      {
+        "title": "Home-based Aerobic Exercise and Resistance Training in Peritoneal Dialysis Patients: A Randomized Controlled Trial",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6385506/"
+      },
+      {
+        "title": "Impact of home-based exercise on residual kidney function in patients initiating peritoneal dialysis: A feasibility multicenter randomized controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39415658/"
+      },
+      {
+        "title": "Exercise in Patients on Dialysis: A Multicenter, Randomized Clinical Trial",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5373448/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1056",
+    "panel": "renal",
+    "rank": 20,
+    "measure": "rd",
+    "english": "Unplanned hospital admission within one year under remote versus conventional monitoring of peritoneal dialysis",
+    "japanese": "腹膜透析の遠隔管理と通常管理で比較した1年以内の予定外入院割合差",
+    "search_terms": [
+      "remote monitoring peritoneal dialysis",
+      "remote patient monitoring"
+    ],
+    "readings": [
+      {
+        "title": "Remote Monitoring in Automated Peritoneal Dialysis Improves Treatment Adherence and Reduces Hospitalization Burden: A Prospective Multicenter Cohort Study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13562868/"
+      },
+      {
+        "title": "Remote monitoring of automated peritoneal dialysis reduces mortality, adverse events and hospitalizations: a cluster-randomized controlled trial",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11997789/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1057",
+    "panel": "dem",
+    "rank": 1,
+    "measure": "md",
+    "english": "Instrumental activities of daily living after home occupational therapy versus usual dementia care",
+    "japanese": "認知症の訪問作業療法群と通常ケア群で比較した手段的日常生活動作得点の差",
+    "search_terms": [
+      "occupational therapy"
+    ],
+    "readings": [
+      {
+        "title": "Community Occupational Therapy for people with dementia and family carers (COTiD-UK) versus treatment as usual (Valuing Active Life in Dementia [VALID]) study: A single-blind, randomised controlled trial",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7781374/"
+      },
+      {
+        "title": "Occupational therapy for people with dementia and their family carers provided at home: a systematic review and meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31719067/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1058",
+    "panel": "dem",
+    "rank": 2,
+    "measure": "rate",
+    "english": "Proportion of care homes continuing a named person-centred dementia-care practice at their longest reported follow-up after training",
+    "japanese": "認知症ケア職員研修後、報告された最長追跡時に所定の本人中心ケアを続けていた施設の割合",
+    "search_terms": [
+      "implementation",
+      "sustainability"
+    ],
+    "readings": [
+      {
+        "title": "What influences the sustainability of an effective psychosocial intervention for people with dementia living in care homes? A 9 to 12‐month follow‐up of the perceptions of staff in care homes involved in the WHELD randomised controlled trail",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6594193/"
+      },
+      {
+        "title": "Evaluating a coaching intervention for Dementia Care Practice Recommendations in care communities: a cluster randomized controlled trial",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13561538/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1060",
+    "panel": "dem",
+    "rank": 4,
+    "measure": "md",
+    "english": "Cohen-Mansfield agitation scores after person-centred care versus usual care in residential dementia services",
+    "japanese": "認知症の居住施設で本人中心ケアと通常ケアを比較したCohen-Mansfield焦燥尺度得点差",
+    "search_terms": [
+      "person-centred care",
+      "person-centered care"
+    ],
+    "readings": [
+      {
+        "title": "The Delivery of Person-Centered Care for People Living With Dementia in Residential Aged Care: A Systematic Review and Meta-Analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11020247/"
+      },
+      {
+        "title": "Effect of need-based care on behavioural and psychological symptoms in residents with dementia and formal caregivers' distress in nursing homes: a three-arm cluster randomized controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37405630/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1061",
+    "panel": "dem",
+    "rank": 5,
+    "measure": "md",
+    "english": "Acute hospital length of stay on specialist dementia units versus general hospital wards",
+    "japanese": "認知症患者の急性期入院について専門病棟と一般病棟で比較した在院日数の差",
+    "search_terms": [
+      "specialist unit",
+      "specialist ward"
+    ],
+    "readings": [
+      {
+        "title": "A systematic review of specialist inpatient dementia care services versus standard inpatient dementia care in acute hospitals",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6491402/"
+      },
+      {
+        "title": "Care in specialist medical and mental health unit compared with standard care for older people with cognitive impairment admitted to general hospital: randomised controlled trial (NIHR TEAM trial)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23819964/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1062",
+    "panel": "dem",
+    "rank": 6,
+    "measure": "md",
+    "english": "Change in body weight after assisted mealtimes versus usual feeding support in dementia care",
+    "japanese": "認知症ケアで食事介助プログラムと通常支援を比較した体重変化量の差",
+    "search_terms": [
+      "mealtime assistance",
+      "feeding assistance"
+    ],
+    "readings": [
+      {
+        "title": "Weight increase in patients with dementia, and alteration in meal routines and meal environment after integrity promoting care",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17462050/"
+      },
+      {
+        "title": "Environmental and behavioural modifications for improving food and fluid intake in people with dementia",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6513567/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1063",
+    "panel": "dem",
+    "rank": 7,
+    "measure": "md",
+    "english": "Zarit burden scores after structured education versus usual information for home-based dementia carers",
+    "japanese": "在宅認知症介護者で体系的な教育と通常の情報提供を比較したZarit介護負担得点差",
+    "search_terms": [
+      "caregiver education",
+      "carer education"
+    ],
+    "readings": [
+      {
+        "title": "The effect of structured education and phone follow-up on moderate stage Alzheimer's disease caregiving: Outcomes for patient and caregivers",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38031663/"
+      },
+      {
+        "title": "Effects of formal training on dementia patient's caregivers quality of life and care burden in an outpatient clinical setting",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12741317/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1064",
+    "panel": "dem",
+    "rank": 8,
+    "measure": "rd",
+    "english": "Hospital transfer in the final month of life after advance-care planning versus usual care in advanced dementia",
+    "japanese": "進行認知症に対する事前ケア計画と通常ケアで比較した死亡前1か月の病院搬送割合差",
+    "search_terms": [
+      "advance care planning"
+    ],
+    "readings": [
+      {
+        "title": "Palliative care interventions in advanced dementia",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478014/"
+      },
+      {
+        "title": "Quality of Advance Care Planning in Long-Term Care and Transfers to Hospital at the End Of Life",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39276799/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1065",
+    "panel": "dem",
+    "rank": 9,
+    "measure": "paired",
+    "english": "Quality of life immediately before and within three months after a move into residential dementia care",
+    "japanese": "認知症の居住型ケア施設への入所直前と入所後3か月以内の生活の質の個人内差",
+    "search_terms": [
+      "transition to residential care",
+      "nursing home placement"
+    ],
+    "readings": [
+      {
+        "title": "Study on factors associated with changes in quality of life of demented elderly persons in group homes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16389993/"
+      },
+      {
+        "title": "Changes in cognitive functioning and quality of life after relocation to a nursing home: a prospective longitudinal study of Swiss nursing home residents",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283509/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1066",
+    "panel": "dem",
+    "rank": 10,
+    "measure": "rate",
+    "english": "Successful unaided route completion with environmental wayfinding cues in dementia care settings",
+    "japanese": "認知症ケア環境で案内表示を使い介助なしで目的地に到着できた人の割合",
+    "search_terms": [
+      "wayfinding",
+      "way-finding"
+    ],
+    "readings": [
+      {
+        "title": "A Cluster Randomized Controlled Trial of Visual Cues, Signage, and Spaced Retrieval for Wayfinding Within Long-Term Care Communities",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11934272/"
+      },
+      {
+        "title": "Effects of Route Complexity and Lighting on Route Following in Alzheimer’s Disease and Posterior Cortical Atrophy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11726922/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1069",
+    "panel": "ep",
+    "rank": 4,
+    "measure": "md",
+    "english": "School-age verbal IQ after prenatal exposure to valproate versus lamotrigine monotherapy in maternal epilepsy",
+    "japanese": "母体のてんかんに対するバルプロ酸とラモトリギンの単剤胎内曝露で比較した学齢期言語性IQの差",
+    "search_terms": [
+      "prenatal exposure",
+      "in utero exposure"
+    ],
+    "readings": [
+      {
+        "title": "Association Between Prenatal Valproate Exposure and Performance on Standardized Language and Mathematics Tests in School-aged Children",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5885204/"
+      },
+      {
+        "title": "Foetal antiepileptic drug exposure and verbal versus non-verbal abilities at three years of age",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3030767/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1070",
+    "panel": "ep",
+    "rank": 6,
+    "measure": "device",
+    "english": "Event-level sensitivity and false alarms per recording day for wearable detection of convulsive seizures",
+    "japanese": "けいれん発作の装着型検出器における発作単位の感度と記録日当たりの誤報数",
+    "search_terms": [
+      "wearable seizure detection",
+      "wearable convulsive seizure"
+    ],
+    "readings": [
+      {
+        "title": "Deep learning-based detection of generalized convulsive seizures using a wrist-worn accelerometer",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40265999/"
+      },
+      {
+        "title": "Prospective evaluation of a seizure detection wearable device for timely interventions in an epilepsy monitoring unit",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13075604/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1071",
+    "panel": "ep",
+    "rank": 7,
+    "measure": "rate",
+    "english": "Proportion of pregnant people with epilepsy experiencing increased seizure frequency versus their own pre-pregnancy baseline",
+    "japanese": "妊娠前の本人の基準期間と比べ発作頻度が増加したてんかん合併妊婦の割合",
+    "search_terms": [
+      "seizure frequency pregnancy"
+    ],
+    "readings": [
+      {
+        "title": "Variations in Seizure Frequency During Pregnancy and Postpartum by Epilepsy Type",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8883510/"
+      },
+      {
+        "title": "Trimestral changes of seizure frequency in pregnant epileptic women",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7519503/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1072",
+    "panel": "ep",
+    "rank": 8,
+    "measure": "md",
+    "english": "Quality-of-life scores after epilepsy self-management education versus usual care in adults",
+    "japanese": "成人でてんかんの自己管理教育と通常ケアを比較した生活の質の得点差",
+    "search_terms": [
+      "self-management",
+      "self management"
+    ],
+    "readings": [
+      {
+        "title": "Effects of self-management education on quality of life in patients with epilepsy: A systematic review and meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40187140/"
+      },
+      {
+        "title": "The effectiveness of a group self-management education course for adults with poorly controlled epilepsy, SMILE (UK): A randomized controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29658989/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1074",
+    "panel": "ep",
+    "rank": 10,
+    "measure": "accuracy",
+    "english": "Patient-level sensitivity and specificity of EEG-based epilepsy classification on a separately recruited test cohort",
+    "japanese": "別途募集した検証集団での脳波によるてんかん分類の患者単位の感度と特異度",
+    "search_terms": [
+      "machine learning EEG",
+      "deep learning EEG"
+    ],
+    "readings": [
+      {
+        "title": "Improving diagnostic accuracy of routine EEG for epilepsy using deep learning",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12419360/"
+      },
+      {
+        "title": "Estimating the likelihood of epilepsy from clinically noncontributory electroencephalograms using computational analysis: A retrospective, multisite case-control study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38780578/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1075",
+    "panel": "psa",
+    "rank": 1,
+    "measure": "rd",
+    "english": "Minimal disease activity at 48 weeks under tight control versus standard care in psoriatic arthritis",
+    "japanese": "乾癬性関節炎で厳密管理と標準ケアを比較した48週時の最小疾患活動性達成割合差",
+    "search_terms": [
+      "tight control",
+      "treat to target"
+    ],
+    "readings": [
+      {
+        "title": "Effect of tight control of inflammation in early psoriatic arthritis (TICOPA): a UK multicentre, open-label, randomised, controlled trial",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4920221/"
+      },
+      {
+        "title": "Long-term follow-up of patients in the TIght COntrol of inflammation in early Psoriatic Arthritis (TICOPA) trial",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7188343/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1076",
+    "panel": "psa",
+    "rank": 2,
+    "measure": "corr",
+    "english": "Correlation of baseline C-reactive protein with later radiographic damage progression in psoriatic arthritis",
+    "japanese": "乾癬性関節炎のベースラインCRPとその後の画像上の関節破壊進行の相関",
+    "search_terms": [
+      "radiographic progression"
+    ],
+    "readings": [
+      {
+        "title": "Role of clinical and biochemical inflammation in structural progression of patients with psoriatic arthritis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8655607/"
+      },
+      {
+        "title": "Risk factors for radiographic progression in psoriatic arthritis: subanalysis of the randomized controlled trial ADEPT",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20537151/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1077",
+    "panel": "psa",
+    "rank": 3,
+    "measure": "accuracy",
+    "english": "Sensitivity and specificity of the PEST questionnaire against rheumatologist assessment in adults with psoriasis",
+    "japanese": "乾癬成人でリウマチ専門医の診断を参照基準とするPEST質問票の感度と特異度",
+    "search_terms": [
+      "psoriasis epidemiology screening tool",
+      "PEST"
+    ],
+    "readings": [
+      {
+        "title": "Longitudinal Performance of the Psoriasis Epidemiology Screening Tool (PEST) in Canada and Latin America: Results from the Prospective, Observational, 5-Year PURE Registry",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42479398/"
+      },
+      {
+        "title": "Evaluation of an existing screening tool for psoriatic arthritis in people with psoriasis and the development of a new instrument: the Psoriasis Epidemiology Screening Tool (PEST) questionnaire",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19604440/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1078",
+    "panel": "psa",
+    "rank": 4,
+    "measure": "rate",
+    "english": "Five-year incidence of type 2 diabetes following psoriatic arthritis diagnosis among initially diabetes-free adults",
+    "japanese": "開始時に糖尿病のない成人における乾癬性関節炎診断後5年の2型糖尿病発症割合",
+    "search_terms": [
+      "incident diabetes",
+      "diabetes mellitus"
+    ],
+    "readings": [
+      {
+        "title": "Diabetes incidence in psoriatic arthritis, psoriasis and rheumatoid arthritis: a UK population-based cohort study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3894671/"
+      },
+      {
+        "title": "Risk of type 2 diabetes and cardiovascular disease in an incident cohort of people with psoriatic arthritis: a population-based cohort study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30202906/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1079",
+    "panel": "psa",
+    "rank": 5,
+    "measure": "rd",
+    "english": "One-year remission in patients starting disease-modifying treatment within versus after six months of symptom onset",
+    "japanese": "症状出現後6か月以内とそれ以降の抗リウマチ薬開始群で比較した1年寛解割合差",
+    "search_terms": [
+      "early treatment",
+      "diagnostic delay"
+    ],
+    "readings": [
+      {
+        "title": "Impact of Delay of Treatment With Disease‐Modifying Antirheumatic Drugs in Psoriatic Arthritis: The CorEvitas Psoriatic Arthritis/Spondyloarthritis Registry",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12183766/"
+      },
+      {
+        "title": "Window of opportunity in psoriatic arthritis: the earlier the better?",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10900390/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1080",
+    "panel": "psa",
+    "rank": 6,
+    "measure": "rate",
+    "english": "Flares within six months among patients with psoriatic arthritis after disease-modifying drug withdrawal",
+    "japanese": "乾癬性関節炎で抗リウマチ薬中止後6か月以内に再燃した割合",
+    "search_terms": [
+      "flare withdrawal",
+      "drug discontinuation"
+    ],
+    "readings": [
+      {
+        "title": "High incidence of disease recurrence after discontinuation of disease-modifying antirheumatic drug treatment in patients with psoriatic arthritis in remission",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24336010/"
+      },
+      {
+        "title": "Persistence of low disease activity after tumour necrosis factor inhibitor (TNFi) discontinuation in patients with psoriatic arthritis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5255890/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1081",
+    "panel": "psa",
+    "rank": 7,
+    "measure": "corr",
+    "english": "Correlation of DAPSA scores with PsAID impact scores at the same visit",
+    "japanese": "同一診察時点でのDAPSA疾患活動性得点とPsAID患者報告影響得点の相関",
+    "search_terms": [
+      "PsAID"
+    ],
+    "readings": [
+      {
+        "title": "Validity and score interpretation of the 12-item Psoriatic Arthritis Impact of Disease: an analysis of pooled data from two phase 3 trials of bimekizumab in patients with psoriatic arthritis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10831419/"
+      },
+      {
+        "title": "The VITACORA- 19 and PsAID questionnaires are equally valid for assessing the impact of psoriatic arthritis on patients' quality of life",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12141353/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1082",
+    "panel": "psa",
+    "rank": 8,
+    "measure": "rate",
+    "english": "Two-year persistence of a first TNF inhibitor among adults with psoriatic arthritis",
+    "japanese": "成人乾癬性関節炎で初回TNF阻害薬を2年間継続した割合",
+    "search_terms": [
+      "drug survival",
+      "drug persistence"
+    ],
+    "readings": [
+      {
+        "title": "Long-term effectiveness of tumour necrosis factor-α inhibitor treatment for psoriatic arthritis in the UK: a multicentre retrospective study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6649900/"
+      },
+      {
+        "title": "Drug retention of TNF versus IL-23 inhibitors in psoriatic arthritis: a multicenter real-life cohort study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13150098/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1083",
+    "panel": "psa",
+    "rank": 9,
+    "measure": "rate",
+    "english": "Minimal disease activity by six months after switching a first TNF inhibitor for loss of response",
+    "japanese": "効果減弱のため初回TNF阻害薬を切り替えた後6か月以内の最小疾患活動性達成割合",
+    "search_terms": [
+      "switching",
+      "second TNF"
+    ],
+    "readings": [
+      {
+        "title": "Switching between TNF inhibitors in psoriatic arthritis: data from the NOR-DMARD study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23562987/"
+      },
+      {
+        "title": "Minimal disease activity and associated factors in patients with psoriatic arthritis: cross-sectional study from a single center",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11635616/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1084",
+    "panel": "psa",
+    "rank": 10,
+    "measure": "rd",
+    "english": "Complete enthesitis resolution at 24 weeks under an IL-17 inhibitor versus placebo",
+    "japanese": "乾癬性関節炎でIL-17阻害薬群とプラセボ群を比較した24週の付着部炎完全消失割合差",
+    "search_terms": [
+      "enthesitis resolution"
+    ],
+    "readings": [
+      {
+        "title": "Ixekizumab and complete resolution of enthesitis and dactylitis: integrated analysis of two phase 3 randomized trials in psoriatic arthritis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6350390/"
+      },
+      {
+        "title": "Secukinumab efficacy on resolution of enthesitis in psoriatic arthritis: pooled analysis of two phase 3 studies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31801620/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1086",
+    "panel": "end",
+    "rank": 4,
+    "measure": "accuracy",
+    "english": "Sensitivity and specificity of transvaginal ultrasound for deep rectosigmoid endometriosis against surgical findings",
+    "japanese": "直腸S状結腸の深部子宮内膜症について手術所見を参照基準とする経腟超音波の感度と特異度",
+    "search_terms": [
+      "rectosigmoid ultrasound",
+      "transvaginal sonography"
+    ],
+    "readings": [
+      {
+        "title": "Transvaginal sonography for preoperative assessment of deep endometriosis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23233390/"
+      },
+      {
+        "title": "The Diagnostic Performance of Transvaginal Ultrasound for Posterior Compartment Endometriosis Compared to Laparoscopic and Histopathological Findings: A Systematic Review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12563166/"
+      },
+      {
+        "title": "Transvaginal ultrasound and magnetic resonance imaging in detecting rectosigmoid deep infiltrating endometriosis: a comparative meta-analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11955469/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1087",
+    "panel": "end",
+    "rank": 5,
+    "measure": "rd",
+    "english": "Live birth per woman after ovarian endometrioma surgery versus expectant management before IVF",
+    "japanese": "体外受精前の卵巣子宮内膜症性嚢胞手術と待機管理を比較した女性1人当たりの生児獲得割合差",
+    "search_terms": [
+      "endometrioma IVF",
+      "endometrioma assisted reproduction"
+    ],
+    "readings": [
+      {
+        "title": "Interventions for women with endometrioma prior to assisted reproductive technology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11608815/"
+      },
+      {
+        "title": "Live Birth Rate after Surgical and Expectant Management of Endometriomas after In Vitro Fertilization: A Systematic Review, Meta-Analysis, and Critical Appraisal of Current Guidelines and Previous Meta-Analyses",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30717864/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1088",
+    "panel": "end",
+    "rank": 6,
+    "measure": "accuracy",
+    "english": "Sensitivity and specificity of MRI for bladder endometriosis using surgery as the reference test",
+    "japanese": "膀胱子宮内膜症について手術所見を参照基準とするMRIの感度と特異度",
+    "search_terms": [
+      "bladder endometriosis MRI",
+      "bladder endometriosis magnetic resonance"
+    ],
+    "readings": [
+      {
+        "title": "Second‐line MRI after expert transvaginal ultrasound in selected patients with suspected complex deep endometriosis: A prospective cohort study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13691578/"
+      },
+      {
+        "title": "Non-invasive imaging techniques for diagnosis of pelvic deep endometriosis and endometriosis classification systems: an International Consensus Statement†,‡",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11134890/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1090",
+    "panel": "end",
+    "rank": 8,
+    "measure": "rd",
+    "english": "Two-year repeat surgery after excision versus ablation of ovarian endometrioma",
+    "japanese": "卵巣子宮内膜症性嚢胞の切除と焼灼で比較した2年以内の再手術割合差",
+    "search_terms": [
+      "excision ablation",
+      "cystectomy ablation"
+    ],
+    "readings": [
+      {
+        "title": "Excisional surgery versus ablative surgery for ovarian endometrioma",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39588841/"
+      },
+      {
+        "title": "A prospective, randomized study comparing laparoscopic ovarian cystectomy versus fenestration and coagulation in patients with endometriomas",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15589870/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1091",
+    "panel": "end",
+    "rank": 9,
+    "measure": "rd",
+    "english": "Recurrence of ultrasound-confirmed endometrioma at two years after postoperative suppression versus observation",
+    "japanese": "術後ホルモン抑制と経過観察で比較した2年以内の超音波で確認した子宮内膜症性嚢胞再発割合差",
+    "search_terms": [
+      "postoperative hormonal suppression",
+      "postoperative recurrence"
+    ],
+    "readings": [
+      {
+        "title": "Endometriosis recurrence following post-operative hormonal suppression: a systematic review and meta-analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7781224/"
+      },
+      {
+        "title": "Long-term cyclic and continuous oral contraceptive therapy and endometrioma recurrence: a randomized controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18973896/"
+      },
+      {
+        "title": "Postoperative administration of monophasic combined oral contraceptives after laparoscopic treatment of ovarian endometriomas: a prospective, randomized trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10992178/"
+      }
+    ]
+  },
+  {
+    "id": "MS-J1092",
+    "panel": "end",
+    "rank": 10,
+    "measure": "md",
+    "english": "Pelvic pain scale score after pelvic floor physiotherapy versus a control intervention in endometriosis",
+    "japanese": "子宮内膜症で骨盤底理学療法と対照介入を比較した骨盤痛尺度得点の差",
+    "search_terms": [
+      "pelvic floor physiotherapy",
+      "pelvic floor physical therapy"
+    ],
+    "readings": [
+      {
+        "title": "Supervised exercise and pelvic floor muscle training eases current pelvic and genital pain but not worst pelvic and genital pain in women with endometriosis: a randomised trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41006088/"
+      },
+      {
+        "title": "The effectiveness and safety of physical activity and exercise on women with endometriosis: A systematic review and meta-analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11824993/"
+      }
+    ]
+  }
+]

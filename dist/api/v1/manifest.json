@@ -1,18 +1,18 @@
 {
   "as_of": "2026-12-09",
-  "problems": 107,
+  "problems": 491,
   "type": {
+    "B": 433,
     "C": 32,
-    "B": 49,
     "A": 26
   },
   "origin": {
+    "benchmark": 318,
     "literature": 28,
-    "benchmark": 34,
-    "project": 45
+    "project": 145
   },
   "statuses": {
-    "OPEN": 103,
+    "OPEN": 487,
     "SUBMITTED": 4
   },
   "submissions": 5,

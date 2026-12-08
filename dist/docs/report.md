@@ -1,5 +1,17 @@
 # 初回リリースの検証・費用・残存課題 / Release report
 
+## 2026-12-09 カタログ拡張 / Expansion
+
+登録課題は107件から491件に増えた。文献上の未解決問題28件、MedSolve独自の定式化145件、ベンチマーク318件。追加384件の内訳は、Cochraneの文献検索評価146件、日欧の遺伝的関連の再現性94件、患者・研究者の優先課題に基づく再解析68件、SBUのレビュー課題から定式化した32件、医用画像22件、UCIの生体信号・臨床計測22件。結果は5件が提出済みで、対象は4課題。解決済み・署名済み独立査読は各0件。各レコードに履歴と判定条件がある。
+
+[研究候補索引](../index.html#/gaps)は13,639件。SBU現行1,632件、SBU過去資料2,116件、英国DUETsの歴史的な記録9,891件を出典ID・掲載日とともに収録した。SBUの英語・スウェーデン語版は出典番号で統合し、標題の単純な重複を除外した。言い換えや過去の報告と現行の問いは意味が重なる場合がある。この索引を491件との合計には使わない。原文は英語またはスウェーデン語で、画面と正式登録課題は日英両対応。
+
+The explorer lists source records and the original type of evidence requested. UK DUETs ended in 2016. A historical listing alone does not establish that the question remains unanswered today. Formalizations link back to the corresponding source IDs where available. Each benchmark measures performance on specified data under its own evaluation protocol.
+
+390×844と1366×900のChromiumで、ホームの実数、索引のページ送り・疾患検索・出典と研究ニーズによる絞り込み、PICO展開、課題詳細、数式表示、証明問題フィルターを確認した。[自動テスト結果](release-tests.json)・[登録課題](../api/v1/manifest.json)・[発見用索引の出典と採否](../api/v1/evidence-gaps/manifest.json)
+
+## 初版の記録 / Initial release snapshot
+
 2026-12-08（日本時間） • [実際の台帳](../api/v1/manifest.json) • [テスト明細](release-tests.json) • [GitHub](https://github.com/medsolve-atlas/medsolve-atlas.github.io)
 
 [移管後の研究記録](archive.html)

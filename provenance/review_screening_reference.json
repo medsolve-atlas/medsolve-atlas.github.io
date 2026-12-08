@@ -1,0 +1,1462 @@
+[
+  {
+    "id": "MS-Q1000",
+    "review": "10.1002/14651858.CD001561.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 102,
+    "included": 17,
+    "average_precision": 0.14584038230215135,
+    "depth_at_95pct_recall": 97,
+    "fraction_at_95pct_recall": 0.9509803921568627
+  },
+  {
+    "id": "MS-Q1001",
+    "review": "10.1002/14651858.CD001800.pub4",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 277,
+    "included": 75,
+    "average_precision": 0.2480470920461757,
+    "depth_at_95pct_recall": 264,
+    "fraction_at_95pct_recall": 0.9530685920577617
+  },
+  {
+    "id": "MS-Q1002",
+    "review": "10.1002/14651858.CD002128.pub5",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 66,
+    "included": 28,
+    "average_precision": 0.5107927125931037,
+    "depth_at_95pct_recall": 56,
+    "fraction_at_95pct_recall": 0.8484848484848485
+  },
+  {
+    "id": "MS-Q1003",
+    "review": "10.1002/14651858.CD002130.pub4",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 91,
+    "included": 16,
+    "average_precision": 0.241819632757501,
+    "depth_at_95pct_recall": 91,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1004",
+    "review": "10.1002/14651858.CD002137.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 324,
+    "included": 20,
+    "average_precision": 0.11441692052516994,
+    "depth_at_95pct_recall": 239,
+    "fraction_at_95pct_recall": 0.7376543209876543
+  },
+  {
+    "id": "MS-Q1005",
+    "review": "10.1002/14651858.CD002752.pub4",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 221,
+    "included": 44,
+    "average_precision": 0.2184353018130181,
+    "depth_at_95pct_recall": 211,
+    "fraction_at_95pct_recall": 0.9547511312217195
+  },
+  {
+    "id": "MS-Q1006",
+    "review": "10.1002/14651858.CD002902.pub4",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 172,
+    "included": 30,
+    "average_precision": 0.3229081618386102,
+    "depth_at_95pct_recall": 165,
+    "fraction_at_95pct_recall": 0.9593023255813954
+  },
+  {
+    "id": "MS-Q1007",
+    "review": "10.1002/14651858.CD003177.pub5",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 134,
+    "included": 33,
+    "average_precision": 0.2914243716403531,
+    "depth_at_95pct_recall": 131,
+    "fraction_at_95pct_recall": 0.9776119402985075
+  },
+  {
+    "id": "MS-Q1008",
+    "review": "10.1002/14651858.CD003179.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 42,
+    "included": 19,
+    "average_precision": 0.5555065400342151,
+    "depth_at_95pct_recall": 41,
+    "fraction_at_95pct_recall": 0.9761904761904762
+  },
+  {
+    "id": "MS-Q1009",
+    "review": "10.1002/14651858.CD003180.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 160,
+    "included": 17,
+    "average_precision": 0.2222966529342223,
+    "depth_at_95pct_recall": 154,
+    "fraction_at_95pct_recall": 0.9625
+  },
+  {
+    "id": "MS-Q1010",
+    "review": "10.1002/14651858.CD003331.pub5",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 89,
+    "included": 22,
+    "average_precision": 0.3626927789904084,
+    "depth_at_95pct_recall": 87,
+    "fraction_at_95pct_recall": 0.9775280898876404
+  },
+  {
+    "id": "MS-Q1011",
+    "review": "10.1002/14651858.CD003836.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 29,
+    "included": 10,
+    "average_precision": 0.5362037037037036,
+    "depth_at_95pct_recall": 27,
+    "fraction_at_95pct_recall": 0.9310344827586207
+  },
+  {
+    "id": "MS-Q1012",
+    "review": "10.1002/14651858.CD003839.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 42,
+    "included": 21,
+    "average_precision": 0.7956705502375944,
+    "depth_at_95pct_recall": 36,
+    "fraction_at_95pct_recall": 0.8571428571428571
+  },
+  {
+    "id": "MS-Q1013",
+    "review": "10.1002/14651858.CD004101.pub5",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 57,
+    "included": 14,
+    "average_precision": 0.2933900907712274,
+    "depth_at_95pct_recall": 55,
+    "fraction_at_95pct_recall": 0.9649122807017544
+  },
+  {
+    "id": "MS-Q1014",
+    "review": "10.1002/14651858.CD004371.pub4",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 80,
+    "included": 27,
+    "average_precision": 0.6479514352711596,
+    "depth_at_95pct_recall": 72,
+    "fraction_at_95pct_recall": 0.9
+  },
+  {
+    "id": "MS-Q1015",
+    "review": "10.1002/14651858.CD004467.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 117,
+    "included": 15,
+    "average_precision": 0.1729706810702384,
+    "depth_at_95pct_recall": 112,
+    "fraction_at_95pct_recall": 0.9572649572649573
+  },
+  {
+    "id": "MS-Q1016",
+    "review": "10.1002/14651858.CD005049.pub5",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 105,
+    "included": 28,
+    "average_precision": 0.3971882038932577,
+    "depth_at_95pct_recall": 98,
+    "fraction_at_95pct_recall": 0.9333333333333333
+  },
+  {
+    "id": "MS-Q1017",
+    "review": "10.1002/14651858.CD005351.pub4",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 52,
+    "included": 18,
+    "average_precision": 0.45437405984289736,
+    "depth_at_95pct_recall": 47,
+    "fraction_at_95pct_recall": 0.9038461538461539
+  },
+  {
+    "id": "MS-Q1018",
+    "review": "10.1002/14651858.CD005566.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 90,
+    "included": 47,
+    "average_precision": 0.5148071754258076,
+    "depth_at_95pct_recall": 86,
+    "fraction_at_95pct_recall": 0.9555555555555556
+  },
+  {
+    "id": "MS-Q1019",
+    "review": "10.1002/14651858.CD006536.pub4",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 89,
+    "included": 37,
+    "average_precision": 0.3990343512376155,
+    "depth_at_95pct_recall": 85,
+    "fraction_at_95pct_recall": 0.9550561797752809
+  },
+  {
+    "id": "MS-Q1020",
+    "review": "10.1002/14651858.CD006577.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 43,
+    "included": 18,
+    "average_precision": 0.47616985064936795,
+    "depth_at_95pct_recall": 42,
+    "fraction_at_95pct_recall": 0.9767441860465116
+  },
+  {
+    "id": "MS-Q1021",
+    "review": "10.1002/14651858.CD006886.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 146,
+    "included": 31,
+    "average_precision": 0.3928566838807802,
+    "depth_at_95pct_recall": 140,
+    "fraction_at_95pct_recall": 0.958904109589041
+  },
+  {
+    "id": "MS-Q1022",
+    "review": "10.1002/14651858.CD006887.pub4",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 116,
+    "included": 38,
+    "average_precision": 0.33445921264681583,
+    "depth_at_95pct_recall": 113,
+    "fraction_at_95pct_recall": 0.9741379310344828
+  },
+  {
+    "id": "MS-Q1023",
+    "review": "10.1002/14651858.CD007130.pub5",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 245,
+    "included": 17,
+    "average_precision": 0.3924067642399777,
+    "depth_at_95pct_recall": 104,
+    "fraction_at_95pct_recall": 0.42448979591836733
+  },
+  {
+    "id": "MS-Q1024",
+    "review": "10.1002/14651858.CD007131.pub4",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 65,
+    "included": 14,
+    "average_precision": 0.2279481079240571,
+    "depth_at_95pct_recall": 60,
+    "fraction_at_95pct_recall": 0.9230769230769231
+  },
+  {
+    "id": "MS-Q1025",
+    "review": "10.1002/14651858.CD007224.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 53,
+    "included": 38,
+    "average_precision": 0.7340812944656422,
+    "depth_at_95pct_recall": 52,
+    "fraction_at_95pct_recall": 0.9811320754716981
+  },
+  {
+    "id": "MS-Q1026",
+    "review": "10.1002/14651858.CD007228.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 332,
+    "included": 39,
+    "average_precision": 0.18472119776707668,
+    "depth_at_95pct_recall": 226,
+    "fraction_at_95pct_recall": 0.6807228915662651
+  },
+  {
+    "id": "MS-Q1027",
+    "review": "10.1002/14651858.CD007888.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 77,
+    "included": 29,
+    "average_precision": 0.578161021737131,
+    "depth_at_95pct_recall": 69,
+    "fraction_at_95pct_recall": 0.8961038961038961
+  },
+  {
+    "id": "MS-Q1028",
+    "review": "10.1002/14651858.CD008012.pub4",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 106,
+    "included": 18,
+    "average_precision": 0.1906176526925776,
+    "depth_at_95pct_recall": 101,
+    "fraction_at_95pct_recall": 0.9528301886792453
+  },
+  {
+    "id": "MS-Q1029",
+    "review": "10.1002/14651858.CD008093.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 36,
+    "included": 22,
+    "average_precision": 0.6394990490194404,
+    "depth_at_95pct_recall": 32,
+    "fraction_at_95pct_recall": 0.8888888888888888
+  },
+  {
+    "id": "MS-Q1030",
+    "review": "10.1002/14651858.CD008552.pub7",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 586,
+    "included": 57,
+    "average_precision": 0.16508284398982848,
+    "depth_at_95pct_recall": 439,
+    "fraction_at_95pct_recall": 0.7491467576791809
+  },
+  {
+    "id": "MS-Q1031",
+    "review": "10.1002/14651858.CD008553.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 52,
+    "included": 23,
+    "average_precision": 0.47386504842883015,
+    "depth_at_95pct_recall": 48,
+    "fraction_at_95pct_recall": 0.9230769230769231
+  },
+  {
+    "id": "MS-Q1032",
+    "review": "10.1002/14651858.CD008600.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 84,
+    "included": 11,
+    "average_precision": 0.4164055080721747,
+    "depth_at_95pct_recall": 81,
+    "fraction_at_95pct_recall": 0.9642857142857143
+  },
+  {
+    "id": "MS-Q1033",
+    "review": "10.1002/14651858.CD008684.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 46,
+    "included": 10,
+    "average_precision": 0.4580500639711166,
+    "depth_at_95pct_recall": 35,
+    "fraction_at_95pct_recall": 0.7608695652173914
+  },
+  {
+    "id": "MS-Q1034",
+    "review": "10.1002/14651858.CD008842.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 26,
+    "included": 13,
+    "average_precision": 0.4898114520188099,
+    "depth_at_95pct_recall": 26,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1035",
+    "review": "10.1002/14651858.CD008895.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 167,
+    "included": 17,
+    "average_precision": 0.1341426445078096,
+    "depth_at_95pct_recall": 167,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1036",
+    "review": "10.1002/14651858.CD008966.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 40,
+    "included": 15,
+    "average_precision": 0.5963354991528367,
+    "depth_at_95pct_recall": 40,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1037",
+    "review": "10.1002/14651858.CD009386.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 64,
+    "included": 10,
+    "average_precision": 0.40602112333579354,
+    "depth_at_95pct_recall": 49,
+    "fraction_at_95pct_recall": 0.765625
+  },
+  {
+    "id": "MS-Q1038",
+    "review": "10.1002/14651858.CD009825.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 54,
+    "included": 21,
+    "average_precision": 0.6121390883271733,
+    "depth_at_95pct_recall": 41,
+    "fraction_at_95pct_recall": 0.7592592592592593
+  },
+  {
+    "id": "MS-Q1039",
+    "review": "10.1002/14651858.CD011094.pub4",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 68,
+    "included": 13,
+    "average_precision": 0.20176900635317832,
+    "depth_at_95pct_recall": 67,
+    "fraction_at_95pct_recall": 0.9852941176470589
+  },
+  {
+    "id": "MS-Q1040",
+    "review": "10.1002/14651858.CD011163.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 40,
+    "included": 12,
+    "average_precision": 0.3033288990486211,
+    "depth_at_95pct_recall": 34,
+    "fraction_at_95pct_recall": 0.85
+  },
+  {
+    "id": "MS-Q1041",
+    "review": "10.1002/14651858.CD011719.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 30,
+    "included": 19,
+    "average_precision": 0.6797424364041541,
+    "depth_at_95pct_recall": 29,
+    "fraction_at_95pct_recall": 0.9666666666666667
+  },
+  {
+    "id": "MS-Q1042",
+    "review": "10.1002/14651858.CD011814.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 58,
+    "included": 19,
+    "average_precision": 0.28567475448512686,
+    "depth_at_95pct_recall": 55,
+    "fraction_at_95pct_recall": 0.9482758620689655
+  },
+  {
+    "id": "MS-Q1043",
+    "review": "10.1002/14651858.CD012345.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 187,
+    "included": 22,
+    "average_precision": 0.11270821482790366,
+    "depth_at_95pct_recall": 183,
+    "fraction_at_95pct_recall": 0.9786096256684492
+  },
+  {
+    "id": "MS-Q1044",
+    "review": "10.1002/14651858.CD012484.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 30,
+    "included": 16,
+    "average_precision": 0.49355910955659404,
+    "depth_at_95pct_recall": 28,
+    "fraction_at_95pct_recall": 0.9333333333333333
+  },
+  {
+    "id": "MS-Q1045",
+    "review": "10.1002/14651858.CD012502.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 59,
+    "included": 14,
+    "average_precision": 0.2426764074128695,
+    "depth_at_95pct_recall": 55,
+    "fraction_at_95pct_recall": 0.9322033898305084
+  },
+  {
+    "id": "MS-Q1046",
+    "review": "10.1002/14651858.CD012675.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 53,
+    "included": 12,
+    "average_precision": 0.26514614622980937,
+    "depth_at_95pct_recall": 51,
+    "fraction_at_95pct_recall": 0.9622641509433962
+  },
+  {
+    "id": "MS-Q1047",
+    "review": "10.1002/14651858.CD012721.pub3",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 231,
+    "included": 13,
+    "average_precision": 0.09375138716560155,
+    "depth_at_95pct_recall": 129,
+    "fraction_at_95pct_recall": 0.5584415584415584
+  },
+  {
+    "id": "MS-Q1048",
+    "review": "10.1002/14651858.CD012803.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 30,
+    "included": 10,
+    "average_precision": 0.37414450255626724,
+    "depth_at_95pct_recall": 28,
+    "fraction_at_95pct_recall": 0.9333333333333333
+  },
+  {
+    "id": "MS-Q1049",
+    "review": "10.1002/14651858.CD012960.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 151,
+    "included": 25,
+    "average_precision": 0.17581781184060055,
+    "depth_at_95pct_recall": 146,
+    "fraction_at_95pct_recall": 0.9668874172185431
+  },
+  {
+    "id": "MS-Q1050",
+    "review": "10.1002/14651858.CD013004.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 43,
+    "included": 13,
+    "average_precision": 0.37573333958782873,
+    "depth_at_95pct_recall": 38,
+    "fraction_at_95pct_recall": 0.8837209302325582
+  },
+  {
+    "id": "MS-Q1051",
+    "review": "10.1002/14651858.CD013101.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 64,
+    "included": 11,
+    "average_precision": 0.4017624223671287,
+    "depth_at_95pct_recall": 59,
+    "fraction_at_95pct_recall": 0.921875
+  },
+  {
+    "id": "MS-Q1052",
+    "review": "10.1002/14651858.CD013139.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 365,
+    "included": 99,
+    "average_precision": 0.46645945018150725,
+    "depth_at_95pct_recall": 294,
+    "fraction_at_95pct_recall": 0.8054794520547945
+  },
+  {
+    "id": "MS-Q1053",
+    "review": "10.1002/14651858.CD013320.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 73,
+    "included": 19,
+    "average_precision": 0.3262276925068386,
+    "depth_at_95pct_recall": 71,
+    "fraction_at_95pct_recall": 0.9726027397260274
+  },
+  {
+    "id": "MS-Q1054",
+    "review": "10.1002/14651858.CD013400.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 48,
+    "included": 14,
+    "average_precision": 0.513723770630849,
+    "depth_at_95pct_recall": 46,
+    "fraction_at_95pct_recall": 0.9583333333333334
+  },
+  {
+    "id": "MS-Q1055",
+    "review": "10.1002/14651858.CD013433.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 27,
+    "included": 12,
+    "average_precision": 0.6030357142857142,
+    "depth_at_95pct_recall": 26,
+    "fraction_at_95pct_recall": 0.9629629629629629
+  },
+  {
+    "id": "MS-Q1056",
+    "review": "10.1002/14651858.CD013496.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 108,
+    "included": 17,
+    "average_precision": 0.2061812773305635,
+    "depth_at_95pct_recall": 101,
+    "fraction_at_95pct_recall": 0.9351851851851852
+  },
+  {
+    "id": "MS-Q1057",
+    "review": "10.1002/14651858.CD013504.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 43,
+    "included": 10,
+    "average_precision": 0.38894549894549896,
+    "depth_at_95pct_recall": 39,
+    "fraction_at_95pct_recall": 0.9069767441860465
+  },
+  {
+    "id": "MS-Q1058",
+    "review": "10.1002/14651858.CD013551.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 32,
+    "included": 12,
+    "average_precision": 0.44451153397461773,
+    "depth_at_95pct_recall": 25,
+    "fraction_at_95pct_recall": 0.78125
+  },
+  {
+    "id": "MS-Q1059",
+    "review": "10.1002/14651858.CD013584.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 328,
+    "included": 284,
+    "average_precision": 0.8273871229018791,
+    "depth_at_95pct_recall": 313,
+    "fraction_at_95pct_recall": 0.9542682926829268
+  },
+  {
+    "id": "MS-Q1060",
+    "review": "10.1002/14651858.CD013636",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 276,
+    "included": 12,
+    "average_precision": 0.08064351462396528,
+    "depth_at_95pct_recall": 257,
+    "fraction_at_95pct_recall": 0.9311594202898551
+  },
+  {
+    "id": "MS-Q1061",
+    "review": "10.1002/14651858.CD013650.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 93,
+    "included": 32,
+    "average_precision": 0.3601868640065304,
+    "depth_at_95pct_recall": 89,
+    "fraction_at_95pct_recall": 0.956989247311828
+  },
+  {
+    "id": "MS-Q1062",
+    "review": "10.1002/14651858.CD013820.pub2",
+    "split": "20240827_heart_test_set.csv",
+    "candidates": 182,
+    "included": 50,
+    "average_precision": 0.2613589733278888,
+    "depth_at_95pct_recall": 168,
+    "fraction_at_95pct_recall": 0.9230769230769231
+  },
+  {
+    "id": "MS-Q1063",
+    "review": "10.1002/14651858.CD000227.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 101,
+    "included": 44,
+    "average_precision": 0.550058152662793,
+    "depth_at_95pct_recall": 97,
+    "fraction_at_95pct_recall": 0.9603960396039604
+  },
+  {
+    "id": "MS-Q1064",
+    "review": "10.1002/14651858.CD000259.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 212,
+    "included": 90,
+    "average_precision": 0.47065535457316626,
+    "depth_at_95pct_recall": 192,
+    "fraction_at_95pct_recall": 0.9056603773584906
+  },
+  {
+    "id": "MS-Q1065",
+    "review": "10.1002/14651858.CD000349",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 24,
+    "included": 14,
+    "average_precision": 0.4988557025681085,
+    "depth_at_95pct_recall": 22,
+    "fraction_at_95pct_recall": 0.9166666666666666
+  },
+  {
+    "id": "MS-Q1066",
+    "review": "10.1002/14651858.CD000375.pub5",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 26,
+    "included": 14,
+    "average_precision": 0.5838833601162218,
+    "depth_at_95pct_recall": 26,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1067",
+    "review": "10.1002/14651858.CD001233.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 146,
+    "included": 73,
+    "average_precision": 0.5860723440555372,
+    "depth_at_95pct_recall": 132,
+    "fraction_at_95pct_recall": 0.9041095890410958
+  },
+  {
+    "id": "MS-Q1068",
+    "review": "10.1002/14651858.CD001284.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 45,
+    "included": 17,
+    "average_precision": 0.559818627112143,
+    "depth_at_95pct_recall": 40,
+    "fraction_at_95pct_recall": 0.8888888888888888
+  },
+  {
+    "id": "MS-Q1069",
+    "review": "10.1002/14651858.CD001290.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 88,
+    "included": 17,
+    "average_precision": 0.4126945072216341,
+    "depth_at_95pct_recall": 70,
+    "fraction_at_95pct_recall": 0.7954545454545454
+  },
+  {
+    "id": "MS-Q1070",
+    "review": "10.1002/14651858.CD001293.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 337,
+    "included": 129,
+    "average_precision": 0.524650646234865,
+    "depth_at_95pct_recall": 308,
+    "fraction_at_95pct_recall": 0.913946587537092
+  },
+  {
+    "id": "MS-Q1071",
+    "review": "10.1002/14651858.CD001688.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 143,
+    "included": 25,
+    "average_precision": 0.33803590450002224,
+    "depth_at_95pct_recall": 131,
+    "fraction_at_95pct_recall": 0.916083916083916
+  },
+  {
+    "id": "MS-Q1072",
+    "review": "10.1002/14651858.CD002158",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 121,
+    "included": 56,
+    "average_precision": 0.40067977923623055,
+    "depth_at_95pct_recall": 117,
+    "fraction_at_95pct_recall": 0.9669421487603306
+  },
+  {
+    "id": "MS-Q1073",
+    "review": "10.1002/14651858.CD002284.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 37,
+    "included": 12,
+    "average_precision": 0.4361289921951686,
+    "depth_at_95pct_recall": 36,
+    "fraction_at_95pct_recall": 0.972972972972973
+  },
+  {
+    "id": "MS-Q1074",
+    "review": "10.1002/14651858.CD002911.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 85,
+    "included": 36,
+    "average_precision": 0.5791124366090856,
+    "depth_at_95pct_recall": 79,
+    "fraction_at_95pct_recall": 0.9294117647058824
+  },
+  {
+    "id": "MS-Q1075",
+    "review": "10.1002/14651858.CD003219",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 43,
+    "included": 15,
+    "average_precision": 0.3034458009479234,
+    "depth_at_95pct_recall": 43,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1076",
+    "review": "10.1002/14651858.CD003298.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 27,
+    "included": 12,
+    "average_precision": 0.5345013714499008,
+    "depth_at_95pct_recall": 22,
+    "fraction_at_95pct_recall": 0.8148148148148148
+  },
+  {
+    "id": "MS-Q1077",
+    "review": "10.1002/14651858.CD003414.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 42,
+    "included": 12,
+    "average_precision": 0.41917303461421107,
+    "depth_at_95pct_recall": 37,
+    "fraction_at_95pct_recall": 0.8809523809523809
+  },
+  {
+    "id": "MS-Q1078",
+    "review": "10.1002/14651858.CD003443.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 62,
+    "included": 11,
+    "average_precision": 0.2833597911115074,
+    "depth_at_95pct_recall": 57,
+    "fraction_at_95pct_recall": 0.9193548387096774
+  },
+  {
+    "id": "MS-Q1079",
+    "review": "10.1002/14651858.CD003559.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 51,
+    "included": 12,
+    "average_precision": 0.28981688689107754,
+    "depth_at_95pct_recall": 51,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1080",
+    "review": "10.1002/14651858.CD003664.pub6",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 100,
+    "included": 11,
+    "average_precision": 0.11283505553825218,
+    "depth_at_95pct_recall": 83,
+    "fraction_at_95pct_recall": 0.83
+  },
+  {
+    "id": "MS-Q1081",
+    "review": "10.1002/14651858.CD003946.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 38,
+    "included": 11,
+    "average_precision": 0.3192807329170966,
+    "depth_at_95pct_recall": 37,
+    "fraction_at_95pct_recall": 0.9736842105263158
+  },
+  {
+    "id": "MS-Q1082",
+    "review": "10.1002/14651858.CD004142.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 29,
+    "included": 10,
+    "average_precision": 0.4130720741247057,
+    "depth_at_95pct_recall": 25,
+    "fraction_at_95pct_recall": 0.8620689655172413
+  },
+  {
+    "id": "MS-Q1083",
+    "review": "10.1002/14651858.CD004186.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 151,
+    "included": 134,
+    "average_precision": 0.93661115517642,
+    "depth_at_95pct_recall": 143,
+    "fraction_at_95pct_recall": 0.9470198675496688
+  },
+  {
+    "id": "MS-Q1084",
+    "review": "10.1002/14651858.CD004462.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 26,
+    "included": 14,
+    "average_precision": 0.605233496662068,
+    "depth_at_95pct_recall": 26,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1085",
+    "review": "10.1002/14651858.CD004487.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 41,
+    "included": 13,
+    "average_precision": 0.2991910201595253,
+    "depth_at_95pct_recall": 36,
+    "fraction_at_95pct_recall": 0.8780487804878049
+  },
+  {
+    "id": "MS-Q1086",
+    "review": "10.1002/14651858.CD004751.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 30,
+    "included": 11,
+    "average_precision": 0.4529254649927321,
+    "depth_at_95pct_recall": 27,
+    "fraction_at_95pct_recall": 0.9
+  },
+  {
+    "id": "MS-Q1087",
+    "review": "10.1002/14651858.CD004943.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 121,
+    "included": 24,
+    "average_precision": 0.5511795957893852,
+    "depth_at_95pct_recall": 120,
+    "fraction_at_95pct_recall": 0.9917355371900827
+  },
+  {
+    "id": "MS-Q1088",
+    "review": "10.1002/14651858.CD004945.pub5",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 51,
+    "included": 11,
+    "average_precision": 0.3421950598421187,
+    "depth_at_95pct_recall": 40,
+    "fraction_at_95pct_recall": 0.7843137254901961
+  },
+  {
+    "id": "MS-Q1089",
+    "review": "10.1002/14651858.CD005083.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 61,
+    "included": 20,
+    "average_precision": 0.38803922938747687,
+    "depth_at_95pct_recall": 52,
+    "fraction_at_95pct_recall": 0.8524590163934426
+  },
+  {
+    "id": "MS-Q1090",
+    "review": "10.1002/14651858.CD005263.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 88,
+    "included": 21,
+    "average_precision": 0.6478043639585094,
+    "depth_at_95pct_recall": 70,
+    "fraction_at_95pct_recall": 0.7954545454545454
+  },
+  {
+    "id": "MS-Q1091",
+    "review": "10.1002/14651858.CD005374",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 31,
+    "included": 20,
+    "average_precision": 0.6380663546914268,
+    "depth_at_95pct_recall": 30,
+    "fraction_at_95pct_recall": 0.967741935483871
+  },
+  {
+    "id": "MS-Q1092",
+    "review": "10.1002/14651858.CD005465.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 194,
+    "included": 83,
+    "average_precision": 0.5124384289079271,
+    "depth_at_95pct_recall": 167,
+    "fraction_at_95pct_recall": 0.8608247422680413
+  },
+  {
+    "id": "MS-Q1093",
+    "review": "10.1002/14651858.CD005654.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 48,
+    "included": 26,
+    "average_precision": 0.5258913762614165,
+    "depth_at_95pct_recall": 45,
+    "fraction_at_95pct_recall": 0.9375
+  },
+  {
+    "id": "MS-Q1094",
+    "review": "10.1002/14651858.CD006140.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 60,
+    "included": 14,
+    "average_precision": 0.40885211995171405,
+    "depth_at_95pct_recall": 52,
+    "fraction_at_95pct_recall": 0.8666666666666667
+  },
+  {
+    "id": "MS-Q1095",
+    "review": "10.1002/14651858.CD006231",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 92,
+    "included": 35,
+    "average_precision": 0.46162057152735525,
+    "depth_at_95pct_recall": 85,
+    "fraction_at_95pct_recall": 0.9239130434782609
+  },
+  {
+    "id": "MS-Q1096",
+    "review": "10.1002/14651858.CD006378.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 93,
+    "included": 10,
+    "average_precision": 0.14354235752337,
+    "depth_at_95pct_recall": 76,
+    "fraction_at_95pct_recall": 0.8172043010752689
+  },
+  {
+    "id": "MS-Q1097",
+    "review": "10.1002/14651858.CD006400.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 25,
+    "included": 13,
+    "average_precision": 0.46228262793278263,
+    "depth_at_95pct_recall": 25,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1098",
+    "review": "10.1002/14651858.CD006425.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 68,
+    "included": 18,
+    "average_precision": 0.5368989110773074,
+    "depth_at_95pct_recall": 61,
+    "fraction_at_95pct_recall": 0.8970588235294118
+  },
+  {
+    "id": "MS-Q1099",
+    "review": "10.1002/14651858.CD006429.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 84,
+    "included": 36,
+    "average_precision": 0.6127435554716768,
+    "depth_at_95pct_recall": 72,
+    "fraction_at_95pct_recall": 0.8571428571428571
+  },
+  {
+    "id": "MS-Q1100",
+    "review": "10.1002/14651858.CD006569.pub5",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 29,
+    "included": 14,
+    "average_precision": 0.4097154848770348,
+    "depth_at_95pct_recall": 29,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1101",
+    "review": "10.1002/14651858.CD007004.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 77,
+    "included": 30,
+    "average_precision": 0.6737748687950648,
+    "depth_at_95pct_recall": 65,
+    "fraction_at_95pct_recall": 0.8441558441558441
+  },
+  {
+    "id": "MS-Q1102",
+    "review": "10.1002/14651858.CD007007.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 49,
+    "included": 12,
+    "average_precision": 0.47153748923208866,
+    "depth_at_95pct_recall": 44,
+    "fraction_at_95pct_recall": 0.8979591836734694
+  },
+  {
+    "id": "MS-Q1103",
+    "review": "10.1002/14651858.CD007020.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 59,
+    "included": 16,
+    "average_precision": 0.45882439568370037,
+    "depth_at_95pct_recall": 54,
+    "fraction_at_95pct_recall": 0.9152542372881356
+  },
+  {
+    "id": "MS-Q1104",
+    "review": "10.1002/14651858.CD007440.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 20,
+    "included": 10,
+    "average_precision": 0.6100252525252525,
+    "depth_at_95pct_recall": 16,
+    "fraction_at_95pct_recall": 0.8
+  },
+  {
+    "id": "MS-Q1105",
+    "review": "10.1002/14651858.CD007455.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 114,
+    "included": 45,
+    "average_precision": 0.47720317489195924,
+    "depth_at_95pct_recall": 106,
+    "fraction_at_95pct_recall": 0.9298245614035088
+  },
+  {
+    "id": "MS-Q1106",
+    "review": "10.1002/14651858.CD007470.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 123,
+    "included": 51,
+    "average_precision": 0.49411141486878946,
+    "depth_at_95pct_recall": 109,
+    "fraction_at_95pct_recall": 0.8861788617886179
+  },
+  {
+    "id": "MS-Q1107",
+    "review": "10.1002/14651858.CD007683.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 60,
+    "included": 10,
+    "average_precision": 0.7262500000000001,
+    "depth_at_95pct_recall": 24,
+    "fraction_at_95pct_recall": 0.4
+  },
+  {
+    "id": "MS-Q1108",
+    "review": "10.1002/14651858.CD007807.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 70,
+    "included": 31,
+    "average_precision": 0.5391160582261819,
+    "depth_at_95pct_recall": 68,
+    "fraction_at_95pct_recall": 0.9714285714285714
+  },
+  {
+    "id": "MS-Q1109",
+    "review": "10.1002/14651858.CD008213.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 29,
+    "included": 15,
+    "average_precision": 0.5933267145651047,
+    "depth_at_95pct_recall": 22,
+    "fraction_at_95pct_recall": 0.7586206896551724
+  },
+  {
+    "id": "MS-Q1110",
+    "review": "10.1002/14651858.CD008307.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 104,
+    "included": 39,
+    "average_precision": 0.45862659512076775,
+    "depth_at_95pct_recall": 94,
+    "fraction_at_95pct_recall": 0.9038461538461539
+  },
+  {
+    "id": "MS-Q1111",
+    "review": "10.1002/14651858.CD008349.pub4",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 85,
+    "included": 57,
+    "average_precision": 0.7025080105554775,
+    "depth_at_95pct_recall": 83,
+    "fraction_at_95pct_recall": 0.9764705882352941
+  },
+  {
+    "id": "MS-Q1112",
+    "review": "10.1002/14651858.CD008657.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 46,
+    "included": 19,
+    "average_precision": 0.5592678667579073,
+    "depth_at_95pct_recall": 44,
+    "fraction_at_95pct_recall": 0.9565217391304348
+  },
+  {
+    "id": "MS-Q1113",
+    "review": "10.1002/14651858.CD008722.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 122,
+    "included": 19,
+    "average_precision": 0.203316337370188,
+    "depth_at_95pct_recall": 113,
+    "fraction_at_95pct_recall": 0.9262295081967213
+  },
+  {
+    "id": "MS-Q1114",
+    "review": "10.1002/14651858.CD009016.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 107,
+    "included": 62,
+    "average_precision": 0.6559791464572471,
+    "depth_at_95pct_recall": 98,
+    "fraction_at_95pct_recall": 0.9158878504672897
+  },
+  {
+    "id": "MS-Q1115",
+    "review": "10.1002/14651858.CD009020.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 162,
+    "included": 12,
+    "average_precision": 0.1067022556209486,
+    "depth_at_95pct_recall": 158,
+    "fraction_at_95pct_recall": 0.9753086419753086
+  },
+  {
+    "id": "MS-Q1116",
+    "review": "10.1002/14651858.CD009124.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 26,
+    "included": 12,
+    "average_precision": 0.4144862082362082,
+    "depth_at_95pct_recall": 26,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1117",
+    "review": "10.1002/14651858.CD009285.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 29,
+    "included": 18,
+    "average_precision": 0.8763105467978071,
+    "depth_at_95pct_recall": 29,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1118",
+    "review": "10.1002/14651858.CD009440.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 24,
+    "included": 14,
+    "average_precision": 0.6014187920077964,
+    "depth_at_95pct_recall": 23,
+    "fraction_at_95pct_recall": 0.9583333333333334
+  },
+  {
+    "id": "MS-Q1119",
+    "review": "10.1002/14651858.CD009642.pub3",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 69,
+    "included": 53,
+    "average_precision": 0.7925058515152249,
+    "depth_at_95pct_recall": 65,
+    "fraction_at_95pct_recall": 0.9420289855072463
+  },
+  {
+    "id": "MS-Q1120",
+    "review": "10.1002/14651858.CD009727.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 75,
+    "included": 27,
+    "average_precision": 0.4222922954682801,
+    "depth_at_95pct_recall": 72,
+    "fraction_at_95pct_recall": 0.96
+  },
+  {
+    "id": "MS-Q1121",
+    "review": "10.1002/14651858.CD009749.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 23,
+    "included": 11,
+    "average_precision": 0.5445372981515126,
+    "depth_at_95pct_recall": 23,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1122",
+    "review": "10.1002/14651858.CD009774.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 32,
+    "included": 11,
+    "average_precision": 0.31138403839131923,
+    "depth_at_95pct_recall": 31,
+    "fraction_at_95pct_recall": 0.96875
+  },
+  {
+    "id": "MS-Q1123",
+    "review": "10.1002/14651858.CD010050.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 56,
+    "included": 43,
+    "average_precision": 0.79608030423172,
+    "depth_at_95pct_recall": 54,
+    "fraction_at_95pct_recall": 0.9642857142857143
+  },
+  {
+    "id": "MS-Q1124",
+    "review": "10.1002/14651858.CD010152.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 64,
+    "included": 15,
+    "average_precision": 0.6367524820541508,
+    "depth_at_95pct_recall": 41,
+    "fraction_at_95pct_recall": 0.640625
+  },
+  {
+    "id": "MS-Q1125",
+    "review": "10.1002/14651858.CD010253.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 22,
+    "included": 10,
+    "average_precision": 0.7057600294442399,
+    "depth_at_95pct_recall": 20,
+    "fraction_at_95pct_recall": 0.9090909090909091
+  },
+  {
+    "id": "MS-Q1126",
+    "review": "10.1002/14651858.CD010912.pub5",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 102,
+    "included": 29,
+    "average_precision": 0.4848597334826965,
+    "depth_at_95pct_recall": 72,
+    "fraction_at_95pct_recall": 0.7058823529411765
+  },
+  {
+    "id": "MS-Q1127",
+    "review": "10.1002/14651858.CD010945.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 57,
+    "included": 31,
+    "average_precision": 0.6192420381339895,
+    "depth_at_95pct_recall": 54,
+    "fraction_at_95pct_recall": 0.9473684210526315
+  },
+  {
+    "id": "MS-Q1128",
+    "review": "10.1002/14651858.CD011134.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 202,
+    "included": 43,
+    "average_precision": 0.28978020754868483,
+    "depth_at_95pct_recall": 185,
+    "fraction_at_95pct_recall": 0.9158415841584159
+  },
+  {
+    "id": "MS-Q1129",
+    "review": "10.1002/14651858.CD011154.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 142,
+    "included": 85,
+    "average_precision": 0.5640086073745921,
+    "depth_at_95pct_recall": 132,
+    "fraction_at_95pct_recall": 0.9295774647887324
+  },
+  {
+    "id": "MS-Q1130",
+    "review": "10.1002/14651858.CD011518.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 23,
+    "included": 10,
+    "average_precision": 0.7389294090842078,
+    "depth_at_95pct_recall": 22,
+    "fraction_at_95pct_recall": 0.9565217391304348
+  },
+  {
+    "id": "MS-Q1131",
+    "review": "10.1002/14651858.CD011565.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 66,
+    "included": 36,
+    "average_precision": 0.6280170215544509,
+    "depth_at_95pct_recall": 56,
+    "fraction_at_95pct_recall": 0.8484848484848485
+  },
+  {
+    "id": "MS-Q1132",
+    "review": "10.1002/14651858.CD011714.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 75,
+    "included": 15,
+    "average_precision": 0.41452325869619094,
+    "depth_at_95pct_recall": 49,
+    "fraction_at_95pct_recall": 0.6533333333333333
+  },
+  {
+    "id": "MS-Q1133",
+    "review": "10.1002/14651858.CD011769.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 165,
+    "included": 100,
+    "average_precision": 0.6803997769691723,
+    "depth_at_95pct_recall": 137,
+    "fraction_at_95pct_recall": 0.8303030303030303
+  },
+  {
+    "id": "MS-Q1134",
+    "review": "10.1002/14651858.CD012124.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 112,
+    "included": 56,
+    "average_precision": 0.5224826581082264,
+    "depth_at_95pct_recall": 103,
+    "fraction_at_95pct_recall": 0.9196428571428571
+  },
+  {
+    "id": "MS-Q1135",
+    "review": "10.1002/14651858.CD012546.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 47,
+    "included": 10,
+    "average_precision": 0.35525700403499705,
+    "depth_at_95pct_recall": 46,
+    "fraction_at_95pct_recall": 0.9787234042553191
+  },
+  {
+    "id": "MS-Q1136",
+    "review": "10.1002/14651858.CD013019.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 31,
+    "included": 10,
+    "average_precision": 0.6732142857142857,
+    "depth_at_95pct_recall": 28,
+    "fraction_at_95pct_recall": 0.9032258064516129
+  },
+  {
+    "id": "MS-Q1137",
+    "review": "10.1002/14651858.CD013108",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 41,
+    "included": 16,
+    "average_precision": 0.8625789855569268,
+    "depth_at_95pct_recall": 33,
+    "fraction_at_95pct_recall": 0.8048780487804879
+  },
+  {
+    "id": "MS-Q1138",
+    "review": "10.1002/14651858.CD013181.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 33,
+    "included": 16,
+    "average_precision": 0.4231079396110621,
+    "depth_at_95pct_recall": 33,
+    "fraction_at_95pct_recall": 1.0
+  },
+  {
+    "id": "MS-Q1139",
+    "review": "10.1002/14651858.CD013385.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 225,
+    "included": 28,
+    "average_precision": 0.23275754525414385,
+    "depth_at_95pct_recall": 173,
+    "fraction_at_95pct_recall": 0.7688888888888888
+  },
+  {
+    "id": "MS-Q1140",
+    "review": "10.1002/14651858.CD013573.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 66,
+    "included": 26,
+    "average_precision": 0.6666902990571857,
+    "depth_at_95pct_recall": 48,
+    "fraction_at_95pct_recall": 0.7272727272727273
+  },
+  {
+    "id": "MS-Q1141",
+    "review": "10.1002/14651858.CD013623.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 120,
+    "included": 16,
+    "average_precision": 0.14675775089185103,
+    "depth_at_95pct_recall": 116,
+    "fraction_at_95pct_recall": 0.9666666666666667
+  },
+  {
+    "id": "MS-Q1142",
+    "review": "10.1002/14651858.CD013635.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 187,
+    "included": 90,
+    "average_precision": 0.5584964782669329,
+    "depth_at_95pct_recall": 182,
+    "fraction_at_95pct_recall": 0.9732620320855615
+  },
+  {
+    "id": "MS-Q1143",
+    "review": "10.1002/14651858.CD013712.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 110,
+    "included": 55,
+    "average_precision": 0.6006639686618847,
+    "depth_at_95pct_recall": 96,
+    "fraction_at_95pct_recall": 0.8727272727272727
+  },
+  {
+    "id": "MS-Q1144",
+    "review": "10.1002/14651858.CD013775.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 193,
+    "included": 54,
+    "average_precision": 0.4197541760487769,
+    "depth_at_95pct_recall": 169,
+    "fraction_at_95pct_recall": 0.8756476683937824
+  },
+  {
+    "id": "MS-Q1145",
+    "review": "10.1002/14651858.MR000045.pub2",
+    "split": "20240827_random_test_set.csv",
+    "candidates": 92,
+    "included": 25,
+    "average_precision": 0.2929041290235654,
+    "depth_at_95pct_recall": 86,
+    "fraction_at_95pct_recall": 0.9347826086956522
+  }
+]

@@ -57,3 +57,11 @@ python3 scripts/package_source.py
 The MIT license covers original software. Third-party papers, tabular data, external software, names and trademarks retain their own terms. Published links do not transfer rights. A code license does not confer clinical validation. See [data rights](dist/docs/data-rights.md).
 
 [Research record migration / 移管された研究記録](dist/docs/archive.md)
+
+## Evidence gap explorer
+
+[研究候補を検索 / Explore evidence gaps](https://medsolve-atlas.github.io/#/gaps) · [Source metadata](dist/api/v1/evidence-gaps/manifest.json)
+
+Swedish SBU identifies gaps in health technology assessment. NHS Evidence's DUETs workbook preserves UK uncertainties recorded through March 2016. MedSolve joins available Swedish and English editions by source identifier and indexes historical titles separately from the registered problem collection. The original metadata are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Published source dates identify when the original organization recorded a question. The current state of the science must be checked before admission.
+
+To refresh the discovery snapshot, install the optional Python packages `openpyxl` and `lxml`, then run `python3 scripts/import_evidence_gaps.py /tmp/medsolve-sbu --download`. Review differences before release. Cached inputs can be replayed without networking by omitting `--download`.

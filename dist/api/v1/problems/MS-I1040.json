@@ -1,0 +1,85 @@
+{
+  "id": "MS-I1040",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "title": {
+    "ja": "別の病院のリンパ節標本でも乳がん転移巣のパッチを識別できるか",
+    "en": "Recognizing metastatic tissue in lymph-node patches from a held-out hospital"
+  },
+  "disease": {
+    "ja": "乳がんリンパ節転移",
+    "en": "Breast cancer nodal metastasis"
+  },
+  "field": {
+    "ja": "デジタル病理",
+    "en": "Digital pathology"
+  },
+  "checked": "2026-12-09",
+  "history": [],
+  "verificationCode": "api/imaging_metrics.py",
+  "background": {
+    "ja": "CAMELYON17-WILDSはオランダ5施設のリンパ節病理画像から作ったパッチの分類課題である。",
+    "en": "CAMELYON17-WILDS provides lymph-node histology patches from five Dutch hospitals."
+  },
+  "definition": {
+    "ja": "96×96のパッチの中央32×32に腫瘍組織があるか判定する。公式trainで学習し、施設1を検証、施設2を未使用テストに固定する（配布コードの0始まり番号）。中央領域を4×4区画に分けた各RGB平均による最近傍クラス重心と比較する。",
+    "en": "Predict whether the central 32×32 region of each 96×96 patch contains tumor. Use official training rows, zero-indexed hospital 1 for validation and hospital 2 for final testing. Compare to nearest class centroids using mean RGB in a 4×4 grid of central-region blocks."
+  },
+  "assumptions": {
+    "ja": "v1.0のラベル付きパッチとofficial分割のみを使う。外部学習、混合分割、テスト施設での適応は禁止。個人やスライドの対応表、画像を提出しない。",
+    "en": "Use only labeled v1.0 patches with the official split. Exclude external pretraining, mixed-to-test and adaptation to the test hospital. Share neither linked subject/slide tables nor images."
+  },
+  "known": {
+    "ja": "公開者は少数スライドから多数の関連パッチを切り出し、異なる病院への分布変化を評価する設計を提供した。",
+    "en": "The WILDS authors define a hospital-level domain shift with many correlated patches from a small number of slides."
+  },
+  "gap": {
+    "ja": "単純な色特徴よりも、未見施設で良い組織判別が得られるかを検証する。",
+    "en": "Test whether a locked method improves beyond the color-feature baseline at the held-out site."
+  },
+  "criteria": {
+    "ja": "事前登録した単一の手法が未使用施設の平均クラス再現率を基準より0.02以上改善し、第三者が再現。判定は施設2のパッチ分類まで。",
+    "en": "Preregister one method, improve balanced accuracy by at least 0.02 on hospital 2, and obtain an independent reproduction. The comparison concerns patch labels at this hospital."
+  },
+  "metrics": {
+    "ja": "2クラスの再現率の平均、混同行列、評価パッチ数・スライド数。同じスライドのパッチを独立標本とした推測は禁止。",
+    "en": "Balanced accuracy over both classes, confusion matrix, evaluated patches and slides. Avoid inference treating same-slide patches as independent."
+  },
+  "formula": "B=\\frac{1}{2}\\left(\\frac{TP}{TP+FN}+\\frac{TN}{TN+FP}\\right)",
+  "verification": {
+    "ja": "公式metadata.csv順のテスト予測をローカルで採点する。アーカイブSHA-256を照合し、スライド・患者が学習とテストをまたがないことを確認する。",
+    "en": "Score predictions in the order of test rows in the official metadata.csv. Verify the archive SHA-256 and audit training/test slide and patient disjointness."
+  },
+  "importance": {
+    "ja": "施設間で染色条件が変わる病理において、公開資料だけで外部施設の評価ができる。",
+    "en": "A site-held-out assessment quantifies transfer under staining and acquisition differences."
+  },
+  "datasets": [
+    {
+      "name": "CAMELYON17-WILDS v1.0 · labeled patches · CC0 1.0",
+      "url": "https://huggingface.co/datasets/pangwei/wilds-camelyon17/tree/2ed40cf44d4e63de0e89f756e5ef95108127c1df"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Koh et al. · WILDS: A Benchmark of in-the-Wild Distribution Shifts",
+      "url": "https://proceedings.mlr.press/v139/koh21a.html"
+    },
+    {
+      "title": "WILDS · official split, labels and license",
+      "url": "https://github.com/p-lambda/wilds/blob/b2c6f9e9b96518f3fcaa0bf0219c6241c9cbf6de/wilds/datasets/camelyon17_dataset.py"
+    },
+    {
+      "title": "CAMELYON17 · original challenge data description",
+      "url": "https://camelyon17.grand-challenge.org/Data/"
+    }
+  ],
+  "evaluation": {
+    "datasetKey": "camelyon17-wilds-v1.0",
+    "licence": "CC0 1.0",
+    "archiveSHA256": "9895fa1f425cf4bc3454ca48dc18bd0a861c893d22df2b80cbd0d0e6d9cfe0b0",
+    "metric": "balanced_accuracy"
+  }
+}

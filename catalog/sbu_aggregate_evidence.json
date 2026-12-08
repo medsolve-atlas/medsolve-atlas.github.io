@@ -1,0 +1,2562 @@
+[
+  {
+    "id": "MS-S2000",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "動機づけ面接後の身体活動量を報告する独立標本はいくつあるか",
+      "en": "Physical activity after motivational interviewing: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "自閉スペクトラム症・知的発達症",
+      "en": "Autism and intellectual disability"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2026-02-16の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2026-02-16. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "自閉スペクトラム症または軽度・中等度知的発達症のある参加者。面接後8～16週の週あたり中高強度身体活動時間を対照群と比較。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Participants with autism or mild/moderate intellectual disability. Compare minutes of moderate-to-vigorous physical activity per week versus a control at 8–16 weeks. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2026-131 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2026-131 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "自閉スペクトラム症・知的発達症に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Autism and intellectual disability and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2026-131 — Motivational interviewing for individuals with autism or intellectual disabilities",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/motivational-interviewing-for-individuals-with-autism-or-intellectual-disabilities/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22motivational%20interviewing%22%29%20AND%20%28autism%20OR%20%22intellectual%20disability%22%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22motivational%20interviewing%22%29%20AND%20%28autism%20OR%20%22intellectual%20disability%22%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2026-131"
+  },
+  {
+    "id": "MS-S2001",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "ヒアルロン酸点眼後のドライアイ自覚症状を報告する独立標本はいくつあるか",
+      "en": "Dry-eye symptoms after hyaluronate drops: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "ドライアイ",
+      "en": "Dry eye disease"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2026-02-13の登録で系統的レビューの更新を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing an updated review on 2026-02-13. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "ドライアイ患者でヒアルロン酸点眼と他のセルフケア点眼を比較。4～12週のOSDI総得点を両群から抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Compare hyaluronate with other self-care drops in dry eye. Extract group-level Ocular Surface Disease Index totals at 4–12 weeks. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2026-125 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2026-125 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "ドライアイに関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Dry eye disease and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2026-125 — Treatment with Hyaluronic acid for dry eyes",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/treatment-with-hyaluronic-acid-for-dry-eyes/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22dry%20eye%22%20OR%20%22dry%20eyes%22%29%20AND%20%28hyaluronate%20OR%20%22hyaluronic%20acid%22%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22dry%20eye%22%20OR%20%22dry%20eyes%22%29%20AND%20%28hyaluronate%20OR%20%22hyaluronic%20acid%22%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2026-125"
+  },
+  {
+    "id": "MS-S2002",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "サイリウム摂取と完全自発排便回数を報告する独立標本はいくつあるか",
+      "en": "Complete spontaneous bowel movements after psyllium: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "慢性便秘",
+      "en": "Chronic constipation"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2024-07-08の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2024-07-08. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "慢性便秘の成人でサイリウムと他の治療を比較。2～8週の週あたり完全自発排便回数を調べる。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Compare psyllium with another treatment in adults with chronic constipation. Extract complete spontaneous bowel movements per week at 2–8 weeks. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2024-596 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2024-596 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "慢性便秘に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Chronic constipation and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2024-596 — Psyllium compared to other treatments in chronic constipation in adults and the elderly",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/psyllium-compared-to-other-treatments-in-chronic-constipation-in-adults-and-the-elderly/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28constipation%29%20AND%20%28psyllium%20OR%20ispaghula%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28constipation%29%20AND%20%28psyllium%20OR%20ispaghula%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2024-596"
+  },
+  {
+    "id": "MS-S2003",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "成人の疼痛に対する催眠療法後の痛みの強さを報告する独立標本はいくつあるか",
+      "en": "Pain intensity following hypnotherapy in adults: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "慢性疼痛",
+      "en": "Chronic pain"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2024-07-08の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2024-07-08. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "元の複数疾患PICOのうち慢性痛に限定。催眠療法と通常ケア・待機群を比較し、治療終了時の痛みの強さを0～10に線形換算。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Restrict the source PICO to adults with chronic pain. Compare hypnosis with usual care or waiting list on pain intensity, rescaled to 0–10 at treatment end. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2024-594 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2024-594 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "慢性疼痛に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Chronic pain and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2024-594 — Hypnotherapy compared to other or no treatment in individuals with pain, anxiety disorders, or depression",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/hypnotherapy-compared-to-other-or-no-treatment-in-individuals-with-pain-anxiety-disorders-or-depression/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28hypnotherapy%20OR%20hypnosis%29%20AND%20%22chronic%20pain%22%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28hypnotherapy%20OR%20hypnosis%29%20AND%20%22chronic%20pain%22%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2024-594"
+  },
+  {
+    "id": "MS-S2004",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "書記曝露療法後のPTSD症状を報告する独立標本はいくつあるか",
+      "en": "PTSD symptoms after written exposure therapy: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "心的外傷後ストレス症",
+      "en": "Post-traumatic stress disorder"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2024-06-25の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2024-06-25. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "成人で書記曝露療法と別の心理療法を比較。終了後0～4週に評価したCAPS-5総得点を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In adults compare written exposure therapy with an alternative psychotherapy. Extract CAPS-5 total scores within four weeks after treatment. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2024-513 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2024-513 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "心的外傷後ストレス症に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Post-traumatic stress disorder and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2024-513 — The effect of written exposure therapy (WET) on post-traumatic stress disorder",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/the-effect-of-written-exposure-therapy-wet-on-post-traumatic-stress-disordertherapy-wet-vid-posttraumatiskt-stressyndrom/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28written%20exposure%20therapy%20AND%20%28PTSD%20OR%20posttraumatic%20OR%20%22post-traumatic%22%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28written%20exposure%20therapy%20AND%20%28PTSD%20OR%20posttraumatic%20OR%20%22post-traumatic%22%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2024-513"
+  },
+  {
+    "id": "MS-S2005",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "外傷性脳損傷後の薬物予防と遅発性発作を報告する独立標本はいくつあるか",
+      "en": "Late seizures after pharmacological prophylaxis for traumatic brain injury: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "外傷後てんかん",
+      "en": "Post-traumatic epilepsy"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2024-05-22の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2024-05-22. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "最近の外傷性脳損傷の成人で抗発作薬の予防投与と無投与を比較。受傷7日超～12カ月の初回発作を経験した人数を追跡期間別に抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In adults with recent traumatic brain injury compare preventive antiseizure medication with no prophylaxis. Extract patients with a first seizure after day seven and through month 12, stratified by follow-up. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2024-448 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2024-448 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "外傷後てんかんに関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Post-traumatic epilepsy and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2024-448 — Medication use for epilepsy prevention after traumatic brain injury",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/medication-use-for-epilepsy-prevention-after-traumatic-brain-injury/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22traumatic%20brain%20injury%22%20OR%20%22head%20injury%22%29%20AND%20%28antiepileptic%20OR%20antiseizure%20OR%20anticonvulsant%29%20AND%20%28seizure%20OR%20epilepsy%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22traumatic%20brain%20injury%22%20OR%20%22head%20injury%22%29%20AND%20%28antiepileptic%20OR%20antiseizure%20OR%20anticonvulsant%29%20AND%20%28seizure%20OR%20epilepsy%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2024-448"
+  },
+  {
+    "id": "MS-S2006",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "短期ACTと認知行動療法後の不安症状を報告する独立標本はいくつあるか",
+      "en": "Anxiety scores after brief ACT versus CBT: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "不安症",
+      "en": "Anxiety disorders"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2023-02-28の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2023-02-28. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "成人の全般不安症に限定。短期ACTと標準的な認知行動療法を比較し、治療終了時のGAD-7を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In adults with generalized anxiety disorder compare brief ACT with conventional cognitive behavioural therapy. Use post-treatment GAD-7 scores. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2023-210 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2023-210 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "不安症に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Anxiety disorders and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2023-210 — Focused Acceptance and Commitment Therapy (FACT) compared to traditional CBT, ACT, or another active treatment in anxiety disorder",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/focused-acceptance-and-commitment-therapy-fact-compared-to-traditional-cbt-act-or-another-active-treatment-in-anxiety-disorder/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22acceptance%20and%20commitment%22%20OR%20%22focused%20ACT%22%29%20AND%20anxiety%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22acceptance%20and%20commitment%22%20OR%20%22focused%20ACT%22%29%20AND%20anxiety%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2023-210"
+  },
+  {
+    "id": "MS-S2007",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "短期ACTと対照心理療法後の抑うつ症状を報告する独立標本はいくつあるか",
+      "en": "Depressive symptoms after brief ACT versus active psychotherapy: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "うつ病",
+      "en": "Depression"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2023-02-28の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2023-02-28. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "成人の単極性うつ病に限定。短期ACTと他の積極的心理療法を比較し、治療終了時のPHQ-9総得点を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Restrict to adults with unipolar depression. Compare brief ACT with another active psychotherapy using end-of-treatment PHQ-9 total scores. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2023-209 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2023-209 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "うつ病に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Depression and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2023-209 — Focused Acceptance and Commitment Therapy (FACT) compared to traditional CBT, ACT, or another active treatment in depression",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/focused-acceptance-and-commitment-therapy-fact-compared-to-traditional-cbt-act-or-another-active-treatment-in-depression/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22acceptance%20and%20commitment%22%20OR%20%22focused%20ACT%22%29%20AND%20depression%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22acceptance%20and%20commitment%22%20OR%20%22focused%20ACT%22%29%20AND%20depression%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2023-209"
+  },
+  {
+    "id": "MS-S2008",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "精神科病棟でのSix Core Strategiesと隔離件数を報告する独立標本はいくつあるか",
+      "en": "Seclusion rates in psychiatric wards using Six Core Strategies: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "精神科入院患者の隔離・拘束",
+      "en": "Seclusion and restraint in psychiatric inpatient care"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2023-02-02の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2023-02-02. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "成人病棟でプログラム導入と通常ケアを比較。導入後3～12カ月における隔離件数と患者日を抽出し、患者日千日当たりに換算。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In adult wards compare the program with concurrent usual care. Extract seclusion events and patient-days over 3–12 months and convert to rates per 1,000 patient-days. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2023-121 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2023-121 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "精神科入院患者の隔離・拘束に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Seclusion and restraint in psychiatric inpatient care and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2023-121 — Six core strategies to reduce coercive measures in inpatient mental healthcare, including compulsory psychiatric care and forensic psychiatric care",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/six-core-strategies-to-reduce-coercive-measures-in-inpatient-mental-healthcare-including-compulsory-psychiatric-care-and-forensic-psychiatric-care/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28six%20core%20strategies%20AND%20%28seclusion%20OR%20restraint%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28six%20core%20strategies%20AND%20%28seclusion%20OR%20restraint%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2023-121"
+  },
+  {
+    "id": "MS-S2009",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "摂食障害の仮想現実治療後の症状を報告する独立標本はいくつあるか",
+      "en": "Eating-disorder symptoms after virtual reality treatment: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "摂食障害",
+      "en": "Eating disorders"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2023-02-02の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2023-02-02. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "診断のある患者で仮想現実を含む治療と含まない治療を比較。終了時のEDE-Q総合得点を摂食障害の診断別に抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In clinically diagnosed participants compare therapy with and without virtual reality. Extract end-of-treatment EDE-Q global scores, stratified by diagnosis. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2023-118 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2023-118 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "摂食障害に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Eating disorders and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2023-118 — Virtual Reality in the treatment of eating disorders",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/virtual-reality-in-the-treatment-of-eating-disorders/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28virtual%20reality%20AND%20%28%22eating%20disorder%22%20OR%20anorexia%20OR%20bulimia%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28virtual%20reality%20AND%20%28%22eating%20disorder%22%20OR%20anorexia%20OR%20bulimia%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2023-118"
+  },
+  {
+    "id": "MS-S2010",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "学校での自死後支援と外傷後ストレス症状を報告する独立標本はいくつあるか",
+      "en": "Trauma symptoms after school-based postvention: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "子ども・若者のトラウマ症状",
+      "en": "Trauma symptoms in children and young people"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2023-02-02の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2023-02-02. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "20歳以下の児童・生徒で学校での自死後支援と通常支援を比較。1～6カ月の妥当性確認済み尺度による心的外傷後症状を尺度別に抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In students aged at most 20 compare school postvention with usual support. Extract validated post-traumatic stress symptom scores by scale at 1–6 months. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2023-117 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2023-117 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "子ども・若者のトラウマ症状に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Trauma symptoms in children and young people and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2023-117 — Post-suicide intervention in schools and preschools",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/post-suicide-intervention-in-schools-and-preschools/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28school%20OR%20preschool%29%20AND%20%28postvention%20OR%20%22suicide%20bereavement%22%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28school%20OR%20preschool%29%20AND%20%28postvention%20OR%20%22suicide%20bereavement%22%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2023-117"
+  },
+  {
+    "id": "MS-S2011",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "若年者のCTQ情緒的ネグレクト下位尺度の再検査信頼性を報告する独立標本はいくつあるか",
+      "en": "Test–retest reliability of the CTQ emotional neglect scale in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "児童期トラウマ",
+      "en": "Childhood trauma"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-20の登録で系統的レビューの更新を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing an updated review on 2022-10-20. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "青年・若年成人で21歳以下の標本。CTQ情緒的ネグレクト尺度を1～8週間隔で反復し、同じ版・言語での級内相関と区間を記録。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Select adolescents and young adults ≤21 who repeated the CTQ emotional neglect subscale 1–8 weeks apart. Extract intraclass correlations and intervals within questionnaire version and language. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-735 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-735 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "児童期トラウマに関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Childhood trauma and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-735 — CTQ (Childhood Trauma Questionnaire) measuring exposure to violence, sexual abuse and neglect, retrospectively (in adolescents and young adults)",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/ctq-childhood-trauma-questionnaire-measuring-exposure-to-violence-sexual-abuse-and-neglect-retrospectively-in-adolescents-and-young-adults/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28childhood%20trauma%20questionnaire%20AND%20%28adolescent%20OR%20adolescents%20OR%20youth%29%20AND%20%28reliability%20OR%20psychometric%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28childhood%20trauma%20questionnaire%20AND%20%28adolescent%20OR%20adolescents%20OR%20youth%29%20AND%20%28reliability%20OR%20psychometric%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-735"
+  },
+  {
+    "id": "MS-S2012",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "若年者CRAFFTの構造化診断面接に対する識別精度を報告する独立標本はいくつあるか",
+      "en": "Accuracy of CRAFFT against structured interviews in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者の物質使用障害",
+      "en": "Youth substance use disorders"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-20の登録で系統的レビューの更新を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing an updated review on 2022-10-20. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下でCRAFFT得点2以上を固定。構造化診断面接で判定した物質使用障害に対する感度・特異度の2×2表を求める。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In samples ≤21 use CRAFFT ≥2 against a structured diagnostic interview for substance use disorder. Extract the 2×2 diagnostic table. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-734 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-734 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者の物質使用障害に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Youth substance use disorders and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-734 — CRAFFT (Car, Relax, Alone, Forget, Friends, Trouble) for screening of substance (alcohol or other drugs) based on context and negative consequences (in adolescents)",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/crafft-car-relax-alone-forget-friends-trouble-for-screening-of-substance-alcohol-or-other-drugs-based-on-context-and-negative-consequences-in-adolescents/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28CRAFFT%20AND%20%28adolescent%20OR%20adolescents%20OR%20youth%29%20AND%20%28validity%20OR%20screening%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28CRAFFT%20AND%20%28adolescent%20OR%20adolescents%20OR%20youth%29%20AND%20%28validity%20OR%20screening%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-734"
+  },
+  {
+    "id": "MS-S2013",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "CBCL総問題得点の保護者による再検査信頼性を報告する独立標本はいくつあるか",
+      "en": "Repeatability of parent-reported CBCL total problems: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "子どもの心理・行動問題",
+      "en": "Child behavioural and emotional problems"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-20の登録で系統的レビューの更新を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing an updated review on 2022-10-20. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "6～18歳の保護者記入版CBCL総問題得点を1～8週間隔で再測定。版・言語ごとに級内相関と区間を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "For ages 6–18 extract test–retest intraclass correlations with intervals for parent-rated CBCL total problems over 1–8 weeks, by version and language. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-731 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-731 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "子どもの心理・行動問題に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Child behavioural and emotional problems and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-731 — CBCL (Child Behaviour Check List) to describe problems and social skills in children and adolescents with mental health problems",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/CBCL-Child-Behaviour-Check-List-to-describe-problems-and-social-skills-in-children-and-adolescents-with-mental-health-problems/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22child%20behavior%20checklist%22%20OR%20%22child%20behaviour%20checklist%22%20OR%20CBCL%29%20AND%20%28%22test-retest%22%20OR%20repeatability%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22child%20behavior%20checklist%22%20OR%20%22child%20behaviour%20checklist%22%20OR%20CBCL%29%20AND%20%28%22test-retest%22%20OR%20repeatability%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-731"
+  },
+  {
+    "id": "MS-S2014",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "ASSIST-Yによる有害な物質使用の基準関連妥当性を報告する独立標本はいくつあるか",
+      "en": "Criterion validity of ASSIST-Y for harmful use: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者の有害な物質使用",
+      "en": "Harmful substance use in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-20の登録で系統的レビューの更新を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing an updated review on 2022-10-20. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下でASSIST-Yと独立した構造化面接を比較。物質別・固定閾値別の診断2×2表が復元できるかを調べる。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Compare ASSIST-Y with an independent structured interview in participants ≤21. Recover 2×2 tables by substance and prespecified cutoff. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-730 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-730 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者の有害な物質使用に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Harmful substance use in youth and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-730 — ASSIST-Y (Alcohol, Smoking and Substance Involvement Sreening Test – Youth) for early identification of the use of unhealthy and harmful substances in children and adolescents",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/assist-y-alcohol-smoking-and-substance-involvement-sreening-test--youth-for-early-identification-of-the-use-of-unhealthy-and-harmful-substances-in-children-and-adolescents/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22ASSIST-Y%22%20OR%20%22ASSIST%20youth%22%29%20AND%20%28validation%20OR%20screening%20OR%20reliability%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22ASSIST-Y%22%20OR%20%22ASSIST%20youth%22%29%20AND%20%28validation%20OR%20screening%20OR%20reliability%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-730"
+  },
+  {
+    "id": "MS-S2015",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "若年者に対するAUDITの診断面接基準での識別精度を報告する独立標本はいくつあるか",
+      "en": "Diagnostic accuracy of AUDIT in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者の飲酒問題",
+      "en": "Alcohol problems in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-20の登録で系統的レビューの更新を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing an updated review on 2022-10-20. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下でAUDIT総得点と診断面接を比較。危険飲酒とアルコール使用障害を区別し、閾値別の2×2表を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Compare total AUDIT scores with a diagnostic interview in youth ≤21. Extract cutoff-specific 2×2 tables separating risky drinking from alcohol use disorder. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-729 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-729 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者の飲酒問題に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Alcohol problems in youth and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-729 — AUDIT (Alcohol Use Disorders Identification Test) for identification of risky and harmful alcohol consumption in adolescents",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/audit-alcohol-use-disorders-identification-test-for-identification-of-risky-and-harmful-alcohol-consumption-in-adolescents/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22alcohol%20use%20disorders%20identification%20test%22%20OR%20AUDIT%29%20AND%20adolescents%20AND%20%28validity%20OR%20accuracy%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22alcohol%20use%20disorders%20identification%20test%22%20OR%20AUDIT%29%20AND%20adolescents%20AND%20%28validity%20OR%20accuracy%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-729"
+  },
+  {
+    "id": "MS-S2016",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "若年者のTLFB面接による飲酒日数の再現性を報告する独立標本はいくつあるか",
+      "en": "Repeatability of alcohol-use days from youth Timeline Follow-Back interviews: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者の飲酒",
+      "en": "Alcohol use in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-20の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-20. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下でTLFBの30日間飲酒日数を7～14日以内に再測定。重なる想起期間と面接形式を明示し、級内相関と区間を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In youth ≤21, find repeat interviews within 7–14 days for 30-day alcohol-use days. Document overlapping recall windows and interview mode and extract ICCs with intervals. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-727 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-727 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者の飲酒に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Alcohol use in youth and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-727 — TLFB (Timeline Follow-Back) for identification of increased alcohol consumption among different risk groups",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/tlfb-timeline-follow-back-for-identification-of-increased-alcohol-consumption-among-different-risk-groups/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22timeline%20follow-back%22%20OR%20%22timeline%20followback%22%29%20AND%20%28adolescents%20OR%20youth%29%20AND%20%28reliability%20OR%20agreement%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22timeline%20follow-back%22%20OR%20%22timeline%20followback%22%29%20AND%20%28adolescents%20OR%20youth%29%20AND%20%28reliability%20OR%20agreement%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-727"
+  },
+  {
+    "id": "MS-S2017",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "若年者が報告するSession Rating Scaleの内的一貫性を報告する独立標本はいくつあるか",
+      "en": "Internal consistency of youth Session Rating Scale scores: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者の心理療法",
+      "en": "Youth psychotherapy"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下の治療利用者について面接直後の自己記入SRS総得点を対象に、項目版・言語ごとのCronbachのαまたはωと標本数を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In therapy clients ≤21 examine self-report Session Rating Scale scores immediately after a session. Extract alpha or omega and sample sizes by instrument version and language. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-718 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-718 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者の心理療法に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Youth psychotherapy and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-718 — SRS (Session Rating Scale) in measuring the client's perception of a completed treatment interview",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/srs-session-rating-scale-in-measuring-the-clients-perception-of-a-completed-treatment-interview/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28session%20rating%20scale%20AND%20%28adolescent%20OR%20youth%20OR%20child%29%20AND%20%28reliability%20OR%20psychometric%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28session%20rating%20scale%20AND%20%28adolescent%20OR%20youth%20OR%20child%29%20AND%20%28reliability%20OR%20psychometric%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-718"
+  },
+  {
+    "id": "MS-S2018",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "若年者のSCL-90全般重症度指数の再検査信頼性を報告する独立標本はいくつあるか",
+      "en": "Repeatability of the SCL-90 global severity index in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者の心理的苦痛",
+      "en": "Psychological distress in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下の安定した対象で1～4週間隔に再実施したSCL-90全般重症度指数を対象とし、版ごとに級内相関を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In clinically stable samples ≤21, extract test–retest ICCs and uncertainty for the SCL-90 global severity index over 1–4 weeks, by version. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-717 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-717 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者の心理的苦痛に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Psychological distress in youth and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-717 — SCL 90 (Symptoms Checklist) in measuring a person’s psychological and physical distress during the past week",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/scl-90-symptoms-checklist-in-measuring-a-persons-psychological-and-physical-distress-during-the-past-week/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22SCL-90%22%20OR%20%22symptom%20checklist%2090%22%29%20AND%20%28adolescent%20OR%20youth%29%20AND%20%28reliability%20OR%20psychometric%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22SCL-90%22%20OR%20%22symptom%20checklist%2090%22%29%20AND%20%28adolescent%20OR%20youth%29%20AND%20%28reliability%20OR%20psychometric%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-717"
+  },
+  {
+    "id": "MS-S2019",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "PPGMの若年成人における過去1年の問題ギャンブル判定を報告する独立標本はいくつあるか",
+      "en": "One-year PPGM classification in young adults: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者のギャンブル問題",
+      "en": "Youth gambling problems"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "18～21歳で過去12カ月を対象とするPPGMと独立した診断面接を照合。閾値と基準を固定した2×2表を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "For ages 18–21 compare past-year PPGM classifications with an independent diagnostic interview. Extract cutoff- and reference-specific 2×2 tables. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-716 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-716 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者のギャンブル問題に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Youth gambling problems and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-716 — PPGM (Problem and Pathological Gambling Measure) for measuring problem and pathological gambling in young adults during last year",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/ppgm-problem-and-pathological-gambling-measure-for-measuring-problem-and-pathological-gambling-in-young-adults-during-last-year/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22problem%20and%20pathological%20gambling%20measure%22%20OR%20PPGM%29%20AND%20gambling%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22problem%20and%20pathological%20gambling%20measure%22%20OR%20PPGM%29%20AND%20gambling%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-716"
+  },
+  {
+    "id": "MS-S2020",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "若年者のPGSIによる問題ギャンブルの識別精度を報告する独立標本はいくつあるか",
+      "en": "Accuracy of PGSI for problem gambling in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者のギャンブル問題",
+      "en": "Youth gambling problems"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下でPGSIの8点以上を陽性とし、過去12カ月のギャンブル障害に関する独立した診断面接との2×2表を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In samples ≤21 extract a 2×2 table for PGSI ≥8 against an independent diagnostic interview covering past-year gambling disorder. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-715 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-715 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者のギャンブル問題に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Youth gambling problems and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-715 — PGSI (Problem Gambling Severity Index) for measuring the prevalence of gambling problems",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/pgsi-problem-gambling-severity-index-for-measuring-the-prevalence-of-gambling-problems/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22problem%20gambling%20severity%20index%22%20OR%20PGSI%29%20AND%20%28adolescent%20OR%20youth%20OR%20young%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22problem%20gambling%20severity%20index%22%20OR%20PGSI%29%20AND%20%28adolescent%20OR%20youth%20OR%20young%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-715"
+  },
+  {
+    "id": "MS-S2021",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "若年者のOutcome Rating Scaleの変化量と臨床家評価を報告する独立標本はいくつあるか",
+      "en": "Change in youth Outcome Rating Scale scores and clinician-rated change: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者の心理療法",
+      "en": "Youth psychotherapy"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下の心理療法参加者で開始時から終了時までのORS総得点の変化と独立した臨床家の改善判定との相関係数・標本数を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In psychotherapy clients ≤21 extract correlations and sample sizes for change in total ORS score from start to finish against independently clinician-rated improvement. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-714 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-714 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者の心理療法に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Youth psychotherapy and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-714 — ORS (Outcome Rating Scale) in assessments of a client's perceptions of problems and goal attainment during therapeutic treatment",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/ors-outcome-rating-scale-in-assessments-of-a-clients-perceptions-of-problems-and-goal-attainment-during-therapeutic-treatment/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28outcome%20rating%20scale%20AND%20%28children%20OR%20adolescents%20OR%20youth%29%20AND%20%28change%20OR%20validity%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28outcome%20rating%20scale%20AND%20%28children%20OR%20adolescents%20OR%20youth%29%20AND%20%28change%20OR%20validity%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-714"
+  },
+  {
+    "id": "MS-S2022",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "若年者のNODSギャンブル問題判定と診断面接を報告する独立標本はいくつあるか",
+      "en": "NODS gambling classifications versus diagnostic interviews in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者のギャンブル問題",
+      "en": "Youth gambling problems"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下でNODSによる過去1年の判定を別実施した診断面接と比較。同じDSM版・閾値ごとの2×2表を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Compare past-year NODS classifications with separately administered diagnostic interviews in participants ≤21. Extract 2×2 tables by DSM edition and threshold. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-713 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-713 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者のギャンブル問題に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Youth gambling problems and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-713 — NODS (National Opinion Research Center DSM-IV Screen for Gambling) to measure gambling problems",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/nods-national-opinion-research-center-dsm-iv-screen-for-gambling-to-measure-gambling-problems/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22DSM%20screen%20for%20gambling%22%20OR%20NODS%29%20AND%20gambling%20AND%20%28young%20OR%20adolescents%20OR%20youth%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22DSM%20screen%20for%20gambling%22%20OR%20NODS%29%20AND%20gambling%20AND%20%28young%20OR%20adolescents%20OR%20youth%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-713"
+  },
+  {
+    "id": "MS-S2023",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "若年者のMm-MASTとアルコール問題の診断面接を報告する独立標本はいくつあるか",
+      "en": "Malmö-modified MAST versus diagnostic interview in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者の飲酒問題",
+      "en": "Alcohol problems in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下でマルメ改訂版Mm-MASTを使った研究に限定。独立したアルコール関連障害の診断面接との閾値別2×2表を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Restrict to the Malmö modification of the MAST in participants ≤21. Obtain cutoff-specific 2×2 tables against independent alcohol-disorder diagnostic interviews. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-712 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-712 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者の飲酒問題に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Alcohol problems in youth and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-712 — Mm-MAST (Malmö modification of the Brief Michigan Alcoholism Screening Test) for identification of people with alcohol problems in the general population or in a clinical situation (short version of the screening form MAST)",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/mm-mast-malmo-modification-of-the-brief-michigan-alcoholism-screening-test-identification-people-alcohol-problems-general-population-clinical-situation-short-version-of-the-screening-form-mast/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22Mm-MAST%22%20OR%20%22Malmo%20modification%22%20OR%20%22Malm%C3%B6%20modification%22%29%20AND%20alcohol%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22Mm-MAST%22%20OR%20%22Malmo%20modification%22%20OR%20%22Malm%C3%B6%20modification%22%29%20AND%20alcohol%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-712"
+  },
+  {
+    "id": "MS-S2024",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "若年者DUDITによる薬物使用障害の識別精度を報告する独立標本はいくつあるか",
+      "en": "Accuracy of youth DUDIT for drug use disorders: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者の薬物使用問題",
+      "en": "Drug-related problems in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下でDUDITと構造化面接の薬物使用障害診断を照合。閾値別の2×2表を得て、アルコール単独の参照診断は除く。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Compare DUDIT with a structured interview for drug use disorder in samples ≤21. Extract cutoff-specific 2×2 tables and exclude alcohol-only reference diagnoses. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-710 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-710 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者の薬物使用問題に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Drug-related problems in youth and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-710 — DUDIT (Drug Use Disorders Identification Test) for identification of drug-related problems in adolescents",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/dudit-drug-use-disorders-identification-test-for-identifiering-av-drogrelaterade-problem-hos-ungdomar/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22drug%20use%20disorders%20identification%20test%22%20OR%20DUDIT%29%20AND%20%28adolescent%20OR%20adolescents%20OR%20youth%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22drug%20use%20disorders%20identification%20test%22%20OR%20DUDIT%29%20AND%20%28adolescent%20OR%20adolescents%20OR%20youth%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-710"
+  },
+  {
+    "id": "MS-S2025",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "若年者のCAGE飲酒スクリーニングの識別精度を報告する独立標本はいくつあるか",
+      "en": "Accuracy of CAGE alcohol screening in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者の飲酒問題",
+      "en": "Alcohol problems in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下でCAGEの2項目以上を陽性と定義。アルコール使用障害の構造化面接との2×2表を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In samples ≤21 use two or more positive CAGE items and a structured interview for alcohol use disorder. Extract 2×2 tables. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-709 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-709 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者の飲酒問題に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Alcohol problems in youth and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-709 — CAGE (Cut-down, Annoyment, Guilt Eyeopener) for identification of risky alcohol habits",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/cage-cut-down-annoyment-guilt-eyeopener-for-identification-of-risky-alcohol-habits/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28CAGE%20AND%20%28alcohol%20OR%20drinking%29%20AND%20%28adolescents%20OR%20youth%29%20AND%20%28validity%20OR%20sensitivity%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28CAGE%20AND%20%28alcohol%20OR%20drinking%29%20AND%20%28adolescents%20OR%20youth%29%20AND%20%28validity%20OR%20sensitivity%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-709"
+  },
+  {
+    "id": "MS-S2026",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "ADDIS-Yによる若年者のアルコール・薬物関連障害分類を報告する独立標本はいくつあるか",
+      "en": "Diagnostic agreement of youth ADDIS-Y classifications: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者の物質使用障害",
+      "en": "Youth substance use disorders"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下でADDIS-Y分類を独立した臨床診断と比較。アルコールと他の薬物を分け、一致度κと標本数または診断クロス表を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Compare ADDIS-Y with independently established clinical diagnoses in samples ≤21. Separate alcohol and other drugs and extract kappa with sample size or a diagnostic cross-table. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-708 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-708 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者の物質使用障害に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Youth substance use disorders and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-708 — ADDIS-Y (Alcohol Drug Diagnosis Instrument) to diagnose harmful use, abuse and dependence on alcohol and other drugs in adolescents",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/addis-y-alcohol-drug-diagnosis-instrument-to-diagnose-harmful-use-abuse-and-dependence-on-alcohol-and-other-drugs-in-adolescents/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22ADDIS-Y%22%20OR%20%22alcohol%20drug%20diagnosis%20instrument%22%29%20AND%20%28adolescent%20OR%20adolescents%20OR%20youth%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22ADDIS-Y%22%20OR%20%22alcohol%20drug%20diagnosis%20instrument%22%29%20AND%20%28adolescent%20OR%20adolescents%20OR%20youth%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-708"
+  },
+  {
+    "id": "MS-S2027",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "5–15質問票の運動領域における保護者間一致度を報告する独立標本はいくつあるか",
+      "en": "Agreement between caregiver ratings of the Five-to-Fifteen motor domain: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "子どもの発達・行動",
+      "en": "Child development and behaviour"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "5～15歳で別々の養育者が同じ子を評定した5–15質問票を使用。運動領域の親間級内相関と標本数または区間を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "For ages 5–15 find independent caregiver ratings on the Five-to-Fifteen motor domain. Extract inter-caregiver ICC and sample size or confidence bounds. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-707 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-707 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "子どもの発達・行動に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Child development and behaviour and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-707 — The 5–15 form for assessing the development and behaviour of children and adolescents from 5 to 15 years of age",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/the-515-form-for-assessing-the-development-and-behaviour-of-children-and-adolescents-from-5-to-15-years-of-age/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22five%20to%20fifteen%22%20OR%20%22five-to-fifteen%22%20OR%20%225-15R%22%29%20AND%20%28agreement%20OR%20reliability%20OR%20psychometric%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22five%20to%20fifteen%22%20OR%20%22five-to-fifteen%22%20OR%20%225-15R%22%29%20AND%20%28agreement%20OR%20reliability%20OR%20psychometric%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-707"
+  },
+  {
+    "id": "MS-S2028",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "ADAD薬物領域の面接者間一致度を報告する独立標本はいくつあるか",
+      "en": "Interviewer agreement on the ADAD drug domain: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "若年者の薬物使用問題",
+      "en": "Drug-related problems in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "21歳以下で同一面接を独立した2人の評価者が採点した研究に限定。ADAD薬物領域の重症度判定について級内相関または重み付きκを区別して抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "In samples ≤21 identify independent raters scoring the same interview. Extract ICCs and weighted kappa separately for ADAD drug-domain severity. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-706 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-706 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "若年者の薬物使用問題に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Drug-related problems in youth and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-706 — ADAD (Adolescent Drug Abuse Diagnosis) assessment tool for adolescents with substance abuse and social problems",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/adad-adolescent-drug-abuse-diagnosis-assessment-tool-for-adolescents-with-substance-abuse-and-social-problems/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28adolescent%20drug%20abuse%20diagnosis%20AND%20%28rating%20OR%20reliability%20OR%20validity%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28adolescent%20drug%20abuse%20diagnosis%20AND%20%28rating%20OR%20reliability%20OR%20validity%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-706"
+  },
+  {
+    "id": "MS-S2029",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "家庭内虐待の再通告を予測するリスク評価の識別能を報告する独立標本はいくつあるか",
+      "en": "Discrimination of risk tools predicting re-referral after child maltreatment: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "子どもの虐待・ネグレクト",
+      "en": "Child maltreatment"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-09の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-09. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "0～12歳の被虐待児を含む家庭で評価した尺度を対象に、12カ月以内の福祉機関への再通告に対するAUCと区間を外部検証標本から抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "For families of maltreated children aged 0–12 extract external-validation AUCs and intervals for a risk assessment predicting child-welfare re-referral within 12 months. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-676 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-676 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "子どもの虐待・ネグレクトに関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Child maltreatment and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-676 — Risk assessment in predicting abuse and neglect of children within the family",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/Risk-assessment-in-predicting-abuse-and-neglect-of-children-within-the-family/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22child%20maltreatment%22%20OR%20%22child%20neglect%22%29%20AND%20%28%22risk%20assessment%22%20OR%20prediction%29%20AND%20%28recurrence%20OR%20re-referral%20OR%20rereferral%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22child%20maltreatment%22%20OR%20%22child%20neglect%22%29%20AND%20%28%22risk%20assessment%22%20OR%20prediction%29%20AND%20%28recurrence%20OR%20re-referral%20OR%20rereferral%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-676"
+  },
+  {
+    "id": "MS-S2030",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "親権紛争の調停後に成立した養育合意を報告する独立標本はいくつあるか",
+      "en": "Custody agreements after divorce mediation: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "離婚・親権紛争",
+      "en": "Divorce and child custody disputes"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-03の登録で系統的レビューの更新を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing an updated review on 2022-10-03. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "紛争中の親に対する調停と通常手続を比較。6～12カ月で養育について書面合意が成立した家族数と対象家族数を両群から抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Compare mediation with ordinary proceedings in parents in custody disputes. Extract agreements in writing by 6–12 months and family denominators by group. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-658 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-658 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "離婚・親権紛争に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Divorce and child custody disputes and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-658 — Divorce mediation for parents in child custody disputes",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/divorce-mediation-for-parents-in-child-custody-disputes/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22divorce%20mediation%22%20OR%20%22custody%20mediation%22%29%20AND%20%28agreement%20OR%20agreements%20OR%20custody%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22divorce%20mediation%22%20OR%20%22custody%20mediation%22%29%20AND%20%28agreement%20OR%20agreements%20OR%20custody%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-658"
+  },
+  {
+    "id": "MS-S2031",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-09",
+    "history": [],
+    "title": {
+      "ja": "心理療法後の機能性発作の頻度を報告する独立標本はいくつあるか",
+      "en": "Functional seizure frequency after psychological therapy: how many independent samples report the specified aggregate endpoint?"
+    },
+    "disease": {
+      "ja": "心因性非てんかん発作",
+      "en": "Functional seizures"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    },
+    "background": {
+      "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-02の登録で系統的レビューの更新を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+      "en": "Sweden’s SBU registry listed the parent question as needing an updated review on 2022-10-02. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+    },
+    "definition": {
+      "ja": "機能性発作と診断された患者で心理療法と通常ケアを比較。3～6カ月時の過去28日間の発作頻度を群ごとに抽出し、中央値と平均値を分ける。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+      "en": "Compare psychotherapy with usual care in diagnosed functional seizures. Extract group-level seizure counts over 28 days at 3–6 months, distinguishing means from medians. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+    },
+    "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+    "assumptions": {
+      "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+      "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+    },
+    "known": {
+      "ja": "SBUの英語登録 SBU-2022-655 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+      "en": "The source entry SBU-2022-655 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+    },
+    "gap": {
+      "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+      "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+    },
+    "criteria": {
+      "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+      "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+    },
+    "metrics": {
+      "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+      "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+    },
+    "verification": {
+      "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+      "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+    },
+    "importance": {
+      "ja": "心因性非てんかん発作に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+      "en": "Documents which aggregate measurements can support a review in Functional seizures and which reporting gaps remain."
+    },
+    "sources": [
+      {
+        "title": "SBU-2022-655 — Psychological treatment in Psychogenic Non-Epileptic Seizures (PNES)",
+        "url": "https://www.sbu.se/en/publications/e-vidence-gaps/psychological-treatment-in-psychogenic-non-epileptic-seizures-pnes/"
+      },
+      {
+        "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+        "url": "https://www.sbu.se/sv/datasets/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed — protocol starting search through 2026-12-09",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22functional%20seizures%22%20OR%20%22psychogenic%20nonepileptic%20seizures%22%20OR%20%22psychogenic%20non-epileptic%20seizures%22%29%20AND%20%28psychotherapy%20OR%20psychological%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+      },
+      {
+        "name": "Europe PMC — protocol starting search through 2026-12-09",
+        "url": "https://europepmc.org/search?query=%28%28%22functional%20seizures%22%20OR%20%22psychogenic%20nonepileptic%20seizures%22%20OR%20%22psychogenic%20non-epileptic%20seizures%22%29%20AND%20%28psychotherapy%20OR%20psychological%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+      }
+    ],
+    "verificationCode": "verification/sbu_evidence_accounting.py",
+    "intakeSourceId": "SBU-2022-655"
+  }
+]
