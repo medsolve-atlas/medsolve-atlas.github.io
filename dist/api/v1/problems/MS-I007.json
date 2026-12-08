@@ -1,0 +1,82 @@
+{
+  "title": {
+    "ja": "放射線画像のテクスチャー量は軸を入れ替えても再現するか",
+    "en": "Does radiomic texture entropy survive voxel-axis reordering?"
+  },
+  "disease": {
+    "ja": "がん画像解析",
+    "en": "Oncologic imaging"
+  },
+  "field": {
+    "ja": "ラジオミクス",
+    "en": "Radiomics"
+  },
+  "definition": {
+    "ja": "IBSIの小型digital phantomだけで開発。Stanford DRO-Toolkitの合成CTと対応セグメンテーション全32体で固定検証する。軸を同時に入れ替えた6通りの画像・マスクから、距離1、13方向の対称な3D結合GLCMのjoint entropyを算出する。",
+    "en": "Develop only on the small IBSI digital phantom. Evaluate unchanged software on all 32 synthetic Stanford DRO-Toolkit CT objects and matched segmentations. Compute joint entropy from symmetric distance-one, 13-direction 3D merged GLCMs for all six simultaneous image/mask axis permutations."
+  },
+  "assumptions": {
+    "ja": "Stanford側はマスク内min～maxを16等幅ビンにし、maxは最後のビン、定数像は1ビン。DICOMスケーリングと物理スライス順を適用。IBSI側は公開の離散値をそのまま使う。",
+    "en": "For Stanford use 16 equal-width bins within each ROI, clip its maximum to the final bin and map a constant ROI to one bin. Apply DICOM scaling and physical slice ordering. For IBSI use the published discrete levels as supplied."
+  },
+  "known": {
+    "ja": "IBSIは計算規約と小型デジタルファントムを公開。Stanfordは合成画像・セグメンテーションの別コレクションを公開している。",
+    "en": "IBSI publishes reference conventions and a small digital phantom. Stanford supplies a separate synthetic CT-plus-segmentation collection."
+  },
+  "gap": {
+    "ja": "異なる形状・テクスチャーの合成物で、DICOM取込から特徴量までが方向の列挙順に依存しないかを検査する。",
+    "en": "Check orientation invariance through DICOM loading and feature extraction across varying synthetic shapes and textures."
+  },
+  "criteria": {
+    "ja": "IBSIの3D merged基準値の公表許容範囲内。Stanford全対象で独立した整数ペア列挙と6方向のエントロピーがそれぞれ10の−8乗bit以内で一致すること。",
+    "en": "Meet the published IBSI 3D-merged reference tolerance. For every Stanford object and all six permutations, match an independent integer-pair enumeration within 10⁻⁸ bits."
+  },
+  "metrics": {
+    "ja": "最大絶対差(bit)、全有効ペア数、対象数・欠測と原因。",
+    "en": "Maximum absolute discrepancy in bits, total valid pair count, attempted objects and reasons for missing ones."
+  },
+  "importance": {
+    "ja": "数理的に不変な量を、別のデータ形式と解析コードで再現できるかを検証する。",
+    "en": "Tests whether a mathematically invariant measurement survives different data representations and implementations."
+  },
+  "verification": {
+    "ja": "IBSIの臨床データは取得しない。Stanford配布版の利用条件・引用指定に従う。各対象のペア数とDICOMフレームの位置対応を照合し、正解コードを独立に実装。",
+    "en": "Fetch only the IBSI digital phantom. Follow Stanford release terms and attribution. Check pair counts and DICOM frame positions; implement the reference enumeration independently."
+  },
+  "id": "MS-I007",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "difficulty": "intermediate",
+  "background": {
+    "ja": "方向別の共起行列の扱いと、画像・マスクの対応が実装間の差を生みうる。",
+    "en": "Directional co-occurrence conventions and image–mask alignment can produce software disagreement."
+  },
+  "formula": "H=-\\sum_{p_{ij}>0}p_{ij}\\log_2 p_{ij}",
+  "datasets": [
+    {
+      "name": "IBSI digital phantom only",
+      "url": "https://ibsi.readthedocs.io/en/master/05_Reference_data_sets.html"
+    },
+    {
+      "name": "Stanford DRO-Toolkit · 32 synthetic CT/SEG objects",
+      "url": "https://doi.org/10.7937/T062-8262"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Image Biomarker Standardization Initiative: Standardized Quantitative Radiomics for High-Throughput Image-based Phenotyping",
+      "url": "https://doi.org/10.1148/radiol.2020191145",
+      "doi": "10.1148/radiol.2020191145"
+    },
+    {
+      "title": "Stanford DRO Toolkit: Digital Reference Objects for Standardization of Radiomic Features",
+      "url": "https://doi.org/10.18383/j.tom.2019.00030",
+      "doi": "10.18383/j.tom.2019.00030"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "referenceCode": "references/phantom_metrics.py",
+  "verificationCode": "references/phantom_metrics.py"
+}

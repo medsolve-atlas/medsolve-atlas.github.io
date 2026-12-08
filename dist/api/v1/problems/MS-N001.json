@@ -1,0 +1,77 @@
+{
+  "title": {
+    "ja": "限られた観測部位から拡散の起点を識別する",
+    "en": "When do partial observations identify a diffusion seed?"
+  },
+  "disease": {
+    "ja": "アルツハイマー病",
+    "en": "Alzheimer’s disease"
+  },
+  "field": {
+    "ja": "グラフ逆問題",
+    "en": "Graph inverse problems"
+  },
+  "definition": {
+    "ja": "正の有理重みの連結無向グラフで L を組合せラプラシアンとする。既知の有理数 h は 0<h≤1/max degree（重み付き）。単位質量の未知の1頂点と非空の観測集合 S に対し、時刻0からの観測で任意の2起点が区別できる必要十分条件と有限の判定期限を証明せよ。",
+    "en": "Let L be the combinatorial Laplacian of a connected undirected graph with positive rational weights. The known rational step h satisfies 0<h≤1/max weighted degree. For an unknown unit seed on a single vertex and nonempty sensor set S, characterize when the observations starting at time zero distinguish every pair of seeds and prove a finite decision horizon."
+  },
+  "assumptions": {
+    "ja": "頂点数 n≥2。雑音なし、共通の時計、既知のラベル。重複固有値も許す。",
+    "en": "At least two vertices, no noise, common clock and known labels. Repeated eigenvalues are allowed."
+  },
+  "known": {
+    "ja": "認知症のネットワーク拡散と一般の情報源推定は報告済み。",
+    "en": "Dementia network diffusion and general network source localization have published precedents."
+  },
+  "gap": {
+    "ja": "この離散モデルの厳密な提出物を募集する。関連する可観測性の既知定理を正しく適用した提出も可。",
+    "en": "This register seeks an exact derivation for its discrete specification. Correct applications of existing observability theorems qualify."
+  },
+  "criteria": {
+    "ja": "任意の許容グラフに対する両方向の証明、判定期限、区別できない具体的な頂点対と区別できる例を提出し、独立査読を受ける。",
+    "en": "Supply a biconditional and horizon proof for all admissible graphs plus an ambiguous pair and a distinguishable example, with independent review."
+  },
+  "metrics": {
+    "ja": "整数または有理数での判定一致。有限例は一般証明の補足。",
+    "en": "Exact integer or rational agreement on fixtures; finite tests supplement the general proof."
+  },
+  "importance": {
+    "ja": "観測範囲によるモデルの識別限界を明らかにする。",
+    "en": "Identifies measurement limits of the model."
+  },
+  "verification": {
+    "ja": "患者データ不要。references/diffusion_seed.py が有理数の対照例を生成する。査読者は反復固有値・グラフ対称性・有限期限を吟味する。",
+    "en": "No patient data required. references/diffusion_seed.py generates exact rational controls. Reviewers inspect repeated eigenvalues, graph symmetries and the finite horizon."
+  },
+  "id": "MS-N001",
+  "type": "A",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "脳結合上の拡散モデルには、観測できない領域があると起点を区別できない場合がある。",
+    "en": "In a connectome diffusion model, restricting observations can make different seeds indistinguishable."
+  },
+  "formula": "y_k=P_S(I-hL)^k e_j",
+  "datasets": [
+    {
+      "name": "ENIGMA Toolbox · averaged structural connectivity",
+      "url": "https://enigma-toolbox.readthedocs.io/en/latest/pages/05.HCP/index.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "A network diffusion model of disease progression in dementia",
+      "url": "https://doi.org/10.1016/j.neuron.2011.12.040",
+      "doi": "10.1016/j.neuron.2011.12.040"
+    },
+    {
+      "title": "Optimal localization of diffusion sources in complex networks",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5414272/"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "referenceCode": "references/diffusion_seed.py",
+  "verificationCode": "references/diffusion_seed.py"
+}

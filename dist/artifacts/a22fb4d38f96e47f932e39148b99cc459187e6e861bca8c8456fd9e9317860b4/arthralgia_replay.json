@@ -1,0 +1,31 @@
+{
+  "problem_id": "MS-S011",
+  "source_sha256": "0b7677e3dd607edb48178e41f0340094febd70a1ef6d15084b7c756ba43fbdbc",
+  "model_stratum_weight": "1",
+  "outcome": "one-year clinical inflammatory arthritis in published imaging-positive cohorts",
+  "folds": [
+    {
+      "held_out": "SONAR",
+      "brier_baseline": 0.2512925170068027,
+      "brier_candidate": 0.2593557390220516,
+      "improvement": -0.008063222015248889
+    },
+    {
+      "held_out": "CSA",
+      "brier_baseline": 0.18120547279792745,
+      "brier_candidate": 0.16859280312266986,
+      "improvement": 0.0126126696752576
+    },
+    {
+      "held_out": "SEROPOSITIVE",
+      "brier_baseline": 0.18275432525951557,
+      "brier_candidate": 0.2008003976515337,
+      "improvement": -0.018046072392018137
+    }
+  ],
+  "equal_cohort_improvement": -0.004498874910669809,
+  "improving_cohorts": 1,
+  "met_numerical_thresholds": false,
+  "independent_review": false,
+  "release_status_change": false
+}

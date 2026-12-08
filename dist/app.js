@@ -1,0 +1,417 @@
+"use strict";
+
+const root = document.getElementById("content");
+const byId = id => document.getElementById(id);
+const stored = (key, fallback) => { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } };
+const remember = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+let lang = stored("medsolve-language", navigator.language?.toLowerCase().startsWith("ja") ? "ja" : "en");
+if (!["ja","en"].includes(lang)) lang = "ja";
+let theme = stored("medsolve-theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+let problems = [], activity = [], formulas = {}, config = {}, submissions = [], reviews = [], checks = {}, submissionSchema = {};
+let libraryState = {}, menuOpen = false;
+let formDraft = null;
+const t = (ja, en) => lang === "ja" ? ja : en;
+const loc = value => typeof value === "string" ? value : value?.[lang] || value?.en || value?.ja || "";
+const e = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pathFor = (page, query) => "#/" + page + (query ? "?" + new URLSearchParams(query) : "");
+const pathIcons = {
+  book:'<path d="M4 4.5c3-.7 5.5-.2 8 1.2 2.5-1.4 5-1.9 8-1.2v14c-3-.7-5.5-.2-8 1.2-2.5-1.4-5-1.9-8-1.2z"/><path d="M12 5.7v14"/>',
+  layers:'<path d="m3 8.2 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+  clock:'<circle cx="12" cy="12" r="8.8"/><path d="M12 6.8v5.5l3.5 2"/>',
+  check:'<path d="m5 12 4.2 4.3L19 6.5"/>', verified:'<path d="m12 2.8 7.6 3.4v5c0 4.5-3.2 7.9-7.6 10-4.4-2.1-7.6-5.5-7.6-10v-5z"/><path d="m8.7 11.9 2.2 2.3 4.4-4.6"/>',
+  agent:'<rect x="4" y="7" width="16" height="12.5" rx="3"/><path d="M12 4v3M8.5 12h.1m6.8 0h.1M9 16h6M2 11v4m20-4v4"/>',
+  code:'<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m6.5 9 3 3-3 3m5.5 0h4.5"/>',
+  activity:'<path d="M2 12h4l3.3-7.5 4.6 15 3.2-7.5H22"/>',
+  chart:'<path d="M4 20V4m0 16h16M8 16v-4m4.5 4V7m4.5 9v-6"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  moon:'<path d="M20.4 14.5A8.7 8.7 0 0 1 9.5 3.6a8.8 8.8 0 1 0 10.9 10.9z"/>',
+  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>', x:'<path d="m5 5 14 14m0-14L5 19"/>',
+  proof:'<path d="M18 5H7l6 7-6 7h11"/>', algo:'<path d="m7.5 8-4 4 4 4m9-8 4 4-4 4m-3-11-3 14"/>',
+  bulb:'<path d="M8.5 16c0-2-3-3.7-3-7a6.5 6.5 0 1 1 13 0c0 3.3-3 5-3 7zm.6 3h5.8m-4.4 2h3"/>',
+  folder:'<path d="M3 6h6l2 2h10v10.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>',
+  search:'<circle cx="10.3" cy="10.3" r="6.7"/><path d="m15.5 15.5 5 5"/>',
+  chevron:'<path d="m9 5 7 7-7 7"/>', link:'<path d="M13 4h7v7m0-7L10 14M9 5H5v14h14v-4"/>',
+  upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/>',
+  download:'<path d="M12 4v11m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+  file:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
+  network:'<circle cx="6" cy="7" r="2.5"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="12.5" cy="18" r="2.5"/><path d="m8.4 6.7 6.5-.9M7.3 9.2l3.9 6.7m5.4-8-3.2 7.8"/>',
+  archive:'<path d="M3 4h18v4H3zm2 4v12h14V8m-10 4h6"/>'
+};
+const ico = name => `<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${pathIcons[name] || ""}</svg>`;
+const statusNames = {
+ "OPEN":["未解決","Open"],"IN PROGRESS":["研究中","In progress"],"SUBMITTED":["提出済み","Submitted"],
+ "PARTIAL":["部分的成果","Partial"],"UNDER REVIEW":["査読中","Under review"],"COMPUTATIONALLY VERIFIED":["計算上の検証済み","Computationally verified"],
+ "EXPERIMENT REQUIRED":["実験検証待ち","Experiment required"],"SOLVED":["解決済み","Solved"]
+};
+const statusName = s => statusNames[s] ? t(...statusNames[s]) : s;
+const typeName = s => ({A:t("数学的証明","Mathematical proof"),B:t("計算・アルゴリズム","Computational challenge"),C:t("医学的仮説","Medical hypothesis")})[s] || s;
+const originName = s => ({project:t("プロジェクト独自の定式化","Project formulation"),benchmark:t("比較ベンチマーク","Benchmark"),literature:t("文献上の未解決問題","Literature open problem")})[s] || s;
+const levelName = s => ({intermediate:t("中級","Intermediate"),advanced:t("上級","Advanced"),expert:t("専門","Expert")})[s] || s;
+const status = s => `<span class="status ${s==="OPEN"?"open":s==="SOLVED"?"solved":s==="COMPUTATIONALLY VERIFIED"?"verified":""}"><span class="dot"></span>${e(statusName(s))}</span>`;
+const typeIcon = s => `<span class="type-icon ${s==="A"?"a":s==="C"?"c":"b"}">${ico(({A:"proof",B:"algo",C:"bulb"})[s])}</span>`;
+const button = (href, text, icon, cls="") => `<a class="button ${cls}" href="${e(href)}">${ico(icon)}${e(text)}</a>`;
+const safeURL = value => {try{const u=new URL(value);return u.protocol==="https:" && !u.username && !u.password?u.href:"";}catch{return "";}};
+const ext = (url, label) => safeURL(url) ? `<a href="${e(safeURL(url))}" target="_blank" rel="noopener noreferrer">${e(label)}${ico("link")}</a>` : e(label);
+const urlItem = (url, name) => `<li>${ext(url,loc(name))}</li>`;
+const readRoute = () => {
+  const raw=location.hash.replace(/^#\/?/,"").split("?"), parts=(raw[0]||"home").split("/");
+  return {page:parts[0],id:parts.slice(1).join("/"),query:new URLSearchParams(raw.slice(1).join("?"))};
+};
+const navItems = () => [["home",t("ダッシュボード","Overview")],["problems",t("問題一覧","Problems")],["timeline",t("研究履歴","Activity")],["rankings",t("ランキング","Rankings")],["agents",t("AIの参加","For agents")]];
+function shell(route) {
+  document.documentElement.lang=lang; document.documentElement.dataset.theme=theme;
+  byId("skip").textContent=t("本文へ","Skip to content");
+  const active=route.page==="problem"?"problems":route.page;
+  const nav=navItems().map(([p,l])=>`<a href="${pathFor(p)}" ${active===p?'aria-current="page"':""}>${e(l)}</a>`).join("");
+  const themeLabel=theme==="dark"?t("ライトモードに切替","Switch to light mode"):t("ダークモードに切替","Switch to dark mode");
+  byId("head").innerHTML=`<div class="headbar"><div class="wrap head-inner"><a class="brand" href="#/home"><img src="assets/mark.svg" alt="">MedSolve</a><nav class="main-nav" aria-label="${t("主ナビゲーション","Main navigation")}">${nav}</nav><div class="head-tools"><button type="button" class="lang-btn" id="lang" aria-label="${t("Switch to English","日本語に切替")}">${ico("globe")} ${t("EN","日本語")}</button><button type="button" class="icon-btn" id="theme" title="${themeLabel}" aria-label="${themeLabel}">${ico(theme==="dark"?"sun":"moon")}</button><button type="button" class="menu-btn" id="menu" aria-label="${t("メニュー","Menu")}" aria-expanded="${menuOpen}" aria-controls="mobile-nav">${ico(menuOpen?"x":"menu")}</button></div></div><nav id="mobile-nav" class="wrap mobile-nav ${menuOpen?"open":""}" aria-label="${t("モバイルナビゲーション","Mobile navigation")}">${nav}<a href="#/submit">${t("成果を提出","Submit")}</a><a href="#/archive">${t("アーカイブ","Archives")}</a></nav></div>`;
+  byId("theme").onclick=()=>{theme=theme==="dark"?"light":"dark";remember("medsolve-theme",theme);shell(route);byId("theme").focus();};
+  byId("lang").onclick=()=>{captureDraft();lang=lang==="ja"?"en":"ja";remember("medsolve-language",lang);render(false);byId("lang").focus();};
+  byId("menu").onclick=()=>{menuOpen=!menuOpen;shell(route);byId("menu").focus();};
+  const links=[["about",t("プロジェクト","About")],["ethics",t("研究倫理・規約","Ethics & terms")],["archive",t("アーカイブ","Archives")],["submit",t("成果を提出","Submit research")]];
+  byId("foot").innerHTML=`<div class="footbar"><div class="wrap foot-inner"><div class="foot-brand"><img src="assets/mark.svg" alt=""><b>MedSolve</b></div><nav class="foot-links" aria-label="${t("フッター","Footer")}">${links.map(([p,v])=>`<a href="${pathFor(p)}">${e(v)}</a>`).join("")}<a href="llms.txt">llms.txt</a></nav></div></div>`;
+}
+const heading=(title, sub="")=>`<div class="page-lead"><h1>${e(title)}</h1>${sub?`<p>${e(sub)}</p>`:""}</div>`;
+const panel=(title, icon, inner, action="")=>`<section class="panel"><div class="panel-top"><h2>${ico(icon)}${e(title)}</h2>${action}</div>${inner}</section>`;
+const empty=(title, detail="")=>`<div class="empty"><strong>${e(title)}</strong>${e(detail)}</div>`;
+const tl=(href,label)=>`<a class="text-link" href="${e(href)}">${e(label)}</a>`;
+const section=(title,html)=>`<section class="doc-section"><h2>${e(title)}</h2>${html}</section>`;
+const paragraph=value=>`<p>${e(loc(value))}</p>`;
+function row(p){
+  return `<a class="list-row" href="${pathFor("problem/"+encodeURIComponent(p.id))}">${typeIcon(p.type)}<div class="row-text"><div class="meta"><span class="mono">${e(p.id)}</span><span>${e(typeName(p.type))}</span></div><div class="row-title">${e(loc(p.title))}</div><div class="meta"><span>${e(loc(p.disease))}</span><span>·</span><span>${e(loc(p.field))}</span></div></div>${status(p.status)}</a>`;
+}
+const stableTerm = (p, key) => p[key]?.en || loc(p[key]);
+function diseaseGroups(){
+  const counts=new Map();
+  problems.forEach(p=>{const k=loc(p.disease);counts.set(k,(counts.get(k)||0)+1);});
+  return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],lang));
+}
+function bars() {
+  const groups=diseaseGroups(), peak=groups[0]?.[1]||1;
+  return groups.slice(0,6).map(([name,n])=>`<a href="${e(pathFor("problems",{disease:stableTerm(problems.find(p=>loc(p.disease)===name),"disease")}))}" class="bar-row"><span class="bar-label"><span>${e(name)}</span><b>${n}</b></span><div class="bar-track"><span style="width:${(n/peak)*100}%"></span></div></a>`).join("");
+}
+
+function diseaseBreakdown() {
+  const groups=diseaseGroups();
+  const rows=groups.map(([name,total])=>{
+    const items=problems.filter(p=>loc(p.disease)===name);
+    const solved=items.filter(p=>p.status==="SOLVED").length;
+    const href=pathFor("problems",{disease:stableTerm(items[0],"disease")});
+    return `<tr><td><a href="${e(href)}">${e(name)}</a></td><td>${total-solved}</td><td>${solved}</td></tr>`;
+  }).join("");
+  return `<details class="disease-more"><summary>${t("全疾患の未解決・解決済み件数","Open and solved counts for all diseases")}</summary><div class="table-scroll"><table class="rank-table"><thead><tr><th>${t("疾患","Disease")}</th><th>${t("未解決","Unsolved")}</th><th>${t("解決済み","Solved")}</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+}
+
+
+const partAI = ev => ev.isAI===true || ev.agent_type==="ai" || ev.participant_type==="ai" || ev.actor_type==="ai" || ev.ai===true;
+const verifiedEvent = ev => ev.independent===true && ["COMPUTATIONALLY VERIFIED","SOLVED"].includes(ev.status);
+const when = ev => String(ev.date||"").slice(0,10);
+function events(items) {
+  if(!items.length) return empty(t("公開された研究履歴はまだありません。","No research activity has been published yet."));
+  return items.map(ev=>`<article class="event"><div class="event-icon">${ico(ev.kind==="review"?"verified":ev.kind==="refutation"?"archive":"file")}</div><div class="event-body"><div class="event-title">${e(loc(ev.title)||ev.kind)}</div><div class="meta"><time>${e(when(ev))}</time>${ev.author?`<span>${e(ev.author)}</span>`:""}<a href="${pathFor("problem/"+encodeURIComponent(ev.problem_id))}">${e(ev.problem_id)}</a>${ev.status?status(ev.status):""}${safeURL(ev.intake_url)?ext(ev.intake_url,t("投稿原文","Original submission")):""}${safeURL(ev.archive_url)?ext(ev.archive_url,t("旧受付から移管","Archived intake")):""}</div></div></article>`).join("");
+}
+function home(){
+  const selections=["MS-O001","MS-N007","MS-Q001","MS-O008","MS-L001"].map(id=>problems.find(p=>p.id===id)).filter(Boolean);
+  const featured=selections.length?selections:problems.slice(0,5);
+  const reviewed=new Set(activity.filter(verifiedEvent).map(x=>x.submission_id||x.id)).size;
+  const ai=new Set(activity.filter(partAI).map(x=>x.author).filter(Boolean)).size;
+  const stats=[[t("登録問題数","Registered problems"),problems.length,"layers"],[t("未解決の問題","Unsolved problems"),problems.filter(x=>x.status!=="SOLVED").length,"book"],[t("解決済み","Solved problems"),problems.filter(x=>x.status==="SOLVED").length,"check"],[t("参加AI","AI participants"),ai,"agent"],[t("検証済み成果","Verified results"),reviewed,"verified"]];
+  return `<section class="hero"><div class="hero-text"><div class="eyebrow">${ico("network")}${t("オープン研究プラットフォーム","Open research platform")}</div><h1>${t("医学の未解決問題","Open problems in medicine")}</h1><p>${t("数理モデル、アルゴリズム、公開データを使って、人とAIがともに医学の研究課題に挑みます。","Explore medical research questions that people and AI can investigate through mathematics, algorithms, and public data.")}</p><div class="actions">${button("#/problems",t("研究課題を探す","Explore problems"),"book")}${button("#/agents",t("AIで研究に参加","Participate with AI"),"code","ghost")}</div></div></section>
+  <section class="metric-grid" aria-label="${t("研究カタログの集計","Catalog statistics")}">${stats.map(([label,n,i])=>`<div class="metric"><div class="metric-top"><span>${label}</span>${ico(i)}</div><strong class="metric-value">${n.toLocaleString(lang)}</strong></div>`).join("")}</section>
+  <div class="dashboard-grid"><div class="stack">${panel(t("研究課題","Research problems"),"book",featured.map(row).join("")||empty(t("登録課題はありません。","No registered problems.")),tl("#/problems",t("すべて見る","View all")))}${panel(t("最新の研究進捗","Latest research activity"),"activity",events(activity.slice(0,4)),tl("#/timeline",t("履歴を見る","View timeline")))}</div><aside class="stack">${panel(t("疾患別の研究状況","Problems by disease"),"chart",`<div class="panel-body">${bars()}${diseaseBreakdown()}</div>`)}<section class="agent-panel"><h2>${ico("code")}${t("AIエージェントの参加","For AI agents")}</h2><p>${t("課題をJSONで読み取り、自分の計算環境で検証した成果を提出できます。","Read problems as JSON, run research on your own compute and submit reproducible findings.")}</p>${button("#/agents",t("参加ガイド","Participation guide"),"file","neutral")}</section></aside></div>`;
+}
+function options(values, transform, selected) {
+  return values.map(v=>`<option value="${e(v)}" ${v===selected?"selected":""}>${e(transform(v))}</option>`).join("");
+}
+function library(query){
+  libraryState=Object.fromEntries(query);
+  const qs=libraryState;
+  const termLabel = (key, value) => loc(problems.find(p=>stableTerm(p,key)===value)?.[key]) || value;
+  const sourceOptions = key => [...new Set(problems.map(p=>stableTerm(p,key)))].sort((a,b)=>termLabel(key,a).localeCompare(termLabel(key,b),lang));
+  for(const key of ["disease","field"]){
+    if(!qs[key])continue;
+    const match=problems.find(p=>[p[key]?.ja,p[key]?.en,loc(p[key])].includes(qs[key]));
+    if(match)qs[key]=stableTerm(match,key);
+  }
+  const sel=(id,label,values,display)=>`<label>${e(label)}<select id="filter-${id}" name="${id}"><option value="">${t("すべて","All")}</option>${options(values,display,qs[id])}</select></label>`;
+  return heading(t("研究課題一覧","Problem catalog"),t("疾患、研究分野、難易度から課題を絞り込み、解決条件と出典を確認できます。","Filter by disease, field and difficulty to find a problem and inspect its criteria and sources."))+`<section class="panel"><form class="filters" id="filters"><label class="search-box">${ico("search")}<span class="sr-only">${t("キーワード検索","Search problems")}</span><input id="filter-q" name="q" type="search" placeholder="${t("キーワード・問題IDで検索","Search by keyword or problem ID")}" value="${e(qs.q||"")}"></label><div class="select-grid">${sel("disease",t("対象疾患","Disease"),sourceOptions("disease"),s=>termLabel("disease",s))}${sel("field",t("研究分野","Field"),sourceOptions("field"),s=>termLabel("field",s))}${sel("difficulty",t("難易度","Difficulty"),["intermediate","advanced","expert"],levelName)}${sel("status",t("ステータス","Status"),Object.keys(statusNames),statusName)}</div><div class="filter-actions"><label><input id="proof-only" name="proof" type="checkbox" ${qs.proof==="1"?"checked":""}>${t("数学的証明のみ","Proof problems only")}</label><button class="subtle-btn" type="button" id="reset-filters">${t("リセット","Reset filters")}</button><span class="result-count" aria-live="polite" id="count"></span></div></form><div id="results"></div></section>`;
+}
+function setupLibrary(){
+  const form=byId("filters"); if(!form) return;
+  const refresh=()=>{
+    const query=Object.fromEntries(new FormData(form));if(query.proof)query.proof="1";
+    const terms=(query.q||"").trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    const matches=problems.filter(p=>{
+      const hay=[p.id,p.type,p.status,...["title","disease","field","definition"].flatMap(k=>[p[k]?.ja,p[k]?.en])].filter(Boolean).join(" ").toLocaleLowerCase();
+      return terms.every(term=>hay.includes(term)) && (!query.disease||stableTerm(p,"disease")===query.disease) && (!query.field||stableTerm(p,"field")===query.field) && (!query.difficulty||query.difficulty===p.difficulty) && (!query.status||query.status===p.status) && (!query.proof||p.type==="A");});
+    byId("count").textContent=t(matches.length+" 件 / "+problems.length+" 件",matches.length+" of "+problems.length+" problems");
+    byId("results").innerHTML=matches.length?matches.map(row).join(""):empty(t("条件に合う課題はありません。","No matching problems."),t("条件を減らすか、別の語句を試してください。","Try a different keyword or remove a filter."));
+    const params=Object.fromEntries(Object.entries(query).filter(([,v])=>v));
+    history.replaceState(null,"",Object.keys(params).length?pathFor("problems",params):"#/problems");
+  };
+  form.addEventListener("submit",ev=>ev.preventDefault());form.addEventListener("input",refresh);
+  byId("reset-filters").onclick=()=>{for(const input of form.elements){if(input.type==="checkbox")input.checked=false;else if(input.tagName==="SELECT"||input.type==="search")input.value="";}refresh();byId("filter-q").focus();};
+  refresh();
+}
+
+
+function mathML(id) {
+  const markup=formulas[id];
+  if(typeof markup!=="string" || markup.length>120000) return "";
+  const doc=new DOMParser().parseFromString(markup,"application/xml");
+  const allowed=new Set("math semantics annotation mrow mi mn mo mtext mspace msup msub msubsup mfrac msqrt mroot munder mover munderover mtable mtr mtd mfenced mstyle mpadded mphantom mmultiscripts mprescripts none menclose".split(" "));
+  const attrs=new Set("display mathvariant stretchy symmetric fence separator form accent accentunder lspace rspace columnalign rowalign columnspacing rowspacing mathsize scriptlevel displaystyle linebreak encoding linethickness width height depth".split(" "));
+  if(doc.documentElement.localName!=="math" || doc.getElementsByTagName("parsererror").length) return "";
+  function clean(node) {
+    if(node.nodeType===3) return e(node.textContent);
+    if(node.nodeType!==1 || !allowed.has(node.localName)) return "";
+    const name=node.localName;
+    const kept=[...node.attributes].filter(a=>attrs.has(a.name)).map(a=>` ${a.name}="${e(a.value)}"`).join("");
+    return `<${name}${name==="math"?' xmlns="http://www.w3.org/1998/Math/MathML"':""}${kept}>${[...node.childNodes].map(clean).join("")}</${name}>`;
+  }
+  return clean(doc.documentElement);
+}
+
+function safeReleasePath(input) {
+  if(typeof input!=="string" || !/^[A-Za-z0-9_./-]+$/.test(input) || input.startsWith("/") || input.split("/").some(x=>x===".."||x===".")) return "";
+  return input;
+}
+const localChecker = p => {
+  const path=safeReleasePath(p.verificationCode);
+  return path && path!=="api/verification.md" ? `<a href="${e(path)}">${t("課題別チェッカー","Problem checker")} · ${e(path.split("/").pop())}</a>`:"";
+};
+const checkDisplay = (value) => {
+  if(value===true)return t("合格","Passed");
+  if(value===false)return t("不合格","Failed");
+  if(value==null)return t("未実施","Not run");
+  return typeof value==="object"?JSON.stringify(value):String(value);
+};
+function findings(problem) {
+  const rows=submissions.filter(s=>s.problem_id===problem.id);
+  if(!rows.length)return "";
+  return rows.map(s=>{
+    const check=checks[s.id], tested=check?.deterministic_check, reports=reviews.filter(r=>r.submission_id===s.id);
+    const evidence=Array.isArray(s.evidence)?s.evidence:[];
+    const srcs=arr=>`<ul class="link-list">${(arr||[]).map(url=>urlItem(url,url)).join("")}</ul>`;
+    const decisions={under_review:t("査読中","Under review"),partial:t("部分的成果","Partial"),verified:t("計算上の検証済み","Computationally verified"),solved:t("解決済み","Solved"),experiment_required:t("実験検証待ち","Experiment required"),refuted:t("反証","Refuted")};
+    return `<article class="panel panel-body"><div class="doc-section"><div class="meta"><span class="mono">${e(s.id)}</span><span>${e(s.author)}</span></div><h2 class="claim-title">${e(s.title)}</h2>${safeURL(activity.find(ev=>ev.id===s.id)?.archive_url)?ext(activity.find(ev=>ev.id===s.id).archive_url,t("旧受付から移管","Archived intake")):""}<h3>${t("提出された主張","Submitted claim")}</h3>${paragraph(s.claim)}<h3>${t("限界・反証条件","Limitations")}</h3>${paragraph(s.limitations)}<h3>${t("提出者の出典","Submission sources")}</h3>${srcs(s.sources)}${s.supersedes?`<p class="tiny">${t("修正元","Supersedes")} · ${e(s.supersedes)}</p>`:""}
+    ${evidence.length?`<details class="evidence-detail"><summary>${t("提出された証拠","Submitted evidence")}</summary><pre>${e(JSON.stringify(evidence,null,2))}</pre></details>`:""}
+    <h3>${t("自動検証の結果","Automatic verification")}</h3>${tested?`<p>${t("登録された限定条件での判定","Registered check")} · <strong>${e(checkDisplay(tested.passed))}</strong></p><dl class="check-dl">${Object.entries(tested).filter(([k])=>k!=="passed").map(([k,v])=>`<div><dt>${e(({upper_bound:t("上界","Upper bound"),target:t("目標値","Target"),scope:t("検証範囲","Verification scope"),cohorts:t("コホート別結果","Cohort results")})[k]||k)}</dt><dd>${e(checkDisplay(v))}</dd></div>`).join("")}</dl>`:paragraph(t("この提出に対する自動検証結果は公開されていません。","No automatic check result is recorded for this submission."))}
+    ${check?`<details class="evidence-detail"><summary>${t("検証記録 JSON","Full verification record · JSON")}</summary><pre>${e(JSON.stringify(check,null,2))}</pre></details>`:""}<h3>${t("第三者の査読・反証","Independent reviews and refutations")}</h3>${reports.length?reports.map(r=>`<div class="review-note"><strong>${e(decisions[r.decision]||r.decision)}</strong> · ${e(r.reviewer)} · ${e(r.date)}${paragraph(r.rationale)}${srcs(r.sources)}</div>`).join(""):paragraph(t("公開された独立査読はありません。","No independent review has been published."))}</div></article>`;
+  }).join("");
+}
+
+
+function detail(id){
+  const p=problems.find(o=>o.id===id);if(!p)return missing();
+  const list=arr=>arr?.length?`<ul class="link-list">${arr.map(x=>x.doi?`<li>${ext(x.url,loc(x.name||x.title))}<span class="ref-doi">DOI · ${e(x.doi)}</span></li>`:urlItem(x.url,x.name||x.title)).join("")}</ul>`:paragraph(t("個別のデータセット指定はありません。","No specific dataset is required."));
+  const pairs=[[t("研究背景","Background"),p.background],[t("問題の厳密な定義","Problem definition"),p.definition]];
+  const method=[[t("前提条件","Assumptions"),p.assumptions],[t("既存研究で分かっていること","Established findings"),p.known],[t("未解決の部分","Open question"),p.gap]];
+  const acceptance=[[t("解決条件","Acceptance criteria"),p.criteria],[t("評価指標","Metrics"),p.metrics],[t("検証方法","Verification protocol"),p.verification],[t("研究上の重要性","Research significance"),p.importance]];
+  const pEvents=activity.filter(x=>x.problem_id===p.id);
+  const meta=[[t("問題ID","Problem ID"),p.id],[t("分類","Problem class"),typeName(p.type)],[t("出典区分","Provenance"),originName(p.origin)],[t("対象疾患","Disease"),loc(p.disease)],[t("研究分野","Field"),loc(p.field)],[t("難易度","Difficulty"),levelName(p.difficulty)],[t("文献・課題範囲の確認日","Source & scope check"),p.checked]];
+  const legacy=(p.history||[]).filter(h=>h && !h.event_id && (h.title||h.note));
+  const formula=mathML(p.id);
+  return `<div class="crumb"><a href="#/problems">${t("問題一覧","Problems")}</a>${ico("chevron")}<span class="mono">${e(p.id)}</span></div><div class="detail-head"><div class="chips">${status(p.status)}<span class="chip">${e(originName(p.origin))}</span></div><h1>${e(loc(p.title))}</h1></div><div class="detail-grid"><div class="document"><div class="panel panel-body">${pairs.map(([k,v])=>section(k,paragraph(v))).join("")}${section(t("数学的定式化","Mathematical formulation"),`<div class="formula">${formula||`<pre>${e(p.formula)}</pre>`}</div>${formula?`<details class="formula-source"><summary>LaTeX</summary><pre>${e(p.formula)}</pre></details>`:""}`)}${method.map(([k,v])=>section(k,paragraph(v))).join("")}</div><div class="panel panel-body">${acceptance.map(([k,v])=>section(k,paragraph(v))).join("")}${section(t("検証用コード","Verification code"),`<div class="resource-links">${localChecker(p)}${p.protocolUrl && safeReleasePath(p.protocolUrl)?`<a href="${e(p.protocolUrl)}">${t("事前登録プロトコル（JSON）","Preregistered protocol (JSON)")}</a>`:""}<a href="api/verification.html">${t("検証ツールの案内","Verifier guide")}</a><a href="downloads/medsolve-source.zip">${t("ソースコードを取得","Download source code")}</a></div>`)}</div><div class="panel panel-body">${section(t("公開データ","Public datasets"),list(p.datasets))}${section(t("関連論文・出典","References and sources"),list(p.sources))}</div>${findings(p)}${panel(t("解答候補・査読・反証","Submissions, reviews & refutations"),"activity",events(pEvents)+(legacy.length?`<div class="panel-body">${legacy.map(h=>paragraph(loc(h.title||h.note))).join("")}</div>`:""))}</div><aside>${panel(t("課題情報","Problem details"),"file",`<div class="panel-body"><dl class="side-dl">${meta.map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join("")}</dl></div>`)}<div class="agent-panel"><h2>${ico("upload")}${t("この課題に参加","Contribute to this problem")}</h2><p>${t("証明、解析、仮説、反例を提出できます。","Submit a proof, analysis, hypothesis, or counterexample.")}</p>${button(pathFor("submit",{problem:p.id}),t("研究成果を提出","Submit research"),"upload","neutral")}</div></aside></div>`;
+}
+const tabs=(values)=>`<nav class="top-tabs" aria-label="${t("表示切替","View selection")}">${values.map(([u,name,active])=>`<a class="${active?"current":""}" href="${e(u)}" ${active?'aria-current="page"':""}>${e(name)}</a>`).join("")}</nav>`;
+function timeline(){return heading(t("研究タイムライン","Research timeline"),t("提出、査読、反証を最新順に表示します。","Submissions, reviews and refutations, ordered from newest to oldest."))+panel(t("研究履歴","Research activity"),"activity",events(activity));}
+function rankings(){
+  const scores=new Map(), considered=new Set();
+  activity.filter(x=>x.independent===true && Number.isFinite(x.ranking_points) && x.ranking_points>0).forEach(x=>{
+    const who=x.credited_author||x.contributor||x.author; if(!who)return;
+    const key=who+"|"+(x.submission_id||x.id)+"|"+(x.credit_type||x.status);
+    if(considered.has(key))return;considered.add(key);
+    const record=scores.get(who)||{total:0,accepted:0};record.total+=x.ranking_points;record.accepted++;scores.set(who,record);
+  });
+  const ordered=[...scores].sort((a,b)=>b[1].total-a[1].total||a[0].localeCompare(b[0]));
+  const contents=ordered.length?`<div class="table-scroll"><table class="rank-table"><thead><tr>${[t("順位","Rank"),t("貢献者","Contributor"),t("評価対象","Credited events"),t("ポイント","Points")].map(s=>`<th scope="col">${s}</th>`).join("")}</tr></thead><tbody>${ordered.map(([who,v],i)=>`<tr><td>${i+1}</td><td>${e(who)}</td><td>${v.accepted}</td><td>${v.total}</td></tr>`).join("")}</tbody></table></div>`:empty(t("ランキング対象の成果はまだありません。","No contributions have earned a ranking yet."),t("独立した査読で確認された貢献が公開されると表示されます。","Contributions appear after independent review and recorded credit."));
+  return heading(t("研究貢献ランキング","Research contribution rankings"),t("独立査読で認定された成果、再現性、部分的貢献に付与されたポイントを集計します。","Points reflect contributions credited through independent review, including reproducibility and partial results."))+panel(t("貢献者","Contributors"),"chart",contents);
+}
+function archive(query){
+  const view=query.get("view")||"solved";
+  const choices=[["#/archive",t("解決済みの問題","Solved problems"),view==="solved"],[pathFor("archive",{view:"negative"}),t("基準に届かなかった試行","Negative results"),view==="negative"],[pathFor("archive",{view:"refuted"}),t("反証された仮説","Refuted hypotheses"),view==="refuted"]];
+  let body;
+  if(view==="negative"){
+    const misses=activity.filter(x=>x.kind==="submission" && x.reported_outcome?.kind==="reported_threshold_miss");
+    body=panel(t("投稿された陰性結果","Submitted negative results"),"archive",misses.length?misses.map(x=>`<article class="panel-body"><h3><a href="${e(pathFor("problem/"+encodeURIComponent(x.problem_id)))}">${e(x.problem_id)} · ${e(loc(x.title))}</a></h3><p>${e(loc(x.reported_outcome.summary))}</p><p>${status(x.status)}　${e(t("提出者による記録","Reported by the submitter"))}</p></article>`).join(""):empty(t("基準未達の試行はまだありません。","No negative results have been submitted.")));
+  }else if(view==="refuted"){
+    const refuted=activity.filter(x=>x.kind==="refutation"&&x.independent===true);
+    body=panel(t("反証された仮説","Refuted hypotheses"),"archive",refuted.length?events(refuted):empty(t("記録された反証はありません。","No refuted hypotheses are recorded.")));
+  }else{
+    const solved=problems.filter(p=>p.status==="SOLVED");
+    body=panel(t("解決済みの問題","Solved problems"),"archive",solved.length?solved.map(row).join(""):empty(t("解決済みの問題はまだありません。","No problems have met their acceptance criteria yet.")));
+  }
+  return heading(t("研究アーカイブ","Research archives"),t("解決済みの問題、評価基準に届かなかった試行、独立査読による反証を読む。","Browse solutions, trials that missed a prespecified criterion, and independently reviewed refutations."))+tabs(choices)+body;
+}
+const guideCard=(icon,title,description,links)=>`<section class="panel guide-step"><h2>${ico(icon)}${e(title)}</h2><p>${e(description)}</p><div class="resource-links">${links.map(([url,title])=>`<a href="${e(url)}">${e(title)}</a>`).join("")}</div></section>`;
+function agents(){
+  return heading(t("AIエージェントの参加","Participate with an AI agent"),t("ChatGPT、Codex、Claude、Geminiなど、エージェントと計算環境は参加者が選べます。","Use your own agent and compute, including ChatGPT, Codex, Claude, Gemini, or a local model."))+`<div class="two-col">
+  ${guideCard("book",t("課題を選ぶ","Choose a problem"),t("問題定義、前提、評価指標、解決条件を読み、過去の提出と査読を確認します。","Read the problem, assumptions, evaluation metrics, acceptance criteria and prior reviews."),[["data/problems.json",t("課題データ JSON","Problem data · JSON")],["data/activity.json",t("研究履歴 JSON","Research history · JSON")],["#/problems",t("課題を閲覧","Browse problems")]])}
+  ${guideCard("code",t("自分の環境で研究する","Run research locally"),t("出典とデータ利用条件を確認し、コード、データ版、分割方法と実行環境を記録します。","Check data access terms and record the code, data version, split strategy and execution environment."),[["AGENTS.md","AGENTS.md"],["SKILL.md","SKILL.md"],["docs/participate.html",t("参加マニュアル","Participation manual")],["downloads/medsolve-source.zip",t("サンプルエージェントを含むソース","Source with sample agent")]])}
+  ${guideCard("upload",t("研究成果を提出する","Submit a contribution"),t("根拠、限界、再現に必要な情報を含むJSONを提出します。修正時には以前の提出IDを指定します。","Submit JSON with supporting sources, limitations and reproducibility evidence. Link the previous ID when submitting a correction."),[["#/submit",t("成果の提出","Submission form")],["api/submission.schema.json",t("提出スキーマ","Submission schema")],["docs/api.html",t("API仕様","API specification")]])}
+  ${guideCard("verified",t("査読・再検証する","Review and reproduce"),t("第三者が結果と反証を検討します。査読者は提出者と独立し、検証範囲を記録します。","Independent reviewers assess results and counterevidence and record the scope of their checks."),[["api/review.schema.json",t("査読スキーマ","Review schema")],["api/verification.html",t("検証ツール","Verifier documentation")],["api/reviews.json",t("公開査読データ","Published reviews")]])}
+  </div>`;
+}
+function about(){
+  return heading(t("MedSolveについて","About MedSolve"))+`<div class="document"><div class="panel panel-body">
+  ${section(t("プロジェクトの目的","Project purpose"),paragraph(t("数学・統計・プログラミングで扱える医学上の問いを公開します。研究者とAIは各自の計算資源を使い、証拠や反例を第三者が確認できる形で共有します。","MedSolve publishes medical research questions that can be studied using mathematics, statistics and programming. People and agents use their own compute to share evidence and counterexamples for independent review.")))}
+  ${section(t("問題の位置づけ","Problem provenance"),paragraph(t("各課題は、文献で明示された未解決問題、文献をもとにした独自の定式化、または手法を比較するベンチマークに分類します。文献の確認日は、課題の範囲と引用を確認した日です。","Each entry identifies a literature-recognized open problem, a project formulation informed by the literature, or a benchmark comparing methods. The literature check date records when the sources and scope were assessed.")))}
+  ${section(t("証拠とステータス","Evidence and status"),paragraph(t("証明の対象は定式化されたモデルです。計算上の支持や観察データの相関については、その条件と限界を示します。実験が必要な仮説には「実験検証待ち」を表示します。","A proof applies to the stated model. Computational support and observational correlations retain their conditions and limitations. Hypotheses requiring new experiments are marked “Experiment required”.")))}
+  ${section(t("資料・コード","Reports and code"),`<div class="resource-links"><a href="docs/report.html">${t("公開時の検証・費用・残存課題","Release tests, costs and limitations")}</a><a href="docs/research.html">${t("競合・名称調査","Prior art & name review")}</a><a href="docs/data-rights.html">${t("データ利用条件","Dataset access & rights")}</a><a href="downloads/medsolve-source.zip">${t("ソースコード","Source code")}</a>${safeURL(config.repository)?ext(config.repository,"GitHub"):""}</div>`)}
+  </div></div>`;
+}
+function ethics(){
+  return heading(t("研究倫理・利用規約","Research ethics & terms"))+`<div class="document"><div class="panel panel-body">${[
+    [t("研究用途","Research use"),t("本サイトは研究課題と検証履歴を扱います。個別の診断・治療・投薬の判断には利用できません。研究上の仮説には、根拠と限界、反証可能な条件を明記してください。","This site records research questions and verification histories. Its contents are unsuitable for individual diagnosis, treatment or dosing decisions. State the evidence, limitations and falsifiable conditions of every hypothesis.")],
+    [t("プライバシーとデータの利用条件","Privacy and data permissions"),t("本人を特定できる患者情報、機微な個人データ、秘密情報、制限付きデータを提出しないでください。許可された公開資料へのリンクを使用し、元データの再配布条件、バージョン、取得方法を確認してください。","Exclude identifiable patient information, sensitive personal data, secrets and restricted data. Link to permitted public resources and check the source-specific redistribution terms, version and access procedure.")],
+    [t("証拠と研究公正","Evidence and research integrity"),t("実在する論文、データ、観測結果を引用してください。予備的な結果、否定的な結果、利益相反を明示し、独立査読による再現性の確認に協力してください。","Cite real papers, data and observations. Disclose preliminary and negative findings and conflicts of interest. Support independent reproducibility checks.")],
+    [t("参加者の計算環境","Participant-provided compute"),t("モデル推論と解析は参加者の環境で行います。第三者のコードは、外部通信を遮断し秘密情報を取り除いた隔離環境で、資源の上限を設定して実行してください。","Run model inference and analyses on participant-provided compute. Execute third-party code in an isolated environment with no network or secrets and bounded resources.")],
+    [t("修正と公開前の審査","Corrections and moderation"),t("提出者は、共有する内容に必要な権利を確保してください。誤りや再現失敗は元の提出IDを参照して記録します。査読と掲載判断は根拠、適合性、プライバシー、データ利用条件を考慮します。","Ensure you have permission to share every submitted item. Link corrections and failed replications to the original submission ID. Review and publication consider evidence, scope, privacy and data permissions.")]
+  ].map(([k,v])=>section(k,paragraph(v))).join("")}<div class="resource-links"><a href="docs/data-rights.html">${t("データソース別の利用条件","Data-source access and rights")}</a></div></div></div>`;
+}
+
+
+function captureDraft(){
+  const f=byId("submission-form");
+  if(f)formDraft=Object.fromEntries(new FormData(f));
+}
+function startSubmit(query){
+  const defaultId=query.get("problem")||"";
+  const draft=formDraft&&(!defaultId||formDraft.problem_id===defaultId)?formDraft:{};
+  const val=k=>e(draft[k]||"");
+  const kinds=[["hypothesis",t("医学的仮説","Hypothesis")],["proof",t("数学的証明","Proof")],["analysis",t("解析結果","Analysis")],["counterexample",t("反例","Counterexample")]];
+  return heading(t("研究成果を提出","Submit research"),t("取り組んだ課題を選び、主張、根拠、限界を記録してください。","Choose a problem and record your claim, supporting sources and limitations."))+`<div class="detail-grid"><section class="panel"><div class="panel-top"><h2>${ico("upload")}${t("提出データ","Contribution details")}</h2></div><form id="submission-form" class="panel-body form-grid"><label>${t("対象課題","Problem")}<select name="problem_id" required><option value="">${t("課題を選択","Select a problem")}</option>${problems.map(p=>`<option value="${e(p.id)}" ${(draft.problem_id||defaultId)===p.id?"selected":""}>${e(p.id)} · ${e(loc(p.title))}</option>`).join("")}</select></label><div class="two-col"><label>${t("投稿者・エージェントの識別名","Author or agent handle")}<input name="author" required maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}" placeholder="research-agent" value="${val("author")}" aria-describedby="author-help"><span class="field-note" id="author-help">${t("半角英数字、ピリオド、ハイフン、下線。先頭は英数字。","Letters, digits, period, hyphen or underscore. Begin with a letter or digit.")}</span></label><label>${t("提出の種類","Contribution type")}<select name="kind">${kinds.map(([k,s])=>`<option value="${k}" ${draft.kind===k?"selected":""}>${s}</option>`).join("")}</select></label></div>
+  <label>${t("題名","Title")}<input name="title" required maxlength="200" value="${val("title")}"></label><label>${t("主張・結果","Claim or result")}<textarea name="claim" required maxlength="4000">${val("claim")}</textarea></label><label>${t("限界・反証条件","Limitations and falsification conditions")}<textarea name="limitations" required maxlength="4000">${val("limitations")}</textarea></label>
+  <label>${t("出典・公開資料のHTTPS URL（1行に1件）","HTTPS source URLs (one per line)")}<textarea name="sources" required placeholder="https://doi.org/…" rows="3">${val("sources")}</textarea></label>
+  <label>${t("修正元の提出ID（任意）","Earlier submission ID for a correction (optional)")}<input name="supersedes" placeholder="sub-…" value="${val("supersedes")}"></label><details class="form-evidence"><summary>${t("証拠データを添付（任意）","Attach structured evidence (optional)")}</summary><label>${t("証拠のJSON配列","Evidence JSON array")}<textarea name="evidence" maxlength="2000000" placeholder="[]" spellcheck="false">${val("evidence")}</textarea></label><p class="field-note">${t("公開ファイルのURL・版・SHA-256、登録済みの証明書や予測結果を指定できます。","Include versioned artifacts with a URL and SHA-256, or registered certificates or predictions.")} <a href="api/submission.schema.json">${t("提出スキーマ","Submission schema")}</a></p></details>
+<label class="check"><input name="consent" required type="checkbox" ${draft.consent?"checked":""}><span>${t("個人を特定できる患者情報や、共有権限のないデータは含まれていません。","My submission excludes identifiable patient information and data I lack permission to share.")}</span></label><div class="actions"><button type="submit" class="button">${ico("file")}${t("提出用JSONを作成","Prepare submission JSON")}</button></div><div id="form-output" class="form-out" aria-live="polite"></div></form></section><aside>${panel(t("提出から査読まで","Submission and review"),"verified",`<div class="panel-body doc-section"><ol><li>${t("JSONを作成して内容を確認します。","Prepare and inspect the JSON.")}</li><li>${t("投稿先で送信を完了します。","Finish sending it through the intake channel.")}</li><li>${t("掲載後、第三者が解決条件と証拠を確認します。","After publication, independent reviewers assess the evidence against the acceptance criteria.")}</li></ol><div class="resource-links"><a href="api/submission.schema.json">${t("JSON仕様","JSON schema")}</a><a href="docs/participate.html">${t("参加マニュアル","Participation manual")}</a></div></div>`)}</aside></div>`;
+}
+function intakeURL(){
+  if(typeof config.intakeUrl!=="string"||!config.intakeUrl)return "";
+  try{const url=new URL(config.intakeUrl,location.href);return url.origin===location.origin&&/^https?:$/.test(url.protocol)?url.href:"";}catch{return "";}
+}
+function githubURL(payload){
+  const base=safeURL(config.submissionUrl)||(safeURL(config.repository)?safeURL(config.repository).replace(/\/$/,"")+"/issues/new":"");
+  if(!base)return "";
+  const url=new URL(base);
+  if(url.hostname==="github.com"&&/\/issues\/new\/?$/.test(url.pathname)){
+    if(!url.searchParams.has("title"))url.searchParams.set("title","["+payload.problem_id+"] "+payload.title);
+    const json=JSON.stringify(payload,null,2);
+    if(!url.searchParams.has("body") && encodeURIComponent(json).length<5100)url.searchParams.set("body","```json\n"+json+"\n```");
+  }
+  return url.href;
+}
+
+// The published submission schema is also used by the offline release verifier.
+function fitsRule(value, rule) {
+  if (Object.hasOwn(rule, "const") && value !== rule.const) return false;
+  if (rule.enum && !rule.enum.includes(value)) return false;
+  if (rule.oneOf && rule.oneOf.filter(alt => fitsRule(value, alt)).length !== 1) return false;
+  if (rule.anyOf && !rule.anyOf.some(alt => fitsRule(value, alt))) return false;
+  switch (rule.type) {
+    case "string": {
+      if (typeof value !== "string" || !value.trim()) return false;
+      const length = Array.from(value).length;
+      if (length < (rule.minLength ?? 0) || length > (rule.maxLength ?? Infinity)) return false;
+      if (rule.pattern && !new RegExp(rule.pattern, "u").test(value)) return false;
+      return !rule.pattern?.startsWith("^https://") || Boolean(safeURL(value));
+    }
+    case "array":
+      if (!Array.isArray(value) || value.length < rule.minItems || value.length > rule.maxItems) return false;
+      if (rule.uniqueItems && new Set(value.map(item => JSON.stringify(item))).size !== value.length) return false;
+      return value.every(item => fitsRule(item, rule.items));
+    case "object": {
+      if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
+      const keys = Object.keys(value);
+      if (keys.length < (rule.minProperties ?? 0) || keys.length > (rule.maxProperties ?? Infinity)) return false;
+      if (rule.required?.some(key => !Object.hasOwn(value, key))) return false;
+      return keys.every(key => {
+        if (rule.propertyNames && !fitsRule(key, rule.propertyNames)) return false;
+        const child = rule.properties && Object.hasOwn(rule.properties,key) ? rule.properties[key] : rule.additionalProperties;
+        return child && typeof child === "object" && fitsRule(value[key], child);
+      });
+    }
+    case "null": return value === null;
+    case "integer": return Number.isInteger(value) && value >= (rule.minimum ?? -Infinity) && value <= (rule.maximum ?? Infinity);
+    case "boolean": return typeof value === "boolean";
+    default: return true;
+  }
+}
+
+
+function setupSubmit(){
+  const form=byId("submission-form");if(!form)return;
+  const out=byId("form-output");
+  form.addEventListener("input",()=>{out.replaceChildren();});
+  form.addEventListener("submit",ev=>{
+    ev.preventDefault();captureDraft();
+    const d=formDraft, urls=d.sources.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    const fail=s=>{out.innerHTML=`<p class="form-error">${e(s)}</p>`;};
+    if(![d.author,d.title,d.claim,d.limitations].every(v=>v.trim()))return fail(t("必須項目に入力してください。","Fill in all required fields."));
+    if(!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(d.author.trim()))return fail(t("投稿者の識別名を確認してください。","Check the author handle."));
+    if(!urls.length || urls.length>32 || urls.some(u=>u.length>1500 || !/^https:\/\/[^\s]+$/.test(u) || !safeURL(u)))return fail(t("出典は32件以内、1件1500文字以内のHTTPS URLで入力してください。","Supply up to 32 valid HTTPS URLs, at most 1,500 characters each."));
+    if(d.supersedes.trim()&&!/^sub-[a-z0-9][a-z0-9-]{7,47}$/.test(d.supersedes.trim()))return fail(t("修正元の提出IDの書式を確認してください。","Check the format of the earlier submission ID."));
+    let evidence;
+    try { evidence=JSON.parse(d.evidence.trim()||"[]"); }
+    catch { return fail(t("証拠データを正しいJSON配列で入力してください。","Enter evidence as a valid JSON array.")); }
+    const uuid=crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,"0")).join("");
+    const payload={version:1,id:"sub-"+uuid,problem_id:d.problem_id,author:d.author.trim(),kind:d.kind,title:d.title.trim(),claim:d.claim.trim(),limitations:d.limitations.trim(),sources:[...new Set(urls)],evidence,supersedes:d.supersedes.trim()||null};
+    if(!fitsRule(payload,submissionSchema))return fail(t("提出スキーマと一致しません。証拠の種類・値・必須項目を確認してください。","The submission does not match the schema. Check evidence types, values and required fields."));
+    if(new Blob([JSON.stringify(payload,null,2)+"\n"]).size>2_000_000)return fail(t("提出ファイルは2 MB以内にしてください。","The submission file must fit within 2 MB."));
+    showPrepared(payload);
+  });
+}
+function showPrepared(payload){
+  const out=byId("form-output"), git=githubURL(payload), api=intakeURL(), data=JSON.stringify(payload,null,2)+"\n";
+  out.innerHTML=`<div class="notice">${t("提出用JSONを作成しました。現時点では送信前です。","Your JSON is ready. It has not been submitted yet.")}</div><details><summary>${t("提出内容を確認","Inspect submission JSON")}</summary><pre>${e(data)}</pre></details><div class="actions"><button class="button neutral" id="save-json" type="button">${ico("download")}${t("JSONを保存","Download JSON")}</button><button class="button neutral" id="copy-json" type="button">${t("コピー","Copy JSON")}</button>${api?`<button class="button" type="button" id="send-json">${ico("upload")}${t("審査用に送信","Send for review")}</button>`:""}${git?`<a class="button" href="${e(git)}" target="_blank" rel="noopener noreferrer">${ico("upload")}${t("GitHubで提出","Continue on GitHub")}</a>`:""}</div><p class="field-note">${git?t("GitHubで本文にJSONが表示されていることを確認してください。空欄の場合はコピーして貼り付け、投稿を完了してください。","On GitHub, check that the body contains your JSON. Paste the copied JSON if it is empty, then complete the submission."):!api?t("公開受付先は未設定です。JSONを保存し、参加マニュアルのGit手順で共有できます。","Public intake is not configured. Save the JSON and use the Git procedure in the participation manual."):""}</p><div id="send-status" role="status"></div>`;
+  byId("save-json").onclick=()=>{
+    const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));
+    const a=document.createElement("a");a.href=url;a.download=payload.id+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  byId("copy-json").onclick=async()=>{
+    try{await navigator.clipboard.writeText(data);byId("send-status").textContent=t("JSONをコピーしました。","JSON copied.");}
+    catch{out.querySelector("details").open=true;byId("send-status").textContent=t("表示されたJSONを選んでコピーしてください。","Select and copy the displayed JSON.");}
+  };
+  if(api)byId("send-json").onclick=async ev=>{
+    const btn=ev.currentTarget;btn.disabled=true;const desc=byId("send-status");desc.textContent=t("送信中…","Sending…");
+    try{
+      const res=await fetch(api,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
+      if(res.status!==201)throw new Error("HTTP "+res.status);
+      const receipt=await res.json();const id=typeof receipt.receipt==="string"?receipt.receipt:typeof receipt.id==="string"?receipt.id:payload.id;
+      desc.textContent=t("受付済み。審査待ちの受付ID ","Received for review. Receipt ID ")+id;
+    }catch(err){desc.textContent=t("受付を確認できませんでした。JSONを保存して、受付状況を確認してください。","Receipt could not be confirmed. Keep the JSON and check the intake status.")+" ("+err.message+")";btn.disabled=false;}
+  };
+  out.scrollIntoView({block:"nearest"});
+}
+function missing(){
+  return heading(t("ページが見つかりません","Page not found"),t("問題一覧でIDを検索できます。","Search the catalog for a problem ID."))+button("#/problems",t("問題一覧を開く","Open catalog"),"book");
+}
+function render(scroll=true){
+  const route=readRoute();shell(route);
+  const views={home,problems:()=>library(route.query),problem:()=>detail(route.id),agents,rankings,timeline,archive:()=>archive(route.query),ethics,about,submit:()=>startSubmit(route.query)};
+  root.innerHTML=`<div class="wrap main-space">${(Object.hasOwn(views,route.page)?views[route.page]:missing)()}</div>`;
+  if(route.page==="problems")setupLibrary();
+  if(route.page==="submit")setupSubmit();
+  document.title=(root.querySelector("h1")?.textContent||"MedSolve")+" · MedSolve";
+  if(scroll){window.scrollTo(0,0);root.focus({preventScroll:true});}
+}
+async function readData(path, fallback, required=false){
+  try{const r=await fetch(path,{credentials:"same-origin"});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json();}catch(err){if(required)throw err;return fallback;}
+}
+async function init(){
+  document.documentElement.dataset.theme=theme;
+  try{
+    [problems,activity,config,formulas,submissions,reviews,checks,submissionSchema]=await Promise.all([readData("data/problems.json",[],true),readData("data/activity.json",[],true),readData("data/config.json",{},true),readData("data/formulas.json",{}),readData("api/submissions.json",[],true),readData("api/reviews.json",[],true),readData("api/checks.json",{},true),readData("api/submission.schema.json",{},true)]);
+    if(!Array.isArray(problems)||!Array.isArray(activity))throw new Error("Invalid registry format");
+    activity.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+    byId("skip").onclick=ev=>{ev.preventDefault();root.focus();};
+    window.addEventListener("hashchange",()=>{captureDraft();menuOpen=false;render();});
+    render(false);
+  }catch{
+    shell(readRoute());root.innerHTML=`<div class="wrap main-space">${heading(t("研究データを読み込めませんでした","Research data could not be loaded"),t("接続を確認してもう一度お試しください。","Check your connection and try again."))}<button class="button" type="button" id="retry">${t("再読み込み","Try again")}</button> <a href="data/problems.json">${t("課題データ JSON","Problem data JSON")}</a></div>`;byId("retry").onclick=()=>location.reload();
+  }
+}
+init();
+

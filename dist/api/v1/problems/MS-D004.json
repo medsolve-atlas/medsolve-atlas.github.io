@@ -1,0 +1,89 @@
+{
+  "id": "MS-D004",
+  "type": "B",
+  "origin": "literature",
+  "difficulty": "expert",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "L=\\min_{x\\ge0: Ax=m}\\sum_jp_jx_j/N,\\qquad U=\\max_{x\\ge0: Ax=m}\\sum_jp_jx_j/N",
+  "datasets": [
+    {
+      "name": "Danish derivation tables/figures, Kolte et al.",
+      "url": "https://academic.oup.com/humrep/article/36/4/1065/6062281"
+    },
+    {
+      "name": "Irish recurrent miscarriage cohort, University College Cork report",
+      "url": "https://www.ucc.ie/en/pregnancyloss/publications/20221011-reproductive-outcomes-following-recurrent-miscarriage.html"
+    },
+    {
+      "name": "UK prospective recurrent miscarriage clinic cohort report",
+      "url": "https://bmjopen.bmj.com/content/12/2/e052661"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Chance of live birth: a nationwide, registry-based cohort study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33394013/",
+      "doi": "10.1093/humrep/deaa326"
+    },
+    {
+      "title": "ESHRE guideline: recurrent pregnancy loss, update in 2022",
+      "url": "https://doi.org/10.1093/hropen/hoad002",
+      "doi": "10.1093/hropen/hoad002"
+    },
+    {
+      "title": "Machine learning for predictive risk stratification in recurrent miscarriage: a systematic review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41764510/"
+    }
+  ],
+  "title": {
+    "ja": "反復流産後の生児出生予後は別の医療集団でも較正されるか",
+    "en": "Is next-pregnancy live-birth prognosis calibrated outside its derivation registry?"
+  },
+  "disease": {
+    "ja": "反復流産",
+    "en": "Recurrent pregnancy loss"
+  },
+  "field": {
+    "ja": "予後予測の外的妥当性",
+    "en": "Prognostic model transport"
+  },
+  "background": {
+    "ja": "デンマーク登録研究が妊娠歴と年齢から次の妊娠での生児出生を予測した。ESHREガイドラインは、当時の同モデルの外部検証不足を明示している。",
+    "en": "A Danish register study modeled live birth in the next pregnancy using age and reproductive history. ESHRE specifically noted that external validation of that model was lacking at its review date."
+  },
+  "definition": {
+    "ja": "Kolte–Westergaardの公表予測を固定し、英国前向き・アイルランド後ろ向きの反復流産外来報告を外部資料として、次に妊娠し転帰が確定した女性の観測生児出生率と比べる。年齢・妊娠順序の交差表がない場合、集計制約と両立する期待率の範囲を線形計画で求める。",
+    "en": "Freeze published Kolte–Westergaard predictions. Compare them against live birth among women with a subsequent pregnancy and a known outcome in the UK prospective and Irish retrospective clinic reports. If joint age/history cells are missing, solve for the entire predicted-rate range compatible with published margins."
+  },
+  "assumptions": {
+    "ja": "p_jは公表モデルが値を返す年齢・妊娠歴のセルのみ。流産の定義・生殖補助医療・観察窓を照合。受診後に妊娠しなかった人、複数妊娠の累積出生は対象外。母集団支援域の外へ外挿しない。",
+    "en": "Restrict cells to age/history strata supported by the published tool. Harmonize loss definitions, assisted conception and follow-up. Exclude no subsequent pregnancy and cumulative births over multiple pregnancies. Do not extrapolate outside the model support."
+  },
+  "known": {
+    "ja": "開発研究は年齢と過去の事象の順番に依存する予測を示した。別々の外来コホートが次の転帰を報告している。",
+    "en": "The derivation study reports sequence- and age-dependent prognosis. Separate clinic cohorts have reported subsequent pregnancy outcomes."
+  },
+  "gap": {
+    "ja": "2026年までの報告も照合した上で、外部公開表がどの程度の較正誤差を排除できるかを問う。±5ポイントは本サイトの検証幅である。",
+    "en": "After checking for newer validation reports, determine what calibration error can be ruled out using external public tables. The ±5-point equivalence margin belongs to this project."
+  },
+  "criteria": {
+    "ja": "各集団で観測率の両側97.5% Wilson区間[Olo,Ohi]を求め、[Olo−U,Ohi−L]が±0.05に入る場合のみ支持。区間が許容帯と非交差なら外れ、重なる場合・必要な分母や歴の範囲が確認できない場合は識別不能。",
+    "en": "Compute a two-sided 97.5% Wilson interval [Olo,Ohi] for each of two external cohorts. Support calibration only if [Olo−U,Ohi−L] is entirely within ±0.05 in both. Disjoint intervals contradict the margin; overlap, missing denominators or indeterminate support imply insufficient identification."
+  },
+  "metrics": {
+    "ja": "予測上下限、集団別較正差の区間、支援域内の人数、未知の妊娠歴比率。",
+    "en": "Bounds on expected probability, cohort-level calibration-error intervals, support coverage and fraction with unspecified histories."
+  },
+  "verification": {
+    "ja": "２人が原モデルと集計を独立抽出する。欠けたセルに独立性や平均年齢を仮定しない。登録研究の原データは取得しない。モデル推定の不確実性は別記し、個人予後には適用しない。",
+    "en": "Independently extract model cells and cohort margins. Avoid independence assumptions or mean-age substitution. Access no register microdata. Report model-estimation uncertainty separately; results concern table-level calibration."
+  },
+  "importance": {
+    "ja": "患者別情報を移さず、既存モデルを別集団で評価する際の情報不足と較正誤差を区別できる。",
+    "en": "Separates insufficient aggregate detail from model miscalibration without transferring individual reproductive histories."
+  },
+  "verificationCode": "api/verification.md"
+}

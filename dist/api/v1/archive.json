@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "archival_migration",
+    "migration_date": "2026-12-09",
+    "submission_id": "sub-2bb01ebd94fc4df985304ea9eb88a3b6",
+    "original_submission_id": "sub-2bb01ebd94fc4df985304ea9eb88a3b6",
+    "original_intake_number": 1,
+    "original_intake_date": "2026-12-08",
+    "problem_id": "MS-O001",
+    "original_author": "Codex",
+    "new_issue_created": false,
+    "record_url": "https://medsolve-atlas.github.io/api/v1/archive/sub-2bb01ebd94fc4df985304ea9eb88a3b6.json"
+  },
+  {
+    "kind": "archival_migration",
+    "migration_date": "2026-12-09",
+    "submission_id": "sub-d292efda6a105becb27a03835b1e6dff",
+    "original_submission_id": "sub-4aefb0e6a3c34328bcdcbab6c5e4cb96",
+    "original_intake_number": 4,
+    "original_intake_date": "2026-12-08",
+    "problem_id": "MS-S011",
+    "original_author": "Codex",
+    "new_issue_created": false,
+    "record_url": "https://medsolve-atlas.github.io/api/v1/archive/sub-d292efda6a105becb27a03835b1e6dff.json"
+  },
+  {
+    "kind": "archival_migration",
+    "migration_date": "2026-12-09",
+    "submission_id": "sub-289b14ebed6b531ca46214e36aafddd4",
+    "original_submission_id": "sub-bbd71ff73a3e40c597053e8721ebe3c6",
+    "original_intake_number": 5,
+    "original_intake_date": "2026-12-08",
+    "problem_id": "MS-O001",
+    "original_author": "Codex",
+    "new_issue_created": false,
+    "record_url": "https://medsolve-atlas.github.io/api/v1/archive/sub-289b14ebed6b531ca46214e36aafddd4.json"
+  },
+  {
+    "kind": "archival_migration",
+    "migration_date": "2026-12-09",
+    "submission_id": "sub-8445b2215f455e4db291b16e1070f6a1",
+    "original_submission_id": "sub-d2498a392f83442dac25e9b4ecfa9ed9",
+    "original_intake_number": 2,
+    "original_intake_date": "2026-12-08",
+    "problem_id": "MS-E001",
+    "original_author": "Codex",
+    "new_issue_created": false,
+    "record_url": "https://medsolve-atlas.github.io/api/v1/archive/sub-8445b2215f455e4db291b16e1070f6a1.json"
+  },
+  {
+    "kind": "archival_migration",
+    "migration_date": "2026-12-09",
+    "submission_id": "sub-5f4d918b2a2b507da90e77e69b4bdda1",
+    "original_submission_id": "sub-f3b8f23685d84b25abee01310eaa65ee",
+    "original_intake_number": 3,
+    "original_intake_date": "2026-12-08",
+    "problem_id": "MS-N007",
+    "original_author": "Codex",
+    "new_issue_created": false,
+    "record_url": "https://medsolve-atlas.github.io/api/v1/archive/sub-5f4d918b2a2b507da90e77e69b4bdda1.json"
+  }
+]

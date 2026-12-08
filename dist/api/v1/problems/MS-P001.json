@@ -1,0 +1,84 @@
+{
+  "id": "MS-P001",
+  "type": "B",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "G=\\min(L_{\\rm clinical},L_{\\rm older})-0.70",
+  "sources": [
+    {
+      "title": "ATS research statement on OSA endophenotyping",
+      "url": "https://doi.org/10.1164/rccm.202507-1574ST",
+      "doi": "10.1164/rccm.202507-1574ST"
+    },
+    {
+      "title": "Night-to-Night Variability of Polysomnography-Derived Physiologic Endotypic Traits",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10206510/"
+    },
+    {
+      "title": "Night-to-night reliability and agreement in cognitively normal elderly participants",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10848222/"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Moderate-to-severe OSA · summary tables",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10206510/"
+    },
+    {
+      "name": "Older cohort · Table 3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10848222/"
+    }
+  ],
+  "verificationCode": "verification/clinical_priorities.py",
+  "disease": {
+    "ja": "閉塞性睡眠時無呼吸",
+    "en": "Obstructive sleep apnea"
+  },
+  "field": {
+    "ja": "測定の信頼性",
+    "en": "Measurement reliability"
+  },
+  "title": {
+    "ja": "睡眠時無呼吸の生理指標は、別集団でも一晩で再現できるか",
+    "en": "How reproducible are single-night sleep apnea endotypes across cohorts?"
+  },
+  "background": {
+    "ja": "米国胸部学会は、生理学的エンドタイプの測定安定性と異なる集団への一般化を研究課題に挙げた。",
+    "en": "The American Thoracic Society identifies stability and transportability of endotype measurements as research needs."
+  },
+  "definition": {
+    "ja": "サイトの検証対象は2研究の睡眠時呼吸制御指標LG1。連続2夜・単回測定のICCと区間を抽出し、比較可能な定義ごとに両研究で95%下限が0.70を超えるか判定する。",
+    "en": "For the platform gate, extract two-night, single-measure LG1 intraclass correlations and intervals from two independent studies. Within matched ICC definitions, test whether both reported 95% lower limits exceed 0.70."
+  },
+  "assumptions": {
+    "ja": "ICCのモデル・一致性と一貫性の区別・睡眠段階・解析姿勢を照合する。0.70は研究上の便宜的境界。",
+    "en": "Match ICC form, absolute agreement versus consistency, sleep stage and posture. The 0.70 margin is a project convention."
+  },
+  "known": {
+    "ja": "中等症以上の患者と高齢の認知正常者では、それぞれ別に夜間再現性が調べられている。",
+    "en": "Repeatability has been estimated separately in moderate-to-severe OSA and in cognitively normal older participants."
+  },
+  "gap": {
+    "ja": "定義差を残したまま二つの結果を一般集団の信頼性に読み替えられない。",
+    "en": "Whether the prespecified bound holds across comparable protocols remains to be documented."
+  },
+  "criteria": {
+    "ja": "両研究の表・脚注、ICC形式、推定値・区間の抽出位置を示す。適合時は境界判定、非適合時は比較を妨げる定義差を再現できれば完了。",
+    "en": "Supply table and footnote locators, ICC forms, estimates and intervals. Reproduce the bound or document exactly which incompatible definition prevents comparison."
+  },
+  "metrics": {
+    "ja": "二つの95%下限と最小余裕G。",
+    "en": "Two reported lower limits and the minimum margin G."
+  },
+  "importance": {
+    "ja": "単夜検査を別集団へ拡張する際の測定限界を示す。",
+    "en": "Clarifies the measured limits of single-night transfer."
+  },
+  "verification": {
+    "ja": "独立者が両表を再抽出し、単夜と複数夜平均を分離する。閾値達成を臨床妥当性とは扱わない。",
+    "en": "Independently re-extract both tables, separating single nights from averaged nights. Passing the margin does not establish clinical validity."
+  }
+}

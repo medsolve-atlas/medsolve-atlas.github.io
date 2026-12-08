@@ -1,0 +1,77 @@
+{
+  "id": "MS-E004",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "片頭痛試験の2時間無痛率から24時間持続無痛率を予測する",
+    "en": "Predicting sustained migraine pain freedom from the two-hour endpoint"
+  },
+  "disease": {
+    "ja": "片頭痛",
+    "en": "Migraine"
+  },
+  "field": {
+    "ja": "エンドポイント予測",
+    "en": "Endpoint prediction"
+  },
+  "background": {
+    "ja": "2時間の痛み消失と、その後救援薬や痛みの再発なしに維持することは別のアウトカムである。",
+    "en": "Two-hour pain freedom and maintaining it without rescue medication or recurrence are distinct outcomes."
+  },
+  "definition": {
+    "ja": "2024年BMJ研究の2時間無痛と2–24時間持続無痛の公開RDSを試験・群で結ぶ。適格マーク1かつ同一解析分母、2時間のイベント数 r>0、持続数0≤s≤rの群に限る。公表試験を一つずつ除き、各群の2時間集計(r,n)と治療名だけを見てs/nを予測する。",
+    "en": "Join the 2024 BMJ two-hour and sustained 2–24-hour RDS outcomes by trial and arm. Require eligibility=1, identical analysis denominators, r>0 early responses and 0≤s≤r sustained responses. Leave one trial out and predict s/n using only its group treatment names and early (r,n)."
+  },
+  "formula": "\\widehat p_{ja}^{(0)}=\\frac{r_{ja}}{n_{ja}}\\,\\frac{\\sum_{\\rm train}s+1/2}{\\sum_{\\rm train}r+1}",
+  "assumptions": {
+    "ja": "同一解析対象集団であることを一次報告で確認する。研究の複数報告をまとめて分割。患者の再発時点・個⼈データは使わない。",
+    "en": "Confirm the same analysis population from the reports. Group multiple reports of one trial within a fold. Use no individual outcomes or recurrence times."
+  },
+  "known": {
+    "ja": "BMJ研究は両アウトカムを別々に解析し、著者がアウトカム別のデータを公開している。",
+    "en": "The BMJ study analyzed the two outcomes separately. Its authors released outcome-specific data frames."
+  },
+  "gap": {
+    "ja": "推定した持続率が、学習試験から得る共通の維持割合を用いた基準を上回るかを評価する。",
+    "en": "This contract tests whether a predictor improves on a shared retention fraction estimated from the other trials."
+  },
+  "criteria": {
+    "ja": "各試験内の群を等重みに平均し、試験も等重みにしてMAEを算出。基準よりMAEが0.01以上減り、試験別誤差差の片側正確符号検定p<0.05（同点除外）。再実行者が適格性と予測を照合。",
+    "en": "Use trial-macro mean absolute error with equal arm weights inside each trial. Require a reduction of at least 0.01 and a one-sided exact sign test p<0.05 on trial-level differences, excluding ties. Independently repeat eligibility and scoring."
+  },
+  "metrics": {
+    "ja": "群の持続無痛率の絶対誤差、試験単位MAE、対応符号検定p、除外理由。",
+    "en": "Absolute sustained-response-rate error, study-macro MAE, paired sign-test p and reasons for exclusion."
+  },
+  "verification": {
+    "ja": "GitコミットとRDSハッシュを固定する。原表の群コード・分母と方法の事前登録を独立照合する。既存公開ラベルであるため、別試験での追試まで外的予測妥当性は保留。",
+    "en": "Pin the Git commit and RDS hashes. Independently match arm identifiers, denominators and prior method commitments. Keep external validity pending an independent trial series because historical labels are public."
+  },
+  "importance": {
+    "ja": "短期エンドポイントから持続アウトカムに移る際の情報損失を試験群単位で測定できる。",
+    "en": "Estimates study-arm forecasting error when translating early response into sustained response."
+  },
+  "sources": [
+    {
+      "title": "Karlsson et al. Comparative effects of drug interventions for the acute management of migraine episodes in adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39293828/",
+      "doi": "10.1136/bmj-2024-080107"
+    },
+    {
+      "title": "International Headache Society guidelines for controlled trials of acute treatment of migraine attacks in adults",
+      "url": "https://doi.org/10.1177/0333102419828967",
+      "doi": "10.1177/0333102419828967"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "E. G. Ostinelli and colleagues, NMA-on-migraine, outcome-specific trial-arm RDS; refer to original repository, no data bundled",
+      "url": "https://github.com/EGOstinelli/NMA-on-migraine"
+    }
+  ],
+  "verificationCode": "api/verification.md"
+}

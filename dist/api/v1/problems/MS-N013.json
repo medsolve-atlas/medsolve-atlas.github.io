@@ -1,0 +1,84 @@
+{
+  "title": {
+    "ja": "ALS年齢別発症率は、外部集団でもべき乗則と指数則を区別できるか",
+    "en": "Can external ALS incidence curves distinguish a power law from an exponential?"
+  },
+  "disease": {
+    "ja": "筋萎縮性側索硬化症",
+    "en": "Amyotrophic lateral sclerosis"
+  },
+  "field": {
+    "ja": "数理疫学",
+    "en": "Mathematical epidemiology"
+  },
+  "definition": {
+    "ja": "欧州5登録合算の公表点でlog率を目的変数に、年齢またはlog年齢を説明変数としたOLS傾きを各1つ推定。外部評価は日本と韓国。各国の30～74歳で中心年齢までの最若2階層だけを使い各モデルの切片を再較正し、それより高齢の共通年齢範囲の誤差を比較する。",
+    "en": "Fit two OLS slopes to the published pooled five-register European log-incidence points, using age or log age, restricted to bin midpoints from 30 to 74. Externally test Japan and South Korea. Recalibrate the intercept for each country/model using only its two youngest eligible bins and score the remaining common age range."
+  },
+  "assumptions": {
+    "ja": "男女合算・公表率が正の年齢層、年齢区分の中心値を採用。国内の登記・診断定義の差を記録。図しかない場合は2人が独立読取しログ率の差≤0.05を要求。",
+    "en": "Use sex-combined positive age-specific rates at bin midpoints. Record registry and diagnostic differences. If only a chart is available, require two independent digitizations agreeing within 0.05 log-rate units."
+  },
+  "known": {
+    "ja": "欧州とアジアの研究はlog–log直線性を報告。一方、後の再解析は年齢の指数関数を支持し、機序解釈に異議を唱えた。",
+    "en": "European and Asian studies reported log–log linearity. A later reanalysis favored an exponential fit and challenged the mechanistic interpretation."
+  },
+  "gap": {
+    "ja": "研究間で固定した傾きを使った地域外予測と、年齢層の読取誤差に対する頑健性を判定する。",
+    "en": "Determine out-of-region predictive performance of locked slopes and robustness to digitization uncertainty."
+  },
+  "criteria": {
+    "ja": "日本・韓国の双方で他方より対数率MAEが0.05以上小さく、2種類の読取の両方で同じモデルが勝つとき、その範囲で支持。異なる場合は識別不能と報告。病因段階数は確定しない。",
+    "en": "Support one curve within this age range only if log-rate MAE is ≥0.05 lower in both countries with both digitizations. Otherwise record failure to distinguish. Incidence fit alone cannot establish the number of pathogenic steps."
+  },
+  "metrics": {
+    "ja": "国別log率MAE、年齢層数、読取変動。",
+    "en": "Country-wise log-rate MAE, age-bin counts and digitization variation."
+  },
+  "importance": {
+    "ja": "説明可能な複数のモデルを、標本内の高い決定係数以外で比較できる。",
+    "en": "Compares mechanistic interpretations beyond high in-sample goodness of fit."
+  },
+  "verification": {
+    "ja": "同じ国・レジストリを再利用する第三論文は背景としてだけ引用する。外部資料も既に公表済みなので過去データでの再評価と表示。個人履歴は使用しない。",
+    "en": "Use the reanalysis as context only because it reuses registers. The external curves are already public; label this retrospective evaluation. Use aggregate data only."
+  },
+  "id": "MS-N013",
+  "type": "C",
+  "origin": "literature",
+  "status": "OPEN",
+  "difficulty": "expert",
+  "background": {
+    "ja": "ALSの年齢別発症率を多段階過程として解釈する研究に対し、指数関数の適合を示す再解析がある。本課題はこの実在する論点を、地域外予測で検討する独自の手順を定める。",
+    "en": "Published multistep interpretations of ALS age–incidence have been challenged by an exponential reanalysis. This register specifies an external-region prediction protocol for that documented dispute."
+  },
+  "formula": "\\log I(a)=\\alpha+\\beta\\log a\\quad\\text{or}\\quad \\log I(a)=\\gamma+\\delta a",
+  "datasets": [
+    {
+      "name": "Al-Chalabi et al. · aggregate incidence graphs",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4197338/"
+    },
+    {
+      "name": "Population-specific incidence graphs",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7251515/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Analysis of amyotrophic lateral sclerosis as a multistep process: a population-based modelling study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4197338/"
+    },
+    {
+      "title": "ALS is a multistep process in South Korean, Japanese, and Australian patients",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32071166/"
+    },
+    {
+      "title": "The multistep pathogenic hypothesis of amyotrophic lateral sclerosis is incompatible with the epidemiological data",
+      "url": "https://doi.org/10.1007/s10654-025-01289-8",
+      "doi": "10.1007/s10654-025-01289-8"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

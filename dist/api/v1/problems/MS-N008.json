@@ -1,0 +1,85 @@
+{
+  "title": {
+    "ja": "細胞分布を用いたレビー小体型認知症の萎縮予測は空間ブロックを越えるか",
+    "en": "Can a cell-abundance model predict DLB atrophy across spatial blocks?"
+  },
+  "disease": {
+    "ja": "レビー小体型認知症",
+    "en": "Dementia with Lewy bodies"
+  },
+  "field": {
+    "ja": "空間統計",
+    "en": "Spatial statistics"
+  },
+  "definition": {
+    "ja": "HarperのDLB対対照の未閾値集団マップを目的変数に、Pakの6細胞地図を同一空間の共有灰白質内に合わせる。MNIのx座標を5等頻度の連続ブロックに分割する。各外側評価で境界から10 mm以内の訓練点を除き、座標二次式と、同式に細胞量を加えたリッジ回帰を比較。",
+    "en": "Use the unthresholded DLB-versus-control group contrast from Harper and the six Pak cell maps in common gray matter. In MNI space form five consecutive equal-frequency blocks of x coordinates. Exclude training voxels within 10 mm of each test block; compare quadratic xyz regression against the same basis plus ridge-regularized cell maps."
+  },
+  "assumptions": {
+    "ja": "公開された集団マップのみ。テンプレート・変換・ボクセル寸法を記録。列の標準化と、λ∈{0.1,1,10,100}の選択は訓練ブロック内。",
+    "en": "Only published group maps. Record template transforms and voxel spacing. Fit scaling and choose λ in {0.1,1,10,100} by inner spatial folds using training blocks."
+  },
+  "known": {
+    "ja": "原著は神経変性疾患の組織障害と細胞分布との空間的な関係を報告した。",
+    "en": "Published work links spatial distributions of cell types and tissue damage across neurodegenerative conditions."
+  },
+  "gap": {
+    "ja": "あらかじめ決めた空間分割と座標ベースラインを超える予測改善を測る。",
+    "en": "Measure incremental prediction under the specified buffer and coordinate baseline."
+  },
+  "criteria": {
+    "ja": "全外部予測をまとめたΔR²≥0.05かつ5ブロック中4以上で残差平方和が小さければ支持。陰性・符号反転も報告する。",
+    "en": "Support requires pooled ΔR²≥0.05 and lower error in at least four of five blocks. Report negative or reversed results."
+  },
+  "metrics": {
+    "ja": "主要指標は外側予測のSSE比。ブロック別RMSEを併記。",
+    "en": "Primary metric is the out-of-fold SSE ratio; report RMSE per block."
+  },
+  "importance": {
+    "ja": "空間相関による説明と細胞組成の追加情報を比較できる。神経細胞死の原因の証明は別に必要。",
+    "en": "Tests incremental spatial information. Establishing a cause of neuronal loss requires other evidence."
+  },
+  "verification": {
+    "ja": "画像ID・マスク・変換・ブロックを固定し、独立者が再実行。ボクセルは独立患者ではなく、別集団がなければ本データ内の支持に限定する。",
+    "en": "Freeze image IDs, transforms, mask and blocks. Require an independent rerun. Voxels are not independent patients; within-map support does not establish cohort replication."
+  },
+  "id": "MS-N008",
+  "type": "C",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "expert",
+  "background": {
+    "ja": "細胞分布と疾患別萎縮は広い空間勾配を共有しうる。空間的に近いボクセルを訓練・評価に分けると成績解釈が難しい。",
+    "en": "Cell abundance and atrophy may share smooth spatial gradients. Nearby training and test voxels can inflate apparent agreement."
+  },
+  "formula": "\\Delta R^2_{\\rm OOF}=1-\\mathrm{SSE}_{\\rm full}/\\mathrm{SSE}_{\\rm coordinate}",
+  "datasets": [
+    {
+      "name": "NeuroVault 1818 · group atrophy contrasts",
+      "url": "https://neurovault.org/collections/1818/"
+    },
+    {
+      "name": "neuropm-lab/cellmaps · regional cell abundance estimates",
+      "url": "https://github.com/neuropm-lab/cellmaps"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Distinctive whole-brain cell types predict tissue damage patterns in thirteen neurodegenerative conditions",
+      "url": "https://doi.org/10.7554/eLife.89368",
+      "doi": "10.7554/eLife.89368"
+    },
+    {
+      "title": "Patterns of atrophy in pathologically confirmed dementias: a voxelwise analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28473626/"
+    },
+    {
+      "title": "On testing for spatial correspondence between maps of human brain structure and function",
+      "url": "https://doi.org/10.1016/j.neuroimage.2018.05.070",
+      "doi": "10.1016/j.neuroimage.2018.05.070"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

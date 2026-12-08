@@ -1,0 +1,67 @@
+{
+  "id": "MS-O010",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "formula": "\\mathrm{Se}=\\frac{a+x}{a+b+x+y},\\quad 0\\leq x\\leq u,\\ 0\\leq y\\leq v,\\ L\\leq x+y\\leq U",
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Saturation-scale functional evidence supports clinical variant interpretation in Lynch syndrome",
+      "url": "https://doi.org/10.1186/s13059-022-02839-z",
+      "doi": "10.1186/s13059-022-02839-z"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "未分類のMSH2変異が残るときの感度の鋭い範囲",
+    "en": "Sharp sensitivity bounds with unclassified MSH2 variants"
+  },
+  "disease": {
+    "ja": "リンチ症候群",
+    "en": "Lynch syndrome"
+  },
+  "field": {
+    "ja": "統計遺伝学",
+    "en": "Statistical genetics"
+  },
+  "background": {
+    "ja": "機能検査が既知の病原性変異を正しく識別しても、ラベルのない多数の変異に対する推定は一意に決まらない。",
+    "en": "Agreement on clinically classified variants does not identify sensitivity on the full measured set."
+  },
+  "definition": {
+    "ja": "二値の固定予測と既知ラベルから得た真陽性a、偽陰性b、ラベル未知で予測陽性u、予測陰性vを考える。未知中の真の陽性総数は整数区間[L,U]内と仮定。全変異における感度の達成可能な最大・最小を一般の整数入力について求める。",
+    "en": "Given a fixed binary classifier, let a,b be known true positives and false negatives, and u,v the numbers of unlabeled predicted positives and negatives. The unknown number of actual positives among unlabeled variants lies in integer interval [L,U]. Derive the sharp upper and lower full-set sensitivity for arbitrary admissible counts."
+  },
+  "assumptions": {
+    "ja": "全て非負整数、L≤U≤u+v。分母0の配置を除外し、全てが分母0の場合は未定義と返す。L,Uは臨床的推定ではなく感度分析入力。",
+    "en": "All counts are nonnegative integers, L≤U≤u+v. Exclude assignments with zero denominator and return undefined if none remains. L,U are sensitivity-analysis inputs."
+  },
+  "known": {
+    "ja": "MSH2の測定と臨床分類の照合が文献にある。未分類変異の疾患ラベルは機能値だけでは確定しない。",
+    "en": "MSH2 studies compared functional scores and clinical classifications. Disease labels for unclassified variants are not determined by assay scores alone."
+  },
+  "gap": {
+    "ja": "欠測ラベル数と許容陽性数を条件とした鋭い境界を返す、独自の数学的課題。",
+    "en": "The project asks for sharp bounds conditional on unlabeled counts and an allowed positive-count interval."
+  },
+  "criteria": {
+    "ja": "全境界例を含む証明と、両端点を達成する整数配置を返すアルゴリズムを提出。入力値の大きさに対して算術演算回数O(1)。",
+    "en": "Give a proof covering boundary cases and an algorithm returning attaining integer assignments for both extremes in O(1) arithmetic operations."
+  },
+  "metrics": {
+    "ja": "極値の厳密性、境界での定義、独立全列挙との完全一致。",
+    "en": "Sharpness, correct behavior at undefined boundaries, exact agreement with independent enumeration."
+  },
+  "importance": {
+    "ja": "既知ラベルに偏った評価から、どこまで言えるかを明示する。",
+    "en": "Makes the identification limits of selective clinical labeling explicit."
+  },
+  "verification": {
+    "ja": "a,b,u,v=0…5の全組合せと全L,Uを独立に全列挙する。公開機能値は背景資料であり、証明に患者データは不要。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Independently enumerate all counts 0…5 and every admissible L,U. Published functional measurements are context; the proof requires no individual records. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

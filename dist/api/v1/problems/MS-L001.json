@@ -1,0 +1,81 @@
+{
+  "id": "MS-L001",
+  "type": "C",
+  "origin": "literature",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "title": {
+    "ja": "子宮内膜症の血液マーカーは独立コホートで精度基準を満たすか",
+    "en": "Can a blood biomarker for endometriosis meet accuracy thresholds in independent cohorts?"
+  },
+  "disease": {
+    "ja": "子宮内膜症",
+    "en": "Endometriosis"
+  },
+  "field": {
+    "ja": "診断精度のエビデンス統合",
+    "en": "Diagnostic evidence synthesis"
+  },
+  "background": {
+    "ja": "非侵襲的診断は患者・医療者が選んだ研究優先課題。血液マーカーには多数の報告があるが、独立した一般化性能が課題である。",
+    "en": "Patients and clinicians prioritized noninvasive diagnosis. Many blood markers have been studied, with external validity a continuing concern."
+  },
+  "definition": {
+    "ja": "文献上の問いは、症状がある人で血液マーカーが参照基準に迫るかである。計算評価では、2015年末までの報告から固定した1検査・1閾値を事前登録し、2016年以降に公表された独立施設の前向き連続登録コホート2件で評価する。参照基準は手術での確認。閾値や研究の事後選択を禁止し、適格な全研究と不採用理由を公開する。",
+    "en": "The literature asks whether a blood marker can approach reference-standard accuracy in symptomatic people. Register one assay and cutoff using reports through 2015. Evaluate two independent, prospectively enrolled consecutive cohorts published from 2016 onward, with surgical reference confirmation. List all eligible studies and exclusions. Lock the cutoff and the two cohorts before extracting test counts."
+  },
+  "formula": "\\mathrm{Se}=\\frac{TP}{TP+FN},\\quad \\mathrm{Sp}=\\frac{TN}{TN+FP}",
+  "assumptions": {
+    "ja": "同じ測定法・単位・閾値、重複しない登録期間・施設、盲検で判定した参照検査が必要。健常者だけの対照群、症例対照研究、学習コホートの再利用を除外する。公表済みの集計2×2表のみを使う。",
+    "en": "Require identical assay, units and cutoff, independent recruiting sites and cohorts, and a blinded reference assessment. Exclude case-control designs, healthy-only controls and training cohorts. Use published aggregate two-by-two tables only."
+  },
+  "known": {
+    "ja": "Cochraneは血液マーカーの置換検査に感度0.94・特異度0.79を設定した。2026年のレビューでも独立検証が課題とされた。",
+    "en": "The Cochrane review prespecified sensitivity 0.94 and specificity 0.79 for a replacement test. A 2026 review still identifies a need for independent validation."
+  },
+  "gap": {
+    "ja": "固定した検査が別施設で両基準を同時に満たすだけの公開エビデンスがあるか。どの検査も満たさないという一般命題はこの探索からは導けない。",
+    "en": "Do public aggregate data support both thresholds for one locked test in separate centres? A negative search is limited to the named assay and eligible evidence."
+  },
+  "criteria": {
+    "ja": "2コホート各々の感度・特異度について、片側Bonferroni補正Wilson下限（家族α=0.05、4比較）が0.94・0.79以上なら計算上の支持。足りない施設・集計表は判定不能と記録。再抽出と独立査読が必要で、支持後も臨床的有用性は実験検証待ち。",
+    "en": "Computational support requires each cohort’s one-sided Bonferroni-adjusted Wilson lower bounds (family alpha 0.05, four estimates) to reach 0.94 and 0.79 respectively. Missing cohorts or tables give insufficient evidence. Require independent extraction and review. Clinical utility still needs prospective validation."
+  },
+  "metrics": {
+    "ja": "施設別の感度・特異度、同時下限、参照検査欠測率、適格・除外コホート数。Wilson区間は近似。",
+    "en": "Per-centre sensitivity and specificity, simultaneous lower bounds, missing reference-test fraction, and numbers of eligible/excluded cohorts. Wilson intervals are approximate."
+  },
+  "importance": {
+    "ja": "有望な単施設成績が別施設でも成立するかを識別できる。個人向けの診断には使わない。",
+    "en": "Separates promising single-centre findings from replicated accuracy. The result has no individual diagnostic application."
+  },
+  "verification": {
+    "ja": "2人が独立に公表集計表を抽出し、施設・募集期間の重複と選択的報告を確認する。refsのPythonに2施設の集計値を入力して再計算する。",
+    "en": "Two reviewers independently extract published counts and check recruitment overlap and selective reporting. Recompute the four bounds with the linked Python checker."
+  },
+  "verificationCode": "references/diagnostic_bounds.py",
+  "datasets": [
+    {
+      "name": "Public aggregate studies listed in the Cochrane diagnostic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7076288/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "James Lind Alliance endometriosis research priorities",
+      "url": "https://endometriosis.org/resources/jla/survey/"
+    },
+    {
+      "title": "Blood biomarkers for the non-invasive diagnosis of endometriosis",
+      "doi": "10.1002/14651858.CD012179",
+      "url": "https://www.cochrane.org/evidence/CD012179_blood-biomarkers-non-invasive-diagnosis-endometriosis"
+    },
+    {
+      "title": "Non-invasive diagnosis of endometriosis: From expert imaging to molecular and artificial intelligence-enabled pathways",
+      "doi": "10.1002/ijgo.71401",
+      "url": "https://doi.org/10.1002/ijgo.71401"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": []
+}

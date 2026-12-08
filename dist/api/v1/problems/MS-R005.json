@@ -1,0 +1,72 @@
+{
+  "title": {
+    "ja": "義足の疎な荷重曲線から返還エネルギーの範囲を証明する",
+    "en": "Certifying energy-return bounds from sparse prosthetic-foot loading curves"
+  },
+  "disease": {
+    "ja": "下肢切断・義足",
+    "en": "Lower-limb amputation and prosthetics"
+  },
+  "field": {
+    "ja": "数値積分・材料力学",
+    "en": "Numerical integration and mechanics"
+  },
+  "definition": {
+    "ja": "共通格子0=x0<…<xn=D、荷重・除荷枝それぞれに測定した力の非負の閉区間、有限な最大剛性Kを入力する。各枝は変位について単調非減少かつK-Lipschitz、全域で除荷力≤荷重力とする。荷重仕事の下限Wmin>0も既知として、返還仕事比の最小・最大と実現可否を認定するアルゴリズムを示せ。",
+    "en": "Given a common displacement grid 0=x0<…<xn=D, closed nonnegative force intervals on loading and unloading, and finite stiffness bound K, require each branch to be nondecreasing and K-Lipschitz, with unloading never above loading. Given a positive lower bound Wmin on input work, certify feasibility and extremal returned-work fractions."
+  },
+  "assumptions": {
+    "ja": "固定した向きと1周期の準静的モデル。許容曲線のすべてに対して分母≥Wminとする制約。温度・速度依存は対象外。",
+    "en": "One fixed orientation and quasi-static cycle; admissible curves must have input work ≥Wmin. No claim about temperature or rate dependence."
+  },
+  "known": {
+    "ja": "義足の機械試験は荷重・変位から剛性と蓄積エネルギーを評価し、試験法間の違いも報告されている。",
+    "en": "Mechanical studies estimate stiffness and stored energy from force–displacement data and report differences across test methods."
+  },
+  "gap": {
+    "ja": "この測定誤差・剛性制約のもとで、特定補間への依存なしに認定できる区間幅を求める。",
+    "en": "Quantify the interval justified by bounded observation error and stiffness without choosing one interpolation."
+  },
+  "criteria": {
+    "ja": "有理入力と許容誤差ε>0に対し両端をε幅以内で外側から挟む証明、内側の実現可能な曲線と上下の誤差証明、空集合または境界入力の判定方法を示し独立査読。",
+    "en": "Provide a proof of certified outer enclosures of each endpoint with width ≤ε, matching feasible witness curves and error certificates, plus feasibility treatment including boundary-only cases. Require independent review."
+  },
+  "metrics": {
+    "ja": "返還仕事比の厳密な外側・内側幅、格子数、許容誤差による計算量。",
+    "en": "Certified outer/inner widths for the work fraction and computational scaling with grid size and tolerance."
+  },
+  "importance": {
+    "ja": "義足の試験条件で、測定点間の不確実性がどれだけ性能比較に影響するかを評価できる。",
+    "en": "Measures how uncertainty between bench measurements affects comparisons of prosthetic components."
+  },
+  "verification": {
+    "ja": "まず定数曲線、一致する両枝、非整合区間で検算し、独立な細分格子LPでは外側・内側の区別を維持する。証明に臨床データは不要。",
+    "en": "Check constant curves, identical branches and incompatible intervals first. Preserve outer/inner certification when comparing to independent refined-grid linear programs. No clinical data are needed."
+  },
+  "id": "MS-R005",
+  "type": "A",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "義足のばね特性は変位や向きに依存する。少数の荷重・変位測定点だけで曲線の間を線形補間すると返還エネルギーが変わりうる。",
+    "en": "Prosthetic foot stiffness changes with displacement and orientation. Linear interpolation between sparse force measurements can affect inferred energy return."
+  },
+  "formula": "\\eta=\\frac{\\int_0^D F_{\\rm unload}(x)\\,dx}{\\int_0^D F_{\\rm load}(x)\\,dx}",
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Stiffness and energy storage characteristics of energy storage and return prosthetic feet",
+      "url": "https://doi.org/10.1177/0309364618823127",
+      "doi": "10.1177/0309364618823127"
+    },
+    {
+      "title": "Comparison of mechanical test methods for determining prosthetic foot quasi-stiffness",
+      "url": "https://doi.org/10.1088/1873-4030/ae33ba",
+      "doi": "10.1088/1873-4030/ae33ba"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

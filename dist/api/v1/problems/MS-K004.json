@@ -1,0 +1,80 @@
+{
+  "id": "MS-K004",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "\\min\\,|K|\\quad\\mathrm{s.t.}\\quad\\max_t|g(t)-I_K(t)|\\le1",
+  "sources": [
+    {
+      "title": "Reference curves for the Gross Motor Function Measure",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18339799/"
+    },
+    {
+      "title": "Gross Motor Development by Age and Functional Level: Norwegian Registry Study",
+      "url": "https://doi.org/10.3390/jcm14010178",
+      "doi": "10.3390/jcm14010178"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "CanChild · tabulated GMFM-66 Canadian reference percentiles",
+      "url": "https://canchild.ca/system/tenon/assets/attachments/000/000/222/original/tabulated_gmfm66_percentiles.pdf"
+    },
+    {
+      "name": "Norwegian register · reference curves, Figure 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11721768/"
+    }
+  ],
+  "verificationCode": "verification/development.py",
+  "disease": {
+    "ja": "脳性麻痺",
+    "en": "Cerebral palsy"
+  },
+  "field": {
+    "ja": "参照曲線の最適近似",
+    "en": "Optimal reference-chart approximation"
+  },
+  "title": {
+    "ja": "少数の節点で運動発達の参照曲線をどこまで再現できるか",
+    "en": "What is the smallest faithful representation of motor reference curves?"
+  },
+  "background": {
+    "ja": "GMFM-66の年齢別・GMFCS別の参照値が公開され、カナダとノルウェーの曲線は類似すると報告されている。",
+    "en": "Published GMFM-66 curves vary by age and GMFCS level. Canadian and Norwegian curves were reported to be similar."
+  },
+  "definition": {
+    "ja": "カナダの各GMFCS群の年齢別中央値から、線形補間の最大誤差を1 GMFM-66点以下とする最少の元の年齢節点を選ぶ。次にノルウェーの中央値に対する圧縮前後の誤差差を共通年齢で比較する。",
+    "en": "For each Canadian GMFCS level, choose the fewest tabulated age knots whose linear interpolation approximates median GMFM-66 within one point at all tabulated ages. Measure the change in error against Norwegian medians at overlapping ages."
+  },
+  "assumptions": {
+    "ja": "両端を含め、測定範囲を外挿しない。1点は近似誤差の研究用予算で、臨床的変化の閾値ではない。",
+    "en": "Include both endpoints and avoid extrapolation. One point is a numerical error budget."
+  },
+  "known": {
+    "ja": "両国の大まかな一致は既報で、今回の課題は圧縮誤差と最適性の監査である。",
+    "en": "Broad cross-country agreement is established; this benchmark concerns approximation error and optimality."
+  },
+  "gap": {
+    "ja": "元の標準表の精度を守る最小節点数と、外部曲線に対する誤差増加は別に測定する必要がある。",
+    "en": "The minimum knot count and change in external approximation error require an explicitly defined calculation."
+  },
+  "criteria": {
+    "ja": "全候補線分の適合可否から最短経路を構成し、各群の最少節点数を証明する。ノルウェーとの誤差差を別に報告し、図の読取不確実性が1点以上なら外部判定は保留する。",
+    "en": "Certify minimality with a shortest path over all feasible segments. Report change in external error separately. Withhold external judgement where digitization uncertainty is at least one point."
+  },
+  "metrics": {
+    "ja": "節点数、内部最大誤差、外部中央値に対する平均絶対誤差の差。",
+    "en": "Knot count, maximum internal error and change in external median-curve MAE."
+  },
+  "importance": {
+    "ja": "発達基準の簡略化による情報損失を測る。個人の運動発達予測には使用しない。",
+    "en": "Quantifies chart simplification loss; it is not an individual trajectory prediction."
+  },
+  "verification": {
+    "ja": "同じ年齢格子で全区間を再評価する。ノルウェーの図を読む場合は独立二者が軸・系列を同定し精度を記録する。",
+    "en": "Replay every segment on the original grid. Two independent readers identify axes and series and report digitization precision for the Norwegian plot."
+  }
+}

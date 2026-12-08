@@ -1,0 +1,71 @@
+{
+  "title": {
+    "ja": "症例だけの発症年齢分布は集団の発症リスクをどこまで決めるか",
+    "en": "What can a case-only onset distribution identify about population risk?"
+  },
+  "disease": {
+    "ja": "パーキンソン病",
+    "en": "Parkinson’s disease"
+  },
+  "field": {
+    "ja": "遺伝疫学",
+    "en": "Genetic epidemiology"
+  },
+  "definition": {
+    "ja": "2つの遺伝型gで追跡完了年齢τまでの症例の条件付き発症時刻分布H_gと、集団での遺伝型比率π、τまでの全集団発症率qが分かる。年齢t≤τでの遺伝型別累積発症率差の鋭い識別区間を導け。",
+    "en": "For two genotypes observe their within-case onset CDFs H_g through ascertainment age τ, the population genotype proportion π and overall cumulative incidence q by τ. Derive sharp bounds on the genotype-specific cumulative incidence difference at any t≤τ."
+  },
+  "assumptions": {
+    "ja": "0<π,q<1、両遺伝型に症例あり。τまでに発症しない人の時刻はτより後または無限。集団内の競合死、症例捕捉の偏りを除外したモデル。",
+    "en": "0<π,q<1; each genotype has cases. Other event times exceed τ or equal infinity. Model assumes no competing death or differential case ascertainment."
+  },
+  "known": {
+    "ja": "PDの発症年齢GWASは症例の発症時刻を解析している。",
+    "en": "PD age-at-onset GWASs analyze onset timing in cases."
+  },
+  "gap": {
+    "ja": "独自の集約設定において、期間内の発症率差が正負いずれも取りうる条件を判定する。",
+    "en": "Determine when the risk difference can have either sign under this aggregate-data specification."
+  },
+  "criteria": {
+    "ja": "端点を達成できる場合と上限・下限に留まる場合を区別し、各許容差を生成する分布と識別条件を証明する。",
+    "en": "Distinguish attained endpoints from suprema or infima, construct distributions for allowable differences and prove identification conditions."
+  },
+  "metrics": {
+    "ja": "分布の構成による鋭い上下限、t=τの整合性。",
+    "en": "Sharp bounds by construction and consistency at t=τ."
+  },
+  "importance": {
+    "ja": "症例集団の研究結果を絶対発症リスクの予測として解釈できる条件を明らかにする。",
+    "en": "Clarifies assumptions needed to translate case-only findings into absolute risk."
+  },
+  "verification": {
+    "ja": "人工的な有限分布で代数境界を照合し、独立査読で条件付けと集団比率の混同を点検。実患者の遺伝情報は不要。",
+    "en": "Cross-check algebraic bounds on constructed finite distributions and independently review population versus case conditioning. No patient genotypes required."
+  },
+  "id": "MS-N016",
+  "type": "A",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "患者における発症年齢との関連と、一般集団の発症確率は別の推定対象である。",
+    "en": "Age at onset among cases and onset probability in the population are different targets."
+  },
+  "formula": "H_g(t)=P(T\\le t\\mid T\\le\\tau,G=g),\\quad q=\\sum_g P(G=g)P(T\\le\\tau\\mid G=g)",
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Parkinson’s disease age at onset genome-wide association study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30957308/"
+    },
+    {
+      "title": "Genome-wide Association and Meta-analysis of Age at Onset in Parkinson Disease",
+      "url": "https://doi.org/10.1212/WNL.0000000000200699",
+      "doi": "10.1212/WNL.0000000000200699"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

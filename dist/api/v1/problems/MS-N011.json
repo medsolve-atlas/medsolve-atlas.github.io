@@ -1,0 +1,85 @@
+{
+  "title": {
+    "ja": "腎臓の老化シグネチャーは独立した糸球体データまで再現するか",
+    "en": "Does a renal aging signature transfer to an independent glomerular dataset?"
+  },
+  "disease": {
+    "ja": "老化・細胞老化",
+    "en": "Aging and cellular senescence"
+  },
+  "field": {
+    "ja": "転写シグネチャー",
+    "en": "Transcriptomic signatures"
+  },
+  "definition": {
+    "ja": "公開SenMayoマウス遺伝子集合を固定。GSE132040の全腎で3月齢と24月齢、別研究GSE240373で原著の若齢対老齢の糸球体を比較する。各ライブラリ内で全共通遺伝子の発現を百分位順位にし、集合内平均を個体または独立プール単位で集約する。",
+    "en": "Freeze the published mouse SenMayo set. Compare 3- versus 24-month whole kidney in GSE132040 and source-defined young versus aged glomeruli in GSE240373. Rank expression by percentile within each library over shared genes and average signature ranks per animal or independent pool."
+  },
+  "assumptions": {
+    "ja": "年齢と組織をメタデータで確認。遺伝子名と未対応率を公開し、元の署名の70%以上が両研究で一意に対応すること。技術反復は統合。",
+    "en": "Verify age and tissue metadata, disclose gene mapping and attrition, require unique mapping of ≥70% of the original signature in both studies and merge technical replicates."
+  },
+  "known": {
+    "ja": "SenMayoは複数の組織・種で検討済み。Tabula Muris Senisには加齢に伴う組織別の発現変化が記録されている。",
+    "en": "SenMayo has been examined in several tissues and species. Tabula Muris Senis documents organ-specific age-related expression."
+  },
+  "gap": {
+    "ja": "この全腎から糸球体への固定プロトコルの転移を測る。特定の細胞を老化細胞と同定する課題とは異なる。",
+    "en": "Test transfer from whole kidney to glomeruli under this protocol. The endpoint is a tissue score."
+  },
+  "criteria": {
+    "ja": "両研究で老齢−若齢の平均差が正、かつ独立な糸球体実験単位の片側ラベル置換p≤0.05なら支持。検定分解能が不足すれば結論保留。",
+    "en": "Support requires a positive mean difference in both studies and one-sided age-label permutation p≤0.05 over independent glomerular experimental units. Insufficient permutation resolution is inconclusive."
+  },
+  "metrics": {
+    "ja": "年齢群別平均差、独立単位数、正確な外部置換p。",
+    "en": "Age-group mean difference, independent unit counts and exact external permutation p."
+  },
+  "importance": {
+    "ja": "マウス由来の組織レベルの老化指標が試料構成を越えて再現する条件を明確にする。",
+    "en": "Tests transferability of a mouse tissue-level aging marker across sample compositions."
+  },
+  "verification": {
+    "ja": "両アクセッションの試料出所と生物学的独立性を監査。プールの対応が不明なら記述値だけを公開する。",
+    "en": "Audit source accessions, biological independence and pooling. Report descriptive values only if pooling cannot be resolved."
+  },
+  "id": "MS-N011",
+  "type": "C",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "全腎と糸球体では組織構成が異なる。加齢に伴う発現の順位変化が両方に現れるか検証できる。",
+    "en": "Whole kidney and glomeruli have different cell compositions. Age-associated shifts in gene ranks may or may not transfer."
+  },
+  "formula": "S_i=|G|^{-1}\\sum_{g\\in G}\\operatorname{rankpct}_i(g)",
+  "datasets": [
+    {
+      "name": "GSE132040",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132040"
+    },
+    {
+      "name": "GSE240373",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240373"
+    },
+    {
+      "name": "SenMayo mouse signature · original supplement",
+      "url": "https://www.nature.com/articles/s41467-022-32552-1#Sec21"
+    }
+  ],
+  "sources": [
+    {
+      "title": "A new gene set identifies senescent cells and predicts senescence-associated pathways across tissues",
+      "url": "https://doi.org/10.1038/s41467-022-32552-1",
+      "doi": "10.1038/s41467-022-32552-1"
+    },
+    {
+      "title": "Ageing hallmarks exhibit organ-specific temporal signatures",
+      "url": "https://doi.org/10.1038/s41586-020-2499-y",
+      "doi": "10.1038/s41586-020-2499-y"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

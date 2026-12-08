@@ -1,0 +1,87 @@
+{
+  "title": {
+    "ja": "萎縮部位の順位は画像処理法を替えても保たれるか",
+    "en": "Do atrophy rankings survive changes in image processing?"
+  },
+  "disease": {
+    "ja": "前頭側頭型認知症",
+    "en": "Frontotemporal dementia"
+  },
+  "field": {
+    "ja": "神経画像の再現性",
+    "en": "Neuroimaging reproducibility"
+  },
+  "definition": {
+    "ja": "公開されている集計CSVから、BV、SV、PNFAそれぞれの間接DBM対直接DBMの領域別効果量を対応づける。両法で共通な領域の効果を萎縮方向にそろえ、全体順位相関と上位10領域の重複を求める。",
+    "en": "Match regional effects from indirect and direct DBM within BV, SV and PNFA in the public summary CSV. Orient all effects toward atrophy, intersect named regions and compare overall rankings and overlap of the top ten regions."
+  },
+  "assumptions": {
+    "ja": "同一集団の手法間比較。効果の符号を資料で照合。欠測領域は対で除外。境界の同順位は領域名順。",
+    "en": "Methods use the same cohort. Audit effect directions against documentation, drop missing pairs and break cutoff ties by region name."
+  },
+  "known": {
+    "ja": "この資料は同一研究の異なる登録法による集団別効果を公開している。",
+    "en": "The release provides group-level effects from different registration routes within one study."
+  },
+  "gap": {
+    "ja": "指定した極端順位と全体順位が三つの亜型で同時に頑健かを検査する。",
+    "en": "Test whether extreme and full regional rankings are simultaneously stable in all three subtypes."
+  },
+  "criteria": {
+    "ja": "全亜型でSpearman ρ≥0.80かつ共通する上位領域が7個以上ならこのデータ内で支持。未達なら各値と反例を記録する。",
+    "en": "Support within this release requires Spearman ρ≥0.80 and at least seven shared top-ten regions in every subtype. Otherwise report values and counterexamples."
+  },
+  "metrics": {
+    "ja": "亜型別ρ、上位10件のJaccard指数、共通領域数。",
+    "en": "Subtype-specific Spearman correlation, top-ten Jaccard index and number of shared parcels."
+  },
+  "importance": {
+    "ja": "前頭側頭型認知症の比較研究で手法依存の順位を区別できる。",
+    "en": "Helps identify processing-dependent features of FTD maps."
+  },
+  "verification": {
+    "ja": "元CSVのチェックサムと集計表を固定し、第三者が全3対を再計算する。別登録法は独立コホートではない。臨床一般化には新たな独立集団が必要。",
+    "en": "Pin the source checksum and table. A second analyst recomputes all three pairs. These processing variants share participants; generalization requires an independent cohort."
+  },
+  "id": "MS-N007",
+  "type": "C",
+  "origin": "project",
+  "status": "SUBMITTED",
+  "difficulty": "intermediate",
+  "background": {
+    "ja": "前頭側頭型認知症の集団萎縮マップには、診断亜型と画像処理法の双方が影響しうる。",
+    "en": "Subtype and processing choices may both influence an FTD group atrophy map."
+  },
+  "formula": "J_{10}=|T_{10}^{\\rm dir}\\cap T_{10}^{\\rm indir}|/|T_{10}^{\\rm dir}\\cup T_{10}^{\\rm indir}|",
+  "datasets": [
+    {
+      "name": "Zenodo 17516941 · regional_results_all.csv",
+      "url": "https://zenodo.org/records/17516941"
+    }
+  ],
+  "sources": [
+    {
+      "title": "DBM/VBM-derived Atrophy Pattern Maps of Frontotemporal Dementia variants",
+      "url": "https://doi.org/10.5281/zenodo.17516941",
+      "doi": "10.5281/zenodo.17516941"
+    },
+    {
+      "title": "Quantifying brain atrophy in Frontotemporal Dementia: a head-to-head comparison of neuroimaging techniques",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12636687/"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [
+    {
+      "event_id": "sub-5f4d918b2a2b507da90e77e69b4bdda1",
+      "date": "2026-12-08",
+      "kind": "submission",
+      "title": {
+        "ja": "前頭側頭型認知症の直接・間接DBMの比較 / Direct vs indirect FTD atrophy rankings",
+        "en": "前頭側頭型認知症の直接・間接DBMの比較 / Direct vs indirect FTD atrophy rankings"
+      }
+    }
+  ],
+  "referenceCode": "references/ftd_rank.py",
+  "verificationCode": "references/ftd_rank.py"
+}

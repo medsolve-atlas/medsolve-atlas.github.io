@@ -1,0 +1,573 @@
+[
+  {
+    "id": "MS-D001",
+    "type": "C",
+    "origin": "literature",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "\\Delta_t=F_{\\rm PACE}(t)-F_{\\rm RAPSODI}(t),\\quad t\\in\\{12,24\\}",
+    "datasets": [
+      {
+        "name": "Zabotti et al., Supplementary Fig. 1, cohort-specific CIF/SE/risk set",
+        "url": "https://rmdopen.bmj.com/content/rmdopen/10/2/e004314/DC1/embed/inline-supplementary-material-1.pdf"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Zabotti et al. Risk of developing psoriatic arthritis in psoriasis cohorts with arthralgia",
+        "url": "https://rmdopen.bmj.com/content/10/2/e004314",
+        "doi": "10.1136/rmdopen-2024-004314"
+      },
+      {
+        "title": "EULAR points to consider for features suspicious for progression from psoriasis to psoriatic arthritis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37295926/"
+      }
+    ],
+    "title": {
+      "ja": "関節痛を伴う乾癬の発症リスク曲線は別コホートへ移せるか",
+      "en": "Can arthritis risk curves in psoriasis with arthralgia transfer between cohorts?"
+    },
+    "disease": {
+      "ja": "乾癬・乾癬性関節炎",
+      "en": "Psoriasis and psoriatic arthritis"
+    },
+    "field": {
+      "ja": "予後モデル",
+      "en": "Prognostic modeling"
+    },
+    "background": {
+      "ja": "EULARは乾癬から関節炎への移行を疑う臨床的特徴を整理した。前駆症状が同じでも、受診集団によって絶対リスクは変わり得る。",
+      "en": "EULAR identifies clinical features suspicious for the transition from psoriasis to arthritis. Absolute risks may differ between recruitment settings despite similar symptoms."
+    },
+    "definition": {
+      "ja": "Zabottiらの補足図1の独立したPACE、RAPSODI集団で、12か月と24か月に関節炎を発症した累積発生割合(CIF)を比較する。固定した仮説は両時点とも集団差が±5ポイント以内。比較前に元の集団定義と競合イベント処理を照合する。",
+      "en": "Use PACE and RAPSODI in Supplementary Figure 1 of Zabotti et al. Compare 12- and 24-month cumulative incidences of arthritis. The prespecified transport hypothesis is an absolute difference within ±5 percentage points at both times. Audit cohort definitions and competing-event handling first."
+    },
+    "assumptions": {
+      "ja": "無症候の乾癬を混入させない。各時点の公表CIFと標準誤差を使い、個々の発症人数を逆算しない。異なる地域標本は独立と仮定する。",
+      "en": "Use arthralgia cohorts only and work from published CIFs and standard errors. Do not reverse-engineer individual events. Assume between-cohort independence."
+    },
+    "known": {
+      "ja": "原著は前駆期にある2集団の発症時系列、標準誤差、リスク集合を公表した。",
+      "en": "The original study reports the two at-risk cohorts, time-specific estimates, standard errors and risk sets."
+    },
+    "gap": {
+      "ja": "前駆期のリスク層別化は文献で継続して検討されており、ここでは絶対リスクの移植可能性を定義した。5ポイントはプロジェクトの比較幅。",
+      "en": "Risk stratification during transition is under study. This contract tests portability of absolute risk with a project-defined five-point margin."
+    },
+    "criteria": {
+      "ja": "各時点の差に独立標本の標準誤差和平方根を用い、Bonferroni補正した両側97.5%区間を作る。両区間が完全に許容帯内なら支持。一方が完全に外なら反証。境界横断・定義矛盾は判定保留。",
+      "en": "Use a two-sided 97.5% Wald interval at each time, based on the square root of the sum of squared independent SEs. Support requires both simultaneous intervals inside the margin. A wholly outlying interval contradicts equivalence. Mark overlap or incompatible definitions inconclusive."
+    },
+    "metrics": {
+      "ja": "時点別リスク差、同時区間、各時点のリスク集合人数。",
+      "en": "Time-specific differences, simultaneous intervals and at-risk counts."
+    },
+    "verification": {
+      "ja": "査読者が補足表の単位（%）と標準誤差を再転記し、丸め感度を最終桁の半分で再計算する。2コホートの関連証拠に限る。",
+      "en": "Double-extract percentages and SEs and rerun after half-unit rounding at the last displayed digit. Evidence is limited to these two cohorts."
+    },
+    "importance": {
+      "ja": "他施設の発症率を用いて観察研究を設計する際の不確実性を数値にできる。",
+      "en": "Quantifies uncertainty when an observational study borrows risk estimates from another setting."
+    },
+    "verificationCode": "api/priority_calculations.py"
+  },
+  {
+    "id": "MS-D002",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "R_t=\\lambda\\pi(1-\\mathrm{Se}_t)+(1-\\pi)(1-\\mathrm{Sp}_t)",
+    "datasets": [
+      {
+        "name": "Tham et al., Table 1, study-level paired threshold counts",
+        "url": "https://doi.org/10.1177/1756284818785571"
+      },
+      {
+        "name": "2025 postoperative biomarker review, independent-study screening",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12354279/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Tham et al. Fecal calprotectin for detection of postoperative endoscopic recurrence in Crohn’s disease",
+        "url": "https://doi.org/10.1177/1756284818785571",
+        "doi": "10.1177/1756284818785571"
+      },
+      {
+        "title": "Wright et al. Measurement of fecal calprotectin improves monitoring and detection of recurrence after surgery",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25620670/"
+      },
+      {
+        "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults: 2025",
+        "url": "https://gut.bmj.com/content/74/Suppl_2/s1/"
+      }
+    ],
+    "title": {
+      "ja": "術後クローン病で便中マーカー閾値を変えると誤分類の損失は逆転するか",
+      "en": "When does the preferred postoperative Crohn biomarker threshold switch?"
+    },
+    "disease": {
+      "ja": "クローン病",
+      "en": "Crohn’s disease"
+    },
+    "field": {
+      "ja": "意思決定モデル",
+      "en": "Decision analysis"
+    },
+    "background": {
+      "ja": "術後再発を捉える便中カルプロテクチンの判定値には感度と特異度の交換条件がある。",
+      "en": "Fecal calprotectin thresholds for postoperative recurrence have different sensitivity and specificity."
+    },
+    "definition": {
+      "ja": "Thamらの表1で、同じ参加者の同じ検査で100と150 µg/gの両方が報告され、回腸結腸内視鏡によるRutgeerts≥i2に基づく研究を使う。見逃しと偽陽性の相対損失λで、2閾値の期待損失の優劣が変わる領域を、標準化有病割合π=0.10,0.30,0.50ごとに計算する。",
+      "en": "In Tham et al. Table 1 select studies with 100 and 150 µg/g measured in the same participants and examination, and ileocolonoscopy with Rutgeerts ≥i2 as reference. For prevalences π=0.10,0.30,0.50 find the false-negative/false-positive loss ratios λ at which preference switches between the thresholds."
+    },
+    "assumptions": {
+      "ja": "研究内に複数時点があれば術後12か月に最も近い一時点、同距離なら早い方。同じ検査で入れ子の判定となること、両閾値の疾患・非疾患分母一致を確認。",
+      "en": "For repeated visits choose the examination nearest 12 months after surgery, breaking ties toward the earlier visit. Confirm nested thresholds on the same assay and matching case/noncase denominators."
+    },
+    "known": {
+      "ja": "2018年レビューは複数閾値の研究別2×2表を公表した。2025年のレビューが後続研究の確認に使える。",
+      "en": "The 2018 review publishes study-level 2×2 counts at several thresholds. A 2025 review identifies potential later validation studies."
+    },
+    "gap": {
+      "ja": "想定有病割合と損失比を動かした優劣の反転位置が研究をまたいで再現するかは、この合同条件で未評価。",
+      "en": "Cross-study agreement of switching points under these paired decision conditions is unassessed here."
+    },
+    "criteria": {
+      "ja": "各研究の感度差・特異度差を研究等重みで平均しR100=R150の境界を解析的に導出。1研究除外ごとにπ=0.30で境界が全体値の±25%以内か判定する。独立した後発報告でλ=2,5,10で符号が一致するか別記。外部表なしなら外部未検証。",
+      "en": "Average within-study sensitivity and specificity differences with equal study weights; derive the R100=R150 boundary analytically. Classify internal stability if all leave-one-study-out boundaries at π=0.30 lie within ±25% of the full finite estimate. Separately check agreement in sign for λ=2,5,10 in nonoverlapping later reports. Mark missing external tables unvalidated."
+    },
+    "metrics": {
+      "ja": "損失の交点、研究除外幅、同率・一方優位・交点なし、外部一致件数。",
+      "en": "Crossover ratio, leave-one-out range, ties/dominance, absent crossovers and external agreement counts."
+    },
+    "verification": {
+      "ja": "入れ子構造から低→高閾値で変化する件数を再計算し、各研究の分母を独立照合。仮定した損失単位での比較を報告し、臨床の判定値を推奨しない。",
+      "en": "Reconstruct transition counts implied by nested thresholds and independently audit denominators. Report comparisons in the assumed loss units without recommending a clinical cutoff."
+    },
+    "importance": {
+      "ja": "検査の性能比較が重視する誤りと研究集団にどう依存するかを可視化できる。",
+      "en": "Shows how an accuracy comparison depends on the study population and the error type being weighted."
+    },
+    "verificationCode": "api/priority_calculations.py"
+  },
+  {
+    "id": "MS-D003",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "intermediate",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "h=\\sum_i{\\bf1}\\{\\sum_w A_{iw}\\ge6,\\ \\sum_w B_{iw}\\ge6,\\ \\sum_w A_{iw}B_{iw}<6\\}",
+    "datasets": [
+      {
+        "name": "FDA NDA 202811 label (2021), IBS-C Table 4, six of 12 weeks",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/202811s018lbl.pdf"
+      }
+    ],
+    "sources": [
+      {
+        "title": "FDA Clinical Review of NDA 202811, endpoints in studies MCP-103-302 and LIN-MD-31",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/202811orig1s000medr.pdf"
+      },
+      {
+        "title": "Outcome measures for irritable bowel syndrome: a scoping review",
+        "url": "https://doi.org/10.1186/s12874-025-02718-8",
+        "doi": "10.1186/s12874-025-02718-8"
+      }
+    ],
+    "title": {
+      "ja": "腹痛と排便の改善が同じ週に起きたと集計値から言える条件",
+      "en": "How much IBS symptom improvement must have coincided in the same weeks?"
+    },
+    "disease": {
+      "ja": "便秘型過敏性腸症候群",
+      "en": "Irritable bowel syndrome with constipation"
+    },
+    "field": {
+      "ja": "組合せ論・評価指標",
+      "en": "Combinatorics and endpoint design"
+    },
+    "background": {
+      "ja": "便秘型IBS試験の複合反応者は12週中6週以上で2症状が同じ週に基準を満たした人。各症状を別々に6週以上達成した人とは集計が異なる。",
+      "en": "In historical IBS-C trials a composite responder met two conditions in the same week for at least six of twelve weeks. Reporting separate component responders discards their timing."
+    },
+    "definition": {
+      "ja": "N人それぞれに2×12の0/1行列を想定する。各成分が6週以上1だった人数をa,b、両成分同週1が6週以上の人数をcとする。それぞれが6週以上を満たしたものの、同週達成が6週に達しなかった人数hの整数実現可能集合を導出する。",
+      "en": "Represent each of N participants by two length-12 binary sequences. Let a,b count those positive on each component in ≥6 weeks, and c count those jointly positive in ≥6 of the same weeks. Characterize all integer values of h, the number meeting both separate endpoints but missing the same-week composite."
+    },
+    "assumptions": {
+      "ja": "0≤a,b,c≤Nは整数、欠測なし。端数処理した集計への応用時は報告精度内のすべての整数に拡張し、調整済み率を未調整人数へ変換しない。",
+      "en": "Assume complete binary histories and integer counts between 0 and N. With rounded percentages enumerate compatible integers; adjusted estimates cannot be converted into unadjusted counts."
+    },
+    "known": {
+      "ja": "公表されたFDA試験資料が複合条件と成分別の12週間の結果を提示している。",
+      "en": "The public FDA trial report defines same-week and separate component endpoints and presents 12-week summaries."
+    },
+    "gap": {
+      "ja": "この研究課題は記録が失った同期情報の鋭い境界を問う独自定式化。治療効果に関する未解決性を主張しない。",
+      "en": "The project-defined question concerns sharp limits on the synchrony information lost in aggregation."
+    },
+    "criteria": {
+      "ja": "すべての整数N,a,b,cで不可能な入力の判定とhの上下限を証明し、両端とその間の全整数を実現する週列の構成を与える。独立者がN≤4で全実現可能な個人パターンの要約を列挙して照合する。",
+      "en": "For all integer inputs prove feasibility conditions and sharp bounds on h, with a constructive schedule for every integer between bounds. Independently enumerate abstract participant patterns and all their combinations for N≤4."
+    },
+    "metrics": {
+      "ja": "実現可能性、上下限、各整数の実現証明、有限例の不一致件数。",
+      "en": "Feasibility, sharp bounds, constructive attainability and count of mismatching finite examples."
+    },
+    "verification": {
+      "ja": "単独症状と複合反応の論理含意を証明し、必要な各個人分類に実際の12週列を対応させる。FDA表4は応用例。サイトは患者列を保存しない。",
+      "en": "Prove the logical implications and exhibit actual twelve-week sequences realizing each required participant category. Use FDA Table 4 as an application. No individual histories are collected."
+    },
+    "importance": {
+      "ja": "複合評価指標だけを公表した試験で復元できる情報を明確にする。",
+      "en": "Clarifies what a composite endpoint can recover from aggregate trial reporting."
+    },
+    "verificationCode": "api/priority_calculations.py"
+  },
+  {
+    "id": "MS-D004",
+    "type": "B",
+    "origin": "literature",
+    "difficulty": "expert",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "L=\\min_{x\\ge0: Ax=m}\\sum_jp_jx_j/N,\\qquad U=\\max_{x\\ge0: Ax=m}\\sum_jp_jx_j/N",
+    "datasets": [
+      {
+        "name": "Danish derivation tables/figures, Kolte et al.",
+        "url": "https://academic.oup.com/humrep/article/36/4/1065/6062281"
+      },
+      {
+        "name": "Irish recurrent miscarriage cohort, University College Cork report",
+        "url": "https://www.ucc.ie/en/pregnancyloss/publications/20221011-reproductive-outcomes-following-recurrent-miscarriage.html"
+      },
+      {
+        "name": "UK prospective recurrent miscarriage clinic cohort report",
+        "url": "https://bmjopen.bmj.com/content/12/2/e052661"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Chance of live birth: a nationwide, registry-based cohort study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33394013/",
+        "doi": "10.1093/humrep/deaa326"
+      },
+      {
+        "title": "ESHRE guideline: recurrent pregnancy loss, update in 2022",
+        "url": "https://doi.org/10.1093/hropen/hoad002",
+        "doi": "10.1093/hropen/hoad002"
+      },
+      {
+        "title": "Machine learning for predictive risk stratification in recurrent miscarriage: a systematic review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41764510/"
+      }
+    ],
+    "title": {
+      "ja": "反復流産後の生児出生予後は別の医療集団でも較正されるか",
+      "en": "Is next-pregnancy live-birth prognosis calibrated outside its derivation registry?"
+    },
+    "disease": {
+      "ja": "反復流産",
+      "en": "Recurrent pregnancy loss"
+    },
+    "field": {
+      "ja": "予後予測の外的妥当性",
+      "en": "Prognostic model transport"
+    },
+    "background": {
+      "ja": "デンマーク登録研究が妊娠歴と年齢から次の妊娠での生児出生を予測した。ESHREガイドラインは、当時の同モデルの外部検証不足を明示している。",
+      "en": "A Danish register study modeled live birth in the next pregnancy using age and reproductive history. ESHRE specifically noted that external validation of that model was lacking at its review date."
+    },
+    "definition": {
+      "ja": "Kolte–Westergaardの公表予測を固定し、英国前向き・アイルランド後ろ向きの反復流産外来報告を外部資料として、次に妊娠し転帰が確定した女性の観測生児出生率と比べる。年齢・妊娠順序の交差表がない場合、集計制約と両立する期待率の範囲を線形計画で求める。",
+      "en": "Freeze published Kolte–Westergaard predictions. Compare them against live birth among women with a subsequent pregnancy and a known outcome in the UK prospective and Irish retrospective clinic reports. If joint age/history cells are missing, solve for the entire predicted-rate range compatible with published margins."
+    },
+    "assumptions": {
+      "ja": "p_jは公表モデルが値を返す年齢・妊娠歴のセルのみ。流産の定義・生殖補助医療・観察窓を照合。受診後に妊娠しなかった人、複数妊娠の累積出生は対象外。母集団支援域の外へ外挿しない。",
+      "en": "Restrict cells to age/history strata supported by the published tool. Harmonize loss definitions, assisted conception and follow-up. Exclude no subsequent pregnancy and cumulative births over multiple pregnancies. Do not extrapolate outside the model support."
+    },
+    "known": {
+      "ja": "開発研究は年齢と過去の事象の順番に依存する予測を示した。別々の外来コホートが次の転帰を報告している。",
+      "en": "The derivation study reports sequence- and age-dependent prognosis. Separate clinic cohorts have reported subsequent pregnancy outcomes."
+    },
+    "gap": {
+      "ja": "2026年までの報告も照合した上で、外部公開表がどの程度の較正誤差を排除できるかを問う。±5ポイントは本サイトの検証幅である。",
+      "en": "After checking for newer validation reports, determine what calibration error can be ruled out using external public tables. The ±5-point equivalence margin belongs to this project."
+    },
+    "criteria": {
+      "ja": "各集団で観測率の両側97.5% Wilson区間[Olo,Ohi]を求め、[Olo−U,Ohi−L]が±0.05に入る場合のみ支持。区間が許容帯と非交差なら外れ、重なる場合・必要な分母や歴の範囲が確認できない場合は識別不能。",
+      "en": "Compute a two-sided 97.5% Wilson interval [Olo,Ohi] for each of two external cohorts. Support calibration only if [Olo−U,Ohi−L] is entirely within ±0.05 in both. Disjoint intervals contradict the margin; overlap, missing denominators or indeterminate support imply insufficient identification."
+    },
+    "metrics": {
+      "ja": "予測上下限、集団別較正差の区間、支援域内の人数、未知の妊娠歴比率。",
+      "en": "Bounds on expected probability, cohort-level calibration-error intervals, support coverage and fraction with unspecified histories."
+    },
+    "verification": {
+      "ja": "２人が原モデルと集計を独立抽出する。欠けたセルに独立性や平均年齢を仮定しない。登録研究の原データは取得しない。モデル推定の不確実性は別記し、個人予後には適用しない。",
+      "en": "Independently extract model cells and cohort margins. Avoid independence assumptions or mean-age substitution. Access no register microdata. Report model-estimation uncertainty separately; results concern table-level calibration."
+    },
+    "importance": {
+      "ja": "患者別情報を移さず、既存モデルを別集団で評価する際の情報不足と較正誤差を区別できる。",
+      "en": "Separates insufficient aggregate detail from model miscalibration without transferring individual reproductive histories."
+    }
+  },
+  {
+    "id": "MS-D005",
+    "type": "C",
+    "origin": "literature",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "\\Delta_j=\\operatorname{median}(WPI\\mid IENFD_{\\rm low})-\\operatorname{median}(WPI\\mid IENFD_{\\rm normal})",
+    "datasets": [
+      {
+        "name": "Male cohort subgroup summaries, Supplementary Table 4 via the published article",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11543218/"
+      },
+      {
+        "name": "Study tables and eligible source cohorts in 2026 skin-biopsy systematic review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13022971/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Reduction of skin innervation is associated with a severe fibromyalgia phenotype",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31376174/",
+        "doi": "10.1002/ana.25565"
+      },
+      {
+        "title": "Pain and small fiber pathology in men with fibromyalgia syndrome",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39512584/",
+        "doi": "10.1097/PR9.0000000000001212"
+      },
+      {
+        "title": "Evaluating skin biopsy findings in fibromyalgia: a systematic review",
+        "url": "https://doi.org/10.5114/reum/209912",
+        "doi": "10.5114/reum/209912"
+      }
+    ],
+    "title": {
+      "ja": "線維筋痛症の小径神経線維減少は痛みの分布と関連するか",
+      "en": "Does reduced skin innervation track the extent of pain in fibromyalgia?"
+    },
+    "disease": {
+      "ja": "線維筋痛症",
+      "en": "Fibromyalgia"
+    },
+    "field": {
+      "ja": "疼痛表現型",
+      "en": "Pain phenotyping"
+    },
+    "background": {
+      "ja": "皮膚の小径神経線維の変化が、線維筋痛症の何を説明できるかは検討が続いている。一部の標本では広範な痛みとの関連が報告された。",
+      "en": "Reviews continue to evaluate how small-fiber abnormalities relate to the fibromyalgia phenotype. Some cohorts report associations with widespread pain."
+    },
+    "definition": {
+      "ja": "発表済みの独立成人コホートで、遠位下腿か近位大腿のどちらかで表皮内神経線維密度が施設の正常下限未満の群と、両部位正常の群のWidespread Pain Index（WPI 0–19）の中央値差を集計。男性コホートの補足表4を転記基準とし、2026年レビューから重複のない施設を確認する。",
+      "en": "In published adult cohorts compare median Widespread Pain Index (WPI, 0–19) for participants below the laboratory’s skin-innervation limit at either distal leg or proximal thigh versus normal at both sites. Use Supplementary Table 4 of the male cohort as the extraction anchor; search the 2026 review for nonoverlapping centers."
+    },
+    "assumptions": {
+      "ja": "年齢・性別に合った参照範囲と採取部位を記録。剖検や角膜の所見、患者対健康者の比較、同じ人を含む論文の二重計上は除外する。痛み強度とWPIを混同しない。",
+      "en": "Record site and age/sex normative limits. Exclude corneal or autopsy measures, case-versus-healthy contrasts and duplicated participants. Distinguish WPI from pain-intensity scales."
+    },
+    "known": {
+      "ja": "2019年の女性標本で分布型に伴う重症度差が、2024年男性標本では異常部位あり群で高いWPIが報告された。両研究の施設が同じ場合は一つにまとめる。",
+      "en": "A 2019 female cohort described severity differences by denervation pattern. The 2024 male study reported higher WPI with abnormal innervation at one or more sites. Cohorts from one center provide one center-level assessment."
+    },
+    "gap": {
+      "ja": "観察された関連が、独立施設・同一WPI・固定した部位分類で再現するか。広がりの機序と症状との関連は文献上の問い、以下の水準は本サイトの仕様。",
+      "en": "Is the association reproducible across sites under a fixed anatomical and WPI definition? Clinical significance of small-fiber abnormalities is the literature question; thresholds below define this test."
+    },
+    "criteria": {
+      "ja": "同一施設に複数の独立集団があれば各群別差の中央値を一票とする。独立5施設以上で施設差の中央値≥2点かつ、符号の片側正確二項検定（同点除外）p<0.05で支持。適合施設数不足・中央値非公表は根拠不足に分ける。",
+      "en": "For each center use the median of the differences from its nonoverlapping cohorts. Require ≥5 independent centers, a median center difference ≥2 WPI points and a one-sided exact sign test p<0.05, excluding ties. Separate incompatible outcomes and missing medians from negative results."
+    },
+    "metrics": {
+      "ja": "施設別WPI中央値差、方向一致率、符号検定、独立施設数と重複除外。",
+      "en": "Center median differences, direction concordance, sign-test p, independent-site counts and overlap exclusions."
+    },
+    "verification": {
+      "ja": "査読者2名が同一部位・同一WPI・同一定義を確認し、図だけの場合は精度を明記。組織所見が痛みを引き起こすかはこの観察解析では確定できない。",
+      "en": "Two readers verify site, WPI and definitions, recording precision for digitized plots. Causal direction cannot be established by these observational summaries."
+    },
+    "importance": {
+      "ja": "痛みの強さと痛みの広がりを区別し、末梢所見がどの症状と結び付くかを検証できる。",
+      "en": "Separates the distribution of pain from its intensity when assessing a peripheral correlate."
+    }
+  },
+  {
+    "id": "MS-D006",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "F_1=\\frac{2TP}{2TP+FP+FN}\\quad(\\text{positive}=\\text{missing arm results})",
+    "datasets": [
+      {
+        "name": "ClinicalTrials.gov public study downloads and use terms",
+        "url": "https://clinicaltrials.gov/data-api/how-download-study-records"
+      },
+      {
+        "name": "SOLO 1, example registry record for field inspection only",
+        "url": "https://clinicaltrials.gov/study/NCT02277743"
+      }
+    ],
+    "sources": [
+      {
+        "title": "How to use the Harmonising Outcome Measures for Eczema Core Outcome Set: a users’ guide",
+        "url": "https://academic.oup.com/bjd/article/190/4/527/7484435"
+      },
+      {
+        "title": "Reporting of HOME core outcome set instruments in randomized clinical trials for systemic treatments in atopic dermatitis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37434297/"
+      },
+      {
+        "title": "ClinicalTrials.gov data terms and conditions",
+        "url": "https://clinicaltrials.gov/about-site/terms-conditions"
+      }
+    ],
+    "title": {
+      "ja": "アトピー性皮膚炎試験で登録された患者報告指標の公表漏れを検出できるか",
+      "en": "Can missing registered patient-reported eczema outcomes be detected automatically?"
+    },
+    "disease": {
+      "ja": "アトピー性皮膚炎",
+      "en": "Atopic dermatitis"
+    },
+    "field": {
+      "ja": "臨床試験メタ研究",
+      "en": "Trial meta-research"
+    },
+    "background": {
+      "ja": "HOMEは湿疹試験で患者報告症状を含むコア指標を標準化した。公表物で尺度名に触れることと、群別結果を公開することは区別して検証する必要がある。",
+      "en": "HOME standardized core eczema outcomes including patient-reported symptoms. Mention of an instrument and publication of usable arm-level results are different audit targets."
+    },
+    "definition": {
+      "ja": "ClinicalTrials.govに結果のある成人を含む全身治療・無作為化・第III相アトピー性皮膚炎試験で、開始前の登録版にPOEM（Patient-Oriented Eczema Measure）と時点がある〔試験・時点〕を1単位とする。対照期末までにarm別の数値と人数が結果欄に掲載されたかを二値分類する。",
+      "en": "Use randomized phase III systemic-treatment atopic dermatitis trials including adults with results at ClinicalTrials.gov. For each POEM (Patient-Oriented Eczema Measure) timepoint registered before study start, classify whether registry results contain arm-specific numbers and denominators for that visit through the controlled phase."
+    },
+    "assumptions": {
+      "ja": "結果初公開日2015–2020年を開発、2021–2026-12-08を固定テストとする。プログラム・重複レコード間の漏洩を防ぐため、両期間にまたがる同一試験系列はテストから除く。開始前の版を確定できないものは不明。",
+      "en": "Use first results posted in 2015–2020 for development and 2021–2026-12-08 for fixed testing. Exclude trial programs spanning both eras from the test to prevent family leakage. Mark unverifiable pre-start versions unknown."
+    },
+    "known": {
+      "ja": "HOMEの利用ガイドと既存の全身治療試験の指標利用調査がある。公的登録データと履歴は研究単位の参照に使える。",
+      "en": "A HOME user guide and a prior study of core outcome reporting in systemic-treatment trials exist. Registry data and visible version histories support study-level audit."
+    },
+    "gap": {
+      "ja": "この固定条件でPOEMの結果欄の欠落を検出するアルゴリズムの精度を問う。個々の試験の規約違反や、論文でも未公表であることは推論しない。",
+      "en": "This benchmark evaluates detection of missing POEM registry results. It makes no inference about trial noncompliance or unreported publications."
+    },
+    "criteria": {
+      "ja": "2名の独立評価者が不一致を調停し、欠落・掲載が各10単位以上、独立試験10以上あるテストで、欠落を陽性とするF1≥0.85かつ単純ベースライン（結果タイトルにPOEMまたは完全名があれば掲載）より0.05以上改善。件数不足は判定保留。",
+      "en": "Two independent reviewers adjudicate labels. Require ≥10 missing and ≥10 present eligible units across ≥10 test trials, missing-class F1≥0.85 and ≥0.05 gain over a baseline marking results present whenever their titles contain POEM or its expanded name. Otherwise report insufficiency or non-support."
+    },
+    "metrics": {
+      "ja": "欠落クラスF1、適合率・再現率、試験別エラー、未知率、追試者間のラベル一致率。",
+      "en": "Missing-class F1, precision/recall, errors by trial, unknown fraction and reviewer agreement."
+    },
+    "verification": {
+      "ja": "NCT番号・版の日付・time frame・結果群表の根拠を残し、テストラベルは評価者が保留する。結果未掲載と時点不一致・尺度名だけ・要旨欠落を区別。患者個票は使用しない。",
+      "en": "Preserve NCT IDs, version dates, time frames and result-table locators. Reviewers withhold test labels. Distinguish missing arm data, wrong visits, bare mentions and unavailable records. Use no participant-level data."
+    },
+    "importance": {
+      "ja": "標準指標の報告実態を、目視監査で追跡可能な形で検証する。",
+      "en": "Makes an audit of outcome reporting traceable to the original public registry fields."
+    }
+  },
+  {
+    "id": "MS-D007",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "\\inf_{P}\\int_0^1x\\,dP(x),\\quad\\sup_{P}\\int_0^1x\\,dP(x),\\qquad l_t\\le P(X\\ge t)\\le u_t",
+    "datasets": [
+      {
+        "name": "TRuE-V1 trial record / week 24 F-VASI50, 75 and 90",
+        "url": "https://clinicaltrials.gov/study/NCT04052425"
+      },
+      {
+        "name": "TRuE-V2 trial record / week 24 F-VASI50, 75 and 90",
+        "url": "https://clinicaltrials.gov/study/NCT04057573"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Two phase 3, randomized, controlled trials of ruxolitinib cream for vitiligo",
+        "url": "https://doi.org/10.1056/NEJMoa2118828",
+        "doi": "10.1056/NEJMoa2118828"
+      },
+      {
+        "title": "Meaningful Changes in What Matters to Individuals with Vitiligo: Content Validity and Meaningful Change Thresholds of the VASI",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9245872/"
+      }
+    ],
+    "title": {
+      "ja": "白斑試験の3つの反応率から顔面色素改善の平均をどこまで絞れるか",
+      "en": "How tightly do three vitiligo responder thresholds bound average facial improvement?"
+    },
+    "disease": {
+      "ja": "尋常性白斑",
+      "en": "Vitiligo"
+    },
+    "field": {
+      "ja": "部分識別・測定理論",
+      "en": "Partial identification and measurement"
+    },
+    "background": {
+      "ja": "白斑試験は顔面VASIが50%、75%、90%以上改善した割合を報告している。反応率が同じでも、閾値の間にある人の改善量は異なり得る。",
+      "en": "Trials report proportions with at least 50%, 75% or 90% facial VASI improvement. Those rates leave improvement between thresholds unobserved."
+    },
+    "definition": {
+      "ja": "Xを改善割合を[0,1]へ切った量（悪化は0）とする。q_t=P(X≥t)をt=0.50,0.75,0.90でのみ知る。公表の丸め区間q_t∈[l_t,u_t]を許し、単調制約の下でE[X]の鋭い下限・上限（上限値と上限の到達可否を区別）を導く。",
+      "en": "Let X be proportional improvement clipped to [0,1], assigning worsening zero. Observe q_t=P(X≥t) only at t=0.50,0.75,0.90, each inside a closed reporting interval [l_t,u_t]. Derive the sharp bounds on E[X] over monotone response probabilities, distinguishing the supremum from an attained maximum."
+    },
+    "assumptions": {
+      "ja": "F-VASIのベースラインが正である同一集団・同じ時点を仮定する。群平均は悪化量を切った仮想量。別の解析分母や補完法の推定値を未調整の患者分布と同一視しない。",
+      "en": "Assume a common population at one time and positive baseline F-VASI. The estimand clips worsening. Rates from separate denominators or imputations are not exact observations of an empirical distribution."
+    },
+    "known": {
+      "ja": "2本の第III相試験が24週時点の3つの顔面反応率を公表した。別の研究は、患者が重要とみなす色素改善を調べている。",
+      "en": "Two phase III trials report the three facial-response thresholds at week 24. Qualitative work has studied what magnitude of repigmentation matters to participants."
+    },
+    "gap": {
+      "ja": "異なる閾値の反応率しかない場合に平均のどの差まで判別できるかを数理問題とした。各治療の有効性を再判定するものではない。",
+      "en": "The project asks what can be distinguished about a bounded mean from several response rates alone. The estimand is a mathematical summary."
+    },
+    "criteria": {
+      "ja": "区間制約の整合条件、極値問題、端点の実現または近似分布を証明。TRuE-V1/V2の24週時点の各群で、表示の最終桁±0.5単位の丸め区間を用いて数値境界を示す。補完による推定値である場合、結果は公表確率を制約としたモデルに限定する。",
+      "en": "Prove feasibility conditions, sharp bounds and attaining or approximating distributions. Give numerical bounds per trial arm at week 24 for TRuE-V1 and V2 using half of the last displayed unit for rounding. For imputed arm estimates, interpret bounds only in the model constrained by those published probabilities."
+    },
+    "metrics": {
+      "ja": "下限、上限、幅、到達可能性、独立計算との有理数一致。",
+      "en": "Infimum, supremum, width, attainability and exact agreement with independent calculations."
+    },
+    "verification": {
+      "ja": "独立者が臨床指標の定義と対応する行を照合し、3つの尾確率と区間質量の線形計画を有理数で再計算する。厳密不等号の右端を含まない区間の取り扱いを査読する。",
+      "en": "Verify endpoint definitions and source rows independently; compute a rational linear program in the tail probabilities and bin masses. Review the open upper endpoints of the lower bins in the proof."
+    },
+    "importance": {
+      "ja": "二値化された改善指標が保存している分布情報の量を明示できる。",
+      "en": "Quantifies the information about improvement retained after thresholding."
+    },
+    "verificationCode": "api/priority_calculations.py"
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "id": "MS-E007",
+  "type": "C",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "通常聴力の耳鳴りで聴性脳幹反応I波の低振幅は再現するか",
+    "en": "Does reduced ABR wave-I amplitude replicate in tinnitus with normal hearing?"
+  },
+  "disease": {
+    "ja": "自覚的耳鳴り",
+    "en": "Subjective tinnitus"
+  },
+  "field": {
+    "ja": "聴覚電気生理学",
+    "en": "Auditory electrophysiology"
+  },
+  "background": {
+    "ja": "通常の聴力検査が正常な耳鳴りの人で、聴性脳幹反応I波の振幅が小さいという報告と、再現しなかった報告がある。2026年の系統的レビューも単独診断に使えるバイオマーカーの確立を課題としている。",
+    "en": "Studies disagree on ABR wave-I amplitude in tinnitus with normal conventional hearing. A 2026 systematic review still identifies objective clinical biomarker validation as an open issue."
+  },
+  "definition": {
+    "ja": "聴力をマッチさせた耳鳴り群と独立した無症状対照群のclick誘発I波振幅の群間差を、研究ごとにHedges gへ変換。2021年Chenらのレビューを起点に2026-12-08まで公開された独立追試を追加し、前半と後発群で効果方向が再現するかを調べる。",
+    "en": "Compute Hedges g for click-evoked wave-I amplitude in hearing-matched tinnitus and independent control groups. Use Chen et al. 2021 to identify historical studies. Search through 2026-12-08 for nonoverlapping later cohorts and test whether the direction replicates."
+  },
+  "formula": "g=J\\frac{\\bar A_{\\rm tinnitus}-\\bar A_{\\rm control}}{s_{\\rm pooled}}",
+  "assumptions": {
+    "ja": "成人・両群で8 kHzまで各閾値≤25 dB HLと明記した報告。各研究で最大の両群共通clickレベルを一つ選ぶ。耳を人数として数えない。高周波聴力や騒音曝露の差を記録する。",
+    "en": "Include adults from reports explicitly documenting thresholds ≤25 dB HL through 8 kHz in both groups. Use one common maximum click level per study. Do not treat two ears as two people. Record extended high-frequency thresholds and noise exposure."
+  },
+  "known": {
+    "ja": "Schaetteらは振幅低下を、Guestらは対応する変化を確認できなかったことを報告した。2021年のメタ解析では集約効果が検討された。",
+    "en": "Schaette and McAlpine reported lower amplitudes. Guest et al. found no associated reduction. An earlier meta-analysis estimated a pooled effect."
+  },
+  "gap": {
+    "ja": "刺激条件・聴力の適格性を固定し、既存レビューと重ならない標本で再現するか。一般的なバイオマーカー探索は文献課題、年区分・基準は本プロジェクトが定めた。",
+    "en": "Does the effect replicate under a locked eligibility and stimulus rule in samples outside the earlier synthesis? The biomarker question comes from the literature; the split and criterion are project-defined."
+  },
+  "criteria": {
+    "ja": "両期間で独立3標本以上、後発研究は2021年レビューと重複なし。REMLと修正Hartung–Knapp（標準誤差の縮小を許さない）95%区間の上端<0を各期間で満たし、各施設を順に除いても後発点推定は負。未充足なら陰性または資料不足と記録。",
+    "en": "Require at least three independent cohorts in each period, including at least three absent from the 2021 review in the later stratum. In each period the upper 95% modified Hartung–Knapp limit (no SE deflation) under REML must lie below zero. Leave-one-site-out later estimates must remain negative. Record non-support or insufficiency otherwise."
+  },
+  "metrics": {
+    "ja": "群間g、95%区間、施設別除外、後発コホート数、聴力調整の適合率。",
+    "en": "Group g, 95% intervals, site deletion estimates, later cohort counts and eligibility coverage."
+  },
+  "verification": {
+    "ja": "2人が群平均・SD・人数・刺激設定を独立抽出し、共通コホート報告を照合する。平均レベルの関連は個人診断精度・原因や神経線維損失の証明にならず、機序は実験検証待ちとする。",
+    "en": "Double-extract means, SDs, participant counts and stimulus settings and identify reused cohorts. Group association does not establish individual diagnostic accuracy, causality or nerve-fiber loss. Mechanistic claims require experimental validation."
+  },
+  "importance": {
+    "ja": "主観的な症状に対応する客観的測定の再現性を検討できる。",
+    "en": "Evaluates reproducibility of a physiological correlate of a subjective symptom."
+  },
+  "sources": [
+    {
+      "title": "Shields et al. Biomarkers of Subjective Tinnitus Presence and Clinical Burden: A Systematic Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42612615/",
+      "doi": "10.1016/j.heares.2026.109770"
+    },
+    {
+      "title": "Schaette and McAlpine. Tinnitus with a normal audiogram",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21940438/",
+      "doi": "10.1523/JNEUROSCI.2156-11.2011"
+    },
+    {
+      "title": "Guest et al. Tinnitus with a normal audiogram: Relation to noise exposure but no evidence for cochlear synaptopathy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27964937/"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Chen et al. (2021), study-level ABR wave-I forest plot and primary source tables",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8721093/"
+    },
+    {
+      "name": "Schaette and McAlpine, published group-level ABR figures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6623281/"
+    }
+  ],
+  "verificationCode": "api/verification.md"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "MS-S002",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "intermediate",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "\\mathrm{MAE}_{s}=n_s^{-1}\\sum_{i\\in s}|y_{i,2023}-\\hat y_i|",
+  "history": [],
+  "datasets": [
+    {
+      "name": "CDC National Diabetes Statistics Report — Download county data (prevalence CSV)",
+      "url": "https://usdss.cdc.gov/diabetes/report.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC surveillance methodology and revisions",
+      "url": "https://usdss.cdc.gov/diabetes/faq.html"
+    },
+    {
+      "title": "National Diabetes Statistics Report",
+      "url": "https://usdss.cdc.gov/diabetes/report.html"
+    }
+  ],
+  "title": {
+    "ja": "米国の郡別糖尿病有病率を地域をまたいで推定する",
+    "en": "How well does county diabetes burden transfer across states?"
+  },
+  "disease": {
+    "ja": "糖尿病",
+    "en": "Diabetes"
+  },
+  "field": {
+    "ja": "集団疫学",
+    "en": "Population epidemiology"
+  },
+  "background": {
+    "ja": "CDCは郡ごとの診断済み糖尿病の推定値を公開している。小地域推計は近隣地域と情報を共有する。",
+    "en": "CDC publishes modeled county prevalence of diagnosed diabetes; its small-area estimates borrow information across areas."
+  },
+  "definition": {
+    "ja": "同一版の全国CSVで、2004年の年齢調整済み有病率から、2023年の値を郡ごとに推定する。入力は2004年の推定値と信頼区間幅だけ。2010年以降の情報と郡名・座標は禁止。CA・FL・NY・TX・WAは全郡をテスト専用にする。",
+    "en": "Use the same national CSV release for both years. Estimate county-level age-adjusted prevalence in 2023 from only the 2004 estimate and interval width. Exclude later predictors, county names and coordinates. Reserve all counties in CA, FL, NY, TX and WA for testing."
+  },
+  "assumptions": {
+    "ja": "20歳以上で両年が揃い、郡境界とFIPSが同一の郡。廃止・新設・変更郡を除外し一覧を示す。",
+    "en": "Restrict to age 20+, complete observations and stable FIPS and boundaries. List excluded mergers, splits and recodes."
+  },
+  "known": {
+    "ja": "CDCは2004年以降の推定法を更新している。旧版との混在は見かけの差を生む。",
+    "en": "CDC has re-estimated the historical series; mixing vintages can create artifacts."
+  },
+  "gap": {
+    "ja": "公開済みの目的変数を用いる地理的な後ろ向きベンチマーク。指定した5州での改善余地は未評価。",
+    "en": "This retrospective spatial benchmark uses public labels. Improvement in the specified five states has not been assessed here."
+  },
+  "criteria": {
+    "ja": "訓練州で当てはめる通常最小二乗（切片＋2004年有病率）に対し、5州を等重みしたMAEを5%以上改善し、4州以上で改善する。独立した生データによる将来予測を実証したことにはならない。",
+    "en": "Improve the equal-state mean MAE by at least 5% over training-state OLS with intercept and 2004 prevalence, and improve in at least four of the five held-out states. This tests reconstruction of modeled labels."
+  },
+  "metrics": {
+    "ja": "有病率のパーセントポイント単位での州別MAE、州平均MAE、郡数。",
+    "en": "Statewise MAE in percentage points, equal-state mean MAE and eligible county count."
+  },
+  "importance": {
+    "ja": "地域をまたぐ集計値推定の限界を測れる。",
+    "en": "Measures geographic transport of aggregate estimates."
+  },
+  "verification": {
+    "ja": "CSV版と郡リストを固定し、テスト州ラベルを外して予測を作成。第三者が原CSVから州別誤差を照合する。平滑化に伴う州間依存を明記する。",
+    "en": "Freeze the CSV and county manifest, remove test-state labels during inference and independently recompute errors. Disclose cross-state dependence from smoothing."
+  },
+  "verificationCode": "api/systems_metrics.py"
+}

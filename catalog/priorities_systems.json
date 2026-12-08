@@ -1,0 +1,526 @@
+[
+  {
+    "id": "MS-Q001",
+    "type": "C",
+    "origin": "literature",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "\\Delta_s=P_s(|\\hat G_{cr,cys}-G_m|\\leq0.3G_m)-P_s(|\\hat G_{cr}-G_m|\\leq0.3G_m)",
+    "history": [],
+    "datasets": [
+      {
+        "name": "UK eGFR-C final report, ethnicity performance table",
+        "url": "https://njl-admin.nihr.ac.uk/document/download/2045679"
+      },
+      {
+        "name": "AIM CKD UK — aggregate comparator only",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13527474/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NICE NG203 — diagnostic accuracy of eGFR equations: research recommendation",
+        "url": "https://www.nice.org.uk/guidance/ng203/chapter/Recommendations-for-research"
+      },
+      {
+        "title": "Accuracy of glomerular filtration rate estimation using creatinine and cystatin C: eGFR-C study",
+        "url": "https://njl-admin.nihr.ac.uk/document/download/2045679"
+      },
+      {
+        "title": "AIM CKD UK multicentre study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42676916/"
+      }
+    ],
+    "title": {
+      "ja": "英国の多様な集団で腎機能推算を改善するマーカーは何か",
+      "en": "Which markers improve kidney-function estimation across UK populations?"
+    },
+    "disease": {
+      "ja": "慢性腎臓病",
+      "en": "Chronic kidney disease"
+    },
+    "field": {
+      "ja": "臨床検査疫学",
+      "en": "Clinical measurement epidemiology"
+    },
+    "background": {
+      "ja": "NICE NG203は、英国の少数民族集団のCKD患者で、民族属性以外のマーカーや要因がeGFRの精度を改善するかを研究課題とした。",
+      "en": "NICE NG203 identifies a research gap in finding biomarkers or other factors that improve GFR estimation for UK ethnic minority groups without using ethnicity as a predictor."
+    },
+    "definition": {
+      "ja": "公開集計で検討できる部分として、英国eGFR-C研究の民族群別表8から、同一参加者群におけるクレアチニン単独式とクレアチニン＋シスタチンC式のP30差を再構成する。同じCKD-EPI系列の式を対にし、使用年版、測定基準、民族係数の有無を明記する。",
+      "en": "For the aggregate analysis, extract matched-family CKD-EPI creatinine-only and creatinine–cystatin C estimates from the eGFR-C report’s ethnicity-stratified Table 8. Compare P30 in the same participants and record equations, versions, reference and any ethnicity coefficient."
+    },
+    "assumptions": {
+      "ja": "指標は実測GFRに対する±30%以内の割合。研究内で集団・分母・測定時点が一致する組のみ。民族係数が式で異なる比較からは、追加マーカー単独の効果を主張しない。",
+      "en": "P30 is the fraction within 30% of measured GFR. Require matching group, denominator and visit. A comparison changing an ethnicity coefficient as well as a marker cannot isolate marker value."
+    },
+    "known": {
+      "ja": "2024年のeGFR-C報告には二つの測定法の情報がある。2026年のAIM CKD UKはクレアチニン式の成績に集団差を示したが、シスタチンC追加の独立追試には使えない。",
+      "en": "The 2024 eGFR-C report evaluates marker combinations. The 2026 AIM CKD UK study reported subgroup variation for creatinine-based equations and does not independently replicate addition of cystatin C."
+    },
+    "gap": {
+      "ja": "英国の各集団で追加マーカーの利益が一定か。小規模群、式の変更、小児への一般化が残る。",
+      "en": "Consistency of incremental marker value across UK populations remains uncertain, particularly for small groups and children."
+    },
+    "criteria": {
+      "ja": "同一民族係数条件の成人群で、報告された各P30の信頼区間から保守的差区間[L₂−U₁,U₂−L₁]を計算。一律5ポイント超という感度仮説は全対象群で下限>0.05なら支持、どれかで上限≤0.05なら反証、それ以外は保留。対応データがないため差区間に95%同時保証を主張しない。",
+      "en": "For adult strata with comparable coefficient policies, form sensitivity intervals [L₂−U₁,U₂−L₁] from reported P30 limits. Uniform gain above five points is supported only if every lower bound exceeds .05, contradicted if any upper bound is ≤.05, otherwise unresolved. Do not assign 95% joint coverage to these bounds."
+    },
+    "metrics": {
+      "ja": "群別P30差・感度区間、利用不能群、分母。",
+      "en": "Stratum-specific P30 difference, sensitivity interval, missing groups and denominators."
+    },
+    "importance": {
+      "ja": "既存の検査式と、対象集団で追加検証が必要な候補を切り分ける。",
+      "en": "Indicates where external marker validation is still needed."
+    },
+    "verification": {
+      "ja": "二人で式名・分母と区間を抽出し、比較不能な表は理由付きで残す。後発の英国の独立mGFR検証を検索し、重複標本を除外。可否を年齢と集団ごとに報告する。",
+      "en": "Independently double-extract equations, denominators and intervals. Document incomparable rows and search for later independent UK mGFR validations, checking cohort overlap; report scope by age and subgroup."
+    },
+    "resolutionScope": {
+      "en": "Only the specified aggregate analysis can receive computational verification. Closing the broader medical priority requires a new evidence assessment.",
+      "ja": "計算検証の対象は記載した集計解析に限る。医学的な優先課題全体の解決には別途エビデンス評価を要する。"
+    }
+  },
+  {
+    "id": "MS-Q002",
+    "type": "C",
+    "origin": "literature",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "\\Delta_i=C_{i,\\mathrm{cluster}}-C_{i,\\mathrm{baseline\\ eGFR}}",
+    "history": [],
+    "datasets": [
+      {
+        "name": "HUNT — Figure 3 and supplementary data",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11590787/"
+      },
+      {
+        "name": "ADOPT / RECORD — published aggregate comparisons",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6520497/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Second international consensus report on gaps and opportunities for the clinical translation of precision diabetes medicine",
+        "url": "https://www.nature.com/articles/s41591-023-02502-5"
+      },
+      {
+        "title": "Type 2 diabetes subtypes for precision medicine: methodological challenges and alternative prediction-based approaches",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42502138/"
+      },
+      {
+        "title": "Clinical utility of novel diabetes subgroups in predicting vascular complications and mortality",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11590787/"
+      }
+    ],
+    "title": {
+      "ja": "2型糖尿病のサブタイプは連続指標を上回る予後情報を持つか",
+      "en": "Do diabetes subtypes add prognostic information beyond continuous traits?"
+    },
+    "disease": {
+      "ja": "2型糖尿病",
+      "en": "Type 2 diabetes"
+    },
+    "field": {
+      "ja": "精密医療・予後研究",
+      "en": "Precision medicine and prognosis"
+    },
+    "background": {
+      "ja": "国際精密糖尿病コンセンサスが取り上げる課題は、サブタイプ分類を転帰予測へ臨床的に移せるかである。2026年のレビューでも連続指標との比較根拠が限定的とされる。",
+      "en": "The international precision-diabetes consensus identifies gaps in translating subclassification into prognosis. A 2026 review highlights limited evidence of prognostic value relative to alternative approaches."
+    },
+    "definition": {
+      "ja": "成人2型糖尿病で新規CKDを予測した同一集団の比較を抽出する。HUNT調査の図3とADOPT解析を起点に、クラスタ単独とベースラインeGFR単独のC統計量を対にする。腎機能低下の既存例、別転帰、別対象集団の値は混合しない。",
+      "en": "Extract within-cohort comparisons for incident CKD in adults with type 2 diabetes. Start with HUNT Figure 3 and the ADOPT analysis. Pair the C statistic for clusters alone with baseline eGFR alone; keep prevalent disease, other endpoints and mismatched populations separate."
+    },
+    "assumptions": {
+      "ja": "CKD定義、追跡期間、競合死、クラスタの定義、ベースライン条件を表にする。標準誤差の独立性は仮定しない。候補モデルの中から良いものだけを選ばない。",
+      "en": "Tabulate CKD definitions, horizons, competing death, clustering rule and baseline restrictions. Do not assume model errors are independent or select among candidate models by performance."
+    },
+    "known": {
+      "ja": "ADOPTとHUNTは単純な指標との比較を報告している。サブタイプと転帰の関連だけでは、予測性能の上乗せは判定できない。",
+      "en": "ADOPT and HUNT report comparisons with simple features. An association between subtype and outcome does not quantify predictive gain."
+    },
+    "gap": {
+      "ja": "異なるコホートでの予測利得の再現性と、患者管理上の有用性の間に隔たりがある。",
+      "en": "Reproducibility of incremental prognostic performance and usefulness for care remain separate gaps."
+    },
+    "criteria": {
+      "ja": "研究群ごとの点差±読取誤差を算出。独立した二群以上の全てで差の下限>0.02なら識別改善の記述的支持。全ての上限≤0なら指定転帰に関する改善なし。それ以外は混合または不確定。対応差の公表CIがなければ有意性は主張しない。",
+      "en": "Calculate point differences with digitization tolerance. Descriptive support requires a lower bound above .02 in every one of ≥2 independent cohorts; no improvement requires all upper bounds ≤0. Otherwise report mixed/inconclusive. Do not infer statistical significance without published paired uncertainty."
+    },
+    "metrics": {
+      "ja": "同じ参加者でのC統計量差、抽出誤差、適格コホート数。",
+      "en": "Within-cohort delta C, extraction uncertainty and eligible cohort count."
+    },
+    "importance": {
+      "ja": "集団の特徴付けと個人転帰の予測改善を取り違えない評価を可能にする。",
+      "en": "Separates descriptive subgroup structure from incremental prediction."
+    },
+    "verification": {
+      "ja": "2人の独立抽出でグラフのC統計量が0.005以内に一致。追加入手できた独立コホートは同じ基準で明示し、内的評価と凍結モデルの外的評価を別集計する。",
+      "en": "Require independent extractions within .005 for plotted C values. Apply the same rules to later independent cohorts. Report internally fitted and externally frozen cluster rules separately."
+    },
+    "resolutionScope": {
+      "en": "Only the specified aggregate analysis can receive computational verification. Closing the broader medical priority requires a new evidence assessment.",
+      "ja": "計算検証の対象は記載した集計解析に限る。医学的な優先課題全体の解決には別途エビデンス評価を要する。"
+    }
+  },
+  {
+    "id": "MS-Q003",
+    "type": "C",
+    "origin": "literature",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "m_i=\\frac{n_i(\\mathrm{resting\\ score}\\leq1,\\mathrm{HFpEF}_{\\rm invasive})}{n_i(\\mathrm{HFpEF}_{\\rm invasive})}",
+    "history": [],
+    "datasets": [
+      {
+        "name": "Dyspnea cohort — published aggregate diagnostic performance",
+        "url": "https://jamanetwork.com/journals/jamacardiology/fullarticle/2793877"
+      },
+      {
+        "name": "Haemodynamic validation — aggregate tables",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37321596/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NHLBI Research Priorities in HFpEF",
+        "url": "https://www.nhlbi.nih.gov/events/2017/research-priorities-heart-failure-preserved-ejection-fraction-hfpef"
+      },
+      {
+        "title": "2026 ACC Expert Consensus Decision Pathway on HFpEF",
+        "url": "https://doi.org/10.1016/j.jacc.2026.06.018"
+      },
+      {
+        "title": "Diagnosis of Heart Failure With Preserved Ejection Fraction Among Patients With Unexplained Dyspnea",
+        "url": "https://jamanetwork.com/journals/jamacardiology/fullarticle/2793877"
+      }
+    ],
+    "title": {
+      "ja": "駆出率が保たれた心不全を既存スコアでどこまで見逃すか",
+      "en": "Which cases of HFpEF are missed by noninvasive diagnostic scores?"
+    },
+    "disease": {
+      "ja": "駆出率の保たれた心不全",
+      "en": "Heart failure with preserved ejection fraction"
+    },
+    "field": {
+      "ja": "診断精度研究",
+      "en": "Diagnostic accuracy"
+    },
+    "background": {
+      "ja": "NHLBI作業部会はHFpEFの診断・同定精度の向上を優先課題とした。2026年ACC文書は複数のスコアと追加検査が必要な状況を扱う。",
+      "en": "An NHLBI working group prioritized better HFpEF identification. The 2026 ACC pathway discusses multiple scores and circumstances requiring further evaluation."
+    },
+    "definition": {
+      "ja": "労作時呼吸困難の研究集団で、安静時の非侵襲的HFA-PEFFスコア0–1点を低確率とした場合、侵襲的運動時血行動態でHFpEFと判定された例のうち何割が低確率に入るかを研究別に求める。Reddyらと3段階法の別検証研究を起点とする。",
+      "en": "Estimate per study the fraction of invasively exercise-adjudicated HFpEF cases assigned a low resting noninvasive HFA-PEFF score (0–1) in exertional dyspnea cohorts. Start with Reddy et al. and the separate three-step algorithm validation."
+    },
+    "assumptions": {
+      "ja": "運動時基準・安静時基準を区別し、スコア中間群を除外しない。低スコア群での疾患割合は別指標。欠測で全症例分母が得られない研究は保留。",
+      "en": "Distinguish exercise and resting criteria; retain the intermediate score group in the denominator. Disease prevalence within the low-score group is a different quantity. Defer if the full case denominator is unavailable."
+    },
+    "known": {
+      "ja": "既存研究はスコア間の識別性能と判定閾値の限界を報告する。受診者の構成が異なると見逃し割合も変わり得る。",
+      "en": "Existing studies report discrimination and threshold limitations; the miss fraction can vary with the referral spectrum."
+    },
+    "gap": {
+      "ja": "現行診断法の可搬性と、運動時に顕在化する病態を安静時に識別できる条件が残る。",
+      "en": "Transport across referral populations and identification of exercise-only disease from resting measures remain open."
+    },
+    "criteria": {
+      "ja": "研究間で重複していない2集団以上で二項Clopper–Pearson 95%区間を報告。「見逃し割合10%未満」が各研究で上限<0.10なら両群で支持、1群でも下限>0.10なら一律仮説を反証。混在時は統合しない。",
+      "en": "Report exact 95% binomial intervals in ≥2 nonoverlapping cohorts. The narrowly stated <10% miss claim is supported across cohorts if every upper bound is <.10 and contradicted as a uniform claim if any lower bound exceeds .10. Keep discrepant results separate."
+    },
+    "metrics": {
+      "ja": "確定症例当たりの低スコア割合・区間、異なる参照基準の感度分析。",
+      "en": "Low-score fraction among reference cases, exact intervals and alternative reference-definition sensitivity."
+    },
+    "importance": {
+      "ja": "診断基準と対象集団の違いを定量化する研究で、個人の心不全の除外には用いない。",
+      "en": "Quantifies sensitivity to reference definitions and referral setting."
+    },
+    "verification": {
+      "ja": "先行研究の低スコア群中の症例率と、全症例中の低スコア率の分母を照合する。施設・期間の重複を除き、独立検算し、非代表的な紹介集団であることを記録する。",
+      "en": "Check both conditional denominators directly, remove overlapping centres/periods, recompute independently and document the referral spectrum."
+    },
+    "resolutionScope": {
+      "en": "Only the specified aggregate analysis can receive computational verification. Closing the broader medical priority requires a new evidence assessment.",
+      "ja": "計算検証の対象は記載した集計解析に限る。医学的な優先課題全体の解決には別途エビデンス評価を要する。"
+    }
+  },
+  {
+    "id": "MS-Q004",
+    "type": "C",
+    "origin": "literature",
+    "difficulty": "expert",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "D_i=[F_{C,i}(t_0)-F_{A,i}(t_0)]-[F_{C,i}(t_0+12)-F_{A,i}(t_0+12)]",
+    "history": [],
+    "datasets": [
+      {
+        "name": "APIPPRA publication, curves and aggregate counts",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38364839/"
+      },
+      {
+        "name": "ARIAA publication, follow-up and aggregate counts",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38364841/"
+      },
+      {
+        "name": "ALTO follow-up of APIPPRA",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41576971/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "EULAR points to consider for conducting studies in individuals at risk of rheumatoid arthritis",
+        "url": "https://ard.bmj.com/content/80/10/1286"
+      },
+      {
+        "title": "ARIAA trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38364841/"
+      },
+      {
+        "title": "Long-term outcomes of abatacept in individuals at risk of developing rheumatoid arthritis (ALTO)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41576971/"
+      }
+    ],
+    "title": {
+      "ja": "関節リウマチの発症遅延は介入終了後も維持されるか",
+      "en": "Does delayed arthritis onset persist after a prevention intervention ends?"
+    },
+    "disease": {
+      "ja": "関節リウマチ",
+      "en": "Rheumatoid arthritis"
+    },
+    "field": {
+      "ja": "臨床試験の二次解析",
+      "en": "Secondary trial analysis"
+    },
+    "background": {
+      "ja": "EULARはRA高リスク群で進行リスクを変えられるか、何を評価すべきかを課題に挙げている。原試験と長期追跡の公表後にも、持続的予防と発症時期の遅延の区別が残る。",
+      "en": "EULAR identifies modification of progression and appropriate endpoints in at-risk populations as research questions. Trial and extension reports leave a distinction between persistent prevention and delayed onset."
+    },
+    "definition": {
+      "ja": "既存のAPIPPRA・ARIAAに限り、実薬群と対照群の累積発症リスク差を割付時から評価する。原試験の介入終了時と終了12か月後で、絶対リスク差の減衰Dを比較。ALTOはAPIPPRAの長期追跡として別記し、別試験には数えない。",
+      "en": "For the existing APIPPRA and ARIAA trials compare randomized cumulative event risk differences from baseline at end of intervention and twelve months later. Estimate attenuation D. Treat ALTO as extended APIPPRA follow-up, never as another independent trial."
+    },
+    "assumptions": {
+      "ja": "月単位。各試験内で二時点のイベント定義と解析集団が同じ場合に限る。各試験の対象・関節炎定義が違えば併記し統合しない。Kaplan–Meier推定と生カウントは混同しない。",
+      "en": "Use months. Within each trial, require the same event definition and analysis population at both visits. Keep different trial populations and endpoints separate. Do not mix Kaplan–Meier estimates with crude proportions."
+    },
+    "known": {
+      "ja": "両試験は同一薬を異なる高リスク集団で評価した。2026年のALTOは参加したAPIPPRA対象者の長期転帰を報告した。",
+      "en": "These trials evaluated the same agent in different at-risk cohorts. The 2026 ALTO report follows participants from APIPPRA over a longer period."
+    },
+    "gap": {
+      "ja": "観察された群間差が無治療追跡中にどこまで縮まるかは、起点・追跡脱落・エンドポイントに依存する。永久的な発症予防は有限のデータから証明できない。",
+      "en": "The trajectory of the group difference depends on origin, attrition and endpoint. Finite follow-up cannot demonstrate permanent prevention."
+    },
+    "criteria": {
+      "ja": "各試験でDを算出し、公表区間または二人の曲線読取範囲を入力して差の最大・最小を伝播する。両方の下限>0なら指定期間に差が縮小したことの記述的支持。端点不一致・区間が0を含む場合は該当試験について保留。",
+      "en": "Compute trial-specific D with bounds propagated from published intervals or duplicate curve-read ranges. Positive lower bounds in both trials give descriptive support for narrowing in this interval. Mark incompatible endpoints or bounds containing zero as unresolved."
+    },
+    "metrics": {
+      "ja": "試験別累積リスク差の変化（ポイント）、追跡人数、区間の由来。",
+      "en": "Change in absolute risk difference by trial, numbers at risk and interval provenance."
+    },
+    "importance": {
+      "ja": "新規試験を行わずに、臨床試験の結論がどの観察期間まで支えられるかを検討する。",
+      "en": "Clarifies how long the published randomized observations support a descriptive comparison."
+    },
+    "verification": {
+      "ja": "原著と登録情報で割付数・時間原点・イベント構成を照合し、事後選択や追跡参加者の偏りを記録する。この集計では再発予防や医療介入を推奨しない。",
+      "en": "Verify allocation denominators, origin and endpoint composition against reports and registration. Record selection and extension participation. The analysis is for research use only."
+    },
+    "resolutionScope": {
+      "en": "Only the specified aggregate analysis can receive computational verification. Closing the broader medical priority requires a new evidence assessment.",
+      "ja": "計算検証の対象は記載した集計解析に限る。医学的な優先課題全体の解決には別途エビデンス評価を要する。"
+    }
+  },
+  {
+    "id": "MS-Q005",
+    "type": "B",
+    "origin": "literature",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "I_{ab}=\\frac{N_{\\rm seq}(a)-N_{\\rm seq}(b)}{N_{\\rm case}(a)-N_{\\rm case}(b)},\\quad a<b",
+    "history": [],
+    "datasets": [
+      {
+        "name": "Published UK Biobank screen — Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11812690/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NICE research recommendation CG71/1",
+        "url": "https://www.nice.org.uk/about/what-we-do/research-and-development/research-recommendations/CG71/1"
+      },
+      {
+        "title": "Modelling a two-stage adult population screen for autosomal dominant familial hypercholesterolaemia",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11812690/"
+      },
+      {
+        "title": "2026 Guideline on the Management of Dyslipidemia",
+        "url": "https://doi.org/10.1016/j.jacc.2025.11.016"
+      }
+    ],
+    "title": {
+      "ja": "家族性高コレステロール血症の探索で閾値は発見効率をどう変えるか",
+      "en": "How do lipid thresholds change familial hypercholesterolaemia case-finding yield?"
+    },
+    "disease": {
+      "ja": "家族性高コレステロール血症",
+      "en": "Familial hypercholesterolaemia"
+    },
+    "field": {
+      "ja": "スクリーニング評価",
+      "en": "Screening evaluation"
+    },
+    "background": {
+      "ja": "NICEは、一次診療のLDLコレステロール閾値を変えたときの臨床的・費用対効果を研究推奨CG71/1に掲げる。",
+      "en": "NICE CG71/1 asks how differing LDL cholesterol thresholds affect the clinical and cost effectiveness of primary-care case finding."
+    },
+    "definition": {
+      "ja": "既存のUK Biobank二段階スクリーニング解析の表2で、10万人当たりの確認症例・見逃し・シーケンス件数から全候補閾値の効率を算出。1症例を追加発見するための追加検査数を、隣接する閾値ごとに求める。",
+      "en": "Use Table 2 of the published UK Biobank two-stage screen to reconstruct cases identified/missed and sequencing tests per 100,000 for every reported cut-off. Estimate incremental sequencing tests per additional case detected between adjacent cut-offs."
+    },
+    "assumptions": {
+      "ja": "両数は原著が標準化した10万人当たりのモデル値。VUSは確定例と数えない。ケース増分0を無限または同効率として別記し、コスト金額や長期便益を補わない。",
+      "en": "Use the published model values per 100,000. Do not count uncertain variants as confirmed cases. Handle zero incremental cases explicitly without inventing prices or downstream benefits."
+    },
+    "known": {
+      "ja": "既存UK Biobank解析では閾値とともに検査数・発見数が変わることが示されている。2026年の脂質ガイドラインも選択された集団で遺伝学的評価を扱う。",
+      "en": "UK Biobank estimates already show a yield–testing trade-off. The 2026 dyslipidemia guideline also addresses genetic evaluation in selected populations."
+    },
+    "gap": {
+      "ja": "バイオバンク集計から復元できる閾値の効率と、実際の一次診療の長期健康効果・費用対効果を分けて評価する。",
+      "en": "A biobank-derived efficiency curve only partially addresses the outstanding primary-care clinical and economic question."
+    },
+    "criteria": {
+      "ja": "全公表行で確認症例と検査数を±1人/10万人で再現。比較上、検査が同数以下で発見が同数以上の他の閾値があるか判定（少なくとも一方は厳密に改善）。丸め±0.5人でIの範囲を示し、独立実装で判定を一致させる。医学的優先課題全体は開いたまま。",
+      "en": "Reproduce reported tested and confirmed counts within one per 100,000. Identify domination by an alternative with no more tests and no fewer cases and at least one strict gain. Propagate ±0.5 rounding through incremental ratios and match decisions in a second implementation. The clinical research priority remains open."
+    },
+    "metrics": {
+      "ja": "閾値別の発見数、検査件数、追加発見当たりの追加検査数と丸め区間。",
+      "en": "Detected cases, tests and incremental tests per additional case with rounding bounds."
+    },
+    "importance": {
+      "ja": "対象者選定の効率に関する公表集計を精査し、地域別の費用・便益検証に必要な情報を明確にする。",
+      "en": "Makes study-level efficiency trade-offs available for subsequent independent assessment."
+    },
+    "verification": {
+      "ja": "原著の標準化母集団と変異分類を固定して再集計する。他国・一次診療標本が同一カットオフ・変異基準を公開する場合のみ外部比較する。利益・料金を仮定した推奨閾値は出さない。",
+      "en": "Pin the standardization population and variant classification. Compare external primary-care samples only at common thresholds and variant definitions; do not infer an optimal clinical or cost threshold."
+    },
+    "resolutionScope": {
+      "en": "Only the specified aggregate analysis can receive computational verification. Closing the broader medical priority requires a new evidence assessment.",
+      "ja": "計算検証の対象は記載した集計解析に限る。医学的な優先課題全体の解決には別途エビデンス評価を要する。"
+    }
+  },
+  {
+    "id": "MS-Q006",
+    "type": "C",
+    "origin": "literature",
+    "difficulty": "expert",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "x_i=\\log(\\mathrm{ratio}_{\\rm proteinuria}),\\quad e_i=\\Delta\\mathrm{slope}_i-(\\hat a+\\hat b x_i)",
+    "history": [],
+    "datasets": [
+      {
+        "name": "Inker et al. — published trial-level estimates and figures",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8384669/"
+      },
+      {
+        "name": "PROTECT, final aggregate outcomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37931634/"
+      },
+      {
+        "name": "NefIgArd, final aggregate outcomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591292/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "KDIGO 2025 Clinical Practice Guideline for IgAN and IgAV",
+        "url": "https://kdigo.org/wp-content/uploads/2025/09/KDIGO-2025-IgAN-IgAV-Guideline.pdf"
+      },
+      {
+        "title": "Association of Treatment Effects on Early Change in Urine Protein and Treatment Effects on GFR Slope in IgA Nephropathy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8384669/"
+      },
+      {
+        "title": "PROTECT 2-year results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37931634/"
+      },
+      {
+        "title": "NefIgArd 2-year results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37591292/"
+      }
+    ],
+    "title": {
+      "ja": "IgA腎症の蛋白尿を作用機序をまたぐ代替指標として使えるか",
+      "en": "Does proteinuria transport as a surrogate across mechanisms in IgA nephropathy?"
+    },
+    "disease": {
+      "ja": "IgA腎症",
+      "en": "IgA nephropathy"
+    },
+    "field": {
+      "ja": "代替評価項目",
+      "en": "Surrogate endpoints"
+    },
+    "background": {
+      "ja": "KDIGO 2025は、蛋白尿の減少と腎機能保護の関係が、主に糸球体血行動態に作用する介入と免疫複合体産生に作用する介入とで異なり得ると指摘している。",
+      "en": "KDIGO 2025 highlights uncertainty about whether the proteinuria–kidney-protection relationship transfers between predominantly hemodynamic and immune-complex-directed interventions."
+    },
+    "definition": {
+      "ja": "Inkerらの原著が示した試験別の対数蛋白尿効果量とeGFR傾き差を、その測定時点・総傾きか慢性傾きかを記録して抽出。長期転帰が公表済みのPROTECTとNefIgArdについて、同定義・同時間窓の組に限り、歴史的関係の外部整合性を測る。",
+      "en": "Extract trial-level log proteinuria contrasts and eGFR slope differences reported by Inker et al., recording the proteinuria visit and total versus chronic slope. In PROTECT and NefIgArd compare external observations with the historical relationship only when endpoint definitions and windows match."
+    },
+    "assumptions": {
+      "ja": "原メタ解析の6・9・12か月等の定義は混合しない。同じ蛋白尿尺度、同じ相対尺度、同じ傾きの追跡長±3か月を要求。時間平均eGFR差を傾きへ換算しない。試験ごとの機序は公表計画に基づき、混合機序を明示する。",
+      "en": "Keep distinct early visits separate. Require matching proteinuria scale, contrast and slope follow-up within three months. Never convert a time-averaged eGFR difference into a slope. Use documented mechanism classifications and flag mixed mechanisms."
+    },
+    "known": {
+      "ja": "試験全体の早期蛋白尿とeGFR傾きには既存のメタ解析がある。PROTECTとNefIgArdは新しい公表結果を提供するが、主要評価項目は互換とは限らない。",
+      "en": "A trial-level meta-analysis already evaluated early proteinuria and GFR slope. PROTECT and NefIgArd supply newer evidence but their main outcomes are not interchangeable."
+    },
+    "gap": {
+      "ja": "歴史的な試験間関係が、新しい機序や異なる背景治療でも妥当かはなお不確実。",
+      "en": "It remains unclear how well the historical trial-level relationship generalizes across newer mechanisms and background therapy."
+    },
+    "criteria": {
+      "ja": "時点・定義別に歴史的試験が5以上ある層で、傾き差を対数蛋白尿比で単回帰する（切片あり、試験等重み）。外部観測の残差と95%予測区間を示す。外部2試験がすべて区間内なら整合的、区間外なら不整合、同一定義のデータが不足なら「判定不能」。機序別の代替性の証明にはしない。",
+      "en": "Within matching endpoint/visit strata with ≥5 historical trials fit unweighted OLS with an intercept to slope difference versus log proteinuria ratio. Report external residuals and 95% prediction intervals. Classify both matching external observations inside as compatible, outside as discrepant, inadequate matches as unassessable. No criterion establishes mechanism-specific surrogacy."
+    },
+    "metrics": {
+      "ja": "外部試験別残差、予測区間、比較不能の理由、歴史的試験数。",
+      "en": "External residuals, prediction intervals, reasons for noncomparability and historical trial count."
+    },
+    "importance": {
+      "ja": "短期マーカーの結果だけで長期の疾患転帰を保証できるかを、試験設計の差を含めて吟味する。",
+      "en": "Tests the boundary of a commonly used surrogate while exposing endpoint mismatches."
+    },
+    "verification": {
+      "ja": "独立抽出、出典の図表と単位の記録、治験登録番号で重複除去。一次解析の予測区間は通常の独立・等分散・正規残差を仮定するため、外れ値を一試験ずつ除く感度分析を併記。",
+      "en": "Double-extract data with source table and units; deduplicate by trial registration. The primary prediction interval assumes independent homoscedastic normal errors; report a leave-one-trial-out sensitivity analysis."
+    },
+    "resolutionScope": {
+      "en": "Only the specified aggregate analysis can receive computational verification. Closing the broader medical priority requires a new evidence assessment.",
+      "ja": "計算検証の対象は記載した集計解析に限る。医学的な優先課題全体の解決には別途エビデンス評価を要する。"
+    }
+  }
+]

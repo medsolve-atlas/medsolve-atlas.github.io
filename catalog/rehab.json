@@ -1,0 +1,454 @@
+[
+  {
+    "title": {
+      "ja": "検査値がマスクされたときの脊髄損傷分類を正確に列挙できるか",
+      "en": "Can a classifier enumerate all grades compatible with masked examinations?"
+    },
+    "disease": {
+      "ja": "脊髄損傷",
+      "en": "Spinal cord injury"
+    },
+    "field": {
+      "ja": "分類ルールの検証",
+      "en": "Rule verification"
+    },
+    "definition": {
+      "ja": "2019年版ISNCSCIでの完全合成入力を使う。標準の各感覚検査は0～2、主要筋は0～5、仙髄の二値入力は両値を許す。非主要筋・非SCI障害は設定しない。各入力で1～3個の主要筋だけを隠し、許容するすべての補完が返すAISグレード集合と一致する高速判定器を実装する。",
+      "en": "Use fully synthetic exams under the 2019 ISNCSCI edition. Sensory grades range from 0–2, key-muscle grades 0–5, and sacral binary findings can take either value. Set no non-key-muscle or non-SCI modifiers. Hide one to three key-muscle entries and return exactly the set of AIS grades from all admissible completions."
+    },
+    "assumptions": {
+      "ja": "未知値の補完を比較する工学的課題。公式の「検査不能」欄の判定と混同しない。第9版（2026年）は別仕様として扱う。",
+      "en": "Engineering task comparing enumerated completions. A masked field does not mean the official not-testable classification. The 2026 ninth edition is a distinct specification."
+    },
+    "known": {
+      "ja": "2019年版のPraxis実装はApache 2.0で配布されている。最新版の規則とは版を区別できる。",
+      "en": "The Praxis implementation of the 2019 revision is distributed under Apache 2.0. The benchmark can pin an explicit edition."
+    },
+    "gap": {
+      "ja": "匿名の実例を使わず、完全入力で検証できる参照実装を、部分観測の集合値判定に拡張する。",
+      "en": "Extend a complete-exam reference to a set-valued benchmark without using any actual assessments."
+    },
+    "criteria": {
+      "ja": "独立した採点者が版を固定したPraxisの完全入力呼出しの全列挙と比較。マスク数別に256個以上、各AIS境界の人工ケースを含めて全件集合一致し、3欠測群で全列挙の中央値時間の半分以下。",
+      "en": "Require exact agreement with all-completion calls to independently pinned Praxis code on ≥256 synthetic fixtures per mask count, including grade-boundary cases. For three missing grades require median runtime ≤50% of exhaustive enumeration on the same machine."
+    },
+    "metrics": {
+      "ja": "集合の完全一致率、欠測数別中央値時間、境界例ごとの対称差。",
+      "en": "Exact set agreement, median times by mask count and symmetric differences by boundary case."
+    },
+    "importance": {
+      "ja": "不完全なデータから一意の重症度を仮定する誤りを工学的に検出できる。",
+      "en": "Detects software that assumes one grade from ambiguous inputs."
+    },
+    "verification": {
+      "ja": "採点者は候補の固定後に人工表・分類版・コーパスのSHA-256を公開し、各グレードを少なくとも一度含むことを確認。公式の診断サービスとしては提供しない。",
+      "en": "An independent scorer publishes synthetic fixtures, code version and corpus SHA-256 after candidate freeze. Check every grade appears. Outcome is a computational conformance test."
+    },
+    "id": "MS-R001",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "脊髄損傷の重症度分類には複数の診察所見が関与する。入力の欠損と、完全な入力を前提とした単一分類を区別する。",
+      "en": "Spinal cord injury classification uses multiple examination findings. Missing information can make more than one completed-exam grade possible."
+    },
+    "formula": "G(m)=\\{g(x):x\\text{ completes }m\\}",
+    "datasets": [
+      {
+        "name": "Praxis ISNCSCI source and Apache-2.0 terms",
+        "url": "https://isncscialgorithm.com/SourceCode"
+      },
+      {
+        "name": "Independent executable reference for synthetic exams",
+        "url": "https://github.com/praxis-isncsci/algorithm"
+      }
+    ],
+    "sources": [
+      {
+        "title": "International Standards for Neurological Classification of Spinal Cord Injury: Revised 2019",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8152171/"
+      },
+      {
+        "title": "ASIA · ISNCSCI resources and edition history",
+        "url": "https://asia-spinalinjury.org/isncsci-resources/"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "人工膝関節の合力とモーメントが決める内外側荷重の範囲",
+      "en": "Bounding compartment loads from resultant knee force and moment"
+    },
+    "disease": {
+      "ja": "人工膝関節置換後",
+      "en": "Knee arthroplasty"
+    },
+    "field": {
+      "ja": "接触力学",
+      "en": "Contact mechanics"
+    },
+    "definition": {
+      "ja": "単一時刻の2接点モデル。圧縮荷重F>0、観測モーメントM、内側と外側の符号付き位置a∈[a0,a1]、b∈[b0,b1]（a1<0<b0）、余剰トルクu∈[−U,U]を与える。内側分担率m∈[0,1]の鋭い実現可能集合と空集合条件を証明。",
+      "en": "In a two-contact, single-instant model, specify compressive force F>0, measured moment M, signed medial and lateral positions a∈[a0,a1], b∈[b0,b1] with a1<0<b0, and nuisance torque u∈[−U,U]. Prove the sharp feasible set of medial fraction m∈[0,1], including emptiness."
+    },
+    "assumptions": {
+      "ja": "すべて同一平面・原点、力と長さに整合する単位。個体別推定は行わず、モデル内の荷重分担のみ扱う。",
+      "en": "Coplanar quantities with a common origin and consistent force/length units. The target is a model fraction."
+    },
+    "known": {
+      "ja": "公開OrthoLoad論文は膝関節荷重・座標系と、位置や摩擦が測定モーメントに寄与することを説明している。",
+      "en": "OrthoLoad describes standardized knee loads and how contact location and friction can contribute to the measured moment."
+    },
+    "gap": {
+      "ja": "接点が区間でしか分からない場合、内側優位が必然になる条件を含めて識別可能性を評価する。",
+      "en": "Determine when a medial majority is identifiable under interval-valued contact locations."
+    },
+    "criteria": {
+      "ja": "必要十分条件、上下端点を実現する工学的構成、U=0と点接点、実現不可能な入力の処理を独立査読する。",
+      "en": "Require necessary and sufficient conditions, endpoint witnesses, treatment of U=0 and point contacts, and an infeasible case, with independent review."
+    },
+    "metrics": {
+      "ja": "有理入力で独立な線形実現可能性計算と一致。",
+      "en": "Exact agreement with independent linear feasibility checks for rational inputs."
+    },
+    "importance": {
+      "ja": "人工関節の合成荷重を関節内部の一意な力分布と解釈できるか判断する。",
+      "en": "Clarifies interpretation of implant resultants as compartment loads."
+    },
+    "verification": {
+      "ja": "証明にはデータ不要。例示に使う場合はAVER75集計曲線のみを参照し、OrthoLoad非商用・指定引用条件を確認。公開配布に曲線を転載しない。",
+      "en": "No data are required for the proof. An optional illustration may reference aggregate AVER75 curves subject to OrthoLoad’s noncommercial and attribution terms. The release contains no reproduced curves."
+    },
+    "id": "MS-R002",
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "計測された合力とモーメントが同じでも、接触位置や摩擦トルクが不明なら荷重分布には幅がある。",
+      "en": "The same resultant force and moment can admit different load allocations when contacts and frictional torque are uncertain."
+    },
+    "formula": "M=F[ma+(1-m)b]+u",
+    "datasets": [
+      {
+        "name": "OrthoLoad · standardized knee loads, aggregate AVER75 only",
+        "url": "https://orthoload.com/test-loads/standard-loads-knee-joint/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Standardized Loads Acting in Knee Implants",
+        "url": "https://doi.org/10.1371/journal.pone.0086035",
+        "doi": "10.1371/journal.pone.0086035"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "referenceCode": "references/rehab_metrics.py"
+  },
+  {
+    "title": {
+      "ja": "車いすタイヤの抵抗は荷重比だけで別試験の結果を予測できるか",
+      "en": "Can proportional loading predict wheelchair tire resistance on another rig?"
+    },
+    "disease": {
+      "ja": "車いす移動・運動障害",
+      "en": "Wheelchair mobility impairment"
+    },
+    "field": {
+      "ja": "福祉機器のベンチ試験",
+      "en": "Assistive-device bench testing"
+    },
+    "definition": {
+      "ja": "ドラム試験の単因子・後輪データを開発に用い、別の2009年コーストダウン研究にある各タイヤの3荷重条件で固定評価する。各タイヤの最軽量条件のみで倍率を決め、重い2条件の抵抗力を推定。公表荷重はタイヤに対応する実荷重に単位換算する。",
+      "en": "Develop on published single-factor rear-wheel drum testing. Externally evaluate each tire at the three load conditions in the separate 2009 coast-down study. Set the per-tire scale using only the lightest condition; predict the next two resistance forces using comparable per-tire vertical loads."
+    },
+    "assumptions": {
+      "ja": "基準p=1。候補pは開発データの正の抵抗・荷重についてタイヤ別切片付きlog–log回帰で決める。試験速度・圧・表面・タイヤ仕様を記録。",
+      "en": "Baseline p=1. Estimate candidate p by fitting log-force versus log-load with tire-specific intercepts on positive development measurements. Record speeds, inflation, surfaces and tire specifications."
+    },
+    "known": {
+      "ja": "2009年研究は複数の車いすタイヤを3荷重で比較し、別のドラム研究は荷重やタイヤの条件を変えた。",
+      "en": "The 2009 study compared several tires at three loads; separate drum work varied load and tire conditions."
+    },
+    "gap": {
+      "ja": "試験装置とタイヤ構成の違いを越えて、一つの共有指数が比例則を上回るかを確かめる。",
+      "en": "Test whether one shared exponent improves on simple proportional scaling across rigs and tire sets."
+    },
+    "criteria": {
+      "ja": "試験タイヤを等重みとしたMAPEが比例則より20%以上低く、各タイヤの最大相対誤差が20%以下。元図の読取誤差を両端に振って結論が変われば保留。",
+      "en": "Require tire-balanced external MAPE ≥20% below the proportional rule and maximum relative error ≤20% for each tire. Mark inconclusive if plausible chart-digitization bounds reverse the result."
+    },
+    "metrics": {
+      "ja": "タイヤ単位のMAPE、条件別誤差、p、同一データでの比例則の誤差。",
+      "en": "Tire-balanced MAPE, condition-wise error, exponent and proportional-baseline error."
+    },
+    "importance": {
+      "ja": "移動補助機器の機械的抵抗を、利用者への介入なしに比較できる。",
+      "en": "Compares mechanical resistance estimates without interventions on wheelchair users."
+    },
+    "verification": {
+      "ja": "2人が独立に公表条件値を読み取り、機器校正後の抵抗力に統一。鉛直荷重の割当・単位が復元できない条件は理由とともに除き、全タイヤで3条件を照合できなければベンチマーク達成は保留。",
+      "en": "Have two analysts independently extract published conditions and harmonize calibrated forces. If load allocation or units cannot be recovered, document exclusions and withhold a pass unless all three loads are available for every tire."
+    },
+    "id": "MS-R003",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "background": {
+      "ja": "同じタイヤでも鉛直荷重で転がり抵抗が変わる。装置の異なる実測結果は、一つの荷重則の適用範囲を検査する材料になる。",
+      "en": "Wheelchair tire rolling resistance changes with vertical load. Independently measured rig data can test the transfer of a load-scaling rule."
+    },
+    "formula": "\\hat F_r(W)=F_r(W_0)(W/W_0)^p",
+    "datasets": [
+      {
+        "name": "Single-factor drum data · public article figures/tables",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8049518/"
+      },
+      {
+        "name": "Coast-down tire tests · public paper",
+        "url": "https://www.nj.gov/health/spinalcord/documents/reports_pubs/2006/06-3054_01.pdf"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Evaluation of rolling resistance in manual wheelchair wheels and casters using drum-based testing",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32924657/"
+      },
+      {
+        "title": "Evaluation of wheelchair tire rolling resistance using dynamometer-based coast-down tests",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20104415/"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "脳卒中後歩行の予測誤差は、症例構成の違いにどこまで耐えるか",
+      "en": "How sensitive is a post-stroke walking calibration gap to case mix?"
+    },
+    "disease": {
+      "ja": "脳卒中後の歩行障害",
+      "en": "Post-stroke walking impairment"
+    },
+    "field": {
+      "ja": "予測モデルの外部評価",
+      "en": "Prediction model validation"
+    },
+    "definition": {
+      "ja": "時間的外部検証の表2から16・26週の各スコアの旧予測Pと検証集団観測率Aだけを抽出。両時点で報告のある共通スコアを均等にした重みuを基準に、各重みw≥0、総和1、全変動距離≤0.20で、符号付き過大予測平均の最小と最大を求める。",
+      "en": "From Table 2 of the temporal validation, extract original predictions P and validation-only observed rates A at 16 and 26 weeks. Over score categories reported at both times, center at uniform weights u and compute extreme mean overprediction under nonnegative weights summing to one within total variation 0.20 of u."
+    },
+    "assumptions": {
+      "ja": "結合コホートの列Cや改訂予測を使わない。整数％は四捨五入の±0.5ポイントに展開し0～100%に切る。欠測セル、退院後追跡、死亡の原著取扱いを明記。",
+      "en": "Exclude pooled C and revised predictions. Expand rounded whole percentages by ±0.5 points and clip to 0–100%. Record missing cells and original follow-up/death handling."
+    },
+    "known": {
+      "ja": "原研究はTWISTを開発し、別時期の集団の分析で後半2時点の過大予測を報告した。",
+      "en": "The development study introduced TWIST. Temporal validation reported optimism at later follow-up."
+    },
+    "gap": {
+      "ja": "公表済みの方向性が、この明示的な再重み付けと数値丸めにどの程度頑健かを評価する。",
+      "en": "Evaluate robustness of the published direction to an explicit family of case-mix shifts and rounding."
+    },
+    "criteria": {
+      "ja": "各時点で丸め・重みの最悪条件でもB>0なら、その時点の公表率で方向の頑健性を支持。0を含む場合は反例の重みを提出。患者単位の確率推定としては扱わない。",
+      "en": "At each time support robustness of the direction in these published rates only if the minimum over rounding and weights exceeds zero. Otherwise submit a witness mixture reaching or crossing zero."
+    },
+    "metrics": {
+      "ja": "時点別の最小・最大過大予測（ポイント）、端点の重み、採用スコア数。",
+      "en": "Minimum/maximum overprediction in percentage points at each week, extremal weights and included score count."
+    },
+    "importance": {
+      "ja": "予測ツールの集団間移植に必要な仮定を明示できる。",
+      "en": "Identifies assumptions needed to interpret transfer of a recovery prediction tool."
+    },
+    "verification": {
+      "ja": "集計表を2人が独立抽出し、線形計画と極値重みの直接代入を照合。丸めと症例構成の幅に対する感度であり、標本誤差の信頼区間とは区別する。",
+      "en": "Independently extract aggregate cells, compare a linear program with direct substitution of its extremal weights, and distinguish rounding/case-mix sensitivity from sampling uncertainty."
+    },
+    "id": "MS-R004",
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "歩行自立までのTWIST予測は時点やスコア群で較正が異なる。集団のスコア構成が違えば、誤差の全体平均も変わりうる。",
+      "en": "TWIST calibration for independent walking varies by week and score. A different mix of scores can change average calibration error."
+    },
+    "formula": "B_t(w)=\\sum_s w_s(P_{st}-A_{st}),\\quad\\tfrac12\\sum_s|w_s-u_s|\\le0.20",
+    "datasets": [
+      {
+        "name": "Temporal validation, Table 2 · aggregate rates",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13201889/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "The TWIST Tool Predicts When Patients Will Recover Independent Walking After Stroke",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35586876/"
+      },
+      {
+        "title": "Temporal External Validation of the TWIST Prediction Tool for Time to Independent Walking after Stroke",
+        "url": "https://doi.org/10.1177/15459683261417638",
+        "doi": "10.1177/15459683261417638"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "referenceCode": "references/rehab_metrics.py"
+  },
+  {
+    "title": {
+      "ja": "義足の疎な荷重曲線から返還エネルギーの範囲を証明する",
+      "en": "Certifying energy-return bounds from sparse prosthetic-foot loading curves"
+    },
+    "disease": {
+      "ja": "下肢切断・義足",
+      "en": "Lower-limb amputation and prosthetics"
+    },
+    "field": {
+      "ja": "数値積分・材料力学",
+      "en": "Numerical integration and mechanics"
+    },
+    "definition": {
+      "ja": "共通格子0=x0<…<xn=D、荷重・除荷枝それぞれに測定した力の非負の閉区間、有限な最大剛性Kを入力する。各枝は変位について単調非減少かつK-Lipschitz、全域で除荷力≤荷重力とする。荷重仕事の下限Wmin>0も既知として、返還仕事比の最小・最大と実現可否を認定するアルゴリズムを示せ。",
+      "en": "Given a common displacement grid 0=x0<…<xn=D, closed nonnegative force intervals on loading and unloading, and finite stiffness bound K, require each branch to be nondecreasing and K-Lipschitz, with unloading never above loading. Given a positive lower bound Wmin on input work, certify feasibility and extremal returned-work fractions."
+    },
+    "assumptions": {
+      "ja": "固定した向きと1周期の準静的モデル。許容曲線のすべてに対して分母≥Wminとする制約。温度・速度依存は対象外。",
+      "en": "One fixed orientation and quasi-static cycle; admissible curves must have input work ≥Wmin. No claim about temperature or rate dependence."
+    },
+    "known": {
+      "ja": "義足の機械試験は荷重・変位から剛性と蓄積エネルギーを評価し、試験法間の違いも報告されている。",
+      "en": "Mechanical studies estimate stiffness and stored energy from force–displacement data and report differences across test methods."
+    },
+    "gap": {
+      "ja": "この測定誤差・剛性制約のもとで、特定補間への依存なしに認定できる区間幅を求める。",
+      "en": "Quantify the interval justified by bounded observation error and stiffness without choosing one interpolation."
+    },
+    "criteria": {
+      "ja": "有理入力と許容誤差ε>0に対し両端をε幅以内で外側から挟む証明、内側の実現可能な曲線と上下の誤差証明、空集合または境界入力の判定方法を示し独立査読。",
+      "en": "Provide a proof of certified outer enclosures of each endpoint with width ≤ε, matching feasible witness curves and error certificates, plus feasibility treatment including boundary-only cases. Require independent review."
+    },
+    "metrics": {
+      "ja": "返還仕事比の厳密な外側・内側幅、格子数、許容誤差による計算量。",
+      "en": "Certified outer/inner widths for the work fraction and computational scaling with grid size and tolerance."
+    },
+    "importance": {
+      "ja": "義足の試験条件で、測定点間の不確実性がどれだけ性能比較に影響するかを評価できる。",
+      "en": "Measures how uncertainty between bench measurements affects comparisons of prosthetic components."
+    },
+    "verification": {
+      "ja": "まず定数曲線、一致する両枝、非整合区間で検算し、独立な細分格子LPでは外側・内側の区別を維持する。証明に臨床データは不要。",
+      "en": "Check constant curves, identical branches and incompatible intervals first. Preserve outer/inner certification when comparing to independent refined-grid linear programs. No clinical data are needed."
+    },
+    "id": "MS-R005",
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "義足のばね特性は変位や向きに依存する。少数の荷重・変位測定点だけで曲線の間を線形補間すると返還エネルギーが変わりうる。",
+      "en": "Prosthetic foot stiffness changes with displacement and orientation. Linear interpolation between sparse force measurements can affect inferred energy return."
+    },
+    "formula": "\\eta=\\frac{\\int_0^D F_{\\rm unload}(x)\\,dx}{\\int_0^D F_{\\rm load}(x)\\,dx}",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Stiffness and energy storage characteristics of energy storage and return prosthetic feet",
+        "url": "https://doi.org/10.1177/0309364618823127",
+        "doi": "10.1177/0309364618823127"
+      },
+      {
+        "title": "Comparison of mechanical test methods for determining prosthetic foot quasi-stiffness",
+        "url": "https://doi.org/10.1088/1873-4030/ae33ba",
+        "doi": "10.1088/1873-4030/ae33ba"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "脊髄損傷の当事者と専門職で、回復目標の順位差は一項目の除外後も残るか",
+      "en": "Does the patient–clinician priority gap survive removal of any one domain?"
+    },
+    "disease": {
+      "ja": "脊髄損傷",
+      "en": "Spinal cord injury"
+    },
+    "field": {
+      "ja": "患者報告・順位解析",
+      "en": "Patient-reported priorities"
+    },
+    "definition": {
+      "ja": "日本調査が当事者群・専門職群の両方について公表した回復目標を原文の名称で照合し、公表された選択割合の高い順に並べる。同率は同順位とする。全項目と各1項目を除いた二群の順位にKendall τ-bを計算し、最大の一致度を特定する。",
+      "en": "Match the Japanese survey’s published recovery domains present for both SCI respondents and health professionals by exact item definition. Rank each group by its published selection frequency, retaining ties. Compute Kendall τ-b for the full set and after deleting each single item, and identify the highest attainable concordance."
+    },
+    "assumptions": {
+      "ja": "研究内の同一質問・同一の選択集計規則のみ。群の人数を揃えるための擬似個票は作成しない。異なる質問票間で膀胱・腸の回答を合成しない。",
+      "en": "Use only matching questions and selection conventions within the study. Do not create pseudo-individuals to balance group sizes or combine bladder and bowel across instruments."
+    },
+    "known": {
+      "ja": "日本の研究は当事者と専門職の回復優先度の違いを、以前の調査はSCI当事者の機能別優先度を報告した。",
+      "en": "The Japanese study reports group differences; earlier SCI work describes patient priorities across functional domains."
+    },
+    "gap": {
+      "ja": "一致度の低さが特定の一項目に依存するか、集計情報だけで反証可能な条件で評価する。",
+      "en": "Test whether low rank agreement depends on a single domain under a falsifiable summary-data protocol."
+    },
+    "criteria": {
+      "ja": "原表の丸めと記載精度に整合するすべての順位で、全項目のτ-bおよび全1項目除外結果が0.60未満のとき「低い一致が一項目に依存しない」を支持。最大値が0.60以上に達する順位・除外項目を反例として記録する。",
+      "en": "Support robust low concordance only if the overall and every leave-one-out τ-b are <0.60 across rankings consistent with reported precision. Record any attaining ranking and item deletion giving τ-b ≥0.60 as a counterexample."
+    },
+    "metrics": {
+      "ja": "全項目τ-b、削除別τ-bの範囲、最大値を与える項目、丸めで順序不定の組。",
+      "en": "Full-set τ-b, leave-one-out range, maximizing item and ranking ambiguities due to rounding."
+    },
+    "importance": {
+      "ja": "集団レベルの順位差が、どの目標の扱いに依存するかを検討できる。",
+      "en": "Identifies which rehabilitation domains drive aggregate differences in priorities."
+    },
+    "verification": {
+      "ja": "原論文の群別グラフ・表を独立に2回抽出し、読取幅を順位の半順序に反映。比較可能な項目が4未満なら判定保留。集団の順位差は個人の優先度や治療選択を決めない。",
+      "en": "Independently extract group-level figures/tables twice and propagate reading precision into the partial ranking. With fewer than four comparable items report inconclusive. Group rankings cannot establish individual patient preferences."
+    },
+    "id": "MS-R006",
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "background": {
+      "ja": "リハビリテーションの回復目標について、日本の横断調査で当事者と専門職の回答に違いが報告された。項目が限られると、一つの極端な順位差が全体の印象を左右しうる。",
+      "en": "A Japanese survey reported differences in rehabilitation priorities between people living with SCI and health professionals. A single strongly discordant item could drive an overall impression."
+    },
+    "formula": "\\tau^*=\\max_{d\\in D}\\tau_b(R_{\\rm SCI}^{(-d)},R_{\\rm HCP}^{(-d)})",
+    "datasets": [
+      {
+        "name": "Japanese SCI–professional comparison · aggregate domain responses",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945684/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Gaps in recovery priorities between individuals with spinal cord injury and healthcare professionals",
+        "url": "https://doi.org/10.1038/s44401-026-00073-4",
+        "doi": "10.1038/s44401-026-00073-4"
+      },
+      {
+        "title": "Targeting Recovery: Priorities of the Spinal Cord-Injured Population",
+        "url": "https://doi.org/10.1089/neu.2004.21.1371",
+        "doi": "10.1089/neu.2004.21.1371"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "referenceCode": "references/rehab_metrics.py"
+  }
+]

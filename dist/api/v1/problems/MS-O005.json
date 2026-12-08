@@ -1,0 +1,81 @@
+{
+  "id": "MS-O005",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "formula": "\\mathrm{mAP}=\\frac{1}{G}\\sum_{g=1}^{G}\\mathrm{AP}_g",
+  "datasets": [
+    {
+      "name": "Dempster et al. 2019 · separate institute matrices · v1",
+      "url": "https://doi.org/10.6084/m9.figshare.7970993.v1"
+    },
+    {
+      "name": "DepMap Public 24Q2 · expression and Model metadata",
+      "url": "https://forum.depmap.org/t/announcing-the-24q2-release/3312"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Agreement between two large pan-cancer CRISPR-Cas9 gene dependency data sets",
+      "url": "https://doi.org/10.1038/s41467-019-13805-y",
+      "doi": "10.1038/s41467-019-13805-y"
+    },
+    {
+      "title": "Integrated cross-study datasets of genetic dependencies in cancer",
+      "url": "https://doi.org/10.1038/s41467-021-21898-7",
+      "doi": "10.1038/s41467-021-21898-7"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "細胞選択的な依存性は別施設でも順位を保つか",
+    "en": "Cross-laboratory ranking of selective cancer dependencies"
+  },
+  "disease": {
+    "ja": "がん",
+    "en": "Cancer"
+  },
+  "field": {
+    "ja": "がん依存性",
+    "en": "Cancer dependencies"
+  },
+  "background": {
+    "ja": "施設が異なると同じ細胞株への依存性測定にも技術差が生じる。",
+    "en": "Independent laboratories can measure different effect sizes in the same cancer cell line."
+  },
+  "definition": {
+    "ja": "Dempster v1の2施設別遺伝子スコアを使う。両施設で共通の細胞株をID昇順に並べ、5件に1件（0始まり番号 mod 5=0）をテストにする。Broad訓練株で分散上位100遺伝子を選択。24Q2の発現と系統のみから各遺伝子について保留株を順位づけし、Sangerで依存性が強い下位10%を検索する。",
+    "en": "Use separate institute scores from Dempster v1. Sort shared cell-line IDs and hold out zero-based positions divisible by five. Select 100 genes with highest variance in Broad training cells. Rank held-out cells per gene using only 24Q2 expression and lineage to retrieve the strongest Sanger dependencies (lowest 10%)."
+  },
+  "assumptions": {
+    "ja": "別名重複を統合し、全株で両機関のスコアと発現が揃う遺伝子・株を使用。遺伝子同順位はHGNC名順、正例数は切上げ、Sanger同順位は株ID順。",
+    "en": "Deduplicate aliases and restrict to complete gene/cell intersections. Break gene ties by HGNC symbol, round positive counts up, and break Sanger ties by cell ID."
+  },
+  "known": {
+    "ja": "両施設の独立スクリーンに共通するシグナルが報告済み。統合行列も公開されている。",
+    "en": "The independent screens share signal, and integrated matrices have been published."
+  },
+  "gap": {
+    "ja": "未使用株かつ別施設という条件で、どれほど選択的な依存を予測できるかを採点する。",
+    "en": "The challenge measures dependency ranking under simultaneous cell-line and institute holdout."
+  },
+  "criteria": {
+    "ja": "比較基準はBroad訓練株の系統別・遺伝子別中央値（未知系統は全体）。mAPを0.05以上改善し、株単位の対応再標本化で差の95%区間下限>0。",
+    "en": "Improve mAP by ≥0.05 over per-lineage, per-gene Broad training medians with overall-median fallback, with lower 95% paired cell-line bootstrap bound above zero."
+  },
+  "metrics": {
+    "ja": "平均適合率の遺伝子間平均、適格遺伝子・株数、系統別結果。",
+    "en": "Mean average precision, eligible gene/cell counts and lineage-stratified results."
+  },
+  "importance": {
+    "ja": "培養細胞での再現性ある依存シグナルと施設固有の変動を定量的に区別できる。",
+    "en": "Measures transfer of a cell-model dependency signal across institutes."
+  },
+  "verification": {
+    "ja": "統合・バッチ補正済みの施設横断行列と全保留ラベルを訓練から除外。独立査読者がID対応と原ファイルのハッシュから再採点。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Exclude cross-institute integrated matrices and all held-out labels from training. Independently rescore from file hashes and the published ID map. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

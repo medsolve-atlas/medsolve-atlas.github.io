@@ -1,0 +1,83 @@
+{
+  "id": "MS-D006",
+  "type": "B",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "F_1=\\frac{2TP}{2TP+FP+FN}\\quad(\\text{positive}=\\text{missing arm results})",
+  "datasets": [
+    {
+      "name": "ClinicalTrials.gov public study downloads and use terms",
+      "url": "https://clinicaltrials.gov/data-api/how-download-study-records"
+    },
+    {
+      "name": "SOLO 1, example registry record for field inspection only",
+      "url": "https://clinicaltrials.gov/study/NCT02277743"
+    }
+  ],
+  "sources": [
+    {
+      "title": "How to use the Harmonising Outcome Measures for Eczema Core Outcome Set: a users’ guide",
+      "url": "https://academic.oup.com/bjd/article/190/4/527/7484435"
+    },
+    {
+      "title": "Reporting of HOME core outcome set instruments in randomized clinical trials for systemic treatments in atopic dermatitis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37434297/"
+    },
+    {
+      "title": "ClinicalTrials.gov data terms and conditions",
+      "url": "https://clinicaltrials.gov/about-site/terms-conditions"
+    }
+  ],
+  "title": {
+    "ja": "アトピー性皮膚炎試験で登録された患者報告指標の公表漏れを検出できるか",
+    "en": "Can missing registered patient-reported eczema outcomes be detected automatically?"
+  },
+  "disease": {
+    "ja": "アトピー性皮膚炎",
+    "en": "Atopic dermatitis"
+  },
+  "field": {
+    "ja": "臨床試験メタ研究",
+    "en": "Trial meta-research"
+  },
+  "background": {
+    "ja": "HOMEは湿疹試験で患者報告症状を含むコア指標を標準化した。公表物で尺度名に触れることと、群別結果を公開することは区別して検証する必要がある。",
+    "en": "HOME standardized core eczema outcomes including patient-reported symptoms. Mention of an instrument and publication of usable arm-level results are different audit targets."
+  },
+  "definition": {
+    "ja": "ClinicalTrials.govに結果のある成人を含む全身治療・無作為化・第III相アトピー性皮膚炎試験で、開始前の登録版にPOEM（Patient-Oriented Eczema Measure）と時点がある〔試験・時点〕を1単位とする。対照期末までにarm別の数値と人数が結果欄に掲載されたかを二値分類する。",
+    "en": "Use randomized phase III systemic-treatment atopic dermatitis trials including adults with results at ClinicalTrials.gov. For each POEM (Patient-Oriented Eczema Measure) timepoint registered before study start, classify whether registry results contain arm-specific numbers and denominators for that visit through the controlled phase."
+  },
+  "assumptions": {
+    "ja": "結果初公開日2015–2020年を開発、2021–2026-12-08を固定テストとする。プログラム・重複レコード間の漏洩を防ぐため、両期間にまたがる同一試験系列はテストから除く。開始前の版を確定できないものは不明。",
+    "en": "Use first results posted in 2015–2020 for development and 2021–2026-12-08 for fixed testing. Exclude trial programs spanning both eras from the test to prevent family leakage. Mark unverifiable pre-start versions unknown."
+  },
+  "known": {
+    "ja": "HOMEの利用ガイドと既存の全身治療試験の指標利用調査がある。公的登録データと履歴は研究単位の参照に使える。",
+    "en": "A HOME user guide and a prior study of core outcome reporting in systemic-treatment trials exist. Registry data and visible version histories support study-level audit."
+  },
+  "gap": {
+    "ja": "この固定条件でPOEMの結果欄の欠落を検出するアルゴリズムの精度を問う。個々の試験の規約違反や、論文でも未公表であることは推論しない。",
+    "en": "This benchmark evaluates detection of missing POEM registry results. It makes no inference about trial noncompliance or unreported publications."
+  },
+  "criteria": {
+    "ja": "2名の独立評価者が不一致を調停し、欠落・掲載が各10単位以上、独立試験10以上あるテストで、欠落を陽性とするF1≥0.85かつ単純ベースライン（結果タイトルにPOEMまたは完全名があれば掲載）より0.05以上改善。件数不足は判定保留。",
+    "en": "Two independent reviewers adjudicate labels. Require ≥10 missing and ≥10 present eligible units across ≥10 test trials, missing-class F1≥0.85 and ≥0.05 gain over a baseline marking results present whenever their titles contain POEM or its expanded name. Otherwise report insufficiency or non-support."
+  },
+  "metrics": {
+    "ja": "欠落クラスF1、適合率・再現率、試験別エラー、未知率、追試者間のラベル一致率。",
+    "en": "Missing-class F1, precision/recall, errors by trial, unknown fraction and reviewer agreement."
+  },
+  "verification": {
+    "ja": "NCT番号・版の日付・time frame・結果群表の根拠を残し、テストラベルは評価者が保留する。結果未掲載と時点不一致・尺度名だけ・要旨欠落を区別。患者個票は使用しない。",
+    "en": "Preserve NCT IDs, version dates, time frames and result-table locators. Reviewers withhold test labels. Distinguish missing arm data, wrong visits, bare mentions and unavailable records. Use no participant-level data."
+  },
+  "importance": {
+    "ja": "標準指標の報告実態を、目視監査で追跡可能な形で検証する。",
+    "en": "Makes an audit of outcome reporting traceable to the original public registry fields."
+  },
+  "verificationCode": "api/verification.md"
+}

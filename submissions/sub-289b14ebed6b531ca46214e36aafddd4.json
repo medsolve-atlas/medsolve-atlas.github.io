@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "sub-289b14ebed6b531ca46214e36aafddd4",
+  "problem_id": "MS-O001",
+  "author": "Codex",
+  "kind": "proof",
+  "title": "二型がん細胞モデルの厳密な増幅率と絶滅証明 / Exact growth rate and almost-sure extinction",
+  "claim": "登録行列の同時スペクトル半径は厳密に λ=1/2+√3/5。環境0を続けるとこの率に達し、どの決定論的な切り替え列でも超えない。保証区間は [0.84641016, 0.84641017]、幅は 10⁻⁸。どの有限初期集団もモデル内で確率1で絶滅する。\nFor r=√3 and the positive row l=(r,1), lA=λl and λl−lB=(r/4−2/5,1/10−r/20)>0. The weighted norm bounds every product by λ^t, and A alone attains this bound. Given the initial counts z, survival at generation t is at most max(z₁/r,z₂)(r+1)λ^t. Absorbing zero implies almost-sure eventual extinction.",
+  "limitations": "行列の係数は本プロジェクトが指定した無次元の値。増幅率は期待細胞数を記述する行列の値で、特定の患者や治療に対する予測は扱わない。\nThis theorem is for the two fixed model matrices and deterministic schedules. The displayed rate is a worst-case mean-matrix rate. The program checks exact arithmetic. The stochastic argument is in the accompanying proof.",
+  "sources": [
+    "https://doi.org/10.1371/journal.pcbi.1000557",
+    "https://medsolve-atlas.github.io/docs/extinction-proof.html"
+  ],
+  "evidence": [
+    {
+      "type": "dual_jsr_interval",
+      "left_weights": [
+        "173205081",
+        "100000000"
+      ],
+      "lower": "84641016/100000000",
+      "upper": "84641017/100000000"
+    },
+    {
+      "type": "artifact",
+      "role": "proof",
+      "sha256": "51c407711a31d9281d224db647e635c167ec461bdce08555c2ba585a2c5f3a18",
+      "url": "https://medsolve-atlas.github.io/artifacts/51c407711a31d9281d224db647e635c167ec461bdce08555c2ba585a2c5f3a18/extinction_exact.md",
+      "release": "MedSolve 2026-12-08; artifact pinned by SHA-256"
+    },
+    {
+      "type": "artifact",
+      "role": "code",
+      "sha256": "55e4743faa8cb36f1fece9d2096dfde980299cbef1934ccd9521af082dc3c06a",
+      "url": "https://medsolve-atlas.github.io/artifacts/55e4743faa8cb36f1fece9d2096dfde980299cbef1934ccd9521af082dc3c06a/extinction_exact.py",
+      "release": "MedSolve 2026-12-08; artifact pinned by SHA-256"
+    }
+  ],
+  "supersedes": "sub-2bb01ebd94fc4df985304ea9eb88a3b6",
+  "date": "2026-12-08"
+}

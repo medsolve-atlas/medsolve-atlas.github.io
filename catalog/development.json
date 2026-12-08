@@ -1,0 +1,562 @@
+[
+  {
+    "id": "MS-K001",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "G_f=\\operatorname{MAE}_{f,\\rm age}-\\operatorname{MAE}_{f,\\rm concept+age}",
+    "sources": [
+      {
+        "title": "Consistency and Variability in Children’s Word Learning Across Languages",
+        "url": "https://doi.org/10.1162/opmi_a_00026",
+        "doi": "10.1162/opmi_a_00026"
+      },
+      {
+        "title": "Wordbank · aggregate export documentation",
+        "url": "https://langcog.github.io/wordbank-datapage/faq.html"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Wordbank · item / cross-linguistic trajectories, aggregate CSV only",
+        "url": "https://langcog.github.io/wordbank-datapage/analyses"
+      },
+      {
+        "name": "Wordbank · release and uni-lemma mapping",
+        "url": "https://langcog.github.io/wordbank-datapage/data.html"
+      }
+    ],
+    "verificationCode": "verification/development.py",
+    "disease": {
+      "ja": "初期言語発達",
+      "en": "Early language development"
+    },
+    "field": {
+      "ja": "言語間の発達予測",
+      "en": "Cross-linguistic development"
+    },
+    "title": {
+      "ja": "未知の語族で幼児の語彙獲得率を予測できるか",
+      "en": "Can word-production rates transfer to an unseen language family?"
+    },
+    "background": {
+      "ja": "語彙獲得の時期には言語間の共通性と差がある。公開された発達基準の言語間移植は検証を要する。",
+      "en": "Vocabulary development has shared and language-specific patterns. Cross-language transport of reference curves requires testing."
+    },
+    "definition": {
+      "ja": "Wordbankの月齢別・語別の産出率を使う。Words & Sentencesの18～30カ月、重複のないuni-lemmaに限定。語族を丸ごと除外し、学習語族の同じ語・月齢の平均が、月齢のみの基準より除外語族の産出率を正確に予測するか検証する。",
+      "en": "Use aggregate Wordbank production proportions for Words & Sentences at 18–30 months with unambiguous uni-lemmas. Leave out a complete language family and compare the training-family concept-by-age mean with its age-only mean on the held-out family."
+    },
+    "assumptions": {
+      "ja": "理解率・産出率を分け、同じ言語の変種・翻訳系統を同一分割にする。比較セルと語族対応を予測前に固定。",
+      "en": "Separate production from comprehension, group dialects and related instruments, and freeze eligible cells and family mapping before prediction."
+    },
+    "known": {
+      "ja": "Braginskyらは10言語で語の獲得時期と関連する特性を調べた。Wordbankは言語間の概念対応と発達曲線を公開している。",
+      "en": "Braginsky and colleagues studied predictors in ten languages. Wordbank provides conceptual mappings and aggregate trajectories."
+    },
+    "gap": {
+      "ja": "この公開版における語族単位の厳格な外挿性能はプロジェクト独自の比較対象である。",
+      "en": "The strict family-held-out test on the pinned release is a project benchmark."
+    },
+    "criteria": {
+      "ja": "独立した2語族以上を順次除外し評価セル数・欠測・語族別Gを公開。語族等重みの平均Gが正か判定し、概念単位の再標本化区間を併記。未観測の語は成功例にしない。",
+      "en": "Use at least two independent held-out families. Publish coverage, missingness, G by family, equal-family mean G and a concept-block bootstrap interval. Do not score an unobserved concept as correct."
+    },
+    "metrics": {
+      "ja": "産出確率の絶対誤差、語族別改善幅、カバレッジ。",
+      "en": "Absolute probability error, family-wise gain and coverage."
+    },
+    "importance": {
+      "ja": "典型発達の参照値を別言語へ移せる範囲を測る。障害の診断精度は扱わない。",
+      "en": "Measures transport of normative development data. It does not evaluate diagnosis of a language disorder."
+    },
+    "verification": {
+      "ja": "学習に除外語族の正解・月齢別平均を使っていないか、別途出力した集計CSVと版で再計算する。",
+      "en": "Independently replay the archived aggregate export and verify that no held-out family outcomes or age means entered training."
+    }
+  },
+  {
+    "id": "MS-K002",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "\\max(0,a+b-n)\\le n_{A\\cap B}\\le\\min(a,b)",
+    "sources": [
+      {
+        "title": "A prospective 14-year follow-up study of the persistence and recovery of stuttering",
+        "url": "https://doi.org/10.1016/j.jfludis.2024.106058",
+        "doi": "10.1016/j.jfludis.2024.106058"
+      },
+      {
+        "title": "The History of Stuttering by 7 Years of Age",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28979988/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Iceland · 14-year summary outcomes",
+        "url": "https://doi.org/10.1016/j.jfludis.2024.106058"
+      },
+      {
+        "name": "Community cohort · recovery by age seven",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28979988/"
+      }
+    ],
+    "verificationCode": "verification/development.py",
+    "disease": {
+      "ja": "発達性吃音",
+      "en": "Developmental stuttering"
+    },
+    "field": {
+      "ja": "回復定義の一致",
+      "en": "Recovery definition agreement"
+    },
+    "title": {
+      "ja": "外から聞こえる発話だけで回復を数えると何を見落とすか",
+      "en": "How much persistent stuttering can an overt-only recovery rule miss?"
+    },
+    "background": {
+      "ja": "発達性吃音では、繰り返し等が目立たなくなっても本人の自覚が続く場合がある。",
+      "en": "Observable disfluency and self-reported stuttering can diverge during follow-up."
+    },
+    "definition": {
+      "ja": "同一時点・同一追跡人数の公開集計で「吃音音節が3%未満」Aと「総合判定で持続」Bの重なりを調べる。14年追跡研究を起点に7歳追跡等を検討し、同じ定義を取得できた研究だけを外部比較に使う。",
+      "en": "In a single observed follow-up cohort, bound the overlap of A (under 3% syllables stuttered) and B (persistent under the broader assessment). Start with the 14-year study and examine other cohorts, including the age-7 cohort, for genuinely matching definitions."
+    },
+    "assumptions": {
+      "ja": "症状を外から観察する尺度と、自己申告・総合判定を独立と仮定しない。脱落者を回復に算入しない。",
+      "en": "Make no independence assumption between observed speech and broader ratings. Lost participants are not classified as recovered."
+    },
+    "known": {
+      "ja": "14年追跡研究は、外見上の発話と本人の経験を区別して報告した。",
+      "en": "The 14-year cohort distinguished speech samples from subjective experience."
+    },
+    "gap": {
+      "ja": "異なる回復定義の不一致を公開分母だけからどこまで求められるかが対象。",
+      "en": "The gate quantifies what public denominators can establish about classification disagreement."
+    },
+    "criteria": {
+      "ja": "公表クロス表があれば正確な人数を検算し、周辺人数だけなら上下限を達成する2表を示す。丸め表示は全整数候補を列挙。定義を揃えられない外部コホートは不足とする。",
+      "en": "Verify the joint count if available. Otherwise produce two tables attaining the bounds, enumerating every count compatible with rounded percentages. Mark incompatible external cohorts insufficient."
+    },
+    "metrics": {
+      "ja": "両条件に該当する人数と、追跡完了者に占める割合の範囲。",
+      "en": "Bounds on joint counts and proportions of assessed participants."
+    },
+    "importance": {
+      "ja": "気づかれにくい困難を取りこぼす可能性を、測定定義から明らかにする。",
+      "en": "Quantifies under-ascertainment associated with a particular measurement rule."
+    },
+    "verification": {
+      "ja": "研究ごとに閾値、報告者、追跡年齢、欠測数と分母を独立抽出し、矛盾する分類を混合しない。",
+      "en": "Independently verify thresholds, informants, follow-up age and missingness within each cohort."
+    }
+  },
+  {
+    "id": "MS-K003",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "D(b,d)=\\mathbf1\\{Z_L(b,d)\\ge2\\}\\mathbin{\\oplus}\\mathbf1\\{Z_P(b,d)\\ge2\\}",
+    "sources": [
+      {
+        "title": "Comparability of different Z-score equations for aortic root dimensions in children with Marfan syndrome",
+        "url": "https://doi.org/10.1017/S1047951121001311",
+        "doi": "10.1017/S1047951121001311"
+      },
+      {
+        "title": "Pediatric Heart Network · reference coefficients",
+        "url": "https://www.pediatricheartnetwork.org/forresearchers/echo-z-scores/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Pediatric Heart Network · Echo Z-Scores",
+        "url": "https://www.pediatricheartnetwork.org/forresearchers/echo-z-scores/"
+      },
+      {
+        "name": "Rutten et al. · Table 1 equations",
+        "url": "https://doi.org/10.1017/S1047951121001311"
+      }
+    ],
+    "verificationCode": "verification/development.py",
+    "disease": {
+      "ja": "小児マルファン症候群",
+      "en": "Pediatric Marfan syndrome"
+    },
+    "field": {
+      "ja": "数値境界の検証",
+      "en": "Numerical boundary verification"
+    },
+    "title": {
+      "ja": "小児大動脈径の基準式が異なる判定を返す範囲はどこか",
+      "en": "Where do pediatric aortic-root reference equations disagree?"
+    },
+    "background": {
+      "ja": "マルファン症候群の小児では、公表されたノモグラムによって大動脈径Zスコアが変わることが実証されている。",
+      "en": "Published nomograms yield different aortic-root Z scores in children with Marfan syndrome."
+    },
+    "definition": {
+      "ja": "Lopez式とPettersen式につき、収縮期内縁測定のバルサルバ洞を対象とする。仮想格子は体表面積0.50～1.80 m²を0.01刻み、径10～45 mmを0.1刻み。両式の参照範囲の共通部分に限り、Z≥2の真偽が違う境界を求める。",
+      "en": "Compare Lopez and Pettersen equations for systolic inner-edge sinus of Valsalva measurements. Evaluate a phantom grid of BSA 0.50–1.80 m² by 0.01 and diameter 10–45 mm by 0.1, retaining only their common calibration domain. Identify disagreement at Z≥2."
+    },
+    "assumptions": {
+      "ja": "単位・対数・BSA定義・測定方法を照合する。格子は患者集団を表さない。",
+      "en": "Match units, logarithms, BSA definitions and acquisition conventions. Grid points are not a population sample."
+    },
+    "known": {
+      "ja": "100例で複数式の分類差が報告され、PHNは式と係数を公開している。",
+      "en": "A 100-child study reported classification differences. The Pediatric Heart Network publishes coefficients and formulae."
+    },
+    "gap": {
+      "ja": "この固定格子における差の境界と、再計算可能な係数監査がプロジェクトの対象。",
+      "en": "The reproducible disagreement boundary on this fixed grid is a project specification."
+    },
+    "criteria": {
+      "ja": "全適格格子の一致・不一致数、体表面積ごとの最小・最大不一致径を公開。二重実装で境界1格子以内の差を説明し、情報不足の体表面積は除外理由を明示する。",
+      "en": "Publish agreement counts and each BSA-specific diameter range of disagreement. Reconcile independent implementations at grid resolution and document any unjustifiable domain cells."
+    },
+    "metrics": {
+      "ja": "不一致格子数、径方向の最大幅（mm）、係数再現誤差。",
+      "en": "Disagreement count, maximum width in mm and coefficient-replay error."
+    },
+    "importance": {
+      "ja": "研究用分類が参照式の選択にどれだけ依存するかを定量化する。",
+      "en": "Measures the sensitivity of research classifications to reference-model choice."
+    },
+    "verification": {
+      "ja": "PHN公式計算と原著Table 1で抽出式を別々に点検。臨床方針、罹患率、診断性能へは換算しない。",
+      "en": "Check coefficients against the PHN calculator and source Table 1 separately. No clinical policy or prevalence estimate follows from grid fractions."
+    }
+  },
+  {
+    "id": "MS-K004",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "\\min\\,|K|\\quad\\mathrm{s.t.}\\quad\\max_t|g(t)-I_K(t)|\\le1",
+    "sources": [
+      {
+        "title": "Reference curves for the Gross Motor Function Measure",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18339799/"
+      },
+      {
+        "title": "Gross Motor Development by Age and Functional Level: Norwegian Registry Study",
+        "url": "https://doi.org/10.3390/jcm14010178",
+        "doi": "10.3390/jcm14010178"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "CanChild · tabulated GMFM-66 Canadian reference percentiles",
+        "url": "https://canchild.ca/system/tenon/assets/attachments/000/000/222/original/tabulated_gmfm66_percentiles.pdf"
+      },
+      {
+        "name": "Norwegian register · reference curves, Figure 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11721768/"
+      }
+    ],
+    "verificationCode": "verification/development.py",
+    "disease": {
+      "ja": "脳性麻痺",
+      "en": "Cerebral palsy"
+    },
+    "field": {
+      "ja": "参照曲線の最適近似",
+      "en": "Optimal reference-chart approximation"
+    },
+    "title": {
+      "ja": "少数の節点で運動発達の参照曲線をどこまで再現できるか",
+      "en": "What is the smallest faithful representation of motor reference curves?"
+    },
+    "background": {
+      "ja": "GMFM-66の年齢別・GMFCS別の参照値が公開され、カナダとノルウェーの曲線は類似すると報告されている。",
+      "en": "Published GMFM-66 curves vary by age and GMFCS level. Canadian and Norwegian curves were reported to be similar."
+    },
+    "definition": {
+      "ja": "カナダの各GMFCS群の年齢別中央値から、線形補間の最大誤差を1 GMFM-66点以下とする最少の元の年齢節点を選ぶ。次にノルウェーの中央値に対する圧縮前後の誤差差を共通年齢で比較する。",
+      "en": "For each Canadian GMFCS level, choose the fewest tabulated age knots whose linear interpolation approximates median GMFM-66 within one point at all tabulated ages. Measure the change in error against Norwegian medians at overlapping ages."
+    },
+    "assumptions": {
+      "ja": "両端を含め、測定範囲を外挿しない。1点は近似誤差の研究用予算で、臨床的変化の閾値ではない。",
+      "en": "Include both endpoints and avoid extrapolation. One point is a numerical error budget."
+    },
+    "known": {
+      "ja": "両国の大まかな一致は既報で、今回の課題は圧縮誤差と最適性の監査である。",
+      "en": "Broad cross-country agreement is established; this benchmark concerns approximation error and optimality."
+    },
+    "gap": {
+      "ja": "元の標準表の精度を守る最小節点数と、外部曲線に対する誤差増加は別に測定する必要がある。",
+      "en": "The minimum knot count and change in external approximation error require an explicitly defined calculation."
+    },
+    "criteria": {
+      "ja": "全候補線分の適合可否から最短経路を構成し、各群の最少節点数を証明する。ノルウェーとの誤差差を別に報告し、図の読取不確実性が1点以上なら外部判定は保留する。",
+      "en": "Certify minimality with a shortest path over all feasible segments. Report change in external error separately. Withhold external judgement where digitization uncertainty is at least one point."
+    },
+    "metrics": {
+      "ja": "節点数、内部最大誤差、外部中央値に対する平均絶対誤差の差。",
+      "en": "Knot count, maximum internal error and change in external median-curve MAE."
+    },
+    "importance": {
+      "ja": "発達基準の簡略化による情報損失を測る。個人の運動発達予測には使用しない。",
+      "en": "Quantifies chart simplification loss; it is not an individual trajectory prediction."
+    },
+    "verification": {
+      "ja": "同じ年齢格子で全区間を再評価する。ノルウェーの図を読む場合は独立二者が軸・系列を同定し精度を記録する。",
+      "en": "Replay every segment on the original grid. Two independent readers identify axes and series and report digitization precision for the Norwegian plot."
+    }
+  },
+  {
+    "id": "MS-K005",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "\\Delta=\\Pr(A_1=A_2\\mid J>0)-\\Pr(A_1=A_2\\mid J=0),\\quad J=|P_1\\cap P_2|",
+    "sources": [
+      {
+        "title": "The Gene Curation Coalition: A global effort to harmonize gene–disease evidence resources",
+        "url": "https://doi.org/10.1016/j.gim.2022.04.017",
+        "doi": "10.1016/j.gim.2022.04.017"
+      },
+      {
+        "title": "Gene2Phenotype: A Database of Structured Human Monogenic Diseases and Pathomechanisms",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7619723/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "GenCC · versioned assertion download",
+        "url": "https://thegencc.org/download"
+      },
+      {
+        "name": "EMBL-EBI · Gene2Phenotype developmental panel",
+        "url": "https://www.ebi.ac.uk/gene2phenotype/"
+      }
+    ],
+    "verificationCode": "verification/development.py",
+    "disease": {
+      "ja": "遺伝性発達障害",
+      "en": "Inherited developmental disorders"
+    },
+    "field": {
+      "ja": "独立した文献評価の一致",
+      "en": "Independent curation agreement"
+    },
+    "title": {
+      "ja": "文献の重複を除くと発達障害の遺伝子・疾患評価はどれだけ一致するか",
+      "en": "How much gene–disease agreement remains after accounting for shared citations?"
+    },
+    "background": {
+      "ja": "GenCCは提出組織間で遺伝子・疾患関連のエビデンス区分を調和させている。同じ研究論文を使う二つの評価は独立した再現とは限らない。",
+      "en": "GenCC harmonizes gene–disease validity assertions. Two curations can draw on the same published evidence."
+    },
+    "definition": {
+      "ja": "Gene2Phenotypeの発達障害パネルを対象範囲に限定し、GenCCの異なる提出組織の組を遺伝子、疾患ID、遺伝形式で厳密照合する。各組の最新の同一時点の判断を用い、公開PMIDが既知で重なる群と重ならない群で強いエビデンス分類の一致率を比較する。",
+      "en": "Restrict the domain with the developmental G2P panel. Match independent submitters in GenCC on gene, disease ID and inheritance. Using each submitter’s latest assertion as of a fixed date, compare high-evidence agreement when traceable PMID sets do or do not overlap."
+    },
+    "assumptions": {
+      "ja": "強い評価をStrongまたはDefinitiveと事前定義。公表文献欄なしは重複なしではなく不明。組織の同一別名・転載を照合する。",
+      "en": "Prespecify high as Strong or Definitive. Missing reference lists indicate unknown overlap. Reconcile aliases and copied submissions."
+    },
+    "known": {
+      "ja": "GenCCは標準化した区分と版付き公開ダウンロードを提供し、G2Pには発達障害パネルがある。",
+      "en": "GenCC distributes standardized versioned assertions, and G2P curates a developmental panel."
+    },
+    "gap": {
+      "ja": "資料の共有を層別した一致率とそのカバレッジは、この版での独自監査である。",
+      "en": "Citation-stratified agreement and its assessment coverage form a release-specific audit."
+    },
+    "criteria": {
+      "ja": "重複あり・なしの分子分母、未知群と除外理由を掲載。遺伝子単位で再標本化する。片層20組未満なら精度不足とし、網羅的な一致や疾患原因の証明にはしない。",
+      "en": "Report agreement counts by overlap, unknown coverage and exclusions; bootstrap by gene. Mark strata below 20 pairs insufficient for the planned comparison. Agreement is not disease causality."
+    },
+    "metrics": {
+      "ja": "層別一致率、差、遺伝子ブロック95%区間、未分類率。",
+      "en": "Stratified agreement, difference, gene-block interval and unclassified fraction."
+    },
+    "importance": {
+      "ja": "複数キュレーションの一致を独立エビデンスとして数える際の限界を示す。",
+      "en": "Clarifies dependence when separate databases are cited as corroboration."
+    },
+    "verification": {
+      "ja": "スナップショットのSHA-256を固定し、ID照合・PMID正規化・版の重複を点検。個別バリアント・症例情報を必要としない。",
+      "en": "Pin snapshot hashes and audit ID matching, PMID normalization and version deduplication. No variants or individual cases are required."
+    }
+  },
+  {
+    "id": "MS-K006",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "L=\\min_{n\\in\\mathcal F}\\frac{\\sum_{0\\le c-r\\le2}n_{rc}}{N},\\quad U=\\max_{n\\in\\mathcal F}\\frac{\\sum_{0\\le c-r\\le2}n_{rc}}{N}",
+    "sources": [
+      {
+        "title": "Systematic Review of Newborn Screening Programmes for Spinal Muscular Atrophy",
+        "url": "https://doi.org/10.3390/ijns10030049",
+        "doi": "10.3390/ijns10030049"
+      },
+      {
+        "title": "National Guideline: Newborn screening for SMA in Australia and New Zealand",
+        "url": "https://www.unsw.edu.au/content/dam/pdfs/medicine-health/clinical-medicine/research-reports/nbs-for-sma/2025-07-nbs-for-sma-technical-report.pdf"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "International systematic review · Table 5 and primary study references",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11270196/"
+      },
+      {
+        "name": "Australian and New Zealand guideline · communication question",
+        "url": "https://www.unsw.edu.au/content/dam/pdfs/medicine-health/clinical-medicine/research-reports/nbs-for-sma/2025-07-nbs-for-sma-technical-report.pdf"
+      }
+    ],
+    "verificationCode": "verification/development.py",
+    "disease": {
+      "ja": "脊髄性筋萎縮症",
+      "en": "Spinal muscular atrophy"
+    },
+    "field": {
+      "ja": "新生児スクリーニング運用",
+      "en": "Newborn screening operations"
+    },
+    "title": {
+      "ja": "新生児スクリーニングの集計時刻から家族連絡までの日数は分かるか",
+      "en": "Can aggregate screening milestones identify the delay before family contact?"
+    },
+    "background": {
+      "ja": "陽性結果の家族への通知時期についてガイドラインが検討している。多くの事業の報告は出生から各時点までの中央値で、個々の待ち時間とは異なる。",
+      "en": "Guidelines discuss when to communicate a positive screen. Programmes often report median age at each milestone rather than within-infant elapsed time."
+    },
+    "definition": {
+      "ja": "Table 5の初回陽性結果Rと家族連絡Cが同一群の暦日で記載された事業だけを使う。集計された人数・中央値・範囲・明示された分位の制約とC≥Rを満たす全整数度数表で、C−R≤2日の割合の上下限を求める。",
+      "en": "From published Table 5, retain programmes reporting initial positive result R and parent contact C on a shared cohort and calendar-day scale. Bound the fraction C−R≤2 over integer count tables satisfying all published counts, ranges, explicitly defined quantiles and C≥R."
+    },
+    "assumptions": {
+      "ja": "2日は研究用の比較幅。出生を0日または1日とする慣行、稼働日と暦日、中央値の定義と丸めをそろえる。",
+      "en": "Two days is a project comparison margin. Harmonize day-zero conventions, business versus calendar days and rounding/median definitions."
+    },
+    "known": {
+      "ja": "国際レビューは事業ごとの出生から各工程までの代表値を公開している。",
+      "en": "An international review tabulates programme-level ages at screening milestones."
+    },
+    "gap": {
+      "ja": "中央値の差から同一児の遅延分布は特定できない。特定可能な幅そのものがこの課題の対象。",
+      "en": "A difference of marginal medians does not identify a paired delay distribution. The width of the identified set is the target."
+    },
+    "criteria": {
+      "ja": "少なくとも2事業を原報まで監査。整数最適化で限界を達成する集計表と最適性証拠を示す。母集団・追跡数・時間上限を整合できない事業は不足と報告し、便宜的な日数上限を導入しない。",
+      "en": "Audit at least two programmes against primary reports. Supply attaining aggregate tables and certificates of optimality. Mark unmatched populations, unknown denominators or unsupported time domains insufficient rather than imposing an arbitrary final day."
+    },
+    "metrics": {
+      "ja": "2日以内連絡割合の識別区間と幅、比較可能な事業数。",
+      "en": "Identified interval and width for contact within two days and the number of comparable programmes."
+    },
+    "importance": {
+      "ja": "迅速な連絡の実態を測るために必要な追加集計を特定する。",
+      "en": "Identifies aggregate reporting needed to measure timely communication."
+    },
+    "verification": {
+      "ja": "同じ公表制約を第三者が再構成し、違反する表を棄却する。数学的に可能な表は実際の遅延例と区別する。",
+      "en": "Independently reconstruct marginal constraints and reject infeasible tables. Synthetic witnesses are not actual patient records."
+    }
+  },
+  {
+    "id": "MS-K007",
+    "type": "B",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "U_0(E)=-\\log(0.05)/E,\\quad f=\\frac{\\#\\{E>0:U_0(E)\\ge0.5\\}}{\\#\\{E>0\\}}",
+    "sources": [
+      {
+        "title": "gnomAD v4.1.1 · updated constraint methodology",
+        "url": "https://gnomad.broadinstitute.org/news/2026-03-gnomad-v4-1-1/"
+      },
+      {
+        "title": "The mutational constraint spectrum quantified from variation in 141,456 humans",
+        "url": "https://doi.org/10.1038/s41586-020-2308-7",
+        "doi": "10.1038/s41586-020-2308-7"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "gnomAD v4.1.1 · public gene constraint metrics",
+        "url": "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1.1/constraint/gnomad.v4.1.1.constraint_metrics.tsv.bgz"
+      },
+      {
+        "name": "Gene2Phenotype · developmental disorders panel",
+        "url": "https://www.ebi.ac.uk/gene2phenotype/"
+      }
+    ],
+    "verificationCode": "verification/development.py",
+    "disease": {
+      "ja": "単一遺伝子性発達障害",
+      "en": "Monogenic developmental disorders"
+    },
+    "field": {
+      "ja": "公開集計の統計的検出限界",
+      "en": "Statistical resolution of aggregate data"
+    },
+    "title": {
+      "ja": "発達障害研究の公開遺伝子集計は、どこまで減少率を識別できるか",
+      "en": "What fraction of developmental-panel summaries can resolve a depletion margin?"
+    },
+    "background": {
+      "ja": "期待イベントが少ない場合、観測件数が0でも減少の大きさを精度よく決められない。gnomADのリリース間で公式制約指標の計算法も変わっている。",
+      "en": "With few expected events, observing zero may still give a wide rate interval. The official gnomAD constraint calculation has also changed across releases."
+    },
+    "definition": {
+      "ja": "発達障害パネルとgnomAD v4.1.1の対応が一意な常染色体の公表期待件数Eを使う。Poisson(θE)という独自モデルで、0件観測の片側95%上限が便宜的比率0.5未満になり得ない行の割合を集計する。",
+      "en": "For uniquely mapped autosomal rows in the developmental panel and gnomAD v4.1.1, use the published expected event count E. Under a project Poisson(θE) model, report the fraction whose best-case one-sided 95% upper limit at zero events cannot fall below the research ratio 0.5."
+    },
+    "assumptions": {
+      "ja": "事前に1遺伝子1転写産物の選択と品質フィルターを固定。Eを条件付き既知として扱う。E欠測・0は別計上。",
+      "en": "Freeze a one-transcript-per-gene rule and quality filters. Condition on E as known; count absent and zero E separately."
+    },
+    "known": {
+      "ja": "gnomADは集約された期待件数・制約指標を公開する。ここでの上限は公式LOEUFの再現ではない。",
+      "en": "gnomAD releases aggregate expectations and constraint scores. This exercise uses its own Poisson bound, distinct from official LOEUF."
+    },
+    "gap": {
+      "ja": "特定パネルの検出力不足の割合は、版・選択・モデルの明示が必要な独自計算である。",
+      "en": "The fraction lacking resolution is a project estimate conditional on release, selection and model."
+    },
+    "criteria": {
+      "ja": "対応前後の分母、欠測数、Eの固定階級別割合を報告。全項目で境界式の判定とPoisson確率の直接計算が一致することを確認し、別の転写産物ルールで感度分析する。",
+      "en": "Report denominators, missing counts and fractions by prespecified E bands. Verify threshold calls against direct Poisson probabilities and repeat with an alternative transcript rule."
+    },
+    "metrics": {
+      "ja": "解像度不足の割合、件数、転写産物ルール間の割合差。",
+      "en": "Fraction below the chosen resolution, count and sensitivity to transcript selection."
+    },
+    "importance": {
+      "ja": "陰性の研究結果を解釈する前に、集計の有限標本限界を評価する。",
+      "en": "Evaluates finite-sample resolution before interpreting an absence of observed events."
+    },
+    "verification": {
+      "ja": "二者が別々に同じ版と公表集計だけを使って再計算する。出力は集計のみとし、疾患原因や介入候補のランキングを生成しない。",
+      "en": "Independently recompute from the same published summary release. Output only aggregate counts and resolution estimates."
+    }
+  }
+]

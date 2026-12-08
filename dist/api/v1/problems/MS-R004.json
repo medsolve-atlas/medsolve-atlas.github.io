@@ -1,0 +1,77 @@
+{
+  "title": {
+    "ja": "脳卒中後歩行の予測誤差は、症例構成の違いにどこまで耐えるか",
+    "en": "How sensitive is a post-stroke walking calibration gap to case mix?"
+  },
+  "disease": {
+    "ja": "脳卒中後の歩行障害",
+    "en": "Post-stroke walking impairment"
+  },
+  "field": {
+    "ja": "予測モデルの外部評価",
+    "en": "Prediction model validation"
+  },
+  "definition": {
+    "ja": "時間的外部検証の表2から16・26週の各スコアの旧予測Pと検証集団観測率Aだけを抽出。両時点で報告のある共通スコアを均等にした重みuを基準に、各重みw≥0、総和1、全変動距離≤0.20で、符号付き過大予測平均の最小と最大を求める。",
+    "en": "From Table 2 of the temporal validation, extract original predictions P and validation-only observed rates A at 16 and 26 weeks. Over score categories reported at both times, center at uniform weights u and compute extreme mean overprediction under nonnegative weights summing to one within total variation 0.20 of u."
+  },
+  "assumptions": {
+    "ja": "結合コホートの列Cや改訂予測を使わない。整数％は四捨五入の±0.5ポイントに展開し0～100%に切る。欠測セル、退院後追跡、死亡の原著取扱いを明記。",
+    "en": "Exclude pooled C and revised predictions. Expand rounded whole percentages by ±0.5 points and clip to 0–100%. Record missing cells and original follow-up/death handling."
+  },
+  "known": {
+    "ja": "原研究はTWISTを開発し、別時期の集団の分析で後半2時点の過大予測を報告した。",
+    "en": "The development study introduced TWIST. Temporal validation reported optimism at later follow-up."
+  },
+  "gap": {
+    "ja": "公表済みの方向性が、この明示的な再重み付けと数値丸めにどの程度頑健かを評価する。",
+    "en": "Evaluate robustness of the published direction to an explicit family of case-mix shifts and rounding."
+  },
+  "criteria": {
+    "ja": "各時点で丸め・重みの最悪条件でもB>0なら、その時点の公表率で方向の頑健性を支持。0を含む場合は反例の重みを提出。患者単位の確率推定としては扱わない。",
+    "en": "At each time support robustness of the direction in these published rates only if the minimum over rounding and weights exceeds zero. Otherwise submit a witness mixture reaching or crossing zero."
+  },
+  "metrics": {
+    "ja": "時点別の最小・最大過大予測（ポイント）、端点の重み、採用スコア数。",
+    "en": "Minimum/maximum overprediction in percentage points at each week, extremal weights and included score count."
+  },
+  "importance": {
+    "ja": "予測ツールの集団間移植に必要な仮定を明示できる。",
+    "en": "Identifies assumptions needed to interpret transfer of a recovery prediction tool."
+  },
+  "verification": {
+    "ja": "集計表を2人が独立抽出し、線形計画と極値重みの直接代入を照合。丸めと症例構成の幅に対する感度であり、標本誤差の信頼区間とは区別する。",
+    "en": "Independently extract aggregate cells, compare a linear program with direct substitution of its extremal weights, and distinguish rounding/case-mix sensitivity from sampling uncertainty."
+  },
+  "id": "MS-R004",
+  "type": "C",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "歩行自立までのTWIST予測は時点やスコア群で較正が異なる。集団のスコア構成が違えば、誤差の全体平均も変わりうる。",
+    "en": "TWIST calibration for independent walking varies by week and score. A different mix of scores can change average calibration error."
+  },
+  "formula": "B_t(w)=\\sum_s w_s(P_{st}-A_{st}),\\quad\\tfrac12\\sum_s|w_s-u_s|\\le0.20",
+  "datasets": [
+    {
+      "name": "Temporal validation, Table 2 · aggregate rates",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13201889/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The TWIST Tool Predicts When Patients Will Recover Independent Walking After Stroke",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35586876/"
+    },
+    {
+      "title": "Temporal External Validation of the TWIST Prediction Tool for Time to Independent Walking after Stroke",
+      "url": "https://doi.org/10.1177/15459683261417638",
+      "doi": "10.1177/15459683261417638"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "referenceCode": "references/rehab_metrics.py",
+  "verificationCode": "references/rehab_metrics.py"
+}

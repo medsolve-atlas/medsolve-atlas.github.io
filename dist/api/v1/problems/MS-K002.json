@@ -1,0 +1,80 @@
+{
+  "id": "MS-K002",
+  "type": "B",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "\\max(0,a+b-n)\\le n_{A\\cap B}\\le\\min(a,b)",
+  "sources": [
+    {
+      "title": "A prospective 14-year follow-up study of the persistence and recovery of stuttering",
+      "url": "https://doi.org/10.1016/j.jfludis.2024.106058",
+      "doi": "10.1016/j.jfludis.2024.106058"
+    },
+    {
+      "title": "The History of Stuttering by 7 Years of Age",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28979988/"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Iceland · 14-year summary outcomes",
+      "url": "https://doi.org/10.1016/j.jfludis.2024.106058"
+    },
+    {
+      "name": "Community cohort · recovery by age seven",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28979988/"
+    }
+  ],
+  "verificationCode": "verification/development.py",
+  "disease": {
+    "ja": "発達性吃音",
+    "en": "Developmental stuttering"
+  },
+  "field": {
+    "ja": "回復定義の一致",
+    "en": "Recovery definition agreement"
+  },
+  "title": {
+    "ja": "外から聞こえる発話だけで回復を数えると何を見落とすか",
+    "en": "How much persistent stuttering can an overt-only recovery rule miss?"
+  },
+  "background": {
+    "ja": "発達性吃音では、繰り返し等が目立たなくなっても本人の自覚が続く場合がある。",
+    "en": "Observable disfluency and self-reported stuttering can diverge during follow-up."
+  },
+  "definition": {
+    "ja": "同一時点・同一追跡人数の公開集計で「吃音音節が3%未満」Aと「総合判定で持続」Bの重なりを調べる。14年追跡研究を起点に7歳追跡等を検討し、同じ定義を取得できた研究だけを外部比較に使う。",
+    "en": "In a single observed follow-up cohort, bound the overlap of A (under 3% syllables stuttered) and B (persistent under the broader assessment). Start with the 14-year study and examine other cohorts, including the age-7 cohort, for genuinely matching definitions."
+  },
+  "assumptions": {
+    "ja": "症状を外から観察する尺度と、自己申告・総合判定を独立と仮定しない。脱落者を回復に算入しない。",
+    "en": "Make no independence assumption between observed speech and broader ratings. Lost participants are not classified as recovered."
+  },
+  "known": {
+    "ja": "14年追跡研究は、外見上の発話と本人の経験を区別して報告した。",
+    "en": "The 14-year cohort distinguished speech samples from subjective experience."
+  },
+  "gap": {
+    "ja": "異なる回復定義の不一致を公開分母だけからどこまで求められるかが対象。",
+    "en": "The gate quantifies what public denominators can establish about classification disagreement."
+  },
+  "criteria": {
+    "ja": "公表クロス表があれば正確な人数を検算し、周辺人数だけなら上下限を達成する2表を示す。丸め表示は全整数候補を列挙。定義を揃えられない外部コホートは不足とする。",
+    "en": "Verify the joint count if available. Otherwise produce two tables attaining the bounds, enumerating every count compatible with rounded percentages. Mark incompatible external cohorts insufficient."
+  },
+  "metrics": {
+    "ja": "両条件に該当する人数と、追跡完了者に占める割合の範囲。",
+    "en": "Bounds on joint counts and proportions of assessed participants."
+  },
+  "importance": {
+    "ja": "気づかれにくい困難を取りこぼす可能性を、測定定義から明らかにする。",
+    "en": "Quantifies under-ascertainment associated with a particular measurement rule."
+  },
+  "verification": {
+    "ja": "研究ごとに閾値、報告者、追跡年齢、欠測数と分母を独立抽出し、矛盾する分類を混合しない。",
+    "en": "Independently verify thresholds, informants, follow-up age and missingness within each cohort."
+  }
+}

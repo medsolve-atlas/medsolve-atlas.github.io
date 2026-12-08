@@ -1,0 +1,80 @@
+{
+  "title": {
+    "ja": "再生芽と無傷肢を区別する発現指標は別研究に移せるか",
+    "en": "Can a regeneration-state score transfer between axolotl studies?"
+  },
+  "disease": {
+    "ja": "組織再生",
+    "en": "Tissue regeneration"
+  },
+  "field": {
+    "ja": "単一細胞ベンチマーク",
+    "en": "Single-cell benchmarking"
+  },
+  "definition": {
+    "ja": "GSE106269の成人結合組織で無傷と再生芽（3、5、8、11、18日）の二値分類を開発。独立したGSE121737で著者注釈の間葉系のみを対象に、無傷とearly/medium budを判別する。創傷治癒期は評価外。試料単位のスコアは細胞予測の中央値。",
+    "en": "Develop an intact-versus-blastema classifier on adult connective tissue from GSE106269 (3,5,8,11,18 days for blastema). On independent GSE121737 author-annotated mesenchyme, distinguish intact from early/medium-bud samples; exclude wound healing. Use median cell prediction per biological sample."
+  },
+  "assumptions": {
+    "ja": "共有する一対一の転写産物・遺伝子を同定し、対応表をロック。細胞やライブラリを独立動物の代用にしない。テストラベルで閾値を選ばない。",
+    "en": "Freeze one-to-one transcript/gene mappings. Do not count cells or technical libraries as independent animals. Do not tune thresholds on test labels."
+  },
+  "known": {
+    "ja": "原著は結合組織の再生過程と再生芽の細胞多様性を報告している。",
+    "en": "The source studies document connective-tissue trajectories and cellular diversity in the blastema."
+  },
+  "gap": {
+    "ja": "固定した集団・段階を用い、分野横断の生物種一般化を仮定せず、研究間の性能差を測る。",
+    "en": "Measure cross-study performance under a fixed stage and population definition within one species."
+  },
+  "criteria": {
+    "ja": "外部のbalanced accuracy≥0.75、訓練データで固定した最近傍セントロイド法より≥0.05改善、独立実験単位を層別再標本化した95%区間の差の下限>0。単位数が各クラス3未満なら記述評価のみ。",
+    "en": "Require external balanced accuracy ≥0.75, ≥0.05 gain over the training-only nearest-centroid classifier and a positive lower 95% stratified bootstrap bound for the paired difference. Fewer than three independent test units per class permits descriptive evaluation only."
+  },
+  "metrics": {
+    "ja": "独立試料ごとのbalanced accuracy、対応差と95%区間。",
+    "en": "Balanced accuracy over biological samples, paired difference and 95% interval."
+  },
+  "importance": {
+    "ja": "種や臨床疾患に外挿する前に、再生状態の測定が研究間で再現できるか評価できる。",
+    "en": "Tests whether a regeneration-state measurement transfers between experiments before broader biological claims."
+  },
+  "verification": {
+    "ja": "試料別にlog1p(CPM)平均を作り、共通遺伝子のクラス重心とのユークリッド距離をベースラインにする。パラメーターは訓練のみ、外部再標本化10,000回、seed=20261208。",
+    "en": "Build sample means of log1p(CPM); the baseline uses Euclidean distance to training class centroids on shared genes. Fit on development data only; use 10,000 external bootstrap draws, seed 20261208."
+  },
+  "id": "MS-N012",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "異なる研究がウーパールーパーの無傷肢と再生芽を単一細胞で測定した。実験系の違いが予測を難しくする。",
+    "en": "Two studies profiled intact axolotl limbs and regenerating blastemas at single-cell resolution. Protocol differences complicate transfer."
+  },
+  "formula": "\\Delta A=\\operatorname{BA}_{\\rm new}-\\operatorname{BA}_{\\rm centroid}",
+  "datasets": [
+    {
+      "name": "GSE106269",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106269"
+    },
+    {
+      "name": "GSE121737",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121737"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Single-cell analysis uncovers convergence of cell identities during axolotl limb regeneration",
+      "url": "https://doi.org/10.1126/science.aaq0681",
+      "doi": "10.1126/science.aaq0681"
+    },
+    {
+      "title": "Transcriptomic landscape of the blastema niche in regenerating adult axolotl limbs at single-cell resolution",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121737"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

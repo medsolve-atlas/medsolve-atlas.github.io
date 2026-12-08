@@ -1,0 +1,72 @@
+{
+  "id": "MS-S014",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "\\tau=\\min\\{t: O_{t+j}>U_{t+j}\\ \\text{for}\\ j=0,1,2\\}",
+  "history": [],
+  "datasets": [
+    {
+      "name": "NCD-RisC archived 2024 BMI age-standardised country CSV",
+      "url": "https://www.ncdrisc.org/archives.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Worldwide trends in underweight and obesity from 1990 to 2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38432237/",
+      "doi": "10.1016/S0140-6736(23)02750-2"
+    }
+  ],
+  "title": {
+    "ja": "肥満が低体重を上回った年をどこまで特定できるか",
+    "en": "Dating crossovers between national obesity and underweight prevalence"
+  },
+  "disease": {
+    "ja": "肥満・低体重",
+    "en": "Obesity and underweight"
+  },
+  "field": {
+    "ja": "集団疫学",
+    "en": "Population epidemiology"
+  },
+  "background": {
+    "ja": "国別の低体重と肥満の推定値には不確実性があり、平均値の交差年だけでは転換時期を確定できない。",
+    "en": "National obesity and underweight estimates have uncertainty; a crossing of point estimates alone does not fix its timing."
+  },
+  "definition": {
+    "ja": "1990–2022年の成人男女別NCD-RisC 2024国別年齢標準化CSVで、肥満割合が低体重割合を初めて3年続けて上回る開始年を調べる。各年の公表95%区間を感度集合とし、開始年候補全体と、一度も起きない可能性を国・性別ごとに返す。",
+    "en": "Using the archived 2024 NCD-RisC adult country-by-sex standardized series for 1990–2022, find feasible first starting years of three consecutive years with obesity prevalence above underweight. Return every feasible first year and whether no qualifying run is possible using published marginal 95% intervals as sensitivity sets."
+  },
+  "assumptions": {
+    "ja": "各年に0≤O,U≤1かつO+U≤1。年をまたぐ追加制約は置かない。等号は超過に含めない。欠測国・性別は扱わない。",
+    "en": "Require 0≤O,U≤1 and O+U≤1 within each year. Impose no cross-year constraints. Equality is not exceedance. Exclude incomplete series."
+  },
+  "known": {
+    "ja": "原著は低体重と肥満の国別推移をベイズモデルで推定した。公開する周辺区間から同時確率は復元できない。",
+    "en": "The original study estimates country trends with a Bayesian model. Marginal intervals alone do not identify joint posterior probabilities."
+  },
+  "gap": {
+    "ja": "この3年継続ルールについて、点推定の交差年が感度集合の下で一意かを調べる。",
+    "en": "This first-run rule asks which point-estimate crossover dates remain unique in the sensitivity set."
+  },
+  "criteria": {
+    "ja": "集合を独立実装で全行一致させ、各候補年に実現可能な経路を提示。候補外の年を不可能とする論証を添え、3年未満のテスト系列、等号・終端を網羅する。",
+    "en": "Require exact set agreement across all rows with an independent implementation, witness paths for every candidate year, an exclusion argument, and tests for series shorter than three years, equalities and end effects."
+  },
+  "metrics": {
+    "ja": "候補年集合の一致率100%、一意な系列の割合、交差なしの可能性。",
+    "en": "Exact candidate-set agreement, uniquely dated fraction and no-run feasibility."
+  },
+  "importance": {
+    "ja": "集計された疫学時系列で時期をどの程度絞り込めるかを示す。",
+    "en": "Quantifies timing precision obtainable from aggregate epidemiologic series."
+  },
+  "verification": {
+    "ja": "2024版のみ固定し、短い系列では全列挙し長い系列の判定と比較。区間直積の結果を確率的な95%同時区間と表示しない。",
+    "en": "Pin the 2024 release. Compare with exhaustive short-series enumeration and validate witnesses. Cartesian sensitivity sets do not constitute a joint 95% probability region."
+  },
+  "verificationCode": "api/verification.md"
+}

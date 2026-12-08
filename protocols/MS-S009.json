@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "problem_id": "MS-S009",
+  "method": "locus_marker_audit",
+  "full_criterion": false,
+  "max_state": "COMPUTATIONALLY VERIFIED",
+  "population": "424 eGFRcrea loci in Stanzick et al. (2021), Figure 2a (version of record), original lead variant per locus",
+  "published_categories": {"both":202,"cystatin_only":118,"bun_only":28,"neither_reported":76},
+  "reference": {
+    "doi": "10.1038/s41467-021-24491-0",
+    "url": "https://epub.uni-regensburg.de/51444/1/s41467-021-24491-0.pdf",
+    "consortium": "https://ckdgen.imbi.uni-freiburg.de/datasets/stanzick-et-al-2021/",
+    "location": "Figure 2a on journal page 4",
+    "attribution": "K. J. Stanzick et al., Nature Communications 12, 4350 (2021). Figure categories transcribed into JSON; no participant data.",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "protocol": "First compare the four published support categories as a reference check. For the project audit, submit one source lead identifier per locus, with ordered pair of statuses [eGFRcys,BUN]. Allowed values are supported, unsupported, unmeasured. Record the actual assay coverage. The published no-reported-support category pools all loci with no positive marker; it is not evidence that both markers were measured. Recompute D=(cystatin-only + BUN-only)/jointly measured among loci with both measurements. Provide independent source extraction, variant/allele alignment, test direction, multiplicity, exclusions, data release/hash and code release/hash. Two independent groups audit every locus ID, source thresholds, missingness and aggregate outputs. This endpoint audits the submitted reconstruction of a published population and does not claim independent patient-cohort generalization."
+}

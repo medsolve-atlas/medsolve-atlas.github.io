@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MS-O001 · MedSolve</title><link rel="stylesheet" href="reader.css"><body><nav><a href="../index.html#/problem/MS-O001">MS-O001</a></nav><main><h1
+id="ms-o001--切替分枝モデルの一様絶滅--extinction-under-every-switching-schedule">MS-O001
+· 切替分枝モデルの一様絶滅 / Extinction under every switching
+schedule</h1>
+<h2 id="結果--result">結果 / Result</h2>
+<table>
+<thead>
+<tr class="header">
+<th>対象 / Quantity</th>
+<th>値 / Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>同時スペクトル半径 / Joint spectral radius</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">\lambda=1/2+\sqrt{3}/5</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>保証区間 / Certified interval</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0.84641016</mn><mo>,</mo><mn>0.84641017</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.84641016,0.84641017]</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>区間幅 / Width</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>絶滅確率 / Probability of eventual extinction</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+for every fixed deterministic schedule and finite initial
+population</td>
+</tr>
+</tbody>
+</table>
+<h2 id="証明">証明</h2>
+<p>登録行列を
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mi>M</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">A=M_0</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mi>M</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">B=M_1</annotation></semantics></math>
+とする。行は親型、列は子型を表す。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">r=\sqrt{3}</annotation></semantics></math>、正の<strong>行</strong>ベクトルを
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell=(r,1)</annotation></semantics></math>
+とおく。直接代入すると</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mi>A</mi><mo>=</mo><mi>λ</mi><mo>ℓ</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>λ</mi><mo>ℓ</mo><mo>−</mo><mo>ℓ</mo><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>/</mi><mn>4</mn><mo>−</mo><mn>2</mn><mi>/</mi><mn>5</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mi>/</mi><mn>10</mn><mo>−</mo><mi>r</mi><mi>/</mi><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\ell A=\lambda\ell,\qquad
+\lambda\ell-\ell B=(r/4-2/5,\ 1/10-r/20)&gt;0 .
+</annotation></semantics></math></p>
+<p>最後の不等式は成分ごとに成立する。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>5</mn><mo>&lt;</mo><mi>r</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">8/5&lt;r&lt;2</annotation></semantics></math>
+は両端を二乗して確認できる。列ベクトルの重み付きノルムを
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mo>ℓ</mo></msub><mo>=</mo><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert x\rVert_\ell=\ell |x|</annotation></semantics></math>
+とする。両行列
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+は非負なので
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>M</mi><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>M</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|Mx|\le M|x|</annotation></semantics></math>
+より
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">∥</mo><mi>M</mi><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mo>ℓ</mo></msub><mo>≤</mo><mi>λ</mi><mo stretchy="false" form="prefix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mo>ℓ</mo></msub></mrow><annotation encoding="application/x-tex">\lVert Mx\rVert_\ell\le\lambda\lVert x\rVert_\ell</annotation></semantics></math>。任意の長さ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+の積の誘導ノルムは
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>λ</mi><mi>t</mi></msup><annotation encoding="application/x-tex">\lambda^t</annotation></semantics></math>
+以下である。すべての世代で
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+を選ぶと、非負の
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ne0</annotation></semantics></math>
+に対し
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><msup><mi>A</mi><mi>t</mi></msup><mi>x</mi><mo>=</mo><msup><mi>λ</mi><mi>t</mi></msup><mo>ℓ</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ell A^t x=\lambda^t\ell x</annotation></semantics></math>
+なので等号を達成する。したがって同時スペクトル半径はちょうど
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+である。</p>
+<p>初期細胞数を行ベクトル
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=(z_1,z_2)</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+世代の積を時間順に
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>t</mi></msub><mo>=</mo><msub><mi>M</mi><msub><mi>s</mi><mn>1</mn></msub></msub><mi>⋯</mi><msub><mi>M</mi><msub><mi>s</mi><mi>t</mi></msub></msub></mrow><annotation encoding="application/x-tex">P_t=M_{s_1}\cdots M_{s_t}</annotation></semantics></math>
+とする。登録された分枝則から
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>Z</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><msub><mi>Z</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msub><mi>Z</mi><mi>t</mi></msub><msub><mi>M</mi><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></msub></mrow><annotation encoding="application/x-tex">\mathbb E[Z_{t+1}\mid Z_t]=Z_tM_{s_{t+1}}</annotation></semantics></math>、従って
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msub><mi>Z</mi><mi>t</mi></msub><mo>=</mo><mi>z</mi><msub><mi>P</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\mathbb E Z_t=zP_t</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>1</mn></msub><mi>/</mi><mi>r</mi><mo>,</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C=\max(z_1/r,z_2)</annotation></semantics></math>
+とおけば
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≤</mo><mi>C</mi><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">z\le C\ell</annotation></semantics></math>。非負行列の積は成分ごとの大小関係を保存し、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><msub><mi>P</mi><mi>t</mi></msub><mo>≤</mo><msup><mi>λ</mi><mi>t</mi></msup><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">\ell P_t\le\lambda^t\ell</annotation></semantics></math>
+となる。生存時は総細胞数が少なくとも1なので</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Z</mi><mi>t</mi></msub><mo>≠</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>Z</mi><mrow><mi>t</mi><mo>,</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>Z</mi><mrow><mi>t</mi><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>z</mi><msub><mi>P</mi><mi>t</mi></msub><mn>𝟏</mn><mo>≤</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>λ</mi><mi>t</mi></msup><mo>→</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Pr(Z_t\ne0)\le\mathbb E[Z_{t,1}+Z_{t,2}]
+=zP_t\mathbf1\le C(r+1)\lambda^t\longrightarrow0 .
+</annotation></semantics></math></p>
+<p>零集団は吸収状態であり、生存事象は世代とともに減少する。よって永久に生存する確率は0である。指数率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+は期待値を定める行列積の最悪増幅率で、生存確率には上界を与える。結論の適用範囲は指定された2行列の数理モデルである。</p>
+<h2 id="proof-in-english">Proof in English</h2>
+<p>For the registered parent-row mean matrices, the positive row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mn>3</mn></msqrt><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell=(\sqrt{3},1)</annotation></semantics></math>
+is a left eigenvector of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mi>B</mi><mo>&lt;</mo><mi>λ</mi><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">\ell B&lt;\lambda\ell</annotation></semantics></math>
+componentwise, by the displayed residual and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>5</mn><mo>&lt;</mo><msqrt><mn>3</mn></msqrt><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">8/5&lt;\sqrt{3}&lt;2</annotation></semantics></math>.
+In the column norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">∥</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">∥</mo><mo>ℓ</mo></msub><mo>=</mo><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\lVert x\rVert_\ell=\ell |x|</annotation></semantics></math>,
+nonnegativity gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>M</mi><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mo>ℓ</mo><mi>M</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>λ</mi><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\ell|Mx|\le\ell M|x|\le\lambda\ell|x|</annotation></semantics></math>.
+Every
+length-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+product has induced norm at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>λ</mi><mi>t</mi></msup><annotation encoding="application/x-tex">\lambda^t</annotation></semantics></math>.
+The constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+schedule attains that bound on every nonzero nonnegative column, so the
+joint spectral radius equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.</p>
+<p>For any finite initial row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+conditional expectation under the branching law gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msub><mi>Z</mi><mi>t</mi></msub><mo>=</mo><mi>z</mi><msub><mi>P</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\mathbb E Z_t=zP_t</annotation></semantics></math>,
+with the product in chronological order. The row domination
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≤</mo><mi>C</mi><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">z\le C\ell</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>1</mn></msub><mi>/</mi><msqrt><mn>3</mn></msqrt><mo>,</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C=\max(z_1/\sqrt{3},z_2)</annotation></semantics></math>,
+implies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msub><mi>Z</mi><mi>t</mi></msub><mn>𝟏</mn><mo>≤</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mn>3</mn></msqrt><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>λ</mi><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">\mathbb E Z_t\mathbf{1}\le C(\sqrt{3}+1)\lambda^t</annotation></semantics></math>.
+This bounds the probability of survival to generation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+Since zero is absorbing, these survival events decrease to perpetual
+survival, whose probability is zero. This proves almost-sure eventual
+extinction for every deterministic schedule in the specified model.</p>
+<h2 id="再現--reproduction">再現 / Reproduction</h2>
+<p>リポジトリ直下で次を実行する。Python
+3の標準ライブラリのみを使用する。Run from the repository root with
+Python 3.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> evidence/extinction_exact.py</span></code></pre></div>
+<p>検算は登録プロトコルから両行列を読み、上式の係数を有理数で照合する。小数の上下端
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>,</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">L,U</annotation></semantics></math>
+は
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mn>5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><msqrt><mn>3</mn></msqrt><mo>&lt;</mo><mn>5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">0&lt;5(L-1/2)&lt;\sqrt{3}&lt;5(U-1/2)</annotation></semantics></math>
+を二乗して検証する。別の有理数証明書
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mo>ℓ</mo><mo accent="true">̃</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>173205081</mn><mo>,</mo><mn>100000000</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tilde\ell=(173205081,100000000)</annotation></semantics></math>
+についても
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mo>ℓ</mo><mo accent="true">̃</mo></mover><mi>M</mi><mo>≤</mo><mi>U</mi><mover><mo>ℓ</mo><mo accent="true">̃</mo></mover></mrow><annotation encoding="application/x-tex">\tilde\ell M\le U\tilde\ell</annotation></semantics></math>
+を全列で確認する。</p>
+<p>The checker reads both matrices from the registered protocol and uses
+exact fractions for all comparisons. It checks the interval by squaring
+its positive transformed endpoints and separately validates the rational
+left-weight upper bound on all four columns. The probability argument
+above is a mathematical proof; the program checks the finite arithmetic
+in its certificate.</p>
+</main></body></html>

@@ -1,0 +1,80 @@
+{
+  "id": "MS-K007",
+  "type": "B",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "U_0(E)=-\\log(0.05)/E,\\quad f=\\frac{\\#\\{E>0:U_0(E)\\ge0.5\\}}{\\#\\{E>0\\}}",
+  "sources": [
+    {
+      "title": "gnomAD v4.1.1 · updated constraint methodology",
+      "url": "https://gnomad.broadinstitute.org/news/2026-03-gnomad-v4-1-1/"
+    },
+    {
+      "title": "The mutational constraint spectrum quantified from variation in 141,456 humans",
+      "url": "https://doi.org/10.1038/s41586-020-2308-7",
+      "doi": "10.1038/s41586-020-2308-7"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "gnomAD v4.1.1 · public gene constraint metrics",
+      "url": "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1.1/constraint/gnomad.v4.1.1.constraint_metrics.tsv.bgz"
+    },
+    {
+      "name": "Gene2Phenotype · developmental disorders panel",
+      "url": "https://www.ebi.ac.uk/gene2phenotype/"
+    }
+  ],
+  "verificationCode": "verification/development.py",
+  "disease": {
+    "ja": "単一遺伝子性発達障害",
+    "en": "Monogenic developmental disorders"
+  },
+  "field": {
+    "ja": "公開集計の統計的検出限界",
+    "en": "Statistical resolution of aggregate data"
+  },
+  "title": {
+    "ja": "発達障害研究の公開遺伝子集計は、どこまで減少率を識別できるか",
+    "en": "What fraction of developmental-panel summaries can resolve a depletion margin?"
+  },
+  "background": {
+    "ja": "期待イベントが少ない場合、観測件数が0でも減少の大きさを精度よく決められない。gnomADのリリース間で公式制約指標の計算法も変わっている。",
+    "en": "With few expected events, observing zero may still give a wide rate interval. The official gnomAD constraint calculation has also changed across releases."
+  },
+  "definition": {
+    "ja": "発達障害パネルとgnomAD v4.1.1の対応が一意な常染色体の公表期待件数Eを使う。Poisson(θE)という独自モデルで、0件観測の片側95%上限が便宜的比率0.5未満になり得ない行の割合を集計する。",
+    "en": "For uniquely mapped autosomal rows in the developmental panel and gnomAD v4.1.1, use the published expected event count E. Under a project Poisson(θE) model, report the fraction whose best-case one-sided 95% upper limit at zero events cannot fall below the research ratio 0.5."
+  },
+  "assumptions": {
+    "ja": "事前に1遺伝子1転写産物の選択と品質フィルターを固定。Eを条件付き既知として扱う。E欠測・0は別計上。",
+    "en": "Freeze a one-transcript-per-gene rule and quality filters. Condition on E as known; count absent and zero E separately."
+  },
+  "known": {
+    "ja": "gnomADは集約された期待件数・制約指標を公開する。ここでの上限は公式LOEUFの再現ではない。",
+    "en": "gnomAD releases aggregate expectations and constraint scores. This exercise uses its own Poisson bound, distinct from official LOEUF."
+  },
+  "gap": {
+    "ja": "特定パネルの検出力不足の割合は、版・選択・モデルの明示が必要な独自計算である。",
+    "en": "The fraction lacking resolution is a project estimate conditional on release, selection and model."
+  },
+  "criteria": {
+    "ja": "対応前後の分母、欠測数、Eの固定階級別割合を報告。全項目で境界式の判定とPoisson確率の直接計算が一致することを確認し、別の転写産物ルールで感度分析する。",
+    "en": "Report denominators, missing counts and fractions by prespecified E bands. Verify threshold calls against direct Poisson probabilities and repeat with an alternative transcript rule."
+  },
+  "metrics": {
+    "ja": "解像度不足の割合、件数、転写産物ルール間の割合差。",
+    "en": "Fraction below the chosen resolution, count and sensitivity to transcript selection."
+  },
+  "importance": {
+    "ja": "陰性の研究結果を解釈する前に、集計の有限標本限界を評価する。",
+    "en": "Evaluates finite-sample resolution before interpreting an absence of observed events."
+  },
+  "verification": {
+    "ja": "二者が別々に同じ版と公表集計だけを使って再計算する。出力は集計のみとし、疾患原因や介入候補のランキングを生成しない。",
+    "en": "Independently recompute from the same published summary release. Output only aggregate counts and resolution estimates."
+  }
+}

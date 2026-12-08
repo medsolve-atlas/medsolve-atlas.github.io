@@ -1,0 +1,80 @@
+{
+  "id": "MS-K003",
+  "type": "B",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "D(b,d)=\\mathbf1\\{Z_L(b,d)\\ge2\\}\\mathbin{\\oplus}\\mathbf1\\{Z_P(b,d)\\ge2\\}",
+  "sources": [
+    {
+      "title": "Comparability of different Z-score equations for aortic root dimensions in children with Marfan syndrome",
+      "url": "https://doi.org/10.1017/S1047951121001311",
+      "doi": "10.1017/S1047951121001311"
+    },
+    {
+      "title": "Pediatric Heart Network · reference coefficients",
+      "url": "https://www.pediatricheartnetwork.org/forresearchers/echo-z-scores/"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Pediatric Heart Network · Echo Z-Scores",
+      "url": "https://www.pediatricheartnetwork.org/forresearchers/echo-z-scores/"
+    },
+    {
+      "name": "Rutten et al. · Table 1 equations",
+      "url": "https://doi.org/10.1017/S1047951121001311"
+    }
+  ],
+  "verificationCode": "verification/development.py",
+  "disease": {
+    "ja": "小児マルファン症候群",
+    "en": "Pediatric Marfan syndrome"
+  },
+  "field": {
+    "ja": "数値境界の検証",
+    "en": "Numerical boundary verification"
+  },
+  "title": {
+    "ja": "小児大動脈径の基準式が異なる判定を返す範囲はどこか",
+    "en": "Where do pediatric aortic-root reference equations disagree?"
+  },
+  "background": {
+    "ja": "マルファン症候群の小児では、公表されたノモグラムによって大動脈径Zスコアが変わることが実証されている。",
+    "en": "Published nomograms yield different aortic-root Z scores in children with Marfan syndrome."
+  },
+  "definition": {
+    "ja": "Lopez式とPettersen式につき、収縮期内縁測定のバルサルバ洞を対象とする。仮想格子は体表面積0.50～1.80 m²を0.01刻み、径10～45 mmを0.1刻み。両式の参照範囲の共通部分に限り、Z≥2の真偽が違う境界を求める。",
+    "en": "Compare Lopez and Pettersen equations for systolic inner-edge sinus of Valsalva measurements. Evaluate a phantom grid of BSA 0.50–1.80 m² by 0.01 and diameter 10–45 mm by 0.1, retaining only their common calibration domain. Identify disagreement at Z≥2."
+  },
+  "assumptions": {
+    "ja": "単位・対数・BSA定義・測定方法を照合する。格子は患者集団を表さない。",
+    "en": "Match units, logarithms, BSA definitions and acquisition conventions. Grid points are not a population sample."
+  },
+  "known": {
+    "ja": "100例で複数式の分類差が報告され、PHNは式と係数を公開している。",
+    "en": "A 100-child study reported classification differences. The Pediatric Heart Network publishes coefficients and formulae."
+  },
+  "gap": {
+    "ja": "この固定格子における差の境界と、再計算可能な係数監査がプロジェクトの対象。",
+    "en": "The reproducible disagreement boundary on this fixed grid is a project specification."
+  },
+  "criteria": {
+    "ja": "全適格格子の一致・不一致数、体表面積ごとの最小・最大不一致径を公開。二重実装で境界1格子以内の差を説明し、情報不足の体表面積は除外理由を明示する。",
+    "en": "Publish agreement counts and each BSA-specific diameter range of disagreement. Reconcile independent implementations at grid resolution and document any unjustifiable domain cells."
+  },
+  "metrics": {
+    "ja": "不一致格子数、径方向の最大幅（mm）、係数再現誤差。",
+    "en": "Disagreement count, maximum width in mm and coefficient-replay error."
+  },
+  "importance": {
+    "ja": "研究用分類が参照式の選択にどれだけ依存するかを定量化する。",
+    "en": "Measures the sensitivity of research classifications to reference-model choice."
+  },
+  "verification": {
+    "ja": "PHN公式計算と原著Table 1で抽出式を別々に点検。臨床方針、罹患率、診断性能へは換算しない。",
+    "en": "Check coefficients against the PHN calculator and source Table 1 separately. No clinical policy or prevalence estimate follows from grid fractions."
+  }
+}

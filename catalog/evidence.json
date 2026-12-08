@@ -1,0 +1,452 @@
+[
+  {
+    "id": "MS-E001",
+    "verificationCode": "docs/check-audiograms.py",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "intermediate",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "標準聴力図を識別できる最少の測定周波数",
+      "en": "Fewest frequencies that distinguish ten reference audiograms"
+    },
+    "disease": {
+      "ja": "難聴",
+      "en": "Hearing loss"
+    },
+    "field": {
+      "ja": "組合せ最適化",
+      "en": "Combinatorial optimization"
+    },
+    "background": {
+      "ja": "装置評価に使う10種類の基準曲線が公開されている。どの周波数の組を残せば、測定誤差下でも曲線どうしを区別できるか。",
+      "en": "Ten reference curves characterize hearing-aid tests. Which sampled frequencies distinguish them under bounded error?"
+    },
+    "definition": {
+      "ja": "原著表2・4の10曲線と10周波数を固定する。各観測に±5 dBの独立な有界誤差を許し、選んだ1周波数の欠測位置が既知でも全曲線対を識別できる最小の集合Sを求める。不可能ならそれを証明する。",
+      "en": "Fix the ten curves and ten frequencies in Tables 2 and 4. Each retained threshold has bounded error ±5 dB. Find a minimum subset S guaranteeing separation after any one selected frequency is erased at a known position, or certify infeasibility."
+    },
+    "formula": "\\min_{S\\subseteq F}|S|\\quad \\text{s.t.}\\quad \\sum_{f\\in S}{\\bf1}\\{|a_{if}-a_{jf}|>10\\}\\ge2\\quad(i<j)",
+    "assumptions": {
+      "ja": "誤差の両端を含む。表の小数を正確に半整数として扱い、欠測は一つまで。患者由来の曲線を分類する課題ではない。",
+      "en": "Include both error endpoints. Treat table entries as exact half-integers. Allow at most one erasure. The universe is the tabulated templates."
+    },
+    "known": {
+      "ja": "BisgaardらがN1–N7とS1–S3およびその選定法を公表した。",
+      "en": "Bisgaard and colleagues published templates N1–N7 and S1–S3 and described their selection."
+    },
+    "gap": {
+      "ja": "指定した欠測と誤差モデルについて、このサイトで最適性の証明書はまだ採択されていない。",
+      "en": "No certificate for this specific erasure-and-noise design has been accepted here."
+    },
+    "criteria": {
+      "ja": "全45対に対する十分性と必要性を証明し、最小性を小さい集合の全列挙か同等の下界証明で示す。不可能時は全周波数でも破れる曲線対を示す。",
+      "en": "Prove the separation criterion for all 45 pairs and rule out every smaller set by exhaustive certificates or a lower bound. For infeasibility identify a pair that fails with all frequencies."
+    },
+    "metrics": {
+      "ja": "集合の要素数、45対中で制約を満たす対数、棄却した小集合数。",
+      "en": "Cardinality, number of passing pairs out of 45, number of rejected smaller subsets."
+    },
+    "verification": {
+      "ja": "第三者が2表の転記を突き合わせ、2倍した整数閾値で全1024部分集合を再走査する。論理条件の証明を別途査読する。",
+      "en": "Have an independent reader check both source tables and rescan all 1,024 subsets with doubled integer thresholds. Review the equivalence proof separately."
+    },
+    "importance": {
+      "ja": "測定の冗長性が欠測にどう影響するかを、有限の装置試験モデルで検証できる。",
+      "en": "Quantifies redundancy against missing measurements in a finite device-test model."
+    },
+    "sources": [
+      {
+        "title": "Bisgaard et al. Standard Audiograms for the IEC 60118-15 Measurement Procedure",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20724358/",
+        "doi": "10.1177/1084713810379609"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Bisgaard et al. (2010), Tables 2 and 4, published reference curves",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4111352/"
+      }
+    ]
+  },
+  {
+    "id": "MS-E002",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "視野測定の下限があるときに進行速度を絞れる条件",
+      "en": "Sharp slope limits for floor-censored visual fields"
+    },
+    "disease": {
+      "ja": "緑内障",
+      "en": "Glaucoma"
+    },
+    "field": {
+      "ja": "逆問題",
+      "en": "Inverse problems"
+    },
+    "background": {
+      "ja": "視野計の信頼できる測定範囲の下端では、悪化量を区別しにくい。数値として記録される値に下限がある場合の推定を考える。",
+      "en": "At the lower end of a visual field measurement range, additional decline is hard to distinguish. Consider a device that clips observations at a known floor."
+    },
+    "definition": {
+      "ja": "任意の異なる有理時点 t_i、既知の有理床 c、誤差限界 e≥0 に対し、y_i=max(c,a+bt_i+u_i), |u_i|≤e, b≤0 とする。観測列から実現可能な傾き全体を、空集合・半無限区間・閉区間に分類する必要十分条件を与える。",
+      "en": "For arbitrary distinct rational times t_i, rational floor c and error bound e≥0, assume y_i=max(c,a+bt_i+u_i), |u_i|≤e, b≤0. Characterize all feasible slopes, including the empty, half-infinite and bounded closed cases."
+    },
+    "formula": "\\mathcal B(y)=\\{b\\le0:\\exists a,u,\\ y_i=\\max(c,a+bt_i+u_i),\\ |u_i|\\le e\\ \\forall i\\}",
+    "assumptions": {
+      "ja": "n≥1、観測値は有理数。実数の切片と誤差、傾き一定、誤差の確率分布なし。y_i<c は不適合。",
+      "en": "n≥1 and rational observations. Real intercept and errors, constant slope and no probabilistic error law. Observations below c are incompatible."
+    },
+    "known": {
+      "ja": "実際の緑内障の視野では測定感度の低い範囲を打ち切る影響が研究されている。",
+      "en": "Research has investigated truncating low perimetric sensitivities when assessing progression."
+    },
+    "gap": {
+      "ja": "原著が扱う臨床測定を簡略化し、上のモデルに限定して鋭い決定論的境界を求める。",
+      "en": "The proposed question asks for sharp deterministic bounds within this simplified model of the measurement process."
+    },
+    "criteria": {
+      "ja": "必要性・十分性・有限端点の到達を証明する。全値が床上、全値が床、床上の点が一つ、e=0、観測矛盾を網羅し、有限端点を算出するアルゴリズムを示す。",
+      "en": "Prove necessity, sufficiency and attainment of finite endpoints. Cover all, none or one observation above the floor, e=0 and inconsistent inputs. Give an endpoint algorithm."
+    },
+    "metrics": {
+      "ja": "全場合の証明、独立の有理数線形計画との端点・空判定の一致。",
+      "en": "Complete case analysis and agreement with a rational linear-programming oracle on feasibility and endpoints."
+    },
+    "verification": {
+      "ja": "検証者は切片を消去した式を精査し、時点(0,1,2)、c=0、e∈{0,1}、y_i∈{0,1,2,3}の全128例に対し元の線形制約と比較する。有限試験は一般証明と併用する。",
+      "en": "Review elimination of the intercept. Compare with original linear constraints for all 128 cases with times (0,1,2), c=0, e∈{0,1} and y_i∈{0,1,2,3}. Finite checks supplement the general proof."
+    },
+    "importance": {
+      "ja": "測定器の下限だけで見えなくなる速度域を、仮定の範囲で明示する。",
+      "en": "Shows exactly which progression rates can be hidden by clipping under the model."
+    },
+    "sources": [
+      {
+        "title": "Gardiner et al. The Effect of Limiting the Range of Perimetric Sensitivities on Pointwise Assessment of Visual Field Progression in Glaucoma",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26824408/",
+        "doi": "10.1167/iovs.15-18000"
+      }
+    ],
+    "datasets": []
+  },
+  {
+    "id": "MS-E003",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "別試験の途中経過から変形性関節症の最終疼痛スコアを予測できるか",
+      "en": "Forecasting final osteoarthritis pain scores in held-out trials"
+    },
+    "disease": {
+      "ja": "変形性関節症",
+      "en": "Osteoarthritis"
+    },
+    "field": {
+      "ja": "縦断データ解析",
+      "en": "Longitudinal analysis"
+    },
+    "background": {
+      "ja": "公表された試験群の平均痛スコアは測定時点が異なり、モデルの当てはまりと、別試験の最終時点を予測できることは区別される。",
+      "en": "Published study arms measure mean pain at different visits. Fitting trajectories and forecasting an endpoint in a held-out trial are separate tasks."
+    },
+    "definition": {
+      "ja": "MBNMAtime 0.2.6のosteopainで、異なる有限時点と平均 y が3つ以上ある群を対象にする。試験を一つずつ全体として学習から除き、テスト群では最初から最後の一つ手前までの値と記録時点を与え、最後の y を予測する。",
+      "en": "Use osteopain in MBNMAtime 0.2.6. Include arms with at least three distinct finite time/mean pairs. Leave each entire study out of training. At test time reveal times and earlier values in its eligible arms and predict the last observed mean y of each arm."
+    },
+    "formula": "E=\\frac1J\\sum_{j=1}^{J}\\frac1{m_j}\\sum_{a=1}^{m_j}|\\widehat y_{ja,T}-y_{ja,T}|",
+    "assumptions": {
+      "ja": "同じ群・時点の重複値は同値なら一つ、異なれば群ごと除外。ベースラインは最後に観測した値。欠測・測定間隔を記録し、同一試験の最終値を一切学習しない。",
+      "en": "Collapse identical arm–time duplicates and exclude the arm on disagreement. Use last observation carried forward as baseline. Document missing visits and time gaps. No endpoint from the held-out trial may enter training."
+    },
+    "known": {
+      "ja": "Pedderらは時間経過のネットワークメタ解析を示した。公開データ文書は29治療、417観測行と標準偏差の一部補完を報告している。",
+      "en": "Pedder et al. modeled summary time courses. Package documentation reports 29 treatments, 417 rows and imputation of some standard deviations."
+    },
+    "gap": {
+      "ja": "この特定の盲検化ルールで最終時点の平均絶対誤差が改善するかは未評価。",
+      "en": "Whether the endpoint error improves under these exact masking rules is unassessed here."
+    },
+    "criteria": {
+      "ja": "事前固定した一手法で基準よりMAEを5%以上減らし、試験を単位に10,000回再標本化した対応差の95%パーセンタイル区間の上端が0未満。独立者が再現し、公開済みラベルの利用歴を申告する。",
+      "en": "One frozen model must reduce MAE by at least 5% relative to baseline. The upper 95% percentile bound on paired error differences from 10,000 study-level resamples must be below zero. Independent reproduction and disclosure of prior label access are required."
+    },
+    "metrics": {
+      "ja": "試験を等重みとするMAE、相対改善、対応差の95%区間、適格試験数。",
+      "en": "Study-macro MAE, relative improvement, paired 95% interval and eligible trial count."
+    },
+    "verification": {
+      "ja": "学習用の特徴量作成・ハイパーパラメータ調整は各外側分割の内側で行う。原表のSHA-256、予測一覧、試験単位の誤差を別の実行者が照合。外部データへの一般化は別の追試を要する。",
+      "en": "Nest feature construction and tuning within each training fold. An independent runner checks the table hash, predictions and study-level errors. External generalization requires another cohort."
+    },
+    "importance": {
+      "ja": "群平均の追跡期間の違いに対して予測手法がどう振る舞うかを調べられる。",
+      "en": "Evaluates how forecasting handles unequal follow-up across trial arms."
+    },
+    "sources": [
+      {
+        "title": "Pedder et al. Modelling time-course relationships with multiple treatments",
+        "url": "https://doi.org/10.1002/jrsm.1351",
+        "doi": "10.1002/jrsm.1351"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MBNMAtime 0.2.6 / osteopain (Pfizer Ltd.; package supplied by Hugo Pedder, aggregate observations)",
+        "url": "https://hugaped.github.io/MBNMAtime/reference/osteopain.html"
+      }
+    ]
+  },
+  {
+    "id": "MS-E004",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "片頭痛試験の2時間無痛率から24時間持続無痛率を予測する",
+      "en": "Predicting sustained migraine pain freedom from the two-hour endpoint"
+    },
+    "disease": {
+      "ja": "片頭痛",
+      "en": "Migraine"
+    },
+    "field": {
+      "ja": "エンドポイント予測",
+      "en": "Endpoint prediction"
+    },
+    "background": {
+      "ja": "2時間の痛み消失と、その後救援薬や痛みの再発なしに維持することは別のアウトカムである。",
+      "en": "Two-hour pain freedom and maintaining it without rescue medication or recurrence are distinct outcomes."
+    },
+    "definition": {
+      "ja": "2024年BMJ研究の2時間無痛と2–24時間持続無痛の公開RDSを試験・群で結ぶ。適格マーク1かつ同一解析分母、2時間のイベント数 r>0、持続数0≤s≤rの群に限る。公表試験を一つずつ除き、各群の2時間集計(r,n)と治療名だけを見てs/nを予測する。",
+      "en": "Join the 2024 BMJ two-hour and sustained 2–24-hour RDS outcomes by trial and arm. Require eligibility=1, identical analysis denominators, r>0 early responses and 0≤s≤r sustained responses. Leave one trial out and predict s/n using only its group treatment names and early (r,n)."
+    },
+    "formula": "\\widehat p_{ja}^{(0)}=\\frac{r_{ja}}{n_{ja}}\\,\\frac{\\sum_{\\rm train}s+1/2}{\\sum_{\\rm train}r+1}",
+    "assumptions": {
+      "ja": "同一解析対象集団であることを一次報告で確認する。研究の複数報告をまとめて分割。患者の再発時点・個⼈データは使わない。",
+      "en": "Confirm the same analysis population from the reports. Group multiple reports of one trial within a fold. Use no individual outcomes or recurrence times."
+    },
+    "known": {
+      "ja": "BMJ研究は両アウトカムを別々に解析し、著者がアウトカム別のデータを公開している。",
+      "en": "The BMJ study analyzed the two outcomes separately. Its authors released outcome-specific data frames."
+    },
+    "gap": {
+      "ja": "推定した持続率が、学習試験から得る共通の維持割合を用いた基準を上回るかを評価する。",
+      "en": "This contract tests whether a predictor improves on a shared retention fraction estimated from the other trials."
+    },
+    "criteria": {
+      "ja": "各試験内の群を等重みに平均し、試験も等重みにしてMAEを算出。基準よりMAEが0.01以上減り、試験別誤差差の片側正確符号検定p<0.05（同点除外）。再実行者が適格性と予測を照合。",
+      "en": "Use trial-macro mean absolute error with equal arm weights inside each trial. Require a reduction of at least 0.01 and a one-sided exact sign test p<0.05 on trial-level differences, excluding ties. Independently repeat eligibility and scoring."
+    },
+    "metrics": {
+      "ja": "群の持続無痛率の絶対誤差、試験単位MAE、対応符号検定p、除外理由。",
+      "en": "Absolute sustained-response-rate error, study-macro MAE, paired sign-test p and reasons for exclusion."
+    },
+    "verification": {
+      "ja": "GitコミットとRDSハッシュを固定する。原表の群コード・分母と方法の事前登録を独立照合する。既存公開ラベルであるため、別試験での追試まで外的予測妥当性は保留。",
+      "en": "Pin the Git commit and RDS hashes. Independently match arm identifiers, denominators and prior method commitments. Keep external validity pending an independent trial series because historical labels are public."
+    },
+    "importance": {
+      "ja": "短期エンドポイントから持続アウトカムに移る際の情報損失を試験群単位で測定できる。",
+      "en": "Estimates study-arm forecasting error when translating early response into sustained response."
+    },
+    "sources": [
+      {
+        "title": "Karlsson et al. Comparative effects of drug interventions for the acute management of migraine episodes in adults",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39293828/",
+        "doi": "10.1136/bmj-2024-080107"
+      },
+      {
+        "title": "International Headache Society guidelines for controlled trials of acute treatment of migraine attacks in adults",
+        "url": "https://doi.org/10.1177/0333102419828967",
+        "doi": "10.1177/0333102419828967"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "E. G. Ostinelli and colleagues, NMA-on-migraine, outcome-specific trial-arm RDS; refer to original repository, no data bundled",
+        "url": "https://github.com/EGOstinelli/NMA-on-migraine"
+      }
+    ]
+  },
+  {
+    "id": "MS-E005",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "超音波による血栓検出感度は症状別に推定した方が別研究へ移せるか",
+      "en": "Does symptom stratification transport ultrasound sensitivity across DVT studies?"
+    },
+    "disease": {
+      "ja": "深部静脈血栓症",
+      "en": "Deep vein thrombosis"
+    },
+    "field": {
+      "ja": "診断精度の外部検証",
+      "en": "External validation of diagnostic accuracy"
+    },
+    "background": {
+      "ja": "超音波の診断精度は検査対象や血栓の部位で変わりうる。導入時の集団差を無視した感度の移植がどの程度ずれるかを調べる。",
+      "en": "The accuracy of ultrasound may vary with case spectrum and clot location. This study tests transporting estimates across diagnostic settings."
+    },
+    "definition": {
+      "ja": "1998年レビューを収録したdat.kearon1998の公開症状分類とtp,npを用い、完全な分母のある各層の感度を推定。外部テストはZhang 2019、Bhatt 2020の採用報告のうち1998年後に発表され、既往コホートと重ならず、近位下肢DVT・造影静脈撮影基準・同一患者単位に適合する研究。旧研究も原報で同基準に限定する。",
+      "en": "Estimate sensitivity by symptom group from dat.kearon1998 using complete tp,np. External studies come from Zhang 2019 and Bhatt 2020, published after 1998 with no cohort overlap, proximal lower-limb DVT, contrast venography and one unit per patient. Apply the same eligibility criteria to the training reports."
+    },
+    "formula": "\\hat s_g=\\frac{\\sum_{i:g_i=g}TP_i+1/2}{\\sum_{i:g_i=g}P_i+1},\\qquad E_g=\\frac1{n_g}\\sum_{j:g_j=g}|\\hat s_g-TP_j/P_j|",
+    "assumptions": {
+      "ja": "症状あり・なしの混合集団で層別表を復元できない研究、四分表を確認できない報告、四肢単位や再発例を除外。各患者集団は一度だけ集計。",
+      "en": "Exclude mixed groups lacking separate tables, reports with unrecoverable counts, limb-level series and recurrent cases. Count each patient cohort once."
+    },
+    "known": {
+      "ja": "Kearonらが集団別の精度を報告し、後続レビューには無症状またはDVTが疑われる集団での評価がある。",
+      "en": "Kearon et al. reviewed diagnostic accuracy by population. Later syntheses cover asymptomatic or suspected DVT populations."
+    },
+    "gap": {
+      "ja": "元の論文を重複除去し基準検査を揃えた外部集団で、症状層別化がプール推定より誤差を減らすかを問う。",
+      "en": "Does stratifying on symptoms improve upon pooled estimates on nonoverlapping external cohorts with a harmonized reference standard?"
+    },
+    "criteria": {
+      "ja": "新旧各層に3コホート以上、外部全体10以上を確保し、プール基準に比べ2層等重みMAEが0.02以上減り、各層内で10,000回再標本化した対応差の95%上端<0。件数不足なら判定保留。",
+      "en": "Require ≥3 cohorts per group in each era and ≥10 external cohorts overall. Against pooled training sensitivity, reduce equal-stratum MAE by ≥0.02 and obtain a negative upper 95% bound on the paired difference using 10,000 within-stratum cohort bootstrap samples. Otherwise record insufficiency or failure."
+    },
+    "metrics": {
+      "ja": "症状層別コホートMAE、層を等重みにした差、95%区間、独立コホート数。",
+      "en": "Stratum-specific cohort MAE, equal-stratum difference, 95% interval and number of independent cohorts."
+    },
+    "verification": {
+      "ja": "査読者が重複する施設・期間、対象血管、参照検査、2×2表を独立転記。帰属、版、除外表を保存し、外部の結果を使ってモデルを調整しない。",
+      "en": "Independently verify site/period overlap, anatomical scope, reference tests and 2×2 tables. Archive provenance, versions and exclusions. Freeze predictions before scoring the external counts."
+    },
+    "importance": {
+      "ja": "標本を選ぶ基準が診断研究の推定値の移し替えに及ぼす誤差を定量化する。",
+      "en": "Quantifies how case-spectrum differences affect transport of estimates in diagnostic research."
+    },
+    "sources": [
+      {
+        "title": "Kearon et al. Noninvasive diagnosis of deep venous thrombosis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/9537941/",
+        "doi": "10.7326/0003-4819-128-8-199804150-00011"
+      },
+      {
+        "title": "Zhang et al. A meta-analysis of ultrasound diagnosis in asymptomatic lower-limb DVT",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31517841/",
+        "doi": "10.1097/MD.0000000000017103"
+      },
+      {
+        "title": "Bhatt et al. Diagnosis of deep vein thrombosis of the lower extremity: a systematic review and meta-analysis of test accuracy",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32227213/",
+        "doi": "10.1182/bloodadvances.2019000960"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "metadat 1.7-2 / dat.kearon1998; original study aggregate counts",
+        "url": "https://wviechtb.github.io/metadat/reference/dat.kearon1998.html"
+      },
+      {
+        "name": "Zhang et al. 2019, diagnostic-study counts and source reports",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6750306/"
+      },
+      {
+        "name": "Bhatt et al. 2020, diagnostic-study summaries and source reports",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7160276/"
+      }
+    ]
+  },
+  {
+    "id": "MS-E006",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "intermediate",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "多発性硬化症の複合指標を構成要素だけからどこまで予測できるか",
+      "en": "Transporting a composite MS endpoint from its component rates"
+    },
+    "disease": {
+      "ja": "多発性硬化症",
+      "en": "Multiple sclerosis"
+    },
+    "field": {
+      "ja": "複合エンドポイント",
+      "en": "Composite endpoints"
+    },
+    "background": {
+      "ja": "複数の疾患活動所見がすべて生じない確率は、個々の所見が生じない割合だけでは通常決まらない。",
+      "en": "The probability of being free of all activity indicators usually cannot be determined from the marginal proportions alone."
+    },
+    "definition": {
+      "ja": "CHIMES 2年報告の24–96週に限定し、再発・24週確認障害進行・T1 Gd増強病変・新規/拡大T2病変が各々ない割合p_1…p_4とNEDA-3割合qを利用する。同じ報告内のプールOPERAの(L,U,q)からλ=(q−L)/(U−L)を固定し、別試験CHIMES全体のqをL+λ(U−L)で予測する。基準は4つのpの積。",
+      "en": "Use weeks 24–96 only in the two-year CHIMES report. For each trial population use the four marginal proportions free of relapses, 24-week confirmed disability progression, T1 Gd-enhancing lesions and new/enlarging T2 lesions, and the composite NEDA-3 proportion q. Learn λ=(q−L)/(U−L) from pooled OPERA as reported there. Predict q=L+λ(U−L) in the separate overall CHIMES group. Compare with the product of the marginals."
+    },
+    "formula": "L=\\max(0,\\sum_{k=1}^4p_k-3),\\qquad U=\\min_{k}p_k",
+    "assumptions": {
+      "ja": "同じ観察窓・障害確認期間・対象分母を資料で照合。分母や打切りの扱いが不一致なら評価不能。学習側のU=Lも評価不能。CHIMES内の部分集団は独立サンプルと数えない。",
+      "en": "Check observation windows, disability confirmation periods, denominators and censoring definitions against the reports. Declare unevaluable if incompatible or if training U=L. Subgroups within CHIMES do not count as independent samples."
+    },
+    "known": {
+      "ja": "CHIMES 2年報告は独立のCHIMES集団の複合・構成要素を記載し、同じ期間のOPERA参照集計を掲載している。",
+      "en": "The two-year CHIMES publication presents composite and component outcomes in CHIMES and cites pooled OPERA summaries for the same epoch."
+    },
+    "gap": {
+      "ja": "依存関係を一つの係数で別試験へ移す手法が、独立仮定による積より観測値に近いかを、指定集計で検証する。",
+      "en": "This one-cohort transport check asks whether a single dependence parameter improves on the independence product in the specified summary data."
+    },
+    "criteria": {
+      "ja": "すべての入力割合を最終表示桁の半分だけ動かした丸め区間で計算し、最大可能な誤差差（提案予測−基準の絶対誤差）が−0.005以下。独立査読者が分母と転記を一致させる。結果はこの比較に限定する。",
+      "en": "Propagate rounding intervals of half the final reported digit for every input proportion. Require the largest feasible proposed-minus-baseline absolute error difference to be ≤−0.005. An independent reviewer verifies definitions and transcription. Conclude only for this comparison."
+    },
+    "metrics": {
+      "ja": "外部集団の絶対誤差とその差の丸め感度上限、分母の一致、外部試験数1。",
+      "en": "Absolute error on the held-out cohort, rounding-aware upper bound on the difference, denominator agreement and one external study."
+    },
+    "verification": {
+      "ja": "学習に使うOPERA集計行とCHIMES行を明示し、確率制約を含む保証付き区間法で境界を検査。公表済みの検定対象を利用する後ろ向きベンチマークとして扱う。",
+      "en": "Identify the exact OPERA training and CHIMES test rows and certify the boundary with interval methods including probability constraints. Flag the published endpoint as a retrospective, visible test label."
+    },
+    "importance": {
+      "ja": "集計された複合エンドポイントを他の試験に移す仮定の誤差を可視化できる。",
+      "en": "Makes the dependence assumption behind a transported composite endpoint directly testable on reported summaries."
+    },
+    "sources": [
+      {
+        "title": "Two Years of Ocrelizumab Treatment in Black and Hispanic People with Multiple Sclerosis in CHIMES: A Single-Arm Clinical Trial",
+        "url": "https://doi.org/10.1002/ana.78290",
+        "doi": "10.1002/ana.78290"
+      },
+      {
+        "title": "Hauser et al. Ocrelizumab versus Interferon Beta-1a in Relapsing Multiple Sclerosis",
+        "url": "https://doi.org/10.1056/NEJMoa1601277",
+        "doi": "10.1056/NEJMoa1601277"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Two-year CHIMES report (overall CHIMES and cited pooled OPERA, weeks 24–96 only)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587117/"
+      }
+    ]
+  }
+]

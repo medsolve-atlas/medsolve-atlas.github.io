@@ -1,0 +1,70 @@
+{
+  "title": {
+    "ja": "追跡脱落を含むALS機能低下の取り得る範囲",
+    "en": "Sharp bounds on ALS functional decline with missing follow-up"
+  },
+  "disease": {
+    "ja": "筋萎縮性側索硬化症",
+    "en": "Amyotrophic lateral sclerosis"
+  },
+  "field": {
+    "ja": "部分識別",
+    "en": "Partial identification"
+  },
+  "definition": {
+    "ja": "基準時と24週の両方で生存した有限集団を固定する。基準時スコアの整数ヒストグラム、観測できた人の24週ヒストグラム、欠測人数だけが分かる。個人のスコアが増えない仮定のもと、全生存者の平均変化の鋭い上下限と入力の整合可能性を求めよ。",
+    "en": "Fix the finite cohort alive at baseline and week 24. Only its baseline integer histogram, the observed week-24 histogram and missing count are known. Under personwise nonincrease, derive sharp bounds on total mean change and characterize feasible inputs."
+  },
+  "assumptions": {
+    "ja": "0～48の整数。単調性と死亡状況の完全把握はモデル仮定。補填用に死亡後のスコアは定義しない。",
+    "en": "Integer scores 0–48. Monotonicity and complete vital-status ascertainment are assumptions. No score after death is defined."
+  },
+  "known": {
+    "ja": "ALSFRS-Rは機能指標。生存と機能を組み合わせると推定対象が変わることが指摘されている。",
+    "en": "ALSFRS-R measures function. Published estimand work shows that combining function with survival changes the target."
+  },
+  "gap": {
+    "ja": "匿名の周辺度数しか残らない場合に必要な対応付けの不確実性を定量化する。",
+    "en": "Quantify uncertainty in pairing when only aggregate margins survive."
+  },
+  "criteria": {
+    "ja": "全整合表で境界が成立し、両端が整数表で達成可能である証明、実現不可能例、第三者確認。",
+    "en": "Prove validity over all compatible tables and attainment at integer tables, give an infeasible example and obtain independent review."
+  },
+  "metrics": {
+    "ja": "少数例の全列挙で上下限が厳密に一致。",
+    "en": "Exact agreement of both bounds with enumeration on small populations."
+  },
+  "importance": {
+    "ja": "追跡法の違いを明示して進行指標を解釈できる。",
+    "en": "Makes explicit how follow-up assumptions affect progression summaries."
+  },
+  "verification": {
+    "ja": "0～3点、人数1～5の全表で列挙結果と照合。48点全域で妥当な一般証明を別途審査する。",
+    "en": "Check exhaustive tables for scores 0–3 and populations 1–5, then independently review the proof for all 49 levels."
+  },
+  "id": "MS-N003",
+  "type": "A",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "ALSFRS-Rの欠測と死亡は異なる。残存例の平均のみから全生存者の変化を復元できるとは限らない。",
+    "en": "Missing function scores and death are distinct. The average decline of all survivors may differ from the average for observed survivors."
+  },
+  "formula": "\\Delta=N^{-1}\\sum_i(Y_{i,24}-Y_{i,0}),\\quad 0\\le Y_{i,24}\\le Y_{i,0}\\le48",
+  "datasets": [],
+  "sources": [
+    {
+      "title": "The ALSFRS-R: a revised ALS functional rating scale that incorporates assessments of respiratory function",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10540002/"
+    },
+    {
+      "title": "Functional Loss and Mortality in Randomized Clinical Trials for Amyotrophic Lateral Sclerosis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8940672/"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

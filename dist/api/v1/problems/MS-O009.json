@@ -1,0 +1,80 @@
+{
+  "id": "MS-O009",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "formula": "\\mathrm{AUC}=P(S_{P}<S_{B})+\\tfrac{1}{2}P(S_{P}=S_{B})",
+  "datasets": [
+    {
+      "name": "ClinVar · January 2018 archived condition-level XML (ClinVarFullRelease_2018-01.xml.gz)",
+      "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/"
+    },
+    {
+      "name": "Findlay et al. · measured variant scores in supplementary data",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6181777/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Accurate classification of BRCA1 variants with saturation genome editing",
+      "url": "https://doi.org/10.1038/s41586-018-0461-z",
+      "doi": "10.1038/s41586-018-0461-z"
+    },
+    {
+      "title": "ClinVar archived monthly files and aggregation levels",
+      "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/ftp_primer/"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "既存BRCA1機能スコアの独立した分類能力",
+    "en": "Independent discrimination of published BRCA1 function scores"
+  },
+  "disease": {
+    "ja": "遺伝性乳がん・卵巣がん",
+    "en": "Hereditary breast and ovarian cancer"
+  },
+  "field": {
+    "ja": "統計遺伝学",
+    "en": "Statistical genetics"
+  },
+  "background": {
+    "ja": "同じ機能研究を参照する臨床分類を答えに使うと、評価が循環する。",
+    "en": "Using clinical classifications informed by the same functional assay produces circular validation."
+  },
+  "definition": {
+    "ja": "Findlayらの公開実測機能スコアを、発表前の2018年1月ClinVar月次版のBRCA1生殖細胞系列ミスセンス分類と照合。アッセイスコアが低いほどP/LPと予測し、専門家パネル以上でP/LPまたはB/LBの1アレル・単一塩基変化を対象とする。",
+    "en": "Compare measured Findlay BRCA1 functional scores with germline missense labels from January 2018 ClinVar, before publication. Lower scores predict P/LP. Include single-allele single-nucleotide variants with expert-panel-or-higher P/LP or B/LB labels."
+  },
+  "assumptions": {
+    "ja": "実測値のみ。1ゲノム置換につき1行とし、疾患間で分類が矛盾する変異は除外。未掲載・VUSを陰性にしない。",
+    "en": "Use measured scores only, one row per genomic substitution. Exclude contradictory condition interpretations. Unlisted variants and VUS are unlabeled."
+  },
+  "known": {
+    "ja": "Findlayらは限られたBRCA1エクソンについて、多数の変異の機能を測定し臨床分類との一致を示した。",
+    "en": "Findlay et al. measured variants in selected BRCA1 exons and reported concordance with clinical classifications."
+  },
+  "gap": {
+    "ja": "先行する専門家判定だけを使う制限下での判別能と、その推定精度を測る再解析課題。",
+    "en": "This reanalysis estimates discrimination and precision using only earlier expert labels."
+  },
+  "criteria": {
+    "ja": "事前固定したAUROCの95%下限>0.75、各クラス15以上を条件とする。満たせない場合は推定値と制限を報告する。",
+    "en": "Require a codon-bootstrap lower 95% AUROC bound >0.75 and ≥15 variants per class. Otherwise report the estimate with insufficient-evidence status."
+  },
+  "metrics": {
+    "ja": "AUROC、コドン単位に再標本化した95%区間、対象エクソンとカバレッジ。",
+    "en": "AUROC with codon-clustered 95% interval, exons covered and coverage."
+  },
+  "importance": {
+    "ja": "機能値が持つ情報と、同じ根拠を二重に数えた精度とを区別できる。",
+    "en": "Measures evidence from the assay while reducing circular validation."
+  },
+  "verification": {
+    "ja": "基準ゲノムと鎖向きを照合し保留表を固定。査読者は分類日・歴史的引用とクラス数を監査し、遺伝子全体の臨床性能と解釈しない。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Audit build, strand, historical references and the frozen expert-label set. Restrict inference to the covered assay region. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

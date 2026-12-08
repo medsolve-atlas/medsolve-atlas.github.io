@@ -1,0 +1,72 @@
+{
+  "id": "MS-S016",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "expert",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "T_3=X_1+X_2,\\quad X_1\\sim\\mathrm{Exp}(a),\\quad X_2\\sim\\mathrm{Exp}(b)",
+  "history": [],
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Staging Presymptomatic Type 1 Diabetes: A Scientific Statement",
+      "url": "https://doi.org/10.2337/dc15-1419",
+      "doi": "10.2337/dc15-1419"
+    },
+    {
+      "title": "Seroconversion to multiple islet autoantibodies and risk of progression to diabetes in children",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23780460/",
+      "doi": "10.1001/jama.2013.6285"
+    }
+  ],
+  "title": {
+    "ja": "1型糖尿病の三段階進行モデルでどの移行率を識別できるか",
+    "en": "Identifying transition rates in a three-stage type 1 diabetes model"
+  },
+  "disease": {
+    "ja": "1型糖尿病",
+    "en": "Type 1 diabetes"
+  },
+  "field": {
+    "ja": "数理モデル",
+    "en": "Mathematical modeling"
+  },
+  "background": {
+    "ja": "1型糖尿病の研究では、自己免疫、血糖異常、症候性発症を区別する病期分類が使われる。",
+    "en": "Type 1 diabetes staging distinguishes autoimmunity, dysglycemia and symptomatic onset."
+  },
+  "definition": {
+    "ja": "段階1→2→3の二つの待ち時間を独立指数分布Exp(a),Exp(b)とするプロジェクトモデルで、段階3の発症時刻分布Fを全時点で正確に観測する。順序付き(a,b)の識別集合を求め、指定時点t₀>0で段階2の占有率を一つ追加することで識別できるか証明する。",
+    "en": "In a project-defined sequential model let the two stage durations be independent Exp(a) and Exp(b). Observe the entire exact distribution F of onset at stage 3. Characterize the identified set for ordered (a,b) and prove whether one exact stage-2 occupancy observation at a prespecified t₀>0 resolves it."
+  },
+  "assumptions": {
+    "ja": "全員が時刻0に段階1、a,b>0、逆行・競合・打切りはない。指数分布は課題の仮定であり実際の病歴を保証しない。",
+    "en": "All start in stage 1 at time zero; a,b>0 with no reversal, competing event or censoring. Exponential durations are a model assumption."
+  },
+  "known": {
+    "ja": "臨床研究は病期の概念と複数抗体陽性から発症までの追跡結果を公表している。",
+    "en": "Clinical studies define stages and report outcomes following multiple autoantibody positivity."
+  },
+  "gap": {
+    "ja": "発症分布のみ、または中間段階の一点観測を併用する二つの観測計画で、どの順序付き率が区別できるか。",
+    "en": "Which ordered rates are distinguishable under the two observation schemes?"
+  },
+  "criteria": {
+    "ja": "一般のa,b、a=bの極限、全t₀>0を扱う。全ての同値対と追加観測による識別または反例を示し、第三者が代数的に確認する。",
+    "en": "Cover arbitrary positive rates, the equal-rate limit and every t₀>0. Exhibit all equivalent pairs and prove sufficiency or supply a counterexample for the added observation, checked independently."
+  },
+  "metrics": {
+    "ja": "識別集合の完全性と補足観測の必要十分な帰結。",
+    "en": "Completeness of the identified set and implications of the additional observation."
+  },
+  "importance": {
+    "ja": "病期別測定がモデル内の推定可能性に与える役割を明らかにする。",
+    "en": "Clarifies how intermediate-stage measurements affect model identifiability."
+  },
+  "verification": {
+    "ja": "待ち時間分布と占有率を独立導出し、正の異なる率・同一率・時点条件を検算。実際の患者への当てはまりは達成条件に含めない。",
+    "en": "Derive the event-time and occupancy expressions independently and check unequal and equal rates and the time condition. The theorem only concerns this model."
+  },
+  "verificationCode": "api/verification.md"
+}

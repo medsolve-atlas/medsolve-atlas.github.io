@@ -1,0 +1,76 @@
+{
+  "id": "MS-D001",
+  "type": "C",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "\\Delta_t=F_{\\rm PACE}(t)-F_{\\rm RAPSODI}(t),\\quad t\\in\\{12,24\\}",
+  "datasets": [
+    {
+      "name": "Zabotti et al., Supplementary Fig. 1, cohort-specific CIF/SE/risk set",
+      "url": "https://rmdopen.bmj.com/content/rmdopen/10/2/e004314/DC1/embed/inline-supplementary-material-1.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Zabotti et al. Risk of developing psoriatic arthritis in psoriasis cohorts with arthralgia",
+      "url": "https://rmdopen.bmj.com/content/10/2/e004314",
+      "doi": "10.1136/rmdopen-2024-004314"
+    },
+    {
+      "title": "EULAR points to consider for features suspicious for progression from psoriasis to psoriatic arthritis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37295926/"
+    }
+  ],
+  "title": {
+    "ja": "関節痛を伴う乾癬の発症リスク曲線は別コホートへ移せるか",
+    "en": "Can arthritis risk curves in psoriasis with arthralgia transfer between cohorts?"
+  },
+  "disease": {
+    "ja": "乾癬・乾癬性関節炎",
+    "en": "Psoriasis and psoriatic arthritis"
+  },
+  "field": {
+    "ja": "予後モデル",
+    "en": "Prognostic modeling"
+  },
+  "background": {
+    "ja": "EULARは乾癬から関節炎への移行を疑う臨床的特徴を整理した。前駆症状が同じでも、受診集団によって絶対リスクは変わり得る。",
+    "en": "EULAR identifies clinical features suspicious for the transition from psoriasis to arthritis. Absolute risks may differ between recruitment settings despite similar symptoms."
+  },
+  "definition": {
+    "ja": "Zabottiらの補足図1の独立したPACE、RAPSODI集団で、12か月と24か月に関節炎を発症した累積発生割合(CIF)を比較する。固定した仮説は両時点とも集団差が±5ポイント以内。比較前に元の集団定義と競合イベント処理を照合する。",
+    "en": "Use PACE and RAPSODI in Supplementary Figure 1 of Zabotti et al. Compare 12- and 24-month cumulative incidences of arthritis. The prespecified transport hypothesis is an absolute difference within ±5 percentage points at both times. Audit cohort definitions and competing-event handling first."
+  },
+  "assumptions": {
+    "ja": "無症候の乾癬を混入させない。各時点の公表CIFと標準誤差を使い、個々の発症人数を逆算しない。異なる地域標本は独立と仮定する。",
+    "en": "Use arthralgia cohorts only and work from published CIFs and standard errors. Do not reverse-engineer individual events. Assume between-cohort independence."
+  },
+  "known": {
+    "ja": "原著は前駆期にある2集団の発症時系列、標準誤差、リスク集合を公表した。",
+    "en": "The original study reports the two at-risk cohorts, time-specific estimates, standard errors and risk sets."
+  },
+  "gap": {
+    "ja": "前駆期のリスク層別化は文献で継続して検討されており、ここでは絶対リスクの移植可能性を定義した。5ポイントはプロジェクトの比較幅。",
+    "en": "Risk stratification during transition is under study. This contract tests portability of absolute risk with a project-defined five-point margin."
+  },
+  "criteria": {
+    "ja": "各時点の差に独立標本の標準誤差和平方根を用い、Bonferroni補正した両側97.5%区間を作る。両区間が完全に許容帯内なら支持。一方が完全に外なら反証。境界横断・定義矛盾は判定保留。",
+    "en": "Use a two-sided 97.5% Wald interval at each time, based on the square root of the sum of squared independent SEs. Support requires both simultaneous intervals inside the margin. A wholly outlying interval contradicts equivalence. Mark overlap or incompatible definitions inconclusive."
+  },
+  "metrics": {
+    "ja": "時点別リスク差、同時区間、各時点のリスク集合人数。",
+    "en": "Time-specific differences, simultaneous intervals and at-risk counts."
+  },
+  "verification": {
+    "ja": "査読者が補足表の単位（%）と標準誤差を再転記し、丸め感度を最終桁の半分で再計算する。2コホートの関連証拠に限る。",
+    "en": "Double-extract percentages and SEs and rerun after half-unit rounding at the last displayed digit. Evidence is limited to these two cohorts."
+  },
+  "importance": {
+    "ja": "他施設の発症率を用いて観察研究を設計する際の不確実性を数値にできる。",
+    "en": "Quantifies uncertainty when an observational study borrows risk estimates from another setting."
+  },
+  "verificationCode": "api/priority_calculations.py"
+}

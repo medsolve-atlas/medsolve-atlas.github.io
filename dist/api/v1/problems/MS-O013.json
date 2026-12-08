@@ -1,0 +1,71 @@
+{
+  "id": "MS-O013",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "expert",
+  "status": "OPEN",
+  "formula": "u_{is}=f_{is}-\\sum_{j:\\,p(j)=i} f_{js}\\geq0",
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Crowd-sourced benchmarking of single-sample tumor subclonal reconstruction",
+      "url": "https://doi.org/10.1038/s41587-024-02250-y",
+      "doi": "10.1038/s41587-024-02250-y"
+    },
+    {
+      "title": "A practical guide to cancer subclonal reconstruction from DNA sequencing",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7867630/"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "同じ測定頻度を説明する腫瘍クローン系統樹の全列挙",
+    "en": "All clonal trees consistent with two bulk frequency profiles"
+  },
+  "disease": {
+    "ja": "がん",
+    "en": "Cancer"
+  },
+  "field": {
+    "ja": "腫瘍系統推定",
+    "en": "Tumor phylogenetics"
+  },
+  "background": {
+    "ja": "変異頻度が同じでも、複数のクローン系統樹がデータを説明することがある。",
+    "en": "Several clonal trees can reproduce the same aggregate frequency observations."
+  },
+  "definition": {
+    "ja": "根0の割合を両検体で1とする。クラスタA,B,C,D,Eの2検体における保有細胞割合はそれぞれ(.75,.70),(.45,.25),(.26,.38),(.18,.10),(.09,.16)。全ラベル付き根付き樹を考え、各節・各検体で子の割合の和が親以下となる樹を全て数え、解を重複せず列挙する。",
+    "en": "Root 0 has prevalence 1 in both samples. Mutation clusters A,B,C,D,E have respective prevalence pairs (.75,.70),(.45,.25),(.26,.38),(.18,.10),(.09,.16). Count and enumerate every labeled rooted tree for which the sum of direct child prevalences never exceeds the parent in either sample."
+  },
+  "assumptions": {
+    "ja": "再獲得・喪失なし。各変異クラスタは一度だけ生じる。観測はノイズのない細胞割合で、リードの生の対立遺伝子頻度ではない。",
+    "en": "No recurrent gains or losses. Each cluster arises once. Observations are exact cell prevalences, distinct from raw read allele fractions."
+  },
+  "known": {
+    "ja": "バルク試料でのサブクローン系統推定は非一意になる場合があり、再構成アルゴリズムの比較が行われている。",
+    "en": "Bulk subclonal reconstruction may admit multiple topologies, and algorithms have been benchmarked systematically."
+  },
+  "gap": {
+    "ja": "独自の固定入力で、全解を保証するアルゴリズムと、指定された2検体でも識別不能な関係を調べる。",
+    "en": "For this fixed instance, the project asks for a complete solution set and the ancestor relations left ambiguous by two samples."
+  },
+  "criteria": {
+    "ja": "全樹の親配列と個数、全てに共通の祖先関係、各樹を実現する非負の残差頻度を示し、制約の必要十分性を証明。",
+    "en": "Provide all parent arrays, count, invariant ancestor relations and nonnegative residual clone frequencies, with a necessity/sufficiency proof."
+  },
+  "metrics": {
+    "ja": "全列挙との完全一致、重複0。全入力は百分率の整数で処理可能。",
+    "en": "Exact matching with independent enumeration, no duplicate trees, using integer percentage units."
+  },
+  "importance": {
+    "ja": "同じ観測から断定できるクローン関係の限界を明示する。",
+    "en": "Shows which ancestral relationships aggregate samples actually determine."
+  },
+  "verification": {
+    "ja": "親代入の総当たりで閉路・非連結を除外。2検体それぞれで残差を厳密に計算し、子孫の残差和が観測値を復元することを検算。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Independently enumerate parent assignments, reject cycles/disconnected graphs, and verify integer residuals and reconstruction in each sample. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

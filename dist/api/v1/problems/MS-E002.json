@@ -1,0 +1,67 @@
+{
+  "id": "MS-E002",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "視野測定の下限があるときに進行速度を絞れる条件",
+    "en": "Sharp slope limits for floor-censored visual fields"
+  },
+  "disease": {
+    "ja": "緑内障",
+    "en": "Glaucoma"
+  },
+  "field": {
+    "ja": "逆問題",
+    "en": "Inverse problems"
+  },
+  "background": {
+    "ja": "視野計の信頼できる測定範囲の下端では、悪化量を区別しにくい。数値として記録される値に下限がある場合の推定を考える。",
+    "en": "At the lower end of a visual field measurement range, additional decline is hard to distinguish. Consider a device that clips observations at a known floor."
+  },
+  "definition": {
+    "ja": "任意の異なる有理時点 t_i、既知の有理床 c、誤差限界 e≥0 に対し、y_i=max(c,a+bt_i+u_i), |u_i|≤e, b≤0 とする。観測列から実現可能な傾き全体を、空集合・半無限区間・閉区間に分類する必要十分条件を与える。",
+    "en": "For arbitrary distinct rational times t_i, rational floor c and error bound e≥0, assume y_i=max(c,a+bt_i+u_i), |u_i|≤e, b≤0. Characterize all feasible slopes, including the empty, half-infinite and bounded closed cases."
+  },
+  "formula": "\\mathcal B(y)=\\{b\\le0:\\exists a,u,\\ y_i=\\max(c,a+bt_i+u_i),\\ |u_i|\\le e\\ \\forall i\\}",
+  "assumptions": {
+    "ja": "n≥1、観測値は有理数。実数の切片と誤差、傾き一定、誤差の確率分布なし。y_i<c は不適合。",
+    "en": "n≥1 and rational observations. Real intercept and errors, constant slope and no probabilistic error law. Observations below c are incompatible."
+  },
+  "known": {
+    "ja": "実際の緑内障の視野では測定感度の低い範囲を打ち切る影響が研究されている。",
+    "en": "Research has investigated truncating low perimetric sensitivities when assessing progression."
+  },
+  "gap": {
+    "ja": "原著が扱う臨床測定を簡略化し、上のモデルに限定して鋭い決定論的境界を求める。",
+    "en": "The proposed question asks for sharp deterministic bounds within this simplified model of the measurement process."
+  },
+  "criteria": {
+    "ja": "必要性・十分性・有限端点の到達を証明する。全値が床上、全値が床、床上の点が一つ、e=0、観測矛盾を網羅し、有限端点を算出するアルゴリズムを示す。",
+    "en": "Prove necessity, sufficiency and attainment of finite endpoints. Cover all, none or one observation above the floor, e=0 and inconsistent inputs. Give an endpoint algorithm."
+  },
+  "metrics": {
+    "ja": "全場合の証明、独立の有理数線形計画との端点・空判定の一致。",
+    "en": "Complete case analysis and agreement with a rational linear-programming oracle on feasibility and endpoints."
+  },
+  "verification": {
+    "ja": "検証者は切片を消去した式を精査し、時点(0,1,2)、c=0、e∈{0,1}、y_i∈{0,1,2,3}の全128例に対し元の線形制約と比較する。有限試験は一般証明と併用する。",
+    "en": "Review elimination of the intercept. Compare with original linear constraints for all 128 cases with times (0,1,2), c=0, e∈{0,1} and y_i∈{0,1,2,3}. Finite checks supplement the general proof."
+  },
+  "importance": {
+    "ja": "測定器の下限だけで見えなくなる速度域を、仮定の範囲で明示する。",
+    "en": "Shows exactly which progression rates can be hidden by clipping under the model."
+  },
+  "sources": [
+    {
+      "title": "Gardiner et al. The Effect of Limiting the Range of Perimetric Sensitivities on Pointwise Assessment of Visual Field Progression in Glaucoma",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26824408/",
+      "doi": "10.1167/iovs.15-18000"
+    }
+  ],
+  "datasets": [],
+  "verificationCode": "api/verification.md"
+}

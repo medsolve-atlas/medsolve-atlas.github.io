@@ -1,0 +1,80 @@
+{
+  "id": "MS-S013",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "\\mathrm{MAE}=K^{-1}\\sum_{k=1}^K|\\hat p_{k,\\mathrm{speech}}-p_{k,\\mathrm{speech}}|",
+  "history": [],
+  "datasets": [
+    {
+      "name": "ISAAC Phase One centre results",
+      "url": "https://isaac.auckland.ac.nz/phases/phaseone/results/results.php"
+    },
+    {
+      "name": "ISAAC Phase Three centre results",
+      "url": "https://isaac.auckland.ac.nz/phases/phasethree/results/results.php"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Worldwide trends in the prevalence of asthma symptoms: phase III of ISAAC",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17504817/",
+      "doi": "10.1136/thx.2006.070169"
+    },
+    {
+      "title": "ISAAC statistical methods",
+      "url": "https://isaac.auckland.ac.nz/story/methods/statistics.php"
+    }
+  ],
+  "title": {
+    "ja": "小児の喘鳴指標を国際調査の次期調査へ移せるか",
+    "en": "Can speech-limiting wheeze estimates transfer between international surveys?"
+  },
+  "disease": {
+    "ja": "小児喘息",
+    "en": "Childhood asthma"
+  },
+  "field": {
+    "ja": "集団疫学",
+    "en": "Population epidemiology"
+  },
+  "background": {
+    "ja": "ISAACは多数の都市で共通の質問票による喘鳴サーベイを反復した。",
+    "en": "ISAAC repeated standardized wheeze questionnaires in multiple centres."
+  },
+  "definition": {
+    "ja": "13–14歳の書面回答に限定。Phase Iで現在喘鳴の割合から会話を妨げる喘鳴の割合を学び、Phase IIIの新規施設で同時点の現在喘鳴割合を入力に重症症状割合を推定する。Phase Iに現れた国はすべてテストから除外。",
+    "en": "Restrict to written responses at ages 13–14. Fit the relationship between current wheeze and speech-limiting wheeze in Phase I. Predict contemporaneous speech-limiting prevalence from current wheeze in Phase III centres in countries absent from Phase I."
+  },
+  "assumptions": {
+    "ja": "同じ年齢、12か月、全回答者という分母を照合。翻訳・抽出法の相違を記録し、両指標の分母不明は除く。",
+    "en": "Match age, 12-month window and all-questionnaire denominator. Document translation and sampling; exclude unmatched denominators."
+  },
+  "known": {
+    "ja": "ISAACの施設別公開表は現在喘鳴と会話制限を伴う喘鳴の人数・有病割合を区別する。",
+    "en": "ISAAC centre tables distinguish recent wheeze from speech-limiting wheeze."
+  },
+  "gap": {
+    "ja": "国にまたがる同時点症状指標の推定が一定比率予測を上回るか。",
+    "en": "Can a held-country model improve over a constant conditional-fraction prediction?"
+  },
+  "criteria": {
+    "ja": "Phase Iの会話制限総数÷現在喘鳴総数をPhase III現在喘鳴割合に乗じた比較値に対し、国等重み（国内では施設等重み）のMAEを5%以上減らす。10か国以上・20施設以上とし、国ブートストラップ10,000回seed 42で改善の95%下限>0。",
+    "en": "Reduce equal-country MAE (equal centres within country) by ≥5% versus Phase III current prevalence times the pooled Phase I speech/current ratio. Require ≥10 countries and ≥20 centres and a positive 95% lower bound on improvement in 10,000 country bootstrap draws, seed 42."
+  },
+  "metrics": {
+    "ja": "母集団全体に対するパーセントポイントMAE、国別誤差、適格数。",
+    "en": "Percentage-point MAE for population prevalence, country errors and eligible counts."
+  },
+  "importance": {
+    "ja": "症状サーベイの外的妥当性を調べる。喘息の確定診断を代用しない。",
+    "en": "Assesses transport of symptom surveillance across settings."
+  },
+  "verification": {
+    "ja": "版、施設ID、国別除外表を記録し、研究グループ間の地理的な重複を確認。適格数を満たさない場合は採点しない。",
+    "en": "Archive release and centre IDs, exclusion lists and geographic overlap checks. Defer if eligibility minima are not met."
+  },
+  "verificationCode": "api/systems_metrics.py"
+}

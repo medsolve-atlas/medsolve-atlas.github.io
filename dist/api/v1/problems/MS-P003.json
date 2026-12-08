@@ -1,0 +1,84 @@
+{
+  "id": "MS-P003",
+  "type": "B",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "T=\\mathbb Z\\cap\\bigcap_s[L_s,U_s]",
+  "sources": [
+    {
+      "title": "Estimation of Minimal Clinically Important Difference for Tinnitus Handicap Inventory and Tinnitus Functional Index",
+      "url": "https://doi.org/10.1002/ohn.1217",
+      "doi": "10.1002/ohn.1217"
+    },
+    {
+      "title": "Integrating Distribution-Based and Anchor-Based Techniques for the TFI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35741611/"
+    },
+    {
+      "title": "Executive Summary of the Clinical Practice Guideline on Tinnitus Update",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42861486/"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "UK prospective TFI study · aggregate figures and tables",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9220811/"
+    },
+    {
+      "name": "European multicentre study · published estimates",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12207346/"
+    }
+  ],
+  "verificationCode": "verification/clinical_priorities.py",
+  "disease": {
+    "ja": "耳鳴",
+    "en": "Tinnitus"
+  },
+  "field": {
+    "ja": "患者報告アウトカム",
+    "en": "Patient-reported outcomes"
+  },
+  "title": {
+    "ja": "耳鳴の意味ある変化量は測定条件を越えて共通化できるか",
+    "en": "Is a meaningful change in tinnitus impact transferable across settings?"
+  },
+  "background": {
+    "ja": "耳鳴の影響尺度TFIの改善閾値は、基準と追跡時点に左右される。",
+    "en": "Thresholds for meaningful improvement on the Tinnitus Functional Index depend on assessment context."
+  },
+  "definition": {
+    "ja": "MedSolveでは英国の縦断研究と欧州多施設研究のTFIを比較する。患者の全般改善度を基準にした公開推定値だけを、時点、改善カテゴリー、推定手法で対応付け、共通整数閾値が報告された不確実性区間に入るか検査する。",
+    "en": "Match published anchor-based TFI estimates from UK longitudinal and European multicentre studies by follow-up, improvement category and estimator. Test whether at least one integer threshold belongs to all matched reported uncertainty intervals."
+  },
+  "assumptions": {
+    "ja": "対象は0～100のTFI。閾値の信頼区間、方法間の推定範囲、測定誤差を区別する。",
+    "en": "Use the 0–100 TFI. Distinguish uncertainty intervals for thresholds from cross-method ranges and measurement error."
+  },
+  "known": {
+    "ja": "両研究は重要な変化の推定値を報告している。単一の推奨値だけでは時点やアンカー差が失われる。",
+    "en": "Both studies estimate meaningful change. A headline value suppresses information about timing and the anchor."
+  },
+  "gap": {
+    "ja": "同じ条件で閾値が両研究の集計と整合するかは別の問いである。",
+    "en": "Agreement of matched, explicitly defined uncertainty intervals is a distinct question."
+  },
+  "criteria": {
+    "ja": "抽出表に元の位置を付し、対応した組で整数集合を再計算する。有効区間が片方にない場合はTが未同定の理由を示す。空集合とデータ欠如は区別する。",
+    "en": "Publish a source-located extraction and enumerate the common integers for matched pairs. Where a valid interval is missing, document nonidentification and distinguish it from an empty intersection."
+  },
+  "metrics": {
+    "ja": "共通整数の個数、下端・上端、比較できる組数。",
+    "en": "Common integer count, endpoints and number of matched comparisons."
+  },
+  "importance": {
+    "ja": "研究間の患者報告指標の解釈可能性を検討する。",
+    "en": "Tests comparability of patient-reported endpoints across studies."
+  },
+  "verification": {
+    "ja": "二人目がアンカーと区間の種類を確認する。区間重複は同等性や個別患者の改善を証明しない。",
+    "en": "A second extractor verifies anchor and interval type. Overlap does not establish equivalence or an individual response."
+  }
+}

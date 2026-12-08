@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "MS-S001",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "\\mathrm{RMSE}=\\sqrt{\\frac{1}{n}\\sum_i(\\widehat\\beta_i-\\beta_i^{UKB})^2}",
+    "history": [],
+    "datasets": [
+      {
+        "name": "DIAGRAM 2018b — no-UKB and UKB-only aggregate summary files",
+        "url": "https://www.diagram-consortium.org/downloads.html"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fine-mapping type 2 diabetes loci to single-variant resolution using high-density imputation and islet-specific epigenome maps",
+        "url": "https://doi.org/10.1038/s41588-018-0241-6",
+        "doi": "10.1038/s41588-018-0241-6"
+      },
+      {
+        "title": "DIAGRAM 2018b readme",
+        "url": "https://www.diagram-consortium.org/downloads/Mahajan.et.al.2018b.European.GWAS.readme.v2.pdf"
+      }
+    ],
+    "title": {
+      "ja": "糖尿病GWASの効果量を別コホートで予測する",
+      "en": "Can effect-size shrinkage improve replication of diabetes associations?"
+    },
+    "disease": {
+      "ja": "2型糖尿病",
+      "en": "Type 2 diabetes"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    },
+    "background": {
+      "ja": "発見研究の大きな推定効果は、独立標本では小さくなることがある。",
+      "en": "Large effect estimates in discovery studies can shrink in an independent sample."
+    },
+    "definition": {
+      "ja": "DIAGRAM 2018bのBMI未調整・UK Biobank除外ファイルで選んだ変異について、UK Biobank単独の対数オッズ比を予測する。常染色体を物理的位置で1 Mbの固定区間に分け、各区間の最小P値（同点は位置順、P<5×10⁻⁸）を採用。奇数染色体で調整し偶数を一度だけ採点する。",
+      "en": "Predict UK Biobank-only log odds ratios at loci selected in the BMI-unadjusted 2018b DIAGRAM analysis excluding UK Biobank. In each 1 Mb autosomal bin take the lowest P value below 5×10⁻⁸, breaking ties by position. Tune on odd chromosomes; score even chromosomes once."
+    },
+    "assumptions": {
+      "ja": "GRCh37座標を0起点の区間に変換し、二アレルSNVを効果アレルに統一。A/T、C/G、重複、欠損は除外。両標本の重複を研究記録で監査する。",
+      "en": "Bin zero-based GRCh37 positions; align effect alleles of biallelic SNVs. Drop palindromic, duplicate and missing entries. Audit cohort membership for overlap."
+    },
+    "known": {
+      "ja": "原著とREADMEは欧州系の発見データ、UKB単独、UKB除外の各ファイルを区別している。",
+      "en": "The study and release documentation distinguish the UKB-only and non-UKB European-ancestry samples."
+    },
+    "gap": {
+      "ja": "指定した固定区間・独立標本で、縮小推定の誤差改善幅は未採点。",
+      "en": "The gain under this fixed-bin, separate-sample protocol has not been scored here."
+    },
+    "criteria": {
+      "ja": "発見効果そのままの予測と比べRMSEを5%以上減らす。偶数染色体単位の対応付きブートストラップ（10,000回、seed 42）で相対改善の95%下限が0を超える。適格な標的が20個未満なら判定保留。",
+      "en": "Reduce RMSE by at least 5% versus the discovery estimate, with a positive 95% lower bound on relative improvement in 10,000 paired chromosome bootstrap draws (seed 42). Withhold adjudication if fewer than 20 targets qualify."
+    },
+    "metrics": {
+      "ja": "UKB対数オッズ比の非加重RMSEと対象変異数。",
+      "en": "Unweighted log-odds RMSE against UKB and number of eligible variants."
+    },
+    "importance": {
+      "ja": "外部再現性の評価であり、個人の糖尿病リスクを判定しない。",
+      "en": "Quantifies external replication of statistical associations."
+    },
+    "verification": {
+      "ja": "原ファイルは配布元の利用条件に同意して手元で取得。選択・整列・除外ログ、ハッシュ、予測を照合し、査読者が偶数染色体で再計算する。",
+      "en": "Obtain aggregate releases under provider terms. A reviewer checks hashes, filtering and alignment logs and recomputes the frozen even-chromosome predictions."
+    },
+    "verificationCode": "api/systems_metrics.py"
+  },
+  {
+    "id": "MS-S002",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "intermediate",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "\\mathrm{MAE}_{s}=n_s^{-1}\\sum_{i\\in s}|y_{i,2023}-\\hat y_i|",
+    "history": [],
+    "datasets": [
+      {
+        "name": "CDC National Diabetes Statistics Report — Download county data (prevalence CSV)",
+        "url": "https://usdss.cdc.gov/diabetes/report.html"
+      }
+    ],
+    "sources": [
+      {
+        "title": "CDC surveillance methodology and revisions",
+        "url": "https://usdss.cdc.gov/diabetes/faq.html"
+      },
+      {
+        "title": "National Diabetes Statistics Report",
+        "url": "https://usdss.cdc.gov/diabetes/report.html"
+      }
+    ],
+    "title": {
+      "ja": "米国の郡別糖尿病有病率を地域をまたいで推定する",
+      "en": "How well does county diabetes burden transfer across states?"
+    },
+    "disease": {
+      "ja": "糖尿病",
+      "en": "Diabetes"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    },
+    "background": {
+      "ja": "CDCは郡ごとの診断済み糖尿病の推定値を公開している。小地域推計は近隣地域と情報を共有する。",
+      "en": "CDC publishes modeled county prevalence of diagnosed diabetes; its small-area estimates borrow information across areas."
+    },
+    "definition": {
+      "ja": "同一版の全国CSVで、2004年の年齢調整済み有病率から、2023年の値を郡ごとに推定する。入力は2004年の推定値と信頼区間幅だけ。2010年以降の情報と郡名・座標は禁止。CA・FL・NY・TX・WAは全郡をテスト専用にする。",
+      "en": "Use the same national CSV release for both years. Estimate county-level age-adjusted prevalence in 2023 from only the 2004 estimate and interval width. Exclude later predictors, county names and coordinates. Reserve all counties in CA, FL, NY, TX and WA for testing."
+    },
+    "assumptions": {
+      "ja": "20歳以上で両年が揃い、郡境界とFIPSが同一の郡。廃止・新設・変更郡を除外し一覧を示す。",
+      "en": "Restrict to age 20+, complete observations and stable FIPS and boundaries. List excluded mergers, splits and recodes."
+    },
+    "known": {
+      "ja": "CDCは2004年以降の推定法を更新している。旧版との混在は見かけの差を生む。",
+      "en": "CDC has re-estimated the historical series; mixing vintages can create artifacts."
+    },
+    "gap": {
+      "ja": "公開済みの目的変数を用いる地理的な後ろ向きベンチマーク。指定した5州での改善余地は未評価。",
+      "en": "This retrospective spatial benchmark uses public labels. Improvement in the specified five states has not been assessed here."
+    },
+    "criteria": {
+      "ja": "訓練州で当てはめる通常最小二乗（切片＋2004年有病率）に対し、5州を等重みしたMAEを5%以上改善し、4州以上で改善する。独立した生データによる将来予測を実証したことにはならない。",
+      "en": "Improve the equal-state mean MAE by at least 5% over training-state OLS with intercept and 2004 prevalence, and improve in at least four of the five held-out states. This tests reconstruction of modeled labels."
+    },
+    "metrics": {
+      "ja": "有病率のパーセントポイント単位での州別MAE、州平均MAE、郡数。",
+      "en": "Statewise MAE in percentage points, equal-state mean MAE and eligible county count."
+    },
+    "importance": {
+      "ja": "地域をまたぐ集計値推定の限界を測れる。",
+      "en": "Measures geographic transport of aggregate estimates."
+    },
+    "verification": {
+      "ja": "CSV版と郡リストを固定し、テスト州ラベルを外して予測を作成。第三者が原CSVから州別誤差を照合する。平滑化に伴う州間依存を明記する。",
+      "en": "Freeze the CSV and county manifest, remove test-state labels during inference and independently recompute errors. Disclose cross-state dependence from smoothing."
+    },
+    "verificationCode": "api/systems_metrics.py"
+  },
+  {
+    "id": "MS-S003",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "expert",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "\\dot G=-p_1(G-G_b)-XG,\\qquad \\dot X=-pX+bu",
+    "history": [],
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Quantitative estimation of insulin sensitivity",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/443421/",
+        "doi": "10.1152/ajpendo.1979.236.6.E667"
+      }
+    ],
+    "title": {
+      "ja": "インスリン作用の減衰率を観測から同定できる条件",
+      "en": "When is insulin-action decay identifiable from a glucose trajectory?"
+    },
+    "disease": {
+      "ja": "糖代謝異常",
+      "en": "Glucose regulation disorders"
+    },
+    "field": {
+      "ja": "数理モデル",
+      "en": "Mathematical modeling"
+    },
+    "background": {
+      "ja": "糖消失の最小モデルでは、インスリンの作用を潜在状態で表す。",
+      "en": "Minimal models of glucose disappearance represent insulin action with a latent state."
+    },
+    "definition": {
+      "ja": "定数G_b>0とp₁>0は既知とする。G>0を区間[0,T]上で連続観測し、入力uは既知、真の入力利得b>0と減衰率p>0は未知。データを生成し得る全(p,b)を特徴づけ、一意性の必要十分条件を証明する。X(0)は未知。",
+      "en": "Take known G_b>0 and p₁>0, observed positive G on [0,T], known input u and unknown gains p,b>0. Characterize every parameter pair compatible with the observation and prove a necessary and sufficient condition for uniqueness with X(0) unknown."
+    },
+    "assumptions": {
+      "ja": "GはC²、uは連続、T>0。モデルと一致する無雑音観測が少なくとも一つ存在する。",
+      "en": "Assume G is C², u continuous and T>0. At least one admissible pair generates the noise-free trajectory."
+    },
+    "known": {
+      "ja": "Bergmanらは最小モデルでインスリン感受性の推定を検討した。ここでは入力利得と初期値の仮定を固定する。",
+      "en": "Bergman et al. studied estimation of insulin sensitivity. This task fixes a specific observation and unknown-input-gain model."
+    },
+    "gap": {
+      "ja": "常に励起される入力を仮定せず、退化する入力に対する解集合まで示すこと。",
+      "en": "A solution must also describe the parameter set for degenerate inputs."
+    },
+    "criteria": {
+      "ja": "指定区間での両方向の証明、u≡0とX≡0を含む退化例、有効な正パラメータ族の構成、原方程式への代入による再構成を独立査読。",
+      "en": "Independent review must check both implications, degeneracies including u≡0 and X≡0, a construction of admissible parameter families and substitution into the original equations."
+    },
+    "metrics": {
+      "ja": "必要十分性、正値性、全退化例の証明義務の充足。",
+      "en": "Completeness of equivalence, positivity and degeneracy obligations."
+    },
+    "importance": {
+      "ja": "測定からモデル内で区別できる量を示す。",
+      "en": "Determines which model quantities can be distinguished by observation."
+    },
+    "verification": {
+      "ja": "実データは不要。査読者は線形独立・従属・ゼロの場合を点検し、比較用の既知解で式を検算する。数値例だけでは未解決。",
+      "en": "No dataset is needed. A reviewer checks independent, dependent and zero regressors, and verifies identities on known solutions. Numerical examples alone do not close the task."
+    }
+  },
+  {
+    "id": "MS-S004",
+    "type": "C",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "\\Delta c=\\tfrac12(q_0+q_1)\\Delta t+\\tfrac12(t_0+t_1)\\Delta q",
+    "history": [],
+    "datasets": [
+      {
+        "name": "NCD-RisC country-specific age-standardised hypertension data",
+        "url": "https://ncdrisc.org/data-downloads-hypertension.html"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Worldwide trends in hypertension prevalence and progress in treatment and control from 1990 to 2019",
+        "url": "https://doi.org/10.1016/S0140-6736(21)01330-1",
+        "doi": "10.1016/S0140-6736(21)01330-1"
+      }
+    ],
+    "title": {
+      "ja": "高血圧コントロールの改善を二要素に分解する",
+      "en": "Which component accounts for improvement in hypertension control?"
+    },
+    "disease": {
+      "ja": "高血圧",
+      "en": "Hypertension"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    },
+    "background": {
+      "ja": "高血圧患者の治療割合とコントロール割合は国別に推定されている。",
+      "en": "Estimates of treatment and control among people with hypertension are available by country."
+    },
+    "definition": {
+      "ja": "男性・女性別に、1990年と2019年の年齢標準化された治療割合tとコントロール割合cを読む。q=c/tとし、Δcを対称積分解したとき、治療割合成分がもう一方を上回る国が過半数という仮説を評価する。",
+      "en": "For each sex use age-standardized treatment share t and controlled share c in 1990 and 2019, and define q=c/t. Test whether the treatment-share component exceeds the ratio component of the symmetric product decomposition in a majority of countries."
+    },
+    "assumptions": {
+      "ja": "同じ分母・集計方法で0<c≤t≤1。t=0、欠測、矛盾する行は除外する。qは標準化済み割合の比で、個人の治療成功率ではない。",
+      "en": "Require a shared denominator and aggregation method with 0<c≤t≤1. Exclude zeros in t, missing or inconsistent rows. The ratio of standardized shares is not an individual treatment response."
+    },
+    "known": {
+      "ja": "NCD-RisCは国・性別の治療・コントロール推移と不確実性を報告した。",
+      "en": "NCD-RisC reported country- and sex-specific treatment and control estimates with uncertainty."
+    },
+    "gap": {
+      "ja": "上記の対称分解における国別の優勢成分と、不確実性に対する頑健性を調べる。",
+      "en": "The question concerns dominance under this particular decomposition and its robustness to uncertainty."
+    },
+    "criteria": {
+      "ja": "各国の四つの公開区間の直積を実行可能域で制約し、治療割合成分が全域で大きい国の割合を各性で算出。両性で50%超なら指定集計で支持。上限が一方でも50%以下なら反証、他は不確定。独立の再解析後も観察的支持に留める。",
+      "en": "Intersect the four published intervals per country with the feasible region. For each sex bound the fraction of countries where treatment-share dominance holds. Support requires a lower bound above 50% in both sexes; an upper bound ≤50% in either refutes the joint claim. Otherwise report inconclusive. Independent replay establishes only an observational result."
+    },
+    "metrics": {
+      "ja": "優勢国割合の上下限、同数・不定・除外数。区間直積は同時信頼区間ではない。",
+      "en": "Lower and upper dominance fractions, ties, unresolved and excluded counts. Interval boxes are sensitivity sets, not joint confidence regions."
+    },
+    "importance": {
+      "ja": "調査の集計値から記述可能な改善構造を検討する。",
+      "en": "Clarifies how reported changes in a national indicator decompose."
+    },
+    "verification": {
+      "ja": "独立実装で恒等式の残差≤10⁻¹⁰と区間最適化証明を照合。データの因果解釈や医療介入の推奨は判定対象外。",
+      "en": "An independent implementation checks the identity to 10⁻¹⁰ and the interval optimization certificates. The endpoint is descriptive."
+    }
+  },
+  {
+    "id": "MS-S005",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "E=\\frac{\\sum_j|\\widehat d_{j,\\mathrm{lower}}-d_{j,\\mathrm{lower}}|}{\\sum_j d_{j,\\mathrm{total}}}",
+    "history": [],
+    "datasets": [
+      {
+        "name": "WHO Mortality Database — ICD-10 files and documentation",
+        "url": "https://www.who.int/data/data-collection-tools/who-mortality-database/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "WHO Mortality Database — data, scope and coverage",
+        "url": "https://www.who.int/data/data-collection-tools/who-mortality-database/"
+      },
+      {
+        "title": "WHO cerebrovascular disease group and ICD codes",
+        "url": "https://platform.who.int/mortality/themes/theme-details/topics/indicator-groups/indicator-group-details/MDB/cerebrovascular-disease"
+      }
+    ],
+    "title": {
+      "ja": "脳血管疾患の死亡年齢分布を部分集計から復元する",
+      "en": "Recovering the age distribution of cerebrovascular deaths"
+    },
+    "disease": {
+      "ja": "脳血管疾患",
+      "en": "Cerebrovascular disease"
+    },
+    "field": {
+      "ja": "医療統計",
+      "en": "Medical statistics"
+    },
+    "background": {
+      "ja": "国際死亡統計は異なる年齢階級で公表される。粗い10歳階級を分割する際に誤差が生じる。",
+      "en": "International death registration uses several age groupings. Splitting a ten-year band into five-year bands introduces error."
+    },
+    "definition": {
+      "ja": "WHO詳細ICD-10表のI60–I69を合算。男女別、60–69、70–79歳の各10歳階級を二つの5歳階級に戻す。2005–2014年の他国を開発用とし、2015–2019年の日本・カナダ・豪州を凍結テストに使う。入力は国名を除く年・性・年齢帯・合計だけ。",
+      "en": "Sum detailed ICD-10 I60–I69 records in the WHO files. Recover 5-year counts from the 60–69 and 70–79 totals by sex. Develop on other countries in 2005–2014 and reserve Japan, Canada and Australia in 2015–2019. Inputs are year, sex, age band and combined count only."
+    },
+    "assumptions": {
+      "ja": "国全体・同一登録範囲・完全な5歳階級の行のみ。合計行や重複リストを除く。合算死亡数20未満は採点しない。",
+      "en": "Use whole-country records with identical coverage and complete 5-year bands. Exclude subtotals and overlapping lists. Require combined count ≥20."
+    },
+    "known": {
+      "ja": "WHOは年齢形式・ICDリストの説明と原集計を提供する。報告国のカバー率は均一でない。",
+      "en": "WHO supplies age formats, coding lists and national aggregates; coverage differs among reporting systems."
+    },
+    "gap": {
+      "ja": "指定した外部国で、粗い年齢階級の分割をどこまで改善できるか。",
+      "en": "Can disaggregation improve under this held-country and held-period protocol?"
+    },
+    "criteria": {
+      "ja": "訓練で求めた性・年齢帯別のプール比率に比べ3か国すべてでEを5%以上減らす。各推定は非負整数で、再合計は報告合計に完全一致する。",
+      "en": "Reduce E by ≥5% within each of the three test countries versus development-pooled sex-by-band fractions. Estimates must be nonnegative integers that sum exactly to the supplied totals."
+    },
+    "metrics": {
+      "ja": "各国の絶対誤差合計÷10歳階級の死亡数合計。",
+      "en": "Country-specific total absolute error divided by total deaths in the merged bands."
+    },
+    "importance": {
+      "ja": "年齢を揃えて各国を比較するときの復元誤差を定量化できる。",
+      "en": "Quantifies uncertainty introduced when harmonizing mortality age groups."
+    },
+    "verification": {
+      "ja": "公開元で取得した表を同じコード表で再集計し、訓練国とテスト国の重複、再合計、国別誤差を照合。統計ファイルそのものは再配布しない。",
+      "en": "Reaggregate source tables with pinned coding lists and verify disjoint countries, sum preservation and country errors. Link to the provider rather than redistributing tables."
+    },
+    "verificationCode": "api/systems_metrics.py"
+  },
+  {
+    "id": "MS-S006",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "expert",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "F_H(T)=\\int_0^T h(t)\\exp\\!\\left(-\\int_0^t[h(s)+d(s)]\\,ds\\right)dt",
+    "history": [],
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Competing risks analyses: objectives and approaches",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4223609/"
+      }
+    ],
+    "title": {
+      "ja": "集計ハザードから心不全の累積発症率の鋭い限界を求める",
+      "en": "Sharp competing-risk bounds for incident heart failure"
+    },
+    "disease": {
+      "ja": "心不全",
+      "en": "Heart failure"
+    },
+    "field": {
+      "ja": "数理モデル",
+      "en": "Mathematical modeling"
+    },
+    "background": {
+      "ja": "心不全初発前の死亡は競合イベントになる。一定期間のハザード合計だけでは期間内の順序が欠落する。",
+      "en": "Death before a first heart-failure event competes with incidence. Interval hazard totals hide ordering inside each interval."
+    },
+    "definition": {
+      "ja": "有限個の区間ごとに心不全と競合死の非負積分ハザードaⱼ,bⱼを知る。非負可積分の区分的連続ハザード全体で、最終時点の心不全累積発症率の最小・最大を閉形式で決定し、全中間値が実現可能か判定する。",
+      "en": "Given finite nonnegative cause-specific hazard integrals aⱼ,bⱼ per interval, derive sharp closed-form extrema for the terminal heart-failure cumulative incidence over nonnegative piecewise-continuous hazards and decide whether all intervening values are attainable."
+    },
+    "assumptions": {
+      "ja": "初期生存確率1、吸収イベント2種類、各区間長は正、aⱼ,bⱼは有限。原子的ジャンプは許さない。",
+      "en": "Initial survival one, two absorbing events, positive interval widths and finite totals; exclude atomic jumps."
+    },
+    "known": {
+      "ja": "競合イベントを打切りと扱うKaplan–Meier法と累積発症関数の違いは確立している。",
+      "en": "The distinction between cause-specific Kaplan–Meier estimates and cumulative incidence is established."
+    },
+    "gap": {
+      "ja": "本課題の区間合計のみを与える設定で、同時に鋭さ・到達性を証明する。",
+      "en": "The task asks for sharpness and attainability under interval-total information."
+    },
+    "criteria": {
+      "ja": "全区間数に通じる上下界、達成するハザード、aⱼbⱼ=0の場合、任意中間値の証明または反例を提出。既知定理の場合は条件対応を明示し、第三者が検証する。",
+      "en": "Supply universal bounds, attaining hazards, zero-total cases and a proof or counterexample for intermediate values. Existing theorems qualify with an explicit assumption mapping and independent checking."
+    },
+    "metrics": {
+      "ja": "上下界、鋭さ、到達性の証明義務。",
+      "en": "Bound, sharpness and attainability obligations."
+    },
+    "importance": {
+      "ja": "粗い時系列集計から何が推定可能かを明確にする。",
+      "en": "Clarifies information lost when clinical event histories are grouped."
+    },
+    "verification": {
+      "ja": "証明を区間1個と複数区間の両方で査読し、積分が設定を満たす構成例を独立に確認する。",
+      "en": "Independently review one- and multi-interval proofs and integrate the proposed extremizers."
+    }
+  },
+  {
+    "id": "MS-S007",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "G=142\\min(s/\\kappa,1)^{\\alpha}\\max(s/\\kappa,1)^{-1.2}(0.9938)^a f",
+    "history": [],
+    "datasets": [],
+    "sources": [
+      {
+        "title": "New Creatinine- and Cystatin C–Based Equations to Estimate GFR without Race",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34554658/",
+        "doi": "10.1056/NEJMoa2102953"
+      },
+      {
+        "title": "CKD-EPI Creatinine Equation (2021)",
+        "url": "https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021"
+      }
+    ],
+    "title": {
+      "ja": "丸めたクレアチニン値でeGFRの閾値判定はいつ一意か",
+      "en": "Certifying eGFR threshold decisions under rounding"
+    },
+    "disease": {
+      "ja": "慢性腎臓病",
+      "en": "Chronic kidney disease"
+    },
+    "field": {
+      "ja": "数理モデル",
+      "en": "Mathematical modeling"
+    },
+    "background": {
+      "ja": "クレアチニン値には報告桁数がある。eGFR式にはべき指数が切り替わる点がある。",
+      "en": "Serum creatinine is reported at finite precision, and the eGFR equation changes exponent at a breakpoint."
+    },
+    "definition": {
+      "ja": "2021 CKD-EPI式で、表示クレアチニンsが0.1 mg/dL単位の四捨五入、表示年齢aが満年齢のとき、eGFR<60となるかが表示値だけで一意に判定できる領域を両性で厳密に求める。",
+      "en": "For the 2021 CKD-EPI equation determine exactly when the predicate eGFR<60 is invariant given serum creatinine rounded half up to 0.1 mg/dL and age in completed years, for each published sex coefficient."
+    },
+    "assumptions": {
+      "ja": "真の値s*>0は[s−0.05,s+0.05)内、a*∈[a,a+1)、a=18,…,99。式中のs,aを真値に置換。女性(κ,α,f)=(0.7,−0.241,1.012)、男性(0.9,−0.302,1)。校正誤差は扱わない。",
+      "en": "True s*>0 lies in [s−0.05,s+0.05), and a* in [a,a+1), a=18,…,99. Evaluate the equation at true values. Use (κ,α,f)=(0.7,−0.241,1.012) for women and (0.9,−0.302,1) for men. Exclude calibration uncertainty."
+    },
+    "known": {
+      "ja": "原著とNKFは式および係数を公開する。これはeGFRという推定量の計算である。",
+      "en": "The paper and NKF provide the equation and constants for the eGFR estimate."
+    },
+    "gap": {
+      "ja": "丸めセルごとの厳密な全称条件、半開区間の端点、折れ点を含むケースまで証明する。",
+      "en": "The task requires exact rounding-cell criteria including half-open endpoints and breakpoint crossings."
+    },
+    "criteria": {
+      "ja": "全成人年齢・両係数について偽陽性・偽陰性のない三値規則を証明。不定セルでは両判定を与える許容真値を構成し、境界等号を扱う。",
+      "en": "Prove a sound and complete three-way rule across the domain. For every ambiguous cell, construct admissible values on both sides and handle threshold equality."
+    },
+    "metrics": {
+      "ja": "全称条件、端点到達性と反例構成。",
+      "en": "Universality, endpoint attainment and ambiguous-cell witnesses."
+    },
+    "importance": {
+      "ja": "検査精度と数値丸めの区別を保ち、集計ソフトの閾値処理を監査できる。",
+      "en": "Enables auditing numerical threshold handling in aggregation software."
+    },
+    "verification": {
+      "ja": "独立に式の枝・単調性と半開区間を検証し、閾値近傍を高精度演算で検算。数値テストは証明の補助。",
+      "en": "Independently check equation branches, monotonicity and half-open endpoints, then spot-check near threshold with high-precision arithmetic."
+    }
+  },
+  {
+    "id": "MS-S008",
+    "type": "C",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "\\frac{c}{n}\\leq p_{\\mathrm{persist}}\\leq\\frac{c+n-r}{n}",
+    "history": [],
+    "datasets": [
+      {
+        "name": "Danish study — aggregate counts and flow diagram",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11788563/"
+      },
+      {
+        "name": "Brook et al. — published cohort aggregates",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21964723/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "The management of chronic kidney disease in primary care in Denmark: patient characteristics, treatment, follow-up, progression and referral",
+        "url": "https://doi.org/10.1093/ckj/sfae393",
+        "doi": "10.1093/ckj/sfae393"
+      },
+      {
+        "title": "Repeat testing is essential when estimating chronic kidney disease prevalence and associated cardiovascular risk",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21964723/"
+      }
+    ],
+    "title": {
+      "ja": "再検査を欠くと腎機能異常の持続率はどこまで変わるか",
+      "en": "Bounding persistent kidney abnormalities under missing retests"
+    },
+    "disease": {
+      "ja": "慢性腎臓病",
+      "en": "Chronic kidney disease"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    },
+    "background": {
+      "ja": "CKDの慢性を確かめるには時間をあけた所見が必要で、初回異常者全員が再検査されるとは限らない。",
+      "en": "Chronicity requires evidence separated in time. Some people with an initial abnormal result do not return for a repeat test."
+    },
+    "definition": {
+      "ja": "初回のeGFRまたは尿アルブミン/クレアチニン比が異常の群について、90日以上経過後に再び異常となる割合が、未再検査者の結果の割当てによらず50%を超えるか。デンマークの一次診療研究で事前指定し、Brookらの独立集計で同じ判定を試す。",
+      "en": "Among people with an initial abnormal eGFR or UACR, does the fraction abnormal on retesting after at least 90 days exceed 50% regardless of missing outcomes? Prespecify the Danish primary-care report, then evaluate the independent Brook study."
+    },
+    "assumptions": {
+      "ja": "各研究の許容閾値・追跡期限を固定。nは初回異常者、rは適格再検査者、cは再異常者。同一初回異常者に対する3数を集計から同定できなければ保留。最初の正常者は分母外。",
+      "en": "Record each study’s thresholds and follow-up window. Let n be initially abnormal, r eligible retested and c persistently abnormal. Withhold if these counts cannot be established for the same baseline group. Initial negatives are outside the denominator."
+    },
+    "known": {
+      "ja": "デンマーク研究では初回異常1316人中993人が再異常と報告された。Brookらも健診時と再検査時の分類を比較した。",
+      "en": "The Danish study reported confirmed abnormality in 993 of 1,316 initially abnormal participants. Brook et al. compared classifications at screening and repeat examination."
+    },
+    "gap": {
+      "ja": "検査に戻らない人を考慮して、二集団で同じ主張が成り立つか。",
+      "en": "Whether the claim survives missing repeat measurements independently in both populations."
+    },
+    "criteria": {
+      "ja": "各研究で最悪時下限の二項Clopper–Pearson片側97.5%下限が0.50超なら両研究で支持。上限の対応する上側限界が0.50以下ならその群で反証。定義・人数不足は保留、合算しない。",
+      "en": "Support requires the one-sided 97.5% exact binomial lower confidence bound for c/n to exceed 0.50 in each cohort. If the corresponding upper confidence bound for (c+n−r)/n is ≤0.50, refute for that cohort. Keep incompatible or incomplete studies separate and unresolved."
+    },
+    "metrics": {
+      "ja": "欠測最悪割付での持続率区間と二項信頼限界。",
+      "en": "Worst-case persistence bounds and exact binomial confidence limits."
+    },
+    "importance": {
+      "ja": "欠測に依存する結論と、公開された集計だけで支えられる結論を区別できる。",
+      "en": "Identifies which conclusions survive incomplete follow-up in aggregate records."
+    },
+    "verification": {
+      "ja": "二人が図表の分母・日数を独立抽出する。同じn,r,cから区間を再計算し、不適格な追跡期間を除外。対象コホート外の持続率には一般化しない。",
+      "en": "Two reviewers independently extract denominators and intervals. Recompute bounds from the same n,r,c; exclude ineligible follow-up windows and restrict inference to the sampled cohorts."
+    },
+    "verificationCode": "api/systems_metrics.py"
+  },
+  {
+    "id": "MS-S009",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "D=\\frac{|A\\cup B|-|A\\cap B|}{|L|}",
+    "history": [],
+    "datasets": [
+      {
+        "name": "Stanzick et al. — summary data",
+        "url": "https://ckdgen.imbi.uni-freiburg.de/datasets/stanzick-et-al-2021/"
+      },
+      {
+        "name": "Article supplementary tables",
+        "url": "https://www.nature.com/articles/s41467-021-24491-0#Sec27"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Discovery and prioritization of variants and genes for kidney function in >1.2 million individuals",
+        "url": "https://doi.org/10.1038/s41467-021-24491-0",
+        "doi": "10.1038/s41467-021-24491-0"
+      }
+    ],
+    "title": {
+      "ja": "腎機能関連座位の支持は代替バイオマーカーの選択に依存するか",
+      "en": "How sensitive is kidney-locus support to the filtration marker?"
+    },
+    "disease": {
+      "ja": "慢性腎臓病",
+      "en": "Chronic kidney disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    },
+    "background": {
+      "ja": "クレアチニン以外の指標は、濾過と関係する遺伝的シグナルの解釈を補う。",
+      "en": "Alternative markers can help interpret loci detected with creatinine-based kidney function."
+    },
+    "definition": {
+      "ja": "Stanzickらの公開補足表の424座位について、原著で定義した代表シグナルと代替指標の支持を復元する。次にシスタチンC由来eGFRとBUNの両方で検定可能な座位だけで、どちらかの指標の支持と両方の支持の差を定量化する。",
+      "en": "Reconstruct alternate-marker support for the 424 reported loci from the Stanzick supplements using the published signal-to-locus definitions. Among loci testable for both cystatin-based eGFR and BUN, quantify support under either marker versus both."
+    },
+    "assumptions": {
+      "ja": "効果アレルをそろえBUNでは期待方向を反転。指標欠測を非支持に置換しない。Lは両指標を観測できた座位集合。異なる表の同一座位を二重計上しない。",
+      "en": "Align alleles and reverse expected direction for BUN. Missing evidence is not a negative result. L is the jointly observed locus set. Do not double-count loci shared among tables."
+    },
+    "known": {
+      "ja": "原著は代替指標の少なくとも一方で支持された348座位を報告している。これは既知の再現目標。",
+      "en": "The paper reports 348 loci supported by at least one alternative biomarker, providing a published reproduction target."
+    },
+    "gap": {
+      "ja": "判定規則を「両指標」とした場合の感度を、欠測の影響と分けて評価する。",
+      "en": "Assess sensitivity to requiring both markers, separately from missingness."
+    },
+    "criteria": {
+      "ja": "原著全体で348を再現し、Lの2×2表からDを再計算する。独立実装で全セルと除外数が完全一致し、公開基準の閾値・多重補正・方向の対応が説明されれば完了。",
+      "en": "Reproduce 348 on the original analysis population, then compute D on L. Completion requires exact agreement on every cell and exclusion count with an independent implementation and a documented mapping of thresholds, multiplicity and directions to the paper."
+    },
+    "metrics": {
+      "ja": "原著再現数、2×2の件数、欠測数、D。",
+      "en": "Published-count reproduction, 2×2 counts, missingness and D."
+    },
+    "importance": {
+      "ja": "バイオマーカー選択で頑健性評価がどれだけ変わるかを定量化する。",
+      "en": "Measures marker dependence of a locus-support rule."
+    },
+    "verification": {
+      "ja": "代替指標間の標本重複を記録。二つの実装で照合する再現性ベンチマークであり、独立患者コホートでの検証は別に必要。",
+      "en": "Document overlapping biomarker samples. This endpoint is independent implementation of a published-data analysis; independent patient-cohort validation is a separate claim."
+    },
+    "verificationCode": "api/systems_metrics.py"
+  },
+  {
+    "id": "MS-S010",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "S(x)=\\sum_d\\max\\big(\\{0\\}\\cup\\{w_j:x_j=1,\\ j\\in d\\}\\big)",
+    "history": [],
+    "datasets": [
+      {
+        "name": "2019 EULAR/ACR criteria, Figure 2",
+        "url": "https://ard.bmj.com/content/78/9/1151"
+      }
+    ],
+    "sources": [
+      {
+        "title": "2019 European League Against Rheumatism/American College of Rheumatology Classification Criteria for Systemic Lupus Erythematosus",
+        "url": "https://doi.org/10.1002/art.40930",
+        "doi": "10.1002/art.40930"
+      }
+    ],
+    "title": {
+      "ja": "欠測した検査項目の下でループスの研究分類を保証できるか",
+      "en": "Certifying lupus research classification with incomplete attributes"
+    },
+    "disease": {
+      "ja": "全身性エリテマトーデス",
+      "en": "Systemic lupus erythematosus"
+    },
+    "field": {
+      "ja": "計算論理",
+      "en": "Computational logic"
+    },
+    "background": {
+      "ja": "2019 EULAR/ACR分類は領域内で最も重い項目を採用し、入口条件と臨床所見を併用する。",
+      "en": "The 2019 EULAR/ACR criteria combine an entry condition, a clinical criterion and maximum item weights within each domain."
+    },
+    "definition": {
+      "ja": "肯定・否定・不明の三値データについて、原著図2の規則を満たす補完が「全て・一部・無し」のいずれか判定するアルゴリズムを証明する。さらに肯定判定を保証する最小個数の観測済み肯定項目を返す。",
+      "en": "For true/false/unknown attributes, prove an algorithm to decide whether all, some or no completions satisfy the published Figure 2 classification rule. Also return a minimum-cardinality subset of observed positive attributes sufficient to certify a positive result."
+    },
+    "assumptions": {
+      "ja": "各Boolean変数は所見の定義と帰属規則を満たした項目。ANA入口・臨床条件も含める。不明の真偽を独立に補完する論理モデル。臨床的実現可能性には踏み込まない。",
+      "en": "Each Boolean describes an already defined and attributed finding. Include ANA entry and the clinical criterion. Unknowns complete independently in this logical model; physiologic feasibility is beyond its scope."
+    },
+    "known": {
+      "ja": "原著の閾値は10点であり、領域内加算はしない。",
+      "en": "The published scoring threshold is 10 and items within a domain do not stack."
+    },
+    "gap": {
+      "ja": "欠測下の充足性と、最小証拠集合の返却を組み合わせた研究用課題。",
+      "en": "This project asks for completion classification together with minimal positive certificates."
+    },
+    "criteria": {
+      "ja": "完全性・健全性・最小性の一般証明と、入口不明、免疫領域のみ、閾値等号、領域内重複の反例テストを独立に検証する。",
+      "en": "Independent checking requires proofs of soundness, completeness and minimality plus tests for unknown entry, immunologic-only cases, equality and same-domain duplicates."
+    },
+    "metrics": {
+      "ja": "三値判定の正しさ、証拠集合の最小要素数。",
+      "en": "Correct three-way status and minimum certificate cardinality."
+    },
+    "importance": {
+      "ja": "研究コホート選択ルールの実装監査に役立つ。個人の診断には使わない。",
+      "en": "Supports audits of classification software used for research cohorts."
+    },
+    "verification": {
+      "ja": "原著の表とロジックの対応を査読し、小規模の全列挙を独立実装と比較。実患者のレコードを収集しない。",
+      "en": "Review the mapping from the source rule and check exhaustive small examples with a second implementation; no patient records are needed."
+    }
+  },
+  {
+    "id": "MS-S011",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "B=\\frac{1}{N}\\sum_{k}\\{x_k(1-\\hat p_k)^2+(n_k-x_k)\\hat p_k^2\\}",
+    "history": [],
+    "datasets": [
+      {
+        "name": "Three prospective arthralgia cohorts — tables",
+        "url": "https://doi.org/10.1093/rheumatology/keaa774"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Subclinical synovitis in arthralgia: how often does it result in clinical arthritis?",
+        "url": "https://doi.org/10.1093/rheumatology/keaa774",
+        "doi": "10.1093/rheumatology/keaa774"
+      },
+      {
+        "title": "EULAR/ACR risk stratification criteria for development of rheumatoid arthritis in the risk stage of arthralgia",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40447498/",
+        "doi": "10.1016/j.ard.2025.01.021"
+      }
+    ],
+    "title": {
+      "ja": "関節痛から炎症性関節炎への移行は施設間で再現するか",
+      "en": "Transporting one-year arthritis progression across arthralgia cohorts"
+    },
+    "disease": {
+      "ja": "関節リウマチ関連関節痛",
+      "en": "Arthralgia at risk of rheumatoid arthritis"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    },
+    "background": {
+      "ja": "潜在性滑膜炎が画像で見えても、1年後に臨床的な炎症性関節炎に進行しない人がいる。",
+      "en": "Imaging-detected subclinical synovitis does not always precede clinical inflammatory arthritis within one year."
+    },
+    "definition": {
+      "ja": "原著3コホートの画像陽性例を対象に、ACPA陽性・陰性の二層について、2コホートの1年進行件数から残り1コホートの進行確率を推定。コホート単位で3回交代する。追加の個人指標や3年後の結果を入力に使わない。",
+      "en": "Use the three published imaging-positive cohorts. Predict one-year progression in both ACPA strata of the held-out cohort from the other two, cycling through each cohort. Do not use additional patient features or three-year results."
+    },
+    "assumptions": {
+      "ja": "1年時点の臨床的炎症性関節炎の発生を目的変数とし、RAの確定診断と混同しない。人数は表から抽出し、丸めた割合から逆算しない。",
+      "en": "Use one-year onset of clinical inflammatory arthritis, not confirmed RA. Extract counts from tables; do not reconstruct denominators from rounded percentages."
+    },
+    "known": {
+      "ja": "原著はACPA陽性者でも非進行例を各コホートで報告し、超音波とMRIを用いた。",
+      "en": "The paper reports nonprogression even among ACPA-positive participants and used ultrasound or MRI."
+    },
+    "gap": {
+      "ja": "抗体による層別とコホート間の縮小が、外部集団での平均予測誤差を減らすか。",
+      "en": "Does antibody stratification with shrinkage improve held-cohort predictions?"
+    },
+    "criteria": {
+      "ja": "両訓練コホート・全層を合算したBeta(1,1)事後平均を比較値とする。コホート等重みBrierを0.005以上改善し、3コホート中2以上で改善する。欠測で適格な6セルが揃わなければ保留。",
+      "en": "Compare to the Beta(1,1) posterior mean pooled across all training strata and cohorts. Improve equal-cohort Brier by ≥0.005 with improvement in at least two of three cohorts. Withhold if any of the six required cells lacks usable counts."
+    },
+    "metrics": {
+      "ja": "集計件数からのBrier、施設別の校正差、検査法。",
+      "en": "Count-based Brier score, cohort calibration difference and imaging modality."
+    },
+    "importance": {
+      "ja": "生物学的な自己免疫発症条件と、限られた観察指標による予測性能を区別する。",
+      "en": "Explores external predictability of the transition using aggregate measurements."
+    },
+    "verification": {
+      "ja": "2人の査読者が件数とコホート重複の有無を照合し、各除外コホートの学習を最初から再実行。",
+      "en": "Two reviewers check counts and cohort independence, then refit each holdout fold from scratch."
+    },
+    "verificationCode": "api/arthralgia_benchmark.py"
+  },
+  {
+    "id": "MS-S012",
+    "type": "C",
+    "origin": "project",
+    "difficulty": "expert",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "Q_d=\\frac{(\\beta_{d,E}-\\beta_{d,A})^2}{se_{d,E}^2+se_{d,A}^2},\\quad D=\\operatorname{median}_i(Q_{CD,i}-Q_{UC,i})",
+    "history": [],
+    "datasets": [
+      {
+        "name": "Liu et al. East Asian GWAS summary data",
+        "url": "https://www.kp4cd.org/index.php/node/1231"
+      },
+      {
+        "name": "Crohn disease summary statistics — GCST004132",
+        "url": "https://www.ebi.ac.uk/gwas/studies/GCST004132"
+      },
+      {
+        "name": "Ulcerative colitis summary statistics — GCST004133",
+        "url": "https://www.ebi.ac.uk/gwas/studies/GCST004133"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Genetic architecture of the inflammatory bowel diseases across East Asian and European ancestries",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37156999/",
+        "doi": "10.1038/s41588-023-01384-0"
+      }
+    ],
+    "title": {
+      "ja": "炎症性腸疾患の効果量差は主要2座位の除外後も残るか",
+      "en": "Does cross-population heterogeneity persist after two IBD loci are removed?"
+    },
+    "disease": {
+      "ja": "炎症性腸疾患",
+      "en": "Inflammatory bowel disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    },
+    "background": {
+      "ja": "2023年の国際比較ではクローン病の遺伝的関連に、潰瘍性大腸炎より集団差がみられた。",
+      "en": "A 2023 international comparison identified greater ancestry dependence in some Crohn disease associations than in ulcerative colitis."
+    },
+    "definition": {
+      "ja": "欧州系CD・UCと東アジア系CD・UCの要約統計を使う。CD/UC双方を測定でき、欧州系の少なくとも一方でP<5×10⁻⁸の変異から、各1 Mb固定区間に一つ（欧州系での小さい方のPが最小）を採る。NOD2・TNFSF15各遺伝子領域±1 Mbと拡張MHC領域（GRCh37 chr6:25–34 Mb）を除く。",
+      "en": "Use European and East Asian CD and UC summary statistics. Among jointly observed variants significant in at least one European subtype at P<5×10⁻⁸, retain one per fixed 1 Mb bin with the lowest European P across subtypes. Exclude NOD2 and TNFSF15 gene intervals ±1 Mb and extended MHC (GRCh37 chr6:25–34 Mb)."
+    },
+    "assumptions": {
+      "ja": "欧州系はCD GCST004132・UC GCST004133、東アジア系はLiuらのEAS単独解析。祖先群間の標本重複がないことを確認。効果アレルを整列し、双方でMAF≥0.05の非回文SNVだけを扱う。",
+      "en": "Use European CD GCST004132 and UC GCST004133, and the Liu et al. EAS-only results. Check for cross-ancestry sample overlap. Align effects and restrict to non-palindromic SNVs with MAF≥0.05 in both populations."
+    },
+    "known": {
+      "ja": "原著はNOD2の頻度差とTNFSF15の効果差を挙げた。選択された発見変異では推定効果が過大になることもある。",
+      "en": "The paper highlighted frequency differences at NOD2 and effect differences at TNFSF15. Discovery selection may inflate estimated effects."
+    },
+    "gap": {
+      "ja": "指定した領域除外と代表変異の選択法の下で、Qの差が両染色体群に残るか。",
+      "en": "Does the difference in Q persist in both chromosome partitions under these exclusions and selection rules?"
+    },
+    "criteria": {
+      "ja": "奇数・偶数染色体でそれぞれD>0、染色体単位10,000回対応ブートストラップ（seed 42）の片側97.5%下限>0なら条件付き支持。逆方向の両側同基準なら逆向き支持。他は不確定。各群20座位以上。",
+      "en": "Conditional support requires positive D and a positive one-sided 97.5% block-bootstrap lower bound in each odd/even chromosome set (10,000 paired draws, seed 42). Symmetric evidence in the opposite direction supports reversal; otherwise inconclusive. Require ≥20 loci per set."
+    },
+    "metrics": {
+      "ja": "標準化効果差Qの対内中央値差と染色体区間。",
+      "en": "Median paired Q difference and chromosome-block interval."
+    },
+    "importance": {
+      "ja": "観察される差が一部の大きな遺伝座位に集中するかを調べる。",
+      "en": "Tests concentration of an observed statistical contrast in a few loci."
+    },
+    "verification": {
+      "ja": "分母・効果アレル・ゲノム版・領域マスクを再確認。CD/UC共有対照を保持したペアで再標本化する。奇偶の分割は被験者独立の再現ではないため、別コホートの検証が残る。",
+      "en": "Check denominators, alleles, build and exclusion masks. Resample paired CD/UC estimates to retain shared controls. Chromosome splits do not provide independent participant replication."
+    }
+  },
+  {
+    "id": "MS-S013",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "\\mathrm{MAE}=K^{-1}\\sum_{k=1}^K|\\hat p_{k,\\mathrm{speech}}-p_{k,\\mathrm{speech}}|",
+    "history": [],
+    "datasets": [
+      {
+        "name": "ISAAC Phase One centre results",
+        "url": "https://isaac.auckland.ac.nz/phases/phaseone/results/results.php"
+      },
+      {
+        "name": "ISAAC Phase Three centre results",
+        "url": "https://isaac.auckland.ac.nz/phases/phasethree/results/results.php"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Worldwide trends in the prevalence of asthma symptoms: phase III of ISAAC",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17504817/",
+        "doi": "10.1136/thx.2006.070169"
+      },
+      {
+        "title": "ISAAC statistical methods",
+        "url": "https://isaac.auckland.ac.nz/story/methods/statistics.php"
+      }
+    ],
+    "title": {
+      "ja": "小児の喘鳴指標を国際調査の次期調査へ移せるか",
+      "en": "Can speech-limiting wheeze estimates transfer between international surveys?"
+    },
+    "disease": {
+      "ja": "小児喘息",
+      "en": "Childhood asthma"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    },
+    "background": {
+      "ja": "ISAACは多数の都市で共通の質問票による喘鳴サーベイを反復した。",
+      "en": "ISAAC repeated standardized wheeze questionnaires in multiple centres."
+    },
+    "definition": {
+      "ja": "13–14歳の書面回答に限定。Phase Iで現在喘鳴の割合から会話を妨げる喘鳴の割合を学び、Phase IIIの新規施設で同時点の現在喘鳴割合を入力に重症症状割合を推定する。Phase Iに現れた国はすべてテストから除外。",
+      "en": "Restrict to written responses at ages 13–14. Fit the relationship between current wheeze and speech-limiting wheeze in Phase I. Predict contemporaneous speech-limiting prevalence from current wheeze in Phase III centres in countries absent from Phase I."
+    },
+    "assumptions": {
+      "ja": "同じ年齢、12か月、全回答者という分母を照合。翻訳・抽出法の相違を記録し、両指標の分母不明は除く。",
+      "en": "Match age, 12-month window and all-questionnaire denominator. Document translation and sampling; exclude unmatched denominators."
+    },
+    "known": {
+      "ja": "ISAACの施設別公開表は現在喘鳴と会話制限を伴う喘鳴の人数・有病割合を区別する。",
+      "en": "ISAAC centre tables distinguish recent wheeze from speech-limiting wheeze."
+    },
+    "gap": {
+      "ja": "国にまたがる同時点症状指標の推定が一定比率予測を上回るか。",
+      "en": "Can a held-country model improve over a constant conditional-fraction prediction?"
+    },
+    "criteria": {
+      "ja": "Phase Iの会話制限総数÷現在喘鳴総数をPhase III現在喘鳴割合に乗じた比較値に対し、国等重み（国内では施設等重み）のMAEを5%以上減らす。10か国以上・20施設以上とし、国ブートストラップ10,000回seed 42で改善の95%下限>0。",
+      "en": "Reduce equal-country MAE (equal centres within country) by ≥5% versus Phase III current prevalence times the pooled Phase I speech/current ratio. Require ≥10 countries and ≥20 centres and a positive 95% lower bound on improvement in 10,000 country bootstrap draws, seed 42."
+    },
+    "metrics": {
+      "ja": "母集団全体に対するパーセントポイントMAE、国別誤差、適格数。",
+      "en": "Percentage-point MAE for population prevalence, country errors and eligible counts."
+    },
+    "importance": {
+      "ja": "症状サーベイの外的妥当性を調べる。喘息の確定診断を代用しない。",
+      "en": "Assesses transport of symptom surveillance across settings."
+    },
+    "verification": {
+      "ja": "版、施設ID、国別除外表を記録し、研究グループ間の地理的な重複を確認。適格数を満たさない場合は採点しない。",
+      "en": "Archive release and centre IDs, exclusion lists and geographic overlap checks. Defer if eligibility minima are not met."
+    },
+    "verificationCode": "api/systems_metrics.py"
+  },
+  {
+    "id": "MS-S014",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "\\tau=\\min\\{t: O_{t+j}>U_{t+j}\\ \\text{for}\\ j=0,1,2\\}",
+    "history": [],
+    "datasets": [
+      {
+        "name": "NCD-RisC archived 2024 BMI age-standardised country CSV",
+        "url": "https://www.ncdrisc.org/archives.html"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Worldwide trends in underweight and obesity from 1990 to 2022",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38432237/",
+        "doi": "10.1016/S0140-6736(23)02750-2"
+      }
+    ],
+    "title": {
+      "ja": "肥満が低体重を上回った年をどこまで特定できるか",
+      "en": "Dating crossovers between national obesity and underweight prevalence"
+    },
+    "disease": {
+      "ja": "肥満・低体重",
+      "en": "Obesity and underweight"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    },
+    "background": {
+      "ja": "国別の低体重と肥満の推定値には不確実性があり、平均値の交差年だけでは転換時期を確定できない。",
+      "en": "National obesity and underweight estimates have uncertainty; a crossing of point estimates alone does not fix its timing."
+    },
+    "definition": {
+      "ja": "1990–2022年の成人男女別NCD-RisC 2024国別年齢標準化CSVで、肥満割合が低体重割合を初めて3年続けて上回る開始年を調べる。各年の公表95%区間を感度集合とし、開始年候補全体と、一度も起きない可能性を国・性別ごとに返す。",
+      "en": "Using the archived 2024 NCD-RisC adult country-by-sex standardized series for 1990–2022, find feasible first starting years of three consecutive years with obesity prevalence above underweight. Return every feasible first year and whether no qualifying run is possible using published marginal 95% intervals as sensitivity sets."
+    },
+    "assumptions": {
+      "ja": "各年に0≤O,U≤1かつO+U≤1。年をまたぐ追加制約は置かない。等号は超過に含めない。欠測国・性別は扱わない。",
+      "en": "Require 0≤O,U≤1 and O+U≤1 within each year. Impose no cross-year constraints. Equality is not exceedance. Exclude incomplete series."
+    },
+    "known": {
+      "ja": "原著は低体重と肥満の国別推移をベイズモデルで推定した。公開する周辺区間から同時確率は復元できない。",
+      "en": "The original study estimates country trends with a Bayesian model. Marginal intervals alone do not identify joint posterior probabilities."
+    },
+    "gap": {
+      "ja": "この3年継続ルールについて、点推定の交差年が感度集合の下で一意かを調べる。",
+      "en": "This first-run rule asks which point-estimate crossover dates remain unique in the sensitivity set."
+    },
+    "criteria": {
+      "ja": "集合を独立実装で全行一致させ、各候補年に実現可能な経路を提示。候補外の年を不可能とする論証を添え、3年未満のテスト系列、等号・終端を網羅する。",
+      "en": "Require exact set agreement across all rows with an independent implementation, witness paths for every candidate year, an exclusion argument, and tests for series shorter than three years, equalities and end effects."
+    },
+    "metrics": {
+      "ja": "候補年集合の一致率100%、一意な系列の割合、交差なしの可能性。",
+      "en": "Exact candidate-set agreement, uniquely dated fraction and no-run feasibility."
+    },
+    "importance": {
+      "ja": "集計された疫学時系列で時期をどの程度絞り込めるかを示す。",
+      "en": "Quantifies timing precision obtainable from aggregate epidemiologic series."
+    },
+    "verification": {
+      "ja": "2024版のみ固定し、短い系列では全列挙し長い系列の判定と比較。区間直積の結果を確率的な95%同時区間と表示しない。",
+      "en": "Pin the 2024 release. Compare with exhaustive short-series enumeration and validate witnesses. Cartesian sensitivity sets do not constitute a joint 95% probability region."
+    }
+  },
+  {
+    "id": "MS-S015",
+    "type": "C",
+    "origin": "project",
+    "difficulty": "intermediate",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "p_{c,d}=x_{c,d}/n_c,\\qquad d\\in\\{A,B\\}",
+    "history": [],
+    "datasets": [
+      {
+        "name": "Centralised European screening study — Table II",
+        "url": "https://doi.org/10.3109/07853890.2010.505931"
+      }
+    ],
+    "sources": [
+      {
+        "title": "The prevalence of celiac disease in Europe: results of a centralized, international mass screening project",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21070098/",
+        "doi": "10.3109/07853890.2010.505931"
+      }
+    ],
+    "title": {
+      "ja": "セリアック病の二つの血清学的定義で国間順位は変わるか",
+      "en": "Are celiac screening rankings robust to the serologic definition?"
+    },
+    "disease": {
+      "ja": "セリアック病",
+      "en": "Celiac disease"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    },
+    "background": {
+      "ja": "集団スクリーニングでは、どの抗体を陽性条件に含めるかによって有病割合の定義が変わる。",
+      "en": "Reported screening prevalence depends on which antibodies enter the serologic definition."
+    },
+    "definition": {
+      "ja": "Mustalahtiらの同一検査法による30–64歳のフィンランド・ドイツ・イタリアの集計を使用。同論文の定義A（既診断＋tTG陽性）とB（既診断＋tTG・EMA両陽性）の両方で同じ国間の厳密順序を支持できるか検定する。",
+      "en": "Use the centrally tested 30–64-year strata for Finland, Germany and Italy in Mustalahti et al. Test whether definition A (known diagnoses plus tTG positivity) and definition B (known diagnoses plus dual tTG/EMA positivity) support the same strict country ordering."
+    },
+    "assumptions": {
+      "ja": "同じ年齢帯・基礎集団と分母を使う。既診断を新規陽性例に重複加算しない。症例数・分母が正確に得られない行を丸め割合から復元しない。",
+      "en": "Require the same age stratum, source population and denominators. Do not double-count known diagnoses. Withhold rows lacking exact counts instead of inferring them from rounded prevalence."
+    },
+    "known": {
+      "ja": "原著は中央検査を使い二つの症例定義を示した。血清反応陽性は個別の確定診断と同義ではない。",
+      "en": "The study used centralized testing and two case definitions. These prevalence endpoints refer to the definitions in that report."
+    },
+    "gap": {
+      "ja": "同じ国の順序が、多重比較を考慮しても両定義で支持されるか。",
+      "en": "Do both definitions support a common ordering after allowing for multiple comparisons?"
+    },
+    "criteria": {
+      "ja": "各定義の3か国ペア、計6比較に両側Fisher正確検定＋Holm補正（家族誤差0.05）。6比較全て有意で3組の方向が両定義で一致すれば支持。補正有意な逆転は反証、残りは不確定。",
+      "en": "Use six two-sided Fisher exact tests for the three country pairs under each definition and Holm adjustment at 0.05. Support requires six rejections and concordant directions for all three pairs. A significant reversal under both definitions refutes; otherwise inconclusive."
+    },
+    "metrics": {
+      "ja": "絶対有病率差、6個の未補正・Holm補正P値、各国の分母。",
+      "en": "Absolute differences, six raw and Holm-adjusted P values and country denominators."
+    },
+    "importance": {
+      "ja": "国間差の解釈が抗体条件にどの程度依存するかを定量化する。",
+      "en": "Quantifies sensitivity of a geographic comparison to ascertainment."
+    },
+    "verification": {
+      "ja": "独立抽出した人数の照合、入れ子の定義B≤Aの点検、別実装の正確検定で再現する。対象年齢・年代・3か国に限定する。 表IIのtTG境界値・EMA陽性列を厳格なBの分子から除き、加えた感度解析も示す。",
+      "en": "Verify independent extraction, check B≤A within each country and rerun exact tests in a second implementation. Restrict inference to the sampled age band, period and countries. Exclude the separate borderline-tTG/EMA-positive column from strict B and report a sensitivity analysis including it."
+    },
+    "verificationCode": "api/systems_metrics.py"
+  },
+  {
+    "id": "MS-S016",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "expert",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "T_3=X_1+X_2,\\quad X_1\\sim\\mathrm{Exp}(a),\\quad X_2\\sim\\mathrm{Exp}(b)",
+    "history": [],
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Staging Presymptomatic Type 1 Diabetes: A Scientific Statement",
+        "url": "https://doi.org/10.2337/dc15-1419",
+        "doi": "10.2337/dc15-1419"
+      },
+      {
+        "title": "Seroconversion to multiple islet autoantibodies and risk of progression to diabetes in children",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23780460/",
+        "doi": "10.1001/jama.2013.6285"
+      }
+    ],
+    "title": {
+      "ja": "1型糖尿病の三段階進行モデルでどの移行率を識別できるか",
+      "en": "Identifying transition rates in a three-stage type 1 diabetes model"
+    },
+    "disease": {
+      "ja": "1型糖尿病",
+      "en": "Type 1 diabetes"
+    },
+    "field": {
+      "ja": "数理モデル",
+      "en": "Mathematical modeling"
+    },
+    "background": {
+      "ja": "1型糖尿病の研究では、自己免疫、血糖異常、症候性発症を区別する病期分類が使われる。",
+      "en": "Type 1 diabetes staging distinguishes autoimmunity, dysglycemia and symptomatic onset."
+    },
+    "definition": {
+      "ja": "段階1→2→3の二つの待ち時間を独立指数分布Exp(a),Exp(b)とするプロジェクトモデルで、段階3の発症時刻分布Fを全時点で正確に観測する。順序付き(a,b)の識別集合を求め、指定時点t₀>0で段階2の占有率を一つ追加することで識別できるか証明する。",
+      "en": "In a project-defined sequential model let the two stage durations be independent Exp(a) and Exp(b). Observe the entire exact distribution F of onset at stage 3. Characterize the identified set for ordered (a,b) and prove whether one exact stage-2 occupancy observation at a prespecified t₀>0 resolves it."
+    },
+    "assumptions": {
+      "ja": "全員が時刻0に段階1、a,b>0、逆行・競合・打切りはない。指数分布は課題の仮定であり実際の病歴を保証しない。",
+      "en": "All start in stage 1 at time zero; a,b>0 with no reversal, competing event or censoring. Exponential durations are a model assumption."
+    },
+    "known": {
+      "ja": "臨床研究は病期の概念と複数抗体陽性から発症までの追跡結果を公表している。",
+      "en": "Clinical studies define stages and report outcomes following multiple autoantibody positivity."
+    },
+    "gap": {
+      "ja": "発症分布のみ、または中間段階の一点観測を併用する二つの観測計画で、どの順序付き率が区別できるか。",
+      "en": "Which ordered rates are distinguishable under the two observation schemes?"
+    },
+    "criteria": {
+      "ja": "一般のa,b、a=bの極限、全t₀>0を扱う。全ての同値対と追加観測による識別または反例を示し、第三者が代数的に確認する。",
+      "en": "Cover arbitrary positive rates, the equal-rate limit and every t₀>0. Exhibit all equivalent pairs and prove sufficiency or supply a counterexample for the added observation, checked independently."
+    },
+    "metrics": {
+      "ja": "識別集合の完全性と補足観測の必要十分な帰結。",
+      "en": "Completeness of the identified set and implications of the additional observation."
+    },
+    "importance": {
+      "ja": "病期別測定がモデル内の推定可能性に与える役割を明らかにする。",
+      "en": "Clarifies how intermediate-stage measurements affect model identifiability."
+    },
+    "verification": {
+      "ja": "待ち時間分布と占有率を独立導出し、正の異なる率・同一率・時点条件を検算。実際の患者への当てはまりは達成条件に含めない。",
+      "en": "Derive the event-time and occupancy expressions independently and check unequal and equal rates and the time condition. The theorem only concerns this model."
+    }
+  },
+  {
+    "id": "MS-S017",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "\\mathcal{L}=\\frac{1}{K}\\sum_{c=1}^{K}\\frac{1}{n_c}\\sum_i|\\hat x_{ci}-x_{ci}|",
+    "history": [],
+    "datasets": [
+      {
+        "name": "WHO ambient air quality database 2024 v6.1 — data and update notes",
+        "url": "https://www.who.int/data/gho/data/themes/air-pollution/who-air-quality-database/2024"
+      }
+    ],
+    "sources": [
+      {
+        "title": "WHO Air quality database 2024",
+        "url": "https://www.who.int/data/gho/data/themes/air-pollution/who-air-quality-database/2024"
+      },
+      {
+        "title": "WHO global air quality guidelines",
+        "url": "https://www.who.int/publications/b/59593"
+      }
+    ],
+    "title": {
+      "ja": "都市PM₂.₅の推定は測定国が変わっても成り立つか",
+      "en": "Can city-level fine-particle exposure estimates transfer to unseen countries?"
+    },
+    "disease": {
+      "ja": "心肺疾患の曝露研究",
+      "en": "Cardiopulmonary exposure research"
+    },
+    "field": {
+      "ja": "環境疫学",
+      "en": "Environmental epidemiology"
+    },
+    "background": {
+      "ja": "都市の粒子状物質の測定は、心肺疾患と環境曝露の研究に使われる。PM₁₀とPM₂.₅の両方を測定している地域に偏りがある。",
+      "en": "City particulate measurements support cardiopulmonary exposure research. Coverage differs between particle-size fractions."
+    },
+    "definition": {
+      "ja": "WHO 2024 v6.1で同一都市・年にPM₁₀とPM₂.₅の測定年平均が揃う行を抽出。ISO3コードのUTF-8 SHA-256先頭8桁を整数化して5で割り、余り0を外部国、1–4を開発国とする。入力はPM₁₀、年、WHO地域だけ。",
+      "en": "Select city-years with reported measured annual PM₁₀ and PM₂.₅ means in WHO 2024 v6.1. Assign countries using the first 8 hex digits of SHA-256 of each uppercase ISO3 UTF-8 code modulo five: remainder zero for holdout, 1–4 for development. Predict from PM₁₀, year and WHO region only."
+    },
+    "assumptions": {
+      "ja": "単位µg/m³。国・都市・年重複を除外して記録。換算・モデル値と示された行を落とし、元データで測定年と出典が照合できる都市年のみ。テストPM₂.₅の事前参照は禁止。",
+      "en": "Use µg/m³. Remove and log duplicate country/city/year keys. Exclude flagged converted/modeled values and require verified year and measurement provenance. Do not consult holdout PM₂.₅ during development."
+    },
+    "known": {
+      "ja": "WHO版には2010–2022年の都市・町の集計が含まれ、採用された測定法や観測範囲の違いがある。",
+      "en": "The release compiles settlement-level measurements for 2010–2022; monitoring coverage and methods vary."
+    },
+    "gap": {
+      "ja": "簡単なPM比の予測に比べた外部国での改善と失敗地域を確認する。",
+      "en": "Quantify the gain over a simple particle-ratio baseline and identify weak regions in held-out countries."
+    },
+    "criteria": {
+      "ja": "開発データのPM₂.₅/PM₁₀中央値×PM₁₀（PM₁₀>0）より国等重みMAEを10%以上減らす。独立国10か国以上、国ごとに5都市年以上、対応国ブートストラップ10,000回seed 42で改善の95%下限>0。",
+      "en": "Improve equal-country MAE by ≥10% over development median PM₂.₅/PM₁₀ times PM₁₀ (positive PM₁₀ only). Require at least ten independent countries with five eligible city-years each and a positive 95% paired country-bootstrap lower bound using 10,000 draws, seed 42."
+    },
+    "metrics": {
+      "ja": "国等重みMAE（µg/m³）、地域別誤差と対象割合。",
+      "en": "Equal-country MAE in µg/m³, regional errors and coverage."
+    },
+    "importance": {
+      "ja": "個人の健康影響を推定せずに、集計曝露データの外挿可能性を調べる。",
+      "en": "Characterizes transferability of aggregate exposure measurements."
+    },
+    "verification": {
+      "ja": "ハッシュ分割、単位、重複、欠測を確かめ、凍結予測を査読者が外部国のみで再採点する。WHOデータは配布元の規約に従う。",
+      "en": "Check hash assignments, units, duplicates and missingness; have a reviewer rescore frozen holdout predictions. Use the data under WHO provider terms."
+    },
+    "verificationCode": "api/systems_metrics.py"
+  }
+]

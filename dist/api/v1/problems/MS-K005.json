@@ -1,0 +1,80 @@
+{
+  "id": "MS-K005",
+  "type": "B",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "\\Delta=\\Pr(A_1=A_2\\mid J>0)-\\Pr(A_1=A_2\\mid J=0),\\quad J=|P_1\\cap P_2|",
+  "sources": [
+    {
+      "title": "The Gene Curation Coalition: A global effort to harmonize gene–disease evidence resources",
+      "url": "https://doi.org/10.1016/j.gim.2022.04.017",
+      "doi": "10.1016/j.gim.2022.04.017"
+    },
+    {
+      "title": "Gene2Phenotype: A Database of Structured Human Monogenic Diseases and Pathomechanisms",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7619723/"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "GenCC · versioned assertion download",
+      "url": "https://thegencc.org/download"
+    },
+    {
+      "name": "EMBL-EBI · Gene2Phenotype developmental panel",
+      "url": "https://www.ebi.ac.uk/gene2phenotype/"
+    }
+  ],
+  "verificationCode": "verification/development.py",
+  "disease": {
+    "ja": "遺伝性発達障害",
+    "en": "Inherited developmental disorders"
+  },
+  "field": {
+    "ja": "独立した文献評価の一致",
+    "en": "Independent curation agreement"
+  },
+  "title": {
+    "ja": "文献の重複を除くと発達障害の遺伝子・疾患評価はどれだけ一致するか",
+    "en": "How much gene–disease agreement remains after accounting for shared citations?"
+  },
+  "background": {
+    "ja": "GenCCは提出組織間で遺伝子・疾患関連のエビデンス区分を調和させている。同じ研究論文を使う二つの評価は独立した再現とは限らない。",
+    "en": "GenCC harmonizes gene–disease validity assertions. Two curations can draw on the same published evidence."
+  },
+  "definition": {
+    "ja": "Gene2Phenotypeの発達障害パネルを対象範囲に限定し、GenCCの異なる提出組織の組を遺伝子、疾患ID、遺伝形式で厳密照合する。各組の最新の同一時点の判断を用い、公開PMIDが既知で重なる群と重ならない群で強いエビデンス分類の一致率を比較する。",
+    "en": "Restrict the domain with the developmental G2P panel. Match independent submitters in GenCC on gene, disease ID and inheritance. Using each submitter’s latest assertion as of a fixed date, compare high-evidence agreement when traceable PMID sets do or do not overlap."
+  },
+  "assumptions": {
+    "ja": "強い評価をStrongまたはDefinitiveと事前定義。公表文献欄なしは重複なしではなく不明。組織の同一別名・転載を照合する。",
+    "en": "Prespecify high as Strong or Definitive. Missing reference lists indicate unknown overlap. Reconcile aliases and copied submissions."
+  },
+  "known": {
+    "ja": "GenCCは標準化した区分と版付き公開ダウンロードを提供し、G2Pには発達障害パネルがある。",
+    "en": "GenCC distributes standardized versioned assertions, and G2P curates a developmental panel."
+  },
+  "gap": {
+    "ja": "資料の共有を層別した一致率とそのカバレッジは、この版での独自監査である。",
+    "en": "Citation-stratified agreement and its assessment coverage form a release-specific audit."
+  },
+  "criteria": {
+    "ja": "重複あり・なしの分子分母、未知群と除外理由を掲載。遺伝子単位で再標本化する。片層20組未満なら精度不足とし、網羅的な一致や疾患原因の証明にはしない。",
+    "en": "Report agreement counts by overlap, unknown coverage and exclusions; bootstrap by gene. Mark strata below 20 pairs insufficient for the planned comparison. Agreement is not disease causality."
+  },
+  "metrics": {
+    "ja": "層別一致率、差、遺伝子ブロック95%区間、未分類率。",
+    "en": "Stratified agreement, difference, gene-block interval and unclassified fraction."
+  },
+  "importance": {
+    "ja": "複数キュレーションの一致を独立エビデンスとして数える際の限界を示す。",
+    "en": "Clarifies dependence when separate databases are cited as corroboration."
+  },
+  "verification": {
+    "ja": "スナップショットのSHA-256を固定し、ID照合・PMID正規化・版の重複を点検。個別バリアント・症例情報を必要としない。",
+    "en": "Pin snapshot hashes and audit ID matching, PMID normalization and version deduplication. No variants or individual cases are required."
+  }
+}

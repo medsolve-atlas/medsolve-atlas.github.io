@@ -1,0 +1,91 @@
+{
+  "id": "MS-Q004",
+  "type": "C",
+  "origin": "literature",
+  "difficulty": "expert",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "D_i=[F_{C,i}(t_0)-F_{A,i}(t_0)]-[F_{C,i}(t_0+12)-F_{A,i}(t_0+12)]",
+  "history": [],
+  "datasets": [
+    {
+      "name": "APIPPRA publication, curves and aggregate counts",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38364839/"
+    },
+    {
+      "name": "ARIAA publication, follow-up and aggregate counts",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38364841/"
+    },
+    {
+      "name": "ALTO follow-up of APIPPRA",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41576971/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "EULAR points to consider for conducting studies in individuals at risk of rheumatoid arthritis",
+      "url": "https://ard.bmj.com/content/80/10/1286"
+    },
+    {
+      "title": "ARIAA trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38364841/"
+    },
+    {
+      "title": "Long-term outcomes of abatacept in individuals at risk of developing rheumatoid arthritis (ALTO)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41576971/"
+    }
+  ],
+  "title": {
+    "ja": "関節リウマチの発症遅延は介入終了後も維持されるか",
+    "en": "Does delayed arthritis onset persist after a prevention intervention ends?"
+  },
+  "disease": {
+    "ja": "関節リウマチ",
+    "en": "Rheumatoid arthritis"
+  },
+  "field": {
+    "ja": "臨床試験の二次解析",
+    "en": "Secondary trial analysis"
+  },
+  "background": {
+    "ja": "EULARはRA高リスク群で進行リスクを変えられるか、何を評価すべきかを課題に挙げている。原試験と長期追跡の公表後にも、持続的予防と発症時期の遅延の区別が残る。",
+    "en": "EULAR identifies modification of progression and appropriate endpoints in at-risk populations as research questions. Trial and extension reports leave a distinction between persistent prevention and delayed onset."
+  },
+  "definition": {
+    "ja": "既存のAPIPPRA・ARIAAに限り、実薬群と対照群の累積発症リスク差を割付時から評価する。原試験の介入終了時と終了12か月後で、絶対リスク差の減衰Dを比較。ALTOはAPIPPRAの長期追跡として別記し、別試験には数えない。",
+    "en": "For the existing APIPPRA and ARIAA trials compare randomized cumulative event risk differences from baseline at end of intervention and twelve months later. Estimate attenuation D. Treat ALTO as extended APIPPRA follow-up, never as another independent trial."
+  },
+  "assumptions": {
+    "ja": "月単位。各試験内で二時点のイベント定義と解析集団が同じ場合に限る。各試験の対象・関節炎定義が違えば併記し統合しない。Kaplan–Meier推定と生カウントは混同しない。",
+    "en": "Use months. Within each trial, require the same event definition and analysis population at both visits. Keep different trial populations and endpoints separate. Do not mix Kaplan–Meier estimates with crude proportions."
+  },
+  "known": {
+    "ja": "両試験は同一薬を異なる高リスク集団で評価した。2026年のALTOは参加したAPIPPRA対象者の長期転帰を報告した。",
+    "en": "These trials evaluated the same agent in different at-risk cohorts. The 2026 ALTO report follows participants from APIPPRA over a longer period."
+  },
+  "gap": {
+    "ja": "観察された群間差が無治療追跡中にどこまで縮まるかは、起点・追跡脱落・エンドポイントに依存する。永久的な発症予防は有限のデータから証明できない。",
+    "en": "The trajectory of the group difference depends on origin, attrition and endpoint. Finite follow-up cannot demonstrate permanent prevention."
+  },
+  "criteria": {
+    "ja": "各試験でDを算出し、公表区間または二人の曲線読取範囲を入力して差の最大・最小を伝播する。両方の下限>0なら指定期間に差が縮小したことの記述的支持。端点不一致・区間が0を含む場合は該当試験について保留。",
+    "en": "Compute trial-specific D with bounds propagated from published intervals or duplicate curve-read ranges. Positive lower bounds in both trials give descriptive support for narrowing in this interval. Mark incompatible endpoints or bounds containing zero as unresolved."
+  },
+  "metrics": {
+    "ja": "試験別累積リスク差の変化（ポイント）、追跡人数、区間の由来。",
+    "en": "Change in absolute risk difference by trial, numbers at risk and interval provenance."
+  },
+  "importance": {
+    "ja": "新規試験を行わずに、臨床試験の結論がどの観察期間まで支えられるかを検討する。",
+    "en": "Clarifies how long the published randomized observations support a descriptive comparison."
+  },
+  "verification": {
+    "ja": "原著と登録情報で割付数・時間原点・イベント構成を照合し、事後選択や追跡参加者の偏りを記録する。この集計では再発予防や医療介入を推奨しない。",
+    "en": "Verify allocation denominators, origin and endpoint composition against reports and registration. Record selection and extension participation. The analysis is for research use only."
+  },
+  "resolutionScope": {
+    "en": "Only the specified aggregate analysis can receive computational verification. Closing the broader medical priority requires a new evidence assessment.",
+    "ja": "計算検証の対象は記載した集計解析に限る。医学的な優先課題全体の解決には別途エビデンス評価を要する。"
+  },
+  "verificationCode": "api/verification.md"
+}

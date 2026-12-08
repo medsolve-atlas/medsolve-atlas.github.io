@@ -1,0 +1,67 @@
+{
+  "id": "MS-O003",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "formula": "-\\log S(t)=ap\\int_0^t e^s(1-e^{-b(t-s)})\\,ds",
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Cancer recurrence times from a branching process model",
+      "url": "https://doi.org/10.1371/journal.pcbi.1007423",
+      "doi": "10.1371/journal.pcbi.1007423"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "転移検出曲線から播種率と遅延を識別できるか",
+    "en": "Identifiability of seeding and delay from metastatic detection"
+  },
+  "disease": {
+    "ja": "転移性がん",
+    "en": "Metastatic cancer"
+  },
+  "field": {
+    "ja": "数理腫瘍学",
+    "en": "Mathematical oncology"
+  },
+  "background": {
+    "ja": "初回検出時点には転移の開始と検出までの潜伏時間が混在する。",
+    "en": "First detection combines seeding and latency to detection."
+  },
+  "definition": {
+    "ja": "時刻0以後、既知の一次腫瘍量 n(t)=exp(t) から率 a n(t) のポアソン過程で病変が生じる。各病変は確率 p で検出可能になり、独立な率 b の指数遅延後に検出される。厳密な全時刻の初回検出生存曲線 S(t) から識別できる (a,p,b) の同値類を全て特徴づける。",
+    "en": "From t=0, lesions arise as a Poisson process of intensity a exp(t). Each is detectable with probability p after an independent exponential delay of rate b. Characterize all parameter equivalence classes from the exact first-detection survival curve S(t) for all t≥0."
+  },
+  "assumptions": {
+    "ja": "a,b>0、0<p≤1。観測誤差、打切り、術後変化なし。比較として p=0 の境界を別扱いする。",
+    "en": "a,b>0, 0<p≤1, with no measurement error, censoring or resection. Treat the boundary p=0 separately."
+  },
+  "known": {
+    "ja": "播種と検出までの確率過程を組み合わせる再発モデルが既にある。",
+    "en": "Existing recurrence models combine stochastic seeding and time to detectable size."
+  },
+  "gap": {
+    "ja": "この簡略化した指数遅延モデルについて、観測曲線を保つ変換が全てかを証明する課題。",
+    "en": "The project asks for a complete identifiability characterization of this simplified exponential-delay model."
+  },
+  "criteria": {
+    "ja": "同値性の両方向とp=0の境界を証明し、異なるパラメータで同じ曲線となる数値例を添える。",
+    "en": "Prove both directions of the equivalence, handle p=0 and give a numerical example of distinct parameters with identical curves."
+  },
+  "metrics": {
+    "ja": "必要十分性。シミュレーションの一致だけでは証明完了にならない。",
+    "en": "Necessity and sufficiency, with numerical agreement as a secondary check."
+  },
+  "importance": {
+    "ja": "検出記録だけで推定できる量を明確にし、過剰な機序解釈を防ぐ。",
+    "en": "Shows which model parameters detection histories can support."
+  },
+  "verification": {
+    "ja": "積分と t=0 での導関数又はラプラス変換を独立に再導出し、境界での特異性を確認。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Independently derive the integral and its derivatives at zero or its Laplace transform, including the degenerate boundary. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

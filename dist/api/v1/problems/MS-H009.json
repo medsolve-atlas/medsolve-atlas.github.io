@@ -1,0 +1,80 @@
+{
+  "id": "MS-H009",
+  "type": "C",
+  "difficulty": "expert",
+  "origin": "literature",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "A=(C+T/2)/(E N),\\quad A_{\\mathrm{refined}}\\in[C/(E N),(C+T)/(E N)]",
+  "datasets": [
+    {
+      "name": "Weeks et al. · Figure 3e aggregate risk-tier counts",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10361696/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cancer Grand Challenges · Normal phenotypes",
+      "url": "https://www.cancergrandchallenges.org/challenges/active-challenges/normal-phenotypes"
+    },
+    {
+      "title": "Prediction of risk for myeloid malignancy in clonal hematopoiesis",
+      "url": "https://doi.org/10.1056/EVIDoa2200310",
+      "doi": "10.1056/EVIDoa2200310"
+    },
+    {
+      "title": "Clinical progression of clonal hematopoiesis is determined by a combination of mutation timing, fitness, and clonal structure",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11908133/"
+    }
+  ],
+  "history": [],
+  "verificationCode": "verification/hematology_priorities.py",
+  "title": {
+    "ja": "クローン性造血が骨髄系腫瘍へ移行する個人を識別できるか",
+    "en": "Who with clonal hematopoiesis progresses to a myeloid neoplasm?"
+  },
+  "disease": {
+    "ja": "クローン性造血",
+    "en": "Clonal hematopoiesis"
+  },
+  "field": {
+    "ja": "血液腫瘍学",
+    "en": "Hematologic oncology"
+  },
+  "background": {
+    "ja": "正常に見える組織が、がん関連変異を保有しながらいつ腫瘍へ移行するかはCancer Grand Challengesの課題。造血ではCHRSによるリスク層別化がすでに報告されている。",
+    "en": "Cancer Grand Challenges asks how apparently normal tissues with oncogenic mutations progress. The CHRS already stratifies risk in clonal hematopoiesis."
+  },
+  "definition": {
+    "ja": "WeeksらFigure 3eのDFCI/BWHとPaviaの別々の臨床コホートで、低・中・高CHRS別の人数と追跡中の骨髄系腫瘍イベント数を読む。順序のある3階級で計算した二値AUROCと、階級順を保ったまま階級内を任意に並べ替える際の達成可能なAUROC範囲を集計から求める。",
+    "en": "For each of the separate DFCI/BWH and Pavia cohorts in Weeks et al. Fig. 3e, extract individuals and observed incident myeloid neoplasms per low/intermediate/high CHRS category. Compute binary AUROC of three ordered groups and the sharp range attainable if ties within groups can be resolved arbitrarily while preserving group order."
+  },
+  "assumptions": {
+    "ja": "Eは観測イベント数、Nは非イベント数。Cは高い階級にイベント、低い階級に非イベントを持つ組数、Tは同階級のイベント・非イベント組数。各コホートの観測期間が不均一で右打切りを含む。",
+    "en": "E and N are observed event and nonevent counts. C counts higher-tier events paired with lower-tier nonevents; T counts within-tier event–nonevent pairs. Follow-up differs across and within cohorts and can be censored."
+  },
+  "known": {
+    "ja": "原著は英国データからCHRSを開発し、臨床コホートでも階級別のイベント件数と時間情報を使ったC統計量を報告した。",
+    "en": "The study developed CHRS using UK data and reported category-specific events and time-to-event concordance in clinical cohorts."
+  },
+  "gap": {
+    "ja": "同じ階級内でも誰が進行するのかは未確定。局所課題は、公開された3分類のみから識別し得る情報と失われた順位情報の範囲を測る。",
+    "en": "Progression for individuals within a tier remains uncertain. The local contribution measures how much ordering information the released coarse categories can express."
+  },
+  "criteria": {
+    "ja": "両施設で集計AUROCと鋭い境界を独立再現し、両端点を実現する順序を構成する。右打切りと追跡期間があるため、得た数値はC統計量や固定年限リスクとは呼ばない。",
+    "en": "Reproduce the aggregate AUROC and sharp bounds for both cohorts, exhibiting orderings attaining the endpoints. Because of censoring and varying follow-up, these are not concordance indices or fixed-horizon risks."
+  },
+  "metrics": {
+    "ja": "コホート別の二値AUROC、同順位組数、達成可能な幅、報告された総人数。",
+    "en": "Per-cohort binary AUROC, tied-pair count, range width and reconciled totals."
+  },
+  "importance": {
+    "ja": "既知のリスクスコアが識別できる範囲と、個別の発症過程を説明する問題を区別できる。",
+    "en": "Separates information in a known categorical score from the open question of malignant progression."
+  },
+  "verification": {
+    "ja": "区分ごとの人数と観測イベントをFigure 3eから独立抽出し、全イベント対非イベントの対数と突き合わせる。個人データと個人の遺伝子型は不要。",
+    "en": "Double-extract Figure 3e, verify category totals and reconcile all event–nonevent pairs. Only aggregate counts enter the calculation."
+  }
+}

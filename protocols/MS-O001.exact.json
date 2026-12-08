@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "problem_id": "MS-O001",
+  "method": "dual_jsr_interval",
+  "base_protocol_sha256": "a712a52f4d91d4cf87213a617d7fe96e44f4d903a9f50c2a682cce1716ae876e",
+  "matrices": [
+    [["1/2", "1/5"], ["3/5", "1/2"]],
+    [["1/4", "1/4"], ["1", "2/5"]]
+  ],
+  "max_interval_width": "1/1000000",
+  "lower_witness": "constant schedule using the first matrix",
+  "quantity": "Joint spectral radius of the registered nonnegative parent-row mean matrices for all deterministic schedules.",
+  "review_scope": "Check the complete uniform finite-population extinction proof, the relation between row expectations and the dual certificate, the absorbing state, prior art and reproducibility. The automated test certifies only the spectral interval. The full criterion applies to this model alone.",
+  "full_criterion": true
+}

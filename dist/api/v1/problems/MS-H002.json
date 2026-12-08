@@ -1,0 +1,85 @@
+{
+  "id": "MS-H002",
+  "type": "C",
+  "difficulty": "advanced",
+  "origin": "literature",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "(\\Delta M_j,\\Delta G_j)=(M_{j,I}-M_{j,C},G_{j,I}-G_{j,C})",
+  "datasets": [
+    {
+      "name": "ROMANA 1 and 2 · published aggregate efficacy outcomes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26906526/"
+    },
+    {
+      "name": "Gastric cancer trial · published aggregate changes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12572812/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cancer Grand Challenges · Cachexia",
+      "url": "https://www.cancergrandchallenges.org/challenges/active-challenges/cachexia"
+    },
+    {
+      "title": "Anamorelin in patients with non-small-cell lung cancer and cachexia (ROMANA 1 and ROMANA 2)",
+      "url": "https://doi.org/10.1016/S1470-2045(15)00558-6",
+      "doi": "10.1016/S1470-2045(15)00558-6"
+    },
+    {
+      "title": "Efficacy and safety of anamorelin for cancer cachexia in patients with unresectable or recurrent gastric cancer",
+      "url": "https://doi.org/10.1016/j.eclinm.2025.103500",
+      "doi": "10.1016/j.eclinm.2025.103500"
+    }
+  ],
+  "history": [],
+  "verificationCode": "verification/hematology_priorities.py",
+  "title": {
+    "ja": "がん悪液質で体重・筋量と身体機能はともに回復するか",
+    "en": "Can wasting and physical function in cancer cachexia recover together?"
+  },
+  "disease": {
+    "ja": "がん悪液質",
+    "en": "Cancer cachexia"
+  },
+  "field": {
+    "ja": "アウトカム研究",
+    "en": "Outcomes research"
+  },
+  "background": {
+    "ja": "Cancer Grand ChallengesのCANCANは悪液質と身体機能低下の解明・改善を研究している。体組成と機能を別々に測る必要がある。",
+    "en": "CANCAN studies wasting and declining physical performance in cancer cachexia. Body composition and function are distinct outcomes."
+  },
+  "definition": {
+    "ja": "ROMANA 1・2を独立試験として抽出し、胃がんでの2025年公表無作為試験を外部対照にする。各試験の主要評価時点（肺12週、胃8週）で、除脂肪体重と握力について介入群と対照群の変化の差を抽出。平均と中央値は原著の種類を保つ。",
+    "en": "Extract ROMANA 1 and 2 individually and use the independently published 2025 gastric cancer randomized trial for external comparison. At the primary time point (12 weeks lung; 8 weeks gastric), extract between-arm differences in change for lean mass and handgrip strength. Preserve original mean/median estimands."
+  },
+  "assumptions": {
+    "ja": "両端点とも大きい値を改善方向とする。脱落・測定法・解析集団を記録。平均と中央値、8週と12週の差をプールしない。",
+    "en": "Orient both endpoints toward improvement. Record attrition, instruments and analysis populations. Keep means, medians and time horizons separate."
+  },
+  "known": {
+    "ja": "ROMANAは筋量と握力を別々に評価した。胃がんの後続試験にも両指標がある。",
+    "en": "ROMANA reported separate mass and strength outcomes. A later gastric cancer trial reported both as well."
+  },
+  "gap": {
+    "ja": "筋量を改善する介入が機能にも意味のある利益をもたらす条件は、広い未解決課題の一部。3試験では試験レベルの整合性を調べる。",
+    "en": "When changes in mass yield meaningful functional benefit remains part of the broad question. The three trials identify concordance at trial level only."
+  },
+  "criteria": {
+    "ja": "比較可能な3試験それぞれの効果方向・公表区間・欠測を照合し、両方が正か、方向不一致か、計算不能かを識別する。機能の推定が不精確なら未確定とし、患者ごとの相関や代替性を結論しない。",
+    "en": "Reproduce paired effect directions, reported intervals and missingness per trial. Classify positive concordance, discordance or indeterminacy. Imprecise strength estimates remain inconclusive; trial aggregates cannot establish individual surrogacy."
+  },
+  "metrics": {
+    "ja": "試験別のkg差と握力差、区間、整合試験数。区間不明は空欄。",
+    "en": "Per-trial differences in lean mass and handgrip, intervals, and count of concordant trials. Mark unavailable intervals missing."
+  },
+  "importance": {
+    "ja": "体格の変化を機能回復と同一視しない評価につながる。",
+    "en": "Separates changes in body composition from meaningful functional recovery."
+  },
+  "verification": {
+    "ja": "試験ID・母数を原著と照合し重複の統合解析を除く。群別の値しかない場合、群間差の区間や有意性を創作しない。",
+    "en": "Check trial IDs and denominators; exclude pooled reanalyses. If only arm estimates are available, leave unavailable between-arm uncertainty unfilled."
+  }
+}

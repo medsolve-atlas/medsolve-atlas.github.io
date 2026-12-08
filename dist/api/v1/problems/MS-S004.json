@@ -1,0 +1,72 @@
+{
+  "id": "MS-S004",
+  "type": "C",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "\\Delta c=\\tfrac12(q_0+q_1)\\Delta t+\\tfrac12(t_0+t_1)\\Delta q",
+  "history": [],
+  "datasets": [
+    {
+      "name": "NCD-RisC country-specific age-standardised hypertension data",
+      "url": "https://ncdrisc.org/data-downloads-hypertension.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Worldwide trends in hypertension prevalence and progress in treatment and control from 1990 to 2019",
+      "url": "https://doi.org/10.1016/S0140-6736(21)01330-1",
+      "doi": "10.1016/S0140-6736(21)01330-1"
+    }
+  ],
+  "title": {
+    "ja": "高血圧コントロールの改善を二要素に分解する",
+    "en": "Which component accounts for improvement in hypertension control?"
+  },
+  "disease": {
+    "ja": "高血圧",
+    "en": "Hypertension"
+  },
+  "field": {
+    "ja": "集団疫学",
+    "en": "Population epidemiology"
+  },
+  "background": {
+    "ja": "高血圧患者の治療割合とコントロール割合は国別に推定されている。",
+    "en": "Estimates of treatment and control among people with hypertension are available by country."
+  },
+  "definition": {
+    "ja": "男性・女性別に、1990年と2019年の年齢標準化された治療割合tとコントロール割合cを読む。q=c/tとし、Δcを対称積分解したとき、治療割合成分がもう一方を上回る国が過半数という仮説を評価する。",
+    "en": "For each sex use age-standardized treatment share t and controlled share c in 1990 and 2019, and define q=c/t. Test whether the treatment-share component exceeds the ratio component of the symmetric product decomposition in a majority of countries."
+  },
+  "assumptions": {
+    "ja": "同じ分母・集計方法で0<c≤t≤1。t=0、欠測、矛盾する行は除外する。qは標準化済み割合の比で、個人の治療成功率ではない。",
+    "en": "Require a shared denominator and aggregation method with 0<c≤t≤1. Exclude zeros in t, missing or inconsistent rows. The ratio of standardized shares is not an individual treatment response."
+  },
+  "known": {
+    "ja": "NCD-RisCは国・性別の治療・コントロール推移と不確実性を報告した。",
+    "en": "NCD-RisC reported country- and sex-specific treatment and control estimates with uncertainty."
+  },
+  "gap": {
+    "ja": "上記の対称分解における国別の優勢成分と、不確実性に対する頑健性を調べる。",
+    "en": "The question concerns dominance under this particular decomposition and its robustness to uncertainty."
+  },
+  "criteria": {
+    "ja": "各国の四つの公開区間の直積を実行可能域で制約し、治療割合成分が全域で大きい国の割合を各性で算出。両性で50%超なら指定集計で支持。上限が一方でも50%以下なら反証、他は不確定。独立の再解析後も観察的支持に留める。",
+    "en": "Intersect the four published intervals per country with the feasible region. For each sex bound the fraction of countries where treatment-share dominance holds. Support requires a lower bound above 50% in both sexes; an upper bound ≤50% in either refutes the joint claim. Otherwise report inconclusive. Independent replay establishes only an observational result."
+  },
+  "metrics": {
+    "ja": "優勢国割合の上下限、同数・不定・除外数。区間直積は同時信頼区間ではない。",
+    "en": "Lower and upper dominance fractions, ties, unresolved and excluded counts. Interval boxes are sensitivity sets, not joint confidence regions."
+  },
+  "importance": {
+    "ja": "調査の集計値から記述可能な改善構造を検討する。",
+    "en": "Clarifies how reported changes in a national indicator decompose."
+  },
+  "verification": {
+    "ja": "独立実装で恒等式の残差≤10⁻¹⁰と区間最適化証明を照合。データの因果解釈や医療介入の推奨は判定対象外。",
+    "en": "An independent implementation checks the identity to 10⁻¹⁰ and the interval optimization certificates. The endpoint is descriptive."
+  },
+  "verificationCode": "api/verification.md"
+}

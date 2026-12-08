@@ -1,0 +1,85 @@
+{
+  "id": "MS-O006",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "expert",
+  "status": "OPEN",
+  "formula": "R=\\operatorname{median}_{d}\\rho_{\\mathrm{Spearman}}(\\widehat{AUC}_{di},AUC_{di})",
+  "datasets": [
+    {
+      "name": "PRISM Repurposing · Corsello study secondary screen",
+      "url": "https://depmap.org/repurposing/"
+    },
+    {
+      "name": "GDSC2 Release 8.5 · fitted responses",
+      "url": "https://www.cancerrxgene.org/downloads/bulk_download"
+    },
+    {
+      "name": "DepMap Public 24Q2 · expression and Model metadata",
+      "url": "https://forum.depmap.org/t/announcing-the-24q2-release/3312"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Discovering the anticancer potential of non-oncology drugs by systematic viability profiling",
+      "url": "https://doi.org/10.1038/s43018-019-0018-6",
+      "doi": "10.1038/s43018-019-0018-6"
+    },
+    {
+      "title": "Inconsistency in large pharmacogenomic studies",
+      "url": "https://doi.org/10.1038/nature12831",
+      "doi": "10.1038/nature12831"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "薬剤応答予測は未知の細胞株と別の測定系で通用するか",
+    "en": "Drug-response transfer to unseen cell lines and a second assay"
+  },
+  "disease": {
+    "ja": "がん",
+    "en": "Cancer"
+  },
+  "field": {
+    "ja": "薬理ゲノミクス",
+    "en": "Pharmacogenomics"
+  },
+  "background": {
+    "ja": "薬剤応答は測定系によって尺度や再現性が変わる。",
+    "en": "Drug-response scales and reproducibility differ across assays."
+  },
+  "definition": {
+    "ja": "PRISM二次スクリーニングのAUCで学習し、GDSC2 8.5のAUCで評価する。化合物は同じ構造キー（完全InChIKey）、細胞株は一対一の公的対応で照合。ソートした共通株IDの0始まり順位 mod 3=0 を外部測定のテストに割り当て、PRISM側からも全て保留する。入力は株の24Q2発現、系統、化合物ID。",
+    "en": "Train on PRISM secondary AUC and evaluate on GDSC2 8.5 AUC. Require identical full InChIKeys and unambiguous public cell-line mappings. Reserve sorted shared cell IDs whose zero-based ranks are divisible by three for external testing; remove them completely from PRISM training. Inputs are 24Q2 expression, lineage and compound ID."
+  },
+  "assumptions": {
+    "ja": "同一化合物・株の反復値は中央値。両方で低いAUCが高感受性を表すことをREADMEで確認。訓練とテストが各20株以上の薬剤に限定。",
+    "en": "Use median responses per compound/cell. Verify the direction of both AUC scales from their dictionaries. Require ≥20 measured training and ≥20 measured test lines per compound."
+  },
+  "known": {
+    "ja": "PRISMは細胞株群の薬剤応答を公開している。薬理ゲノミクス研究間の差も報告されている。",
+    "en": "PRISM provides cell-line drug responses. Cross-study response discrepancies have been documented."
+  },
+  "gap": {
+    "ja": "事前に保留した別施設の株で、系統別基準を上回るかを評価する。",
+    "en": "This project tests whether a locked predictor outperforms a lineage-only baseline in the held-out assay."
+  },
+  "criteria": {
+    "ja": "基準はPRISMの薬剤・系統別AUC中央値、未知系統は薬剤中央値。薬剤別順位相関の中央値を0.05以上改善し、対応する薬剤単位95%区間の下限>0。適格薬剤10未満は判定保留。",
+    "en": "Beat PRISM per-drug/lineage median AUC (per-drug fallback) by ≥0.05 in median per-drug rank correlation; the paired drug-bootstrap 95% lower bound must exceed zero. Fewer than ten eligible drugs yields an inconclusive result."
+  },
+  "metrics": {
+    "ja": "薬剤別Spearman相関、比較差、薬剤数。定数予測の相関は採点上0。",
+    "en": "Per-drug Spearman correlation, improvement and number of drugs. Score constant predictions as zero correlation."
+  },
+  "importance": {
+    "ja": "モデルを作った実験系だけで高精度に見える問題を定量化する。",
+    "en": "Measures how much predictive performance transfers beyond its original assay."
+  },
+  "verification": {
+    "ja": "株の別名・重複と薬剤構造を監査。GDSC2は設計固定後に一度評価。外部検証は培養細胞に限られ、患者での薬効は対象外。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Audit cell aliases and compound mappings. Evaluate GDSC2 once after protocol lock. Validation is confined to cell models. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

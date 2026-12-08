@@ -1,0 +1,507 @@
+[
+  {
+    "id": "MS-P001",
+    "type": "B",
+    "origin": "literature",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "G=\\min(L_{\\rm clinical},L_{\\rm older})-0.70",
+    "sources": [
+      {
+        "title": "ATS research statement on OSA endophenotyping",
+        "url": "https://doi.org/10.1164/rccm.202507-1574ST",
+        "doi": "10.1164/rccm.202507-1574ST"
+      },
+      {
+        "title": "Night-to-Night Variability of Polysomnography-Derived Physiologic Endotypic Traits",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10206510/"
+      },
+      {
+        "title": "Night-to-night reliability and agreement in cognitively normal elderly participants",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10848222/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Moderate-to-severe OSA · summary tables",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10206510/"
+      },
+      {
+        "name": "Older cohort · Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10848222/"
+      }
+    ],
+    "verificationCode": "verification/clinical_priorities.py",
+    "disease": {
+      "ja": "閉塞性睡眠時無呼吸",
+      "en": "Obstructive sleep apnea"
+    },
+    "field": {
+      "ja": "測定の信頼性",
+      "en": "Measurement reliability"
+    },
+    "title": {
+      "ja": "睡眠時無呼吸の生理指標は、別集団でも一晩で再現できるか",
+      "en": "How reproducible are single-night sleep apnea endotypes across cohorts?"
+    },
+    "background": {
+      "ja": "米国胸部学会は、生理学的エンドタイプの測定安定性と異なる集団への一般化を研究課題に挙げた。",
+      "en": "The American Thoracic Society identifies stability and transportability of endotype measurements as research needs."
+    },
+    "definition": {
+      "ja": "サイトの検証対象は2研究の睡眠時呼吸制御指標LG1。連続2夜・単回測定のICCと区間を抽出し、比較可能な定義ごとに両研究で95%下限が0.70を超えるか判定する。",
+      "en": "For the platform gate, extract two-night, single-measure LG1 intraclass correlations and intervals from two independent studies. Within matched ICC definitions, test whether both reported 95% lower limits exceed 0.70."
+    },
+    "assumptions": {
+      "ja": "ICCのモデル・一致性と一貫性の区別・睡眠段階・解析姿勢を照合する。0.70は研究上の便宜的境界。",
+      "en": "Match ICC form, absolute agreement versus consistency, sleep stage and posture. The 0.70 margin is a project convention."
+    },
+    "known": {
+      "ja": "中等症以上の患者と高齢の認知正常者では、それぞれ別に夜間再現性が調べられている。",
+      "en": "Repeatability has been estimated separately in moderate-to-severe OSA and in cognitively normal older participants."
+    },
+    "gap": {
+      "ja": "定義差を残したまま二つの結果を一般集団の信頼性に読み替えられない。",
+      "en": "Whether the prespecified bound holds across comparable protocols remains to be documented."
+    },
+    "criteria": {
+      "ja": "両研究の表・脚注、ICC形式、推定値・区間の抽出位置を示す。適合時は境界判定、非適合時は比較を妨げる定義差を再現できれば完了。",
+      "en": "Supply table and footnote locators, ICC forms, estimates and intervals. Reproduce the bound or document exactly which incompatible definition prevents comparison."
+    },
+    "metrics": {
+      "ja": "二つの95%下限と最小余裕G。",
+      "en": "Two reported lower limits and the minimum margin G."
+    },
+    "importance": {
+      "ja": "単夜検査を別集団へ拡張する際の測定限界を示す。",
+      "en": "Clarifies the measured limits of single-night transfer."
+    },
+    "verification": {
+      "ja": "独立者が両表を再抽出し、単夜と複数夜平均を分離する。閾値達成を臨床妥当性とは扱わない。",
+      "en": "Independently re-extract both tables, separating single nights from averaged nights. Passing the margin does not establish clinical validity."
+    }
+  },
+  {
+    "id": "MS-P002",
+    "type": "B",
+    "origin": "literature",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "I=(\\Delta AL_{S,y}-\\Delta AL_{C,y})-(\\Delta AL_{S,o}-\\Delta AL_{C,o})",
+    "sources": [
+      {
+        "title": "Rebound Effects After Cessation of Myopia-Control Interventions: A Systematic Review",
+        "url": "https://doi.org/10.3390/vision10050105",
+        "doi": "10.3390/vision10050105"
+      },
+      {
+        "title": "Three-Year LAMP Study: Continued Versus Washout",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34627809/"
+      },
+      {
+        "title": "Year-4 results from the CHAMP phase 3 clinical trial",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13369339/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "LAMP · continued versus washout study results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34627809/"
+      },
+      {
+        "name": "CHAMP · year-four summary results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13369339/"
+      }
+    ],
+    "verificationCode": "verification/clinical_priorities.py",
+    "disease": {
+      "ja": "小児近視",
+      "en": "Childhood myopia"
+    },
+    "field": {
+      "ja": "交互作用の識別",
+      "en": "Effect modification"
+    },
+    "title": {
+      "ja": "近視治療中止後の眼軸伸長は年齢によってどう変わるか",
+      "en": "Does age modify axial elongation after stopping myopia control?"
+    },
+    "background": {
+      "ja": "年齢別の反跳は最新の系統的レビューで定量評価されず、比較可能な中止後追跡が課題である。",
+      "en": "A systematic review identifies age-related rebound as unresolved across comparable follow-up periods."
+    },
+    "definition": {
+      "ja": "MedSolveでは低濃度アトロピンの中止群と継続群の12カ月眼軸変化を比較する。LAMPとCHAMPで共通する濃度・年齢層・対照を照合し、若年層と高年齢層の群間差の差を識別できるか調べる。",
+      "en": "Compare 12-month axial elongation after cessation versus continuation. Across LAMP and CHAMP, align concentration, age bands and comparators before testing identifiability of an age-by-cessation interaction."
+    },
+    "assumptions": {
+      "ja": "中止をS、継続をCとする。対象は中止時点以降の変化で、投与開始からの累積変化を混ぜない。",
+      "en": "S denotes cessation and C continuation. Use changes from the time of cessation and separate them from cumulative changes since initial treatment."
+    },
+    "known": {
+      "ja": "LAMPでは年齢との関連が報告され、CHAMPにも独立した中止後の集計がある。",
+      "en": "LAMP reports an age association and CHAMP independently reports a cessation period."
+    },
+    "gap": {
+      "ja": "年齢別かつ比較群別のセルが揃うとは限らず、集団平均の違いは年齢交互作用にならない。",
+      "en": "Published marginal averages may not identify the within-trial age interaction."
+    },
+    "criteria": {
+      "ja": "各試験の4セルと分母の所在を提示。完全ならIと不確実性を推定する。不完全なら同じ公開周辺平均に整合し異なるIを持つ二組の数学的例を示す。",
+      "en": "Locate all four cells and denominators per trial. Estimate I and uncertainty if identified, or construct two mathematical completions matching the reported margins with different I."
+    },
+    "metrics": {
+      "ja": "交互作用はmm単位。両試験で同じ定義が再現可能かを区別。",
+      "en": "Interaction in millimetres and cross-trial compatibility of definitions."
+    },
+    "importance": {
+      "ja": "治療終了の個別判断に使う前に、公開集計で年齢差を識別できる範囲を確認する。",
+      "en": "Establishes what the aggregate evidence can resolve about age dependence."
+    },
+    "verification": {
+      "ja": "第三者が年齢区分と起点を照合し、反例ならすべての既知周辺平均との一致を検算する。数値例は患者データと区別する。",
+      "en": "An independent extractor checks age bins and time origins, and verifies every published margin of a counterexample. Mathematical completions are labeled explicitly."
+    }
+  },
+  {
+    "id": "MS-P003",
+    "type": "B",
+    "origin": "literature",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "T=\\mathbb Z\\cap\\bigcap_s[L_s,U_s]",
+    "sources": [
+      {
+        "title": "Estimation of Minimal Clinically Important Difference for Tinnitus Handicap Inventory and Tinnitus Functional Index",
+        "url": "https://doi.org/10.1002/ohn.1217",
+        "doi": "10.1002/ohn.1217"
+      },
+      {
+        "title": "Integrating Distribution-Based and Anchor-Based Techniques for the TFI",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35741611/"
+      },
+      {
+        "title": "Executive Summary of the Clinical Practice Guideline on Tinnitus Update",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42861486/"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "UK prospective TFI study · aggregate figures and tables",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9220811/"
+      },
+      {
+        "name": "European multicentre study · published estimates",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12207346/"
+      }
+    ],
+    "verificationCode": "verification/clinical_priorities.py",
+    "disease": {
+      "ja": "耳鳴",
+      "en": "Tinnitus"
+    },
+    "field": {
+      "ja": "患者報告アウトカム",
+      "en": "Patient-reported outcomes"
+    },
+    "title": {
+      "ja": "耳鳴の意味ある変化量は測定条件を越えて共通化できるか",
+      "en": "Is a meaningful change in tinnitus impact transferable across settings?"
+    },
+    "background": {
+      "ja": "耳鳴の影響尺度TFIの改善閾値は、基準と追跡時点に左右される。",
+      "en": "Thresholds for meaningful improvement on the Tinnitus Functional Index depend on assessment context."
+    },
+    "definition": {
+      "ja": "MedSolveでは英国の縦断研究と欧州多施設研究のTFIを比較する。患者の全般改善度を基準にした公開推定値だけを、時点、改善カテゴリー、推定手法で対応付け、共通整数閾値が報告された不確実性区間に入るか検査する。",
+      "en": "Match published anchor-based TFI estimates from UK longitudinal and European multicentre studies by follow-up, improvement category and estimator. Test whether at least one integer threshold belongs to all matched reported uncertainty intervals."
+    },
+    "assumptions": {
+      "ja": "対象は0～100のTFI。閾値の信頼区間、方法間の推定範囲、測定誤差を区別する。",
+      "en": "Use the 0–100 TFI. Distinguish uncertainty intervals for thresholds from cross-method ranges and measurement error."
+    },
+    "known": {
+      "ja": "両研究は重要な変化の推定値を報告している。単一の推奨値だけでは時点やアンカー差が失われる。",
+      "en": "Both studies estimate meaningful change. A headline value suppresses information about timing and the anchor."
+    },
+    "gap": {
+      "ja": "同じ条件で閾値が両研究の集計と整合するかは別の問いである。",
+      "en": "Agreement of matched, explicitly defined uncertainty intervals is a distinct question."
+    },
+    "criteria": {
+      "ja": "抽出表に元の位置を付し、対応した組で整数集合を再計算する。有効区間が片方にない場合はTが未同定の理由を示す。空集合とデータ欠如は区別する。",
+      "en": "Publish a source-located extraction and enumerate the common integers for matched pairs. Where a valid interval is missing, document nonidentification and distinguish it from an empty intersection."
+    },
+    "metrics": {
+      "ja": "共通整数の個数、下端・上端、比較できる組数。",
+      "en": "Common integer count, endpoints and number of matched comparisons."
+    },
+    "importance": {
+      "ja": "研究間の患者報告指標の解釈可能性を検討する。",
+      "en": "Tests comparability of patient-reported endpoints across studies."
+    },
+    "verification": {
+      "ja": "二人目がアンカーと区間の種類を確認する。区間重複は同等性や個別患者の改善を証明しない。",
+      "en": "A second extractor verifies anchor and interval type. Overlap does not establish equivalence or an individual response."
+    }
+  },
+  {
+    "id": "MS-P004",
+    "type": "B",
+    "origin": "literature",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "X\\beta=y,\\quad e_f\\in\\operatorname{row}(X)",
+    "sources": [
+      {
+        "title": "ATS guideline: Pulmonary Rehabilitation for Adults with Chronic Respiratory Disease",
+        "url": "https://doi.org/10.1164/rccm.202306-1066ST",
+        "doi": "10.1164/rccm.202306-1066ST"
+      },
+      {
+        "title": "Supervised maintenance programmes following pulmonary rehabilitation",
+        "url": "https://doi.org/10.1002/14651858.CD013569.pub2",
+        "doi": "10.1002/14651858.CD013569.pub2"
+      },
+      {
+        "title": "SPACE for COPD maintenance randomized trial",
+        "url": "https://doi.org/10.1136/thorax-2025-223734",
+        "doi": "10.1136/thorax-2025-223734"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Cochrane · study characteristics and pooled aggregate outcomes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8407510/"
+      },
+      {
+        "name": "SPACE for COPD · published study design and aggregate outcomes",
+        "url": "https://doi.org/10.1136/thorax-2025-223734"
+      }
+    ],
+    "verificationCode": "verification/clinical_priorities.py",
+    "disease": {
+      "ja": "慢性閉塞性肺疾患",
+      "en": "Chronic obstructive pulmonary disease"
+    },
+    "field": {
+      "ja": "介入成分の識別",
+      "en": "Intervention component identification"
+    },
+    "title": {
+      "ja": "呼吸リハビリ維持期の監督頻度を他の介入成分から分離できるか",
+      "en": "Can supervision frequency be disentangled from other maintenance rehabilitation components?"
+    },
+    "background": {
+      "ja": "ATSは、COPDの呼吸リハビリ終了後に適した監督頻度と内容を研究課題に挙げている。",
+      "en": "The ATS identifies optimal supervision frequency and content after pulmonary rehabilitation as research needs."
+    },
+    "definition": {
+      "ja": "公開RCTの6～12カ月6分間歩行距離について、比較群間の月当たり監督回数差、遠隔提供の有無差、行動支援の有無差を設計行列Xにする。加法モデルの頻度係数が識別可能かを判定する。",
+      "en": "For post-rehabilitation COPD trials reporting 6-minute walk distance at 6–12 months, form an arm-contrast matrix X from monthly supervised contacts, remote delivery and behavioural support. Test estimability of the frequency coefficient in an additive model."
+    },
+    "assumptions": {
+      "ja": "監督は実施予定の接触回数。時点は12カ月に最も近い1件。未報告の支援成分は無としない。",
+      "en": "Count scheduled supervision. Choose the single visit nearest 12 months. An unreported component is unknown."
+    },
+    "known": {
+      "ja": "複数の維持プログラムRCTとその集計があるが、内容・頻度・対照は一定でない。",
+      "en": "Trials and aggregate reviews exist, with heterogeneous programme content, frequency and controls."
+    },
+    "gap": {
+      "ja": "頻度の寄与と一緒に提供されるサービスの寄与を既存の比較が識別するか不明。",
+      "en": "Available contrasts may confound supervision frequency with co-delivered components."
+    },
+    "criteria": {
+      "ja": "適格試験・除外理由と符号化表を公開する。識別可能ならaX=e_fを満たす係数a、不能ならXv=0かつv_f≠0の証拠を提示する。未報告成分は確認可能な代替符号化でも評価する。",
+      "en": "Disclose all eligible and excluded studies and codings. Provide a row-space witness aX=e_f, or a null vector with nonzero frequency component. Test plausible alternative encodings of unknown components."
+    },
+    "metrics": {
+      "ja": "行列階数と証拠の残差、試験を1件ずつ外した場合の識別性。",
+      "en": "Matrix rank, witness residual and leave-one-trial-out estimability."
+    },
+    "importance": {
+      "ja": "追加の要因比較が必要な箇所を特定する。",
+      "en": "Locates missing design contrasts in existing evidence."
+    },
+    "verification": {
+      "ja": "別の査読者が介入定義を二重抽出し、有理数演算で証拠を検算する。因果解釈には追加の試験間交換可能性が必要。",
+      "en": "Independently code interventions and check the witness using rational arithmetic. Causal interpretation requires additional cross-trial exchangeability assumptions."
+    }
+  },
+  {
+    "id": "MS-P005",
+    "type": "B",
+    "origin": "literature",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "K=\\bigcap_s\\{k:\\exists a\\in I_{A,s},\\ v\\in I_{V,s},\\ v=ka\\}",
+    "sources": [
+      {
+        "title": "Geographic atrophy: From slowing lesions to preserving vision",
+        "url": "https://doi.org/10.1097/ICU.0000000000001224",
+        "doi": "10.1097/ICU.0000000000001224"
+      },
+      {
+        "title": "OAKS and DERBY: two multicentre phase 3 trials",
+        "url": "https://doi.org/10.1016/S0140-6736(23)01520-9",
+        "doi": "10.1016/S0140-6736(23)01520-9"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "OAKS · registry outcomes",
+        "url": "https://clinicaltrials.gov/study/NCT03525613?tab=results"
+      },
+      {
+        "name": "DERBY · registry outcomes",
+        "url": "https://clinicaltrials.gov/study/NCT03525600?tab=results"
+      }
+    ],
+    "verificationCode": "verification/clinical_priorities.py",
+    "disease": {
+      "ja": "地図状萎縮（加齢黄斑変性）",
+      "en": "Geographic atrophy in age-related macular degeneration"
+    },
+    "field": {
+      "ja": "構造と機能の対応",
+      "en": "Structure–function correspondence"
+    },
+    "title": {
+      "ja": "網膜萎縮の進行抑制から視機能の保持を推定できるか",
+      "en": "Does slower retinal atrophy reliably imply preserved visual function?"
+    },
+    "background": {
+      "ja": "地図状萎縮では病変面積と患者の視機能は異なる評価項目であり、その対応が研究されている。",
+      "en": "In geographic atrophy, changes in lesion area and in visual function are distinct endpoints whose relationship remains under study."
+    },
+    "definition": {
+      "ja": "MedSolveの範囲はOAKSとDERBYの24カ月時点の月1回投与対シャム。面積増加の群間抑制量A（mm²）と最高矯正視力の群間保持量V（文字数）を抽出する。両試験の集計が共通傾きkの記述モデルV=kAと両立する範囲を求める。",
+      "en": "For the platform gate, extract monthly-versus-sham 24-month contrasts in lesion area growth prevented A (mm²) and best-corrected visual acuity preserved V (letters) in OAKS and DERBY. Bound the descriptive slopes k compatible with both studies under V=kA."
+    },
+    "assumptions": {
+      "ja": "推定対象・時点・符号を統一。4つの区間を同時95%にする場合は各98.75%区間を使う。標準誤差からの正規近似は明記。",
+      "en": "Align estimand, follow-up and sign. For 95% simultaneous coverage of four contrasts, use individual 98.75% intervals. Label normal approximations from reported standard errors."
+    },
+    "known": {
+      "ja": "二つの第3相試験で病変拡大と機能評価が報告された。形態変化と視力の関係は時間・評価法に依存しうる。",
+      "en": "Two phase 3 trials report structural and functional outcomes. Their relationship may depend on the time horizon and measurement."
+    },
+    "gap": {
+      "ja": "試験集計だけで、どの比例関係まで否定できるかが限定した問いである。",
+      "en": "The narrow question is which proportional relationships are excluded by aggregate contrasts alone."
+    },
+    "criteria": {
+      "ja": "4推定値と区間の由来、共通集合K、符号の取り方を提出する。面積区間が0を含む場合も区間除算を正しく扱う。推定値が足りなければその位置を特定する。",
+      "en": "Document four estimates and interval provenance, return K and sign conventions, allowing unbounded or disconnected ratio sets when area uncertainty crosses zero. Identify any missing input explicitly."
+    },
+    "metrics": {
+      "ja": "許容傾き範囲（文字/mm²）と0の包含。",
+      "en": "Compatible slope set in letters/mm² and inclusion of zero."
+    },
+    "importance": {
+      "ja": "集計値から得られる反証と、個人レベルの代替指標の妥当性を区別できる。",
+      "en": "Separates falsification from aggregate contrasts from validation of an individual-level surrogate."
+    },
+    "verification": {
+      "ja": "独立抽出と区間内端点・0付近の数値チェックを実施する。2試験で普遍的代理評価項目を確立することはできない。",
+      "en": "Use independent extraction and check endpoint and zero-crossing cases. Two trials cannot establish general surrogacy."
+    }
+  },
+  {
+    "id": "MS-P006",
+    "type": "B",
+    "origin": "literature",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "\\frac{t}{d+u}\\leq S_{\\rm automatic}\\leq\\frac{t}{d},\\quad d>0",
+    "sources": [
+      {
+        "title": "Artificial intelligence for retinopathy of prematurity",
+        "url": "https://doi.org/10.1097/ICU.0000000000000680",
+        "doi": "10.1097/ICU.0000000000000680"
+      },
+      {
+        "title": "Multinational External Validation of Autonomous Retinopathy of Prematurity Screening",
+        "url": "https://doi.org/10.1001/jamaophthalmol.2024.0045",
+        "doi": "10.1001/jamaophthalmol.2024.0045"
+      },
+      {
+        "title": "External validation using Phoenix ICON retinal images",
+        "url": "https://doi.org/10.1016/j.jaapos.2025.104696",
+        "doi": "10.1016/j.jaapos.2025.104696"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Multinational validation · external cohort results and flow",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10921347/"
+      },
+      {
+        "name": "Phoenix ICON validation · public article and cohort flow",
+        "url": "https://doi.org/10.1016/j.jaapos.2025.104696"
+      }
+    ],
+    "verificationCode": "verification/clinical_priorities.py",
+    "disease": {
+      "ja": "未熟児網膜症",
+      "en": "Retinopathy of prematurity"
+    },
+    "field": {
+      "ja": "検査対象の欠測と一般化",
+      "en": "Diagnostic missingness and transportability"
+    },
+    "title": {
+      "ja": "判定不能例を含む未熟児網膜症AIの検出率はどこまで特定できるか",
+      "en": "How well is autonomous ROP detection identified when examinations are ungradable?"
+    },
+    "background": {
+      "ja": "機器と撮影条件をまたぐ実装は未熟児網膜症AIの課題である。外部検証には画質で除外した研究もある。",
+      "en": "Robustness across acquisition conditions remains a concern for ROP AI. Some external validations exclude images on quality grounds."
+    },
+    "definition": {
+      "ja": "MedSolveでは検査単位のtype 1 ROPを固定する。真陽性t、参照陽性の判定可能例d、参照結果不明の判定不能検査uから、自動陽性出力を得た参照陽性の割合を部分識別する。カメラ・施設別に集計し手動紹介経路とは分離する。",
+      "en": "Fix the endpoint to examination-level type 1 ROP. Given autonomous true positives t, gradable reference positives d and u ungradable examinations of unknown reference status, bound the proportion of all reference positives receiving an autonomous positive output. Separate site and camera strata from manual referral pathways."
+    },
+    "assumptions": {
+      "ja": "判定不能検査では自動陽性出力がないと定義。画像単位の除外を検査単位に変換しない。既知の参照診断は固定する。",
+      "en": "Define an ungradable examination as one with no autonomous positive output. Never substitute excluded image counts for exam counts. Fix any known reference diagnoses."
+    },
+    "known": {
+      "ja": "米国・インドの外部プログラムと、別カメラを用いたオランダの検証が報告されている。",
+      "en": "External programmes in the US and India and an evaluation on a different camera in the Netherlands have been reported."
+    },
+    "gap": {
+      "ja": "判定可能例の成績だけで、すべての検査における自動検出率を復元できるとは限らない。",
+      "en": "Performance conditional on passing quality control may not determine autonomous detection over all examinations."
+    },
+    "criteria": {
+      "ja": "2つの外部施設・機器設定以上で分母を監査し、完全な層では上下限と達成例を提示、情報不足の層では欠けた検査単位の情報を明示する。",
+      "en": "Audit denominators in at least two independent external settings, derive sharp bounds and attaining cases for complete strata, and report missing examination-level quantities elsewhere."
+    },
+    "metrics": {
+      "ja": "自動陽性検出率の区間幅と検査カバレッジ。",
+      "en": "Width of the autonomous detection interval and examination coverage."
+    },
+    "importance": {
+      "ja": "画質による選択が外部評価に及ぼす不確実性を数量化する。",
+      "en": "Quantifies uncertainty introduced by quality-based selection."
+    },
+    "verification": {
+      "ja": "独立した抽出者が検査・眼・画像・児の単位を照合する。既知の参照陽性の判定不能例は分母へ先に加える。丸めた百分率から唯一の整数を推定しない。",
+      "en": "Independently audit examination, eye, image and infant units. Include known ungradable reference positives in the denominator first. Do not infer unique counts from rounded percentages."
+    }
+  }
+]

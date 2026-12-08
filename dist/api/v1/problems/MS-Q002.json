@@ -1,0 +1,87 @@
+{
+  "id": "MS-Q002",
+  "type": "C",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "\\Delta_i=C_{i,\\mathrm{cluster}}-C_{i,\\mathrm{baseline\\ eGFR}}",
+  "history": [],
+  "datasets": [
+    {
+      "name": "HUNT — Figure 3 and supplementary data",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11590787/"
+    },
+    {
+      "name": "ADOPT / RECORD — published aggregate comparisons",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6520497/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Second international consensus report on gaps and opportunities for the clinical translation of precision diabetes medicine",
+      "url": "https://www.nature.com/articles/s41591-023-02502-5"
+    },
+    {
+      "title": "Type 2 diabetes subtypes for precision medicine: methodological challenges and alternative prediction-based approaches",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42502138/"
+    },
+    {
+      "title": "Clinical utility of novel diabetes subgroups in predicting vascular complications and mortality",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11590787/"
+    }
+  ],
+  "title": {
+    "ja": "2型糖尿病のサブタイプは連続指標を上回る予後情報を持つか",
+    "en": "Do diabetes subtypes add prognostic information beyond continuous traits?"
+  },
+  "disease": {
+    "ja": "2型糖尿病",
+    "en": "Type 2 diabetes"
+  },
+  "field": {
+    "ja": "精密医療・予後研究",
+    "en": "Precision medicine and prognosis"
+  },
+  "background": {
+    "ja": "国際精密糖尿病コンセンサスが取り上げる課題は、サブタイプ分類を転帰予測へ臨床的に移せるかである。2026年のレビューでも連続指標との比較根拠が限定的とされる。",
+    "en": "The international precision-diabetes consensus identifies gaps in translating subclassification into prognosis. A 2026 review highlights limited evidence of prognostic value relative to alternative approaches."
+  },
+  "definition": {
+    "ja": "成人2型糖尿病で新規CKDを予測した同一集団の比較を抽出する。HUNT調査の図3とADOPT解析を起点に、クラスタ単独とベースラインeGFR単独のC統計量を対にする。腎機能低下の既存例、別転帰、別対象集団の値は混合しない。",
+    "en": "Extract within-cohort comparisons for incident CKD in adults with type 2 diabetes. Start with HUNT Figure 3 and the ADOPT analysis. Pair the C statistic for clusters alone with baseline eGFR alone; keep prevalent disease, other endpoints and mismatched populations separate."
+  },
+  "assumptions": {
+    "ja": "CKD定義、追跡期間、競合死、クラスタの定義、ベースライン条件を表にする。標準誤差の独立性は仮定しない。候補モデルの中から良いものだけを選ばない。",
+    "en": "Tabulate CKD definitions, horizons, competing death, clustering rule and baseline restrictions. Do not assume model errors are independent or select among candidate models by performance."
+  },
+  "known": {
+    "ja": "ADOPTとHUNTは単純な指標との比較を報告している。サブタイプと転帰の関連だけでは、予測性能の上乗せは判定できない。",
+    "en": "ADOPT and HUNT report comparisons with simple features. An association between subtype and outcome does not quantify predictive gain."
+  },
+  "gap": {
+    "ja": "異なるコホートでの予測利得の再現性と、患者管理上の有用性の間に隔たりがある。",
+    "en": "Reproducibility of incremental prognostic performance and usefulness for care remain separate gaps."
+  },
+  "criteria": {
+    "ja": "研究群ごとの点差±読取誤差を算出。独立した二群以上の全てで差の下限>0.02なら識別改善の記述的支持。全ての上限≤0なら指定転帰に関する改善なし。それ以外は混合または不確定。対応差の公表CIがなければ有意性は主張しない。",
+    "en": "Calculate point differences with digitization tolerance. Descriptive support requires a lower bound above .02 in every one of ≥2 independent cohorts; no improvement requires all upper bounds ≤0. Otherwise report mixed/inconclusive. Do not infer statistical significance without published paired uncertainty."
+  },
+  "metrics": {
+    "ja": "同じ参加者でのC統計量差、抽出誤差、適格コホート数。",
+    "en": "Within-cohort delta C, extraction uncertainty and eligible cohort count."
+  },
+  "importance": {
+    "ja": "集団の特徴付けと個人転帰の予測改善を取り違えない評価を可能にする。",
+    "en": "Separates descriptive subgroup structure from incremental prediction."
+  },
+  "verification": {
+    "ja": "2人の独立抽出でグラフのC統計量が0.005以内に一致。追加入手できた独立コホートは同じ基準で明示し、内的評価と凍結モデルの外的評価を別集計する。",
+    "en": "Require independent extractions within .005 for plotted C values. Apply the same rules to later independent cohorts. Report internally fitted and externally frozen cluster rules separately."
+  },
+  "resolutionScope": {
+    "en": "Only the specified aggregate analysis can receive computational verification. Closing the broader medical priority requires a new evidence assessment.",
+    "ja": "計算検証の対象は記載した集計解析に限る。医学的な優先課題全体の解決には別途エビデンス評価を要する。"
+  },
+  "verificationCode": "api/verification.md"
+}

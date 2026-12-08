@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "problem_id": "MS-O001",
+  "method": "weighted_contraction",
+  "quantity": "common positive weight upper-bound certificate for expected one-step population growth across both parent-row mean matrices",
+  "matrices": [
+    [["1/2", "1/5"], ["3/5", "1/2"]],
+    [["1/4", "1/4"], ["1", "2/5"]]
+  ],
+  "factor": "9/10",
+  "full_criterion": false,
+  "max_state": "PARTIAL"
+}

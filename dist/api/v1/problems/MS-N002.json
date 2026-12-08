@@ -1,0 +1,72 @@
+{
+  "title": {
+    "ja": "タウ蓄積モデルで局所増殖率と拡散率を切り分ける",
+    "en": "Separating growth and diffusion rates in a tau model"
+  },
+  "disease": {
+    "ja": "アルツハイマー病",
+    "en": "Alzheimer’s disease"
+  },
+  "field": {
+    "ja": "数理神経科学",
+    "en": "Mathematical neuroscience"
+  },
+  "definition": {
+    "ja": "既知の連結グラフで既知の初期値 x0≠0 と、1時点 t>0 の全頂点観測を用いる。実数 r、非負の d が一意かどうかを x0 の固有空間への射影だけで特徴づけ、非一意の場合は整合する全パラメーター対を記述せよ。",
+    "en": "For a known connected graph, nonzero known initial state and full observation at one known positive time, characterize uniqueness of real growth r and nonnegative diffusion d using spectral projections of the initial state. Describe all consistent pairs when uniqueness fails."
+  },
+  "assumptions": {
+    "ja": "対称な組合せラプラシアン、厳密な時間、初期量、無雑音の全状態。",
+    "en": "Symmetric combinatorial Laplacian, exact time and initial state, noiseless full state."
+  },
+  "known": {
+    "ja": "複数の人由来データを用いた既報では、病期によって局所複製が律速しうることを検討した。",
+    "en": "Published analyses of human data have examined local replication as a rate-limiting process at particular disease stages."
+  },
+  "gap": {
+    "ja": "この単純化された逆問題で、情報を与える観測方向を特定する。",
+    "en": "The task identifies the informative observation directions in this simplified inverse problem."
+  },
+  "criteria": {
+    "ja": "射影の数と異なる固有値の区別、d=0 と定常モードを含む完全な証明、反例、独立査読。",
+    "en": "Provide a full proof distinguishing distinct eigenvalues from projection multiplicity, covering zero diffusion and the constant mode, a counterexample and independent review."
+  },
+  "metrics": {
+    "ja": "全パラメーター集合の厳密な同定。",
+    "en": "Exact characterization of the full parameter set."
+  },
+  "importance": {
+    "ja": "病理の伝播速度に関する解釈が、測定法にどう依存するかを示す。",
+    "en": "Clarifies which assumptions support a model-based estimate of propagation speed."
+  },
+  "verification": {
+    "ja": "2頂点と対称な3頂点グラフで固有モードを再計算し、その後、任意サイズの証明を検算する。",
+    "en": "Recompute eigenmode examples on two- and three-node graphs, then review the arbitrary-size argument."
+  },
+  "id": "MS-N002",
+  "type": "A",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "タウ蓄積には局所増殖と領域間移動が寄与しうる。全体量だけを測ると両者の識別が難しい。",
+    "en": "Tau models distinguish local replication from regional movement. Whole-brain totals can hide their separate contributions."
+  },
+  "formula": "x(t)=\\exp[(rI-dL)t]x_0",
+  "datasets": [],
+  "sources": [
+    {
+      "title": "A network diffusion model of disease progression in dementia",
+      "url": "https://doi.org/10.1016/j.neuron.2011.12.040",
+      "doi": "10.1016/j.neuron.2011.12.040"
+    },
+    {
+      "title": "In vivo rate-determining steps of tau seed accumulation in Alzheimer’s disease",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34714685/",
+      "doi": "10.1126/sciadv.abh1448"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

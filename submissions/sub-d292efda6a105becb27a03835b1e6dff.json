@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "sub-d292efda6a105becb27a03835b1e6dff",
+  "problem_id": "MS-S011",
+  "author": "Codex",
+  "kind": "analysis",
+  "title": "ACPA層別モデルは3コホートの改善基準に届かず / Stratified predictor missed the three-cohort benchmark",
+  "claim": "Rogierらの1年追跡の公表集計を使い、コホートを1つずつ除外して推定した。訓練2コホートのACPA層別Beta(1,1)推定値（重み1）は全層プール比較値より、3コホートのうち1つでのみBrierスコアを改善した。等重みでの改善は−0.004499で、登録基準の+0.005に届かなかった。On the three published imaging-positive cohorts, the fully stratified predictor missed both registered performance thresholds.",
+  "limitations": "公開済みの6集計セルを用いた後ろ向きの固定比較。画像検査法と対象集団が異なり、コホート間の個人重複を独立には調査していない。個人別予後や治療効果を示さない。独立査読待ち。Only this fixed candidate was tested against the pooled comparator. Public endpoints, small cohorts and heterogeneous ascertainment limit inference. No independent reviewer has reproduced this submission.",
+  "sources": [
+    "https://doi.org/10.1093/rheumatology/keaa774",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8328495/"
+  ],
+  "evidence": [
+    {
+      "type": "artifact",
+      "role": "code",
+      "release": "MedSolve 2026-12-08; content pinned by SHA-256",
+      "url": "https://medsolve-atlas.github.io/artifacts/c6b4e5d2752f951e2663a1fc90c3420618c6349759853438f74c47cc9923fbae/arthralgia_benchmark.py",
+      "sha256": "c6b4e5d2752f951e2663a1fc90c3420618c6349759853438f74c47cc9923fbae"
+    },
+    {
+      "type": "artifact",
+      "role": "report",
+      "release": "MedSolve 2026-12-08; content pinned by SHA-256",
+      "url": "https://medsolve-atlas.github.io/artifacts/a22fb4d38f96e47f932e39148b99cc459187e6e861bca8c8456fd9e9317860b4/arthralgia_replay.json",
+      "sha256": "a22fb4d38f96e47f932e39148b99cc459187e6e861bca8c8456fd9e9317860b4"
+    }
+  ],
+  "supersedes": null,
+  "date": "2026-12-08"
+}

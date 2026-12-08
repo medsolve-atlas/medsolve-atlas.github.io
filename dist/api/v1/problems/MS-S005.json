@@ -1,0 +1,75 @@
+{
+  "id": "MS-S005",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "E=\\frac{\\sum_j|\\widehat d_{j,\\mathrm{lower}}-d_{j,\\mathrm{lower}}|}{\\sum_j d_{j,\\mathrm{total}}}",
+  "history": [],
+  "datasets": [
+    {
+      "name": "WHO Mortality Database — ICD-10 files and documentation",
+      "url": "https://www.who.int/data/data-collection-tools/who-mortality-database/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WHO Mortality Database — data, scope and coverage",
+      "url": "https://www.who.int/data/data-collection-tools/who-mortality-database/"
+    },
+    {
+      "title": "WHO cerebrovascular disease group and ICD codes",
+      "url": "https://platform.who.int/mortality/themes/theme-details/topics/indicator-groups/indicator-group-details/MDB/cerebrovascular-disease"
+    }
+  ],
+  "title": {
+    "ja": "脳血管疾患の死亡年齢分布を部分集計から復元する",
+    "en": "Recovering the age distribution of cerebrovascular deaths"
+  },
+  "disease": {
+    "ja": "脳血管疾患",
+    "en": "Cerebrovascular disease"
+  },
+  "field": {
+    "ja": "医療統計",
+    "en": "Medical statistics"
+  },
+  "background": {
+    "ja": "国際死亡統計は異なる年齢階級で公表される。粗い10歳階級を分割する際に誤差が生じる。",
+    "en": "International death registration uses several age groupings. Splitting a ten-year band into five-year bands introduces error."
+  },
+  "definition": {
+    "ja": "WHO詳細ICD-10表のI60–I69を合算。男女別、60–69、70–79歳の各10歳階級を二つの5歳階級に戻す。2005–2014年の他国を開発用とし、2015–2019年の日本・カナダ・豪州を凍結テストに使う。入力は国名を除く年・性・年齢帯・合計だけ。",
+    "en": "Sum detailed ICD-10 I60–I69 records in the WHO files. Recover 5-year counts from the 60–69 and 70–79 totals by sex. Develop on other countries in 2005–2014 and reserve Japan, Canada and Australia in 2015–2019. Inputs are year, sex, age band and combined count only."
+  },
+  "assumptions": {
+    "ja": "国全体・同一登録範囲・完全な5歳階級の行のみ。合計行や重複リストを除く。合算死亡数20未満は採点しない。",
+    "en": "Use whole-country records with identical coverage and complete 5-year bands. Exclude subtotals and overlapping lists. Require combined count ≥20."
+  },
+  "known": {
+    "ja": "WHOは年齢形式・ICDリストの説明と原集計を提供する。報告国のカバー率は均一でない。",
+    "en": "WHO supplies age formats, coding lists and national aggregates; coverage differs among reporting systems."
+  },
+  "gap": {
+    "ja": "指定した外部国で、粗い年齢階級の分割をどこまで改善できるか。",
+    "en": "Can disaggregation improve under this held-country and held-period protocol?"
+  },
+  "criteria": {
+    "ja": "訓練で求めた性・年齢帯別のプール比率に比べ3か国すべてでEを5%以上減らす。各推定は非負整数で、再合計は報告合計に完全一致する。",
+    "en": "Reduce E by ≥5% within each of the three test countries versus development-pooled sex-by-band fractions. Estimates must be nonnegative integers that sum exactly to the supplied totals."
+  },
+  "metrics": {
+    "ja": "各国の絶対誤差合計÷10歳階級の死亡数合計。",
+    "en": "Country-specific total absolute error divided by total deaths in the merged bands."
+  },
+  "importance": {
+    "ja": "年齢を揃えて各国を比較するときの復元誤差を定量化できる。",
+    "en": "Quantifies uncertainty introduced when harmonizing mortality age groups."
+  },
+  "verification": {
+    "ja": "公開元で取得した表を同じコード表で再集計し、訓練国とテスト国の重複、再合計、国別誤差を照合。統計ファイルそのものは再配布しない。",
+    "en": "Reaggregate source tables with pinned coding lists and verify disjoint countries, sum preservation and country errors. Link to the provider rather than redistributing tables."
+  },
+  "verificationCode": "api/systems_metrics.py"
+}

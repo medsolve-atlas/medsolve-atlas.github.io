@@ -1,0 +1,16 @@
+{
+  "sub-d292efda6a105becb27a03835b1e6dff": {
+    "kind": "reported_threshold_miss",
+    "summary": {
+      "ja": "比較モデルを上回ったのは3コホート中1件。平均Brier改善は−0.004499で、事前基準の＋0.005に届かなかった。",
+      "en": "One of three held-out cohorts improved. The mean Brier improvement was −0.004499, below the prespecified +0.005 criterion."
+    }
+  },
+  "sub-5f4d918b2a2b507da90e77e69b4bdda1": {
+    "kind": "reported_threshold_miss",
+    "summary": {
+      "ja": "前頭側頭型認知症の3病型中1病型で、上位10脳領域の重複は6件。事前基準の7件に届かなかった。",
+      "en": "In one of three frontotemporal dementia subtypes, six of ten top-ranked regions overlapped, below the prespecified seven."
+    }
+  }
+}

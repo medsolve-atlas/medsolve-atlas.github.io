@@ -1,0 +1,548 @@
+[
+  {
+    "title": {
+      "ja": "超音波の点像を狭めても嚢胞コントラストを保てるか",
+      "en": "Can a beamformer sharpen point targets while preserving cyst contrast?"
+    },
+    "disease": {
+      "ja": "疾患横断・超音波画像",
+      "en": "Cross-disease ultrasound"
+    },
+    "field": {
+      "ja": "ビームフォーミング",
+      "en": "Ultrasound beamforming"
+    },
+    "definition": {
+      "ja": "PICMUSのシミュレーションの点・嚢胞データだけで開発。中央の単一平面波を使い、固定した推定法と同じ角度のdelay-and-sum（DAS）を、実測ファントムのresolution-distortionとcontrast-speckleデータ上で比較する。",
+      "en": "Develop using only PICMUS simulation point-target and cyst acquisitions. Use the single central plane wave and compare the locked method with same-angle delay-and-sum (DAS) on measured phantom resolution-distortion and contrast-speckle data."
+    },
+    "assumptions": {
+      "ja": "同じ受信素子、サンプリンググリッド、音速、遅延則。公式の点・嚢胞ROIを事前固定し、RFまたはIQの一方を選ぶ。実人体データは対象外。",
+      "en": "Use the same receive elements, sampling grid, sound speed and delay convention. Freeze the official point/cyst regions and choose either RF or IQ before testing. Exclude the separate in-vivo archive."
+    },
+    "known": {
+      "ja": "PICMUSは対応するシミュレーションと実測ファントムを公開し、使用には元論文の引用を求めている。",
+      "en": "PICMUS provides both simulated and experimental phantom acquisitions and requests citation of its proceedings paper."
+    },
+    "gap": {
+      "ja": "一角度からの横方向分解能と嚢胞CNRの共同条件を、独立測定方式で検証する。",
+      "en": "Test a joint single-angle resolution/CNR target on the separate physical acquisition."
+    },
+    "criteria": {
+      "ja": "実測点ターゲットの横方向−6 dB幅の比の中央値≤0.90、各嚢胞で線形包絡CNRがDASの95%以上。未分解の点は成績から除外せず失敗扱い。",
+      "en": "Require a median lateral −6 dB width ratio ≤0.90 and linear-envelope CNR ≥95% of DAS in every cyst. Unresolved point targets count as failures."
+    },
+    "metrics": {
+      "ja": "半値包絡幅(mm)、CNR=平均差の絶対値/両ROIの分散和の平方根。",
+      "en": "Envelope width at −6 dB in mm; CNR is absolute mean difference divided by the square root of summed ROI variances."
+    },
+    "importance": {
+      "ja": "撮像法を被験者データなしで比較する際の分解能とコントラストの交換関係を評価する。",
+      "en": "Measures resolution–contrast tradeoffs without participant data."
+    },
+    "verification": {
+      "ja": "公式アーカイブのハッシュ、画像グリッド、各ROIの値、DASの設定を公開。独立者は同じ線形包絡で計算する。",
+      "en": "Publish archive hashes, image grid, per-ROI values and DAS configuration. Have a second analyst reproduce the measurements on linear envelopes."
+    },
+    "id": "MS-I001",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "合成データでの分解能向上が、実ファントム上でコントラストを損なう可能性がある。",
+      "en": "Improved resolution in simulation may reduce contrast when applied to measurements from a physical phantom."
+    },
+    "formula": "R=\\operatorname{median}_j(w_j/w_{j,\\rm DAS})",
+    "datasets": [
+      {
+        "name": "PICMUS · simulation and experimental phantom archive",
+        "url": "https://www.creatis.insa-lyon.fr/Challenge/IEEE_IUS_2016/download"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Plane-Wave Imaging Challenge in Medical Ultrasound",
+        "url": "https://doi.org/10.1109/ULTSYM.2016.7728908",
+        "doi": "10.1109/ULTSYM.2016.7728908"
+      },
+      {
+        "title": "PICMUS use and attribution",
+        "url": "https://www.creatis.insa-lyon.fr/Challenge/IEEE_IUS_2016/node/48"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "電気インピーダンス断層法の位置推定を別の水槽に移せるか",
+      "en": "Can EIT localization transfer to a different measurement tank?"
+    },
+    "disease": {
+      "ja": "呼吸・循環モニタリング",
+      "en": "Cardiorespiratory monitoring"
+    },
+    "field": {
+      "ja": "電気インピーダンス断層法",
+      "en": "Electrical impedance tomography"
+    },
+    "definition": {
+      "ja": "フィンランドの平面水槽データのみで開発し、Rostock v3の単一円筒データを外部評価に使う。メタデータによる電極位置・順序と水槽半径の正規化を許す。全4サイズ・隣接注入の全有効位置について既知の円筒中心を推定。",
+      "en": "Develop on the Finnish flat-tank data. Externally test single-cylinder placements from Rostock v3, using metadata for electrode order, geometry and tank-radius normalization. Predict the known center for every documented position across all four sizes with adjacent injection."
+    },
+    "assumptions": {
+      "ja": "予測器は電圧・注入パターンのみを使い、試験位置を表すファイル名、格子番号、位置ラベルは評価者が分離。目標物なしの参照測定が必要な実装では利用可能性を確認する。",
+      "en": "Only voltages and injection patterns enter prediction. A scorer separates filenames, grid indices and labels that could reveal position. Methods requiring blank references must verify their availability."
+    },
+    "known": {
+      "ja": "フィンランドとRostockは異なる装置による実測ファントムを提供し、両データはCC BY 4.0。",
+      "en": "The Finnish and Rostock projects distribute separate physical-tank acquisitions under CC BY 4.0."
+    },
+    "gap": {
+      "ja": "装置を越えた単一物体の位置再構成を、同一位置の繰り返し測定で成績を水増しせず評価する。",
+      "en": "Assess cross-device localization without treating repeated readings of one position as independent placements."
+    },
+    "criteria": {
+      "ja": "物体サイズごとに位置別平均eの中央値≤0.10かつ中心点だけを返す基準より30%以上低いこと。位置の近接性に配慮し同心距離帯別にも集計。",
+      "en": "For each size require median of placement-averaged e ≤0.10 and ≥30% lower than predicting the tank center. Also stratify by radial distance to reveal spatial dependence."
+    },
+    "metrics": {
+      "ja": "半径で規格化した誤差の中央値・90百分位、サイズ別・半径帯別結果。",
+      "en": "Median and 90th percentile error as fractions of tank radius, by size and radial band."
+    },
+    "importance": {
+      "ja": "計測系が異なる条件での逆問題の頑健性を評価する。",
+      "en": "Tests an inverse solver’s robustness across measurement setups."
+    },
+    "verification": {
+      "ja": "開発用・外部用のハッシュ、電極と座標の変換、独立位置数を固定。位置非開示の順不同入力を使い、集計を第三者が再実行する。",
+      "en": "Freeze development/test hashes, electrode and coordinate transforms and unique placement counts. Score independently on shuffled, position-blinded inputs."
+    },
+    "id": "MS-I002",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "background": {
+      "ja": "水槽の電極配置や駆動方式が変わると、同じ位置推定アルゴリズムでも誤差が変わる。",
+      "en": "Changes in tank electrodes or drive patterns can affect target-localization error."
+    },
+    "formula": "e_i=\\|\\hat c_i-c_i\\|_2/R",
+    "datasets": [
+      {
+        "name": "FIPS 2D EIT · development",
+        "url": "https://doi.org/10.5281/zenodo.1203914"
+      },
+      {
+        "name": "Rostock water tank v3 · external test",
+        "url": "https://zenodo.org/records/8133612"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Open 2D electrical impedance tomography dataset",
+        "url": "https://arxiv.org/abs/1704.01178"
+      },
+      {
+        "title": "An Extensive Dataset of Geometric Objects Placed in a Watertank for Electrical Impedance Tomography",
+        "url": "https://doi.org/10.5281/zenodo.8133612",
+        "doi": "10.5281/zenodo.8133612"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "造影MRIの遅延があるときも透過パラメーターを推定できるか",
+      "en": "Can a DCE-MRI fit recover transfer parameters under timing delay?"
+    },
+    "disease": {
+      "ja": "がん・血管画像",
+      "en": "Oncology and vascular imaging"
+    },
+    "field": {
+      "ja": "薬物動態モデリング",
+      "en": "Tracer kinetics"
+    },
+    "definition": {
+      "ja": "開発用には独自の無雑音Tofts順解を使い、Cp(t)=t exp(−t)（tは分）、K∈{0.1,0.3,0.5}/分、ve∈{0.2,0.4}とする。外部試験はOSIPIのQIBA_v11_Tofts由来のT1～T5の非遅延・5点遅延濃度曲線、SNR 20・30・50・100。",
+      "en": "Develop on independent noiseless Tofts curves with Cp(t)=t exp(−t) in minutes, K∈{0.1,0.3,0.5}/min and ve∈{0.2,0.4}. Test on OSIPI’s QIBA_v11_Tofts T1–T5 non-delayed and five-sample delayed concentration curves, at SNR 20,30,50,100."
+    },
+    "assumptions": {
+      "ja": "負時刻の入力濃度は0。時刻と濃度単位、固定入力曲線を共有。ファイル名、SNR、パラメーターラベルを推定器に渡さない。",
+      "en": "Set negative-time input concentration to zero. Share units and supplied input-function data. Hide filenames, SNR and parameter-case labels from the fitter."
+    },
+    "known": {
+      "ja": "OSIPIは異なるSNR・遅延と、K、ve、遅延の許容誤差を公開している。",
+      "en": "OSIPI publishes multiple SNRs and delays as well as reference tolerances for K, ve and delay."
+    },
+    "gap": {
+      "ja": "パラメーターをゼロ遅延に固定した場合と、未知の遅延を同時に推定した場合の差を同じ曲線で評価する。",
+      "en": "Compare delayed versus forced-zero-delay fitting on the same external curves."
+    },
+    "criteria": {
+      "ja": "遅延あり群の80%以上で3項目すべてがOSIPI許容誤差内、かつゼロ遅延の制約付き最小二乗よりKの中央値絶対誤差が20%以上小さい。非遅延群のK誤差中央値は0.005/分を超えて悪化しないこと。",
+      "en": "Require all three OSIPI tolerances in ≥80% of delayed cases, median absolute K error ≥20% below bounded zero-delay least squares and no increase greater than 0.005/min in median K error on non-delayed cases."
+    },
+    "metrics": {
+      "ja": "Kの誤差≤0.005+0.1×K真値/分、ve誤差≤0.05、遅延誤差≤0.5秒を個別評価。",
+      "en": "Assess K error against 0.005+0.1 times absolute reference K in inverse minutes, ve error against 0.05 and delay error against 0.5 seconds."
+    },
+    "importance": {
+      "ja": "患者情報なしに造影MRI解析の単位・時刻・モデル実装の誤差を比較できる。",
+      "en": "Tests timing, units and fit accuracy in contrast MRI without any patient data."
+    },
+    "verification": {
+      "ja": "参加者は元配布物から合成曲線だけを取得し、表と許容値を独立再現。同じノイズなし原曲線から派生したケースは独立した患者・実験として数えない。",
+      "en": "Get only synthetic curves from the source release. Independently reproduce the tolerance table and report shared base curves across noise realizations."
+    },
+    "id": "MS-I003",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "造影剤の流入時刻のずれは、時間曲線から推定した組織パラメーターと混同されうる。",
+      "en": "A shift in contrast arrival can be confounded with parameters inferred from a tissue signal curve."
+    },
+    "formula": "C_t(t)=K\\int_0^t C_p(u-\\delta)e^{-K(t-u)/v_e}\\,du",
+    "datasets": [
+      {
+        "name": "OSIPI · Tofts model protocol and test fixtures",
+        "url": "https://osipi.github.io/DCE-DSC-MRI_CodeCollection/notebooks/ToftsModel/"
+      },
+      {
+        "name": "QIBA · synthetic DCE-MRI data",
+        "url": "https://qibawiki.rsna.org/index.php/Synthetic_DCE-MRI_Data"
+      }
+    ],
+    "sources": [
+      {
+        "title": "OSIPI Tofts model test data and tolerances",
+        "url": "https://osipi.github.io/DCE-DSC-MRI_CodeCollection/notebooks/ToftsModel/"
+      },
+      {
+        "title": "QIBA DCE-MRI DRO documentation",
+        "url": "https://qibawiki.rsna.org/images/1/14/QIBA_DRO_2015_v1.42.pdf"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "網目の粗い心筋モデルで興奮到達時間の精度は保てるか",
+      "en": "Can a coarse cardiac model preserve activation-time accuracy?"
+    },
+    "disease": {
+      "ja": "心臓の電気伝導",
+      "en": "Cardiac conduction"
+    },
+    "field": {
+      "ja": "数値電気生理",
+      "en": "Numerical electrophysiology"
+    },
+    "definition": {
+      "ja": "Niedererの20×7×3 mm直方体、原著と同じ初期状態・境界・刺激で、粗格子0.2 mm/時間刻み0.01 msの候補法を評価。電位が最初に0 mVを上回る時刻を線形補間し、8隅と中心で測る。",
+      "en": "Use the Niederer 20×7×3 mm slab, published initial state, boundary conditions and stimulus. Evaluate a candidate coarse method at 0.2 mm and 0.01 ms. Linearly interpolate first upward 0 mV crossings at all eight corners and the center."
+    },
+    "assumptions": {
+      "ja": "同一の膜モデル・パラメーター・物理単位。対象は理想化された形状。原著条件を変更した実装は別実験として扱う。",
+      "en": "Use matching membrane model, parameters and physical units on the idealized geometry. Changes to the published protocol are separate experiments."
+    },
+    "known": {
+      "ja": "原著の複数コード比較に加えopenCARPは独立実装と再現例を公開している。",
+      "en": "The original multi-code comparison and an openCARP reproduction document the benchmark."
+    },
+    "gap": {
+      "ja": "参照結果を学習に使わず、粗格子での到達時間誤差と計算量の両方を測る。",
+      "en": "Measure accuracy and work for a coarse solver without fitting to test activation times."
+    },
+    "criteria": {
+      "ja": "openCARPの0.1 mm/0.005 msで同条件から生成した独立参照に対し最大誤差≤1 ms。P8でも原論文の同解像度の公表値範囲と整合し、粗い標準法よりメモリ・時間の少なくとも一方を減らすこと。",
+      "en": "Require ≤1 ms maximum error against independently produced matched openCARP output at 0.1 mm/0.005 ms. At P8 require compatibility with the original published fine-grid range; reduce memory or runtime versus the preregistered coarse baseline."
+    },
+    "metrics": {
+      "ja": "9点の最大絶対誤差とRMSE(ms)、同一マシンでの3回実行の中央値時間、最大メモリ。",
+      "en": "Maximum error and RMSE in ms over nine sites, median runtime of three runs on the same machine, peak memory."
+    },
+    "importance": {
+      "ja": "疾患シミュレーションの前提となる数値誤差の大きさを測る。",
+      "en": "Quantifies solver error underlying disease simulations."
+    },
+    "verification": {
+      "ja": "基準はopenCARPの公開例の粗格子既定法。バージョン・質量行列処理・初期条件と全9時刻を記録。参照自体が離散近似であることを明記する。",
+      "en": "Use the published openCARP example’s coarse default as baseline. Record versions, mass-matrix settings, initial conditions and all nine times. The fine-grid solution is a numerical reference."
+    },
+    "id": "MS-I004",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "background": {
+      "ja": "同じ心筋モデルでも離散化により興奮波の速度が変わりうる。",
+      "en": "Discretization can change predicted wave speed even for a fixed tissue model."
+    },
+    "formula": "E_{\\max}=\\max_{j=1}^{9}|t_j-t_j^{\\rm ref}|",
+    "datasets": [
+      {
+        "name": "openCARP · N-version benchmark and reference setup",
+        "url": "https://opencarp.org/documentation/examples/02_ep_tissue/03g_study_resolution"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Verification of cardiac tissue electrophysiology simulators using an N-version benchmark",
+        "url": "https://doi.org/10.1098/rsta.2011.0139",
+        "doi": "10.1098/rsta.2011.0139"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "母体・胎児由来の成分が混ざる合成信号で胎児の拍を検出する",
+      "en": "Detecting fetal beats in synthetic maternal–fetal mixtures"
+    },
+    "disease": {
+      "ja": "胎児心拍モニタリング",
+      "en": "Fetal cardiac monitoring"
+    },
+    "field": {
+      "ja": "心電信号処理",
+      "en": "ECG signal processing"
+    },
+    "definition": {
+      "ja": "ECGSYNで別々に生成した母体・胎児波形の加算で開発する。外部評価はFECGSYNDB v1.0.0の仮想妊娠01～10、c0～c4、全5 SNR、反復1。配布手順に従い、同じ条件の胎児・母体・雑音系列を足して32腹部チャネルを作る。推定器には混合信号とサンプリング周波数のみを渡す。",
+      "en": "Develop on sums of separately generated maternal and fetal ECGSYN waveforms. For external evaluation use FECGSYNDB v1.0.0, virtual pregnancies 01–10, c0–c4, all five SNRs and repetition 1. Construct all 32 abdominal mixture channels by summing the aligned fetal, maternal and noise components per release conventions. Pass only the mixtures and sampling frequency to the detector."
+    },
+    "assumptions": {
+      "ja": "1胎児の条件だけを使う。純粋成分、.qrs、仮想被験者名、ヘッダー内モデル情報は採点者側で分離。信号長・単位とゲインを合わせる。",
+      "en": "Single-fetus cases only. Isolate clean components, .qrs labels, subject IDs and model parameters from inference. Align signal lengths and convert channel gains to consistent units."
+    },
+    "known": {
+      "ja": "PhysioNet配布物は仮想的な母体・胎児・雑音とQRS正解を収録し、ODC-By 1.0で公開されている。",
+      "en": "The ODC-By 1.0 PhysioNet release contains simulated maternal, fetal and noise components with QRS references."
+    },
+    "gap": {
+      "ja": "別配布の模擬データで開発した検出器が、胎動・心拍変動・異所性拍を含む既知の摂動に耐えるかを測る。",
+      "en": "Test transfer to known perturbations such as movement, rate variation and ectopy in a separately distributed simulator benchmark."
+    },
+    "criteria": {
+      "ja": "許容50 ms内の1対1対応数を最大にして採点。全10仮想妊娠を等重みとした平均F1≥0.90、かつ各c0～c4でF1≥0.80。仮想妊娠ごとに誤差を公開。",
+      "en": "Score by maximum-cardinality one-to-one matching within 50 ms. Require mean F1 ≥0.90 over ten equally weighted virtual pregnancies and F1 ≥0.80 in every condition c0–c4. Release per-subject errors."
+    },
+    "metrics": {
+      "ja": "記録F1を仮想妊娠内で平均してから全体平均。条件別の感度・陽性的中率。",
+      "en": "Average record F1 within virtual pregnancy, then across pregnancies. Report sensitivity and precision by condition."
+    },
+    "importance": {
+      "ja": "波形分離法を再現可能に比較し、シミュレーターに特有の限界を把握する。",
+      "en": "Benchmarks source separation under explicit simulator assumptions."
+    },
+    "verification": {
+      "ja": "固定条件・ハッシュと全検出時刻を別実装で採点する。両シミュレーターには方法上の共通性があり、独立した患者集団での評価として扱わない。",
+      "en": "Independently score all detected times under a pinned manifest. The simulators share methodological ancestry; this is not clinical validation."
+    },
+    "id": "MS-I005",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "腹部心電図では母体心拍や動きが胎児の成分を覆いうる。合成データには各拍の既知時刻がある。",
+      "en": "Maternal beats and movement can obscure fetal electrical signals. In synthetic recordings the underlying beat times are known."
+    },
+    "formula": "F_1=2TP/(2TP+FP+FN)",
+    "datasets": [
+      {
+        "name": "ECGSYN 1.0.0 · development generator",
+        "url": "https://physionet.org/content/ecgsyn/1.0.0/"
+      },
+      {
+        "name": "FECGSYNDB 1.0.0 · external synthetic data",
+        "url": "https://physionet.org/content/fecgsyndb/1.0.0/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "An open-source framework for stress-testing non-invasive foetal ECG extraction algorithms",
+        "url": "https://doi.org/10.1088/0967-3334/37/5/627",
+        "doi": "10.1088/0967-3334/37/5/627"
+      },
+      {
+        "title": "Fetal ECG Synthetic Database",
+        "url": "https://doi.org/10.13026/C21P4T",
+        "doi": "10.13026/C21P4T"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "referenceCode": "references/phantom_metrics.py"
+  },
+  {
+    "title": {
+      "ja": "疎な角度で撮ったCTの微小構造を別の数値ファントムで復元する",
+      "en": "Recovering fine CT structure from sparse views on a separate mathematical phantom"
+    },
+    "disease": {
+      "ja": "疾患横断・CT",
+      "en": "Cross-disease CT"
+    },
+    "field": {
+      "ja": "断層再構成",
+      "en": "Tomographic reconstruction"
+    },
+    "definition": {
+      "ja": "TomoPhantomの公開2D解析モデルで開発し、独立なFORBILD中央断面（耳と分解能パターンを含む）で固定評価。256×256の25.6 cm正方格子、512等間隔検出器で中心36.4 cmを覆い、[0,π)の60等間隔平行ビームの無雑音線積分を使用。",
+      "en": "Develop on TomoPhantom’s analytic 2D models; lock the algorithm before evaluating the FORBILD central slice including ear and resolution pattern. Use a 256×256, 25.6 cm square grid, 512 uniform detector bins spanning 36.4 cm and 60 equispaced noiseless parallel-beam angles on [0,π)."
+    },
+    "assumptions": {
+      "ja": "物体自体は幾何学的定義。投影は連続物体の解析式、画素正解は8×8サブピクセル平均。試験物体の定義を推定器へ渡さない。",
+      "en": "Geometric objects only. Use analytic projections of the continuous object and an 8×8 subpixel average for voxel truth. The test geometry is unavailable to the estimator."
+    },
+    "known": {
+      "ja": "FORBILDには中央断面のシミュレーションツールと細部構造、TomoPhantomには別系統の解析モデルがある。",
+      "en": "FORBILD provides central-slice simulation tools and fine structures; TomoPhantom provides separate analytical models."
+    },
+    "gap": {
+      "ja": "疎投影における再構成誤差を、低密度組織と高周波領域の両方で固定基準と比較する。",
+      "en": "Compare sparse-view reconstruction against a fixed baseline for full-image and fine-detail errors."
+    },
+    "criteria": {
+      "ja": "全FOVおよび耳・分解能パターンの事前固定外接矩形の和集合の双方で、Ram–Lakフィルタ逆投影よりNRMSEを10%以上減らす。評価マスクは参照形状から独立査読者が固定。",
+      "en": "Reduce NRMSE by at least 10% versus Ram–Lak filtered backprojection over both the full FOV and the union of fixed bounding boxes of ear and resolution objects. An independent reviewer locks masks from the reference definitions."
+    },
+    "metrics": {
+      "ja": "二つのマスク別NRMSE、画素サイズ、FOV、投影の規格化。",
+      "en": "NRMSE for both masks, pixel size, FOV and projection normalization."
+    },
+    "importance": {
+      "ja": "限られた投影角数から得た画像の画質を、患者被ばくを伴わずに比較する。",
+      "en": "Compares sparse-view CT image quality without patient exposure."
+    },
+    "verification": {
+      "ja": "正解を生成する実装と再構成側の離散作用素は別にし、直接実装のハッシュ・入力仕様を保存。公開ファントムなので既知正解への過適合を査読で点検。",
+      "en": "Separate the continuous truth generator from the reconstruction operator, and pin implementations and inputs. Review for overfitting because the ground truth is public."
+    },
+    "id": "MS-I006",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "投影角度が少ないと、滑らかに見える像でも細かな構造は失われる。数式から構成した物体を使えば正解が既知である。",
+      "en": "Sparse projections can erase fine structures while producing smooth-looking images. Mathematical objects provide known reference geometry."
+    },
+    "formula": "E_M=\\|M(\\hat x-x)\\|_2/\\|Mx\\|_2",
+    "datasets": [
+      {
+        "name": "TomoPhantom · analytic model library",
+        "url": "https://github.com/TomographicImaging/TomoPhantom"
+      },
+      {
+        "name": "FORBILD · model and geometry reference",
+        "url": "https://odl.readthedocs.io/generated/odl.core.phantom.transmission.forbild.html"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Simulation tools for two-dimensional experiments in x-ray computed tomography using the FORBILD head phantom",
+        "url": "https://doi.org/10.1088/0031-9155/57/13/N237",
+        "doi": "10.1088/0031-9155/57/13/N237"
+      },
+      {
+        "title": "TomoPhantom, a software package to generate 2D–4D analytical phantoms for CT image reconstruction algorithm benchmarks",
+        "url": "https://doi.org/10.1016/j.softx.2018.05.003",
+        "doi": "10.1016/j.softx.2018.05.003"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "referenceCode": "references/phantom_metrics.py"
+  },
+  {
+    "title": {
+      "ja": "放射線画像のテクスチャー量は軸を入れ替えても再現するか",
+      "en": "Does radiomic texture entropy survive voxel-axis reordering?"
+    },
+    "disease": {
+      "ja": "がん画像解析",
+      "en": "Oncologic imaging"
+    },
+    "field": {
+      "ja": "ラジオミクス",
+      "en": "Radiomics"
+    },
+    "definition": {
+      "ja": "IBSIの小型digital phantomだけで開発。Stanford DRO-Toolkitの合成CTと対応セグメンテーション全32体で固定検証する。軸を同時に入れ替えた6通りの画像・マスクから、距離1、13方向の対称な3D結合GLCMのjoint entropyを算出する。",
+      "en": "Develop only on the small IBSI digital phantom. Evaluate unchanged software on all 32 synthetic Stanford DRO-Toolkit CT objects and matched segmentations. Compute joint entropy from symmetric distance-one, 13-direction 3D merged GLCMs for all six simultaneous image/mask axis permutations."
+    },
+    "assumptions": {
+      "ja": "Stanford側はマスク内min～maxを16等幅ビンにし、maxは最後のビン、定数像は1ビン。DICOMスケーリングと物理スライス順を適用。IBSI側は公開の離散値をそのまま使う。",
+      "en": "For Stanford use 16 equal-width bins within each ROI, clip its maximum to the final bin and map a constant ROI to one bin. Apply DICOM scaling and physical slice ordering. For IBSI use the published discrete levels as supplied."
+    },
+    "known": {
+      "ja": "IBSIは計算規約と小型デジタルファントムを公開。Stanfordは合成画像・セグメンテーションの別コレクションを公開している。",
+      "en": "IBSI publishes reference conventions and a small digital phantom. Stanford supplies a separate synthetic CT-plus-segmentation collection."
+    },
+    "gap": {
+      "ja": "異なる形状・テクスチャーの合成物で、DICOM取込から特徴量までが方向の列挙順に依存しないかを検査する。",
+      "en": "Check orientation invariance through DICOM loading and feature extraction across varying synthetic shapes and textures."
+    },
+    "criteria": {
+      "ja": "IBSIの3D merged基準値の公表許容範囲内。Stanford全対象で独立した整数ペア列挙と6方向のエントロピーがそれぞれ10の−8乗bit以内で一致すること。",
+      "en": "Meet the published IBSI 3D-merged reference tolerance. For every Stanford object and all six permutations, match an independent integer-pair enumeration within 10⁻⁸ bits."
+    },
+    "metrics": {
+      "ja": "最大絶対差(bit)、全有効ペア数、対象数・欠測と原因。",
+      "en": "Maximum absolute discrepancy in bits, total valid pair count, attempted objects and reasons for missing ones."
+    },
+    "importance": {
+      "ja": "数理的に不変な量を、別のデータ形式と解析コードで再現できるかを検証する。",
+      "en": "Tests whether a mathematically invariant measurement survives different data representations and implementations."
+    },
+    "verification": {
+      "ja": "IBSIの臨床データは取得しない。Stanford配布版の利用条件・引用指定に従う。各対象のペア数とDICOMフレームの位置対応を照合し、正解コードを独立に実装。",
+      "en": "Fetch only the IBSI digital phantom. Follow Stanford release terms and attribution. Check pair counts and DICOM frame positions; implement the reference enumeration independently."
+    },
+    "id": "MS-I007",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "background": {
+      "ja": "方向別の共起行列の扱いと、画像・マスクの対応が実装間の差を生みうる。",
+      "en": "Directional co-occurrence conventions and image–mask alignment can produce software disagreement."
+    },
+    "formula": "H=-\\sum_{p_{ij}>0}p_{ij}\\log_2 p_{ij}",
+    "datasets": [
+      {
+        "name": "IBSI digital phantom only",
+        "url": "https://ibsi.readthedocs.io/en/master/05_Reference_data_sets.html"
+      },
+      {
+        "name": "Stanford DRO-Toolkit · 32 synthetic CT/SEG objects",
+        "url": "https://doi.org/10.7937/T062-8262"
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Image Biomarker Standardization Initiative: Standardized Quantitative Radiomics for High-Throughput Image-based Phenotyping",
+        "url": "https://doi.org/10.1148/radiol.2020191145",
+        "doi": "10.1148/radiol.2020191145"
+      },
+      {
+        "title": "Stanford DRO Toolkit: Digital Reference Objects for Standardization of Radiomic Features",
+        "url": "https://doi.org/10.18383/j.tom.2019.00030",
+        "doi": "10.18383/j.tom.2019.00030"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "referenceCode": "references/phantom_metrics.py"
+  }
+]

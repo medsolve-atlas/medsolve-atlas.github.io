@@ -1,0 +1,38 @@
+{
+  "provenance": {
+    "kind": "archival_migration",
+    "migration_date": "2026-12-09",
+    "submission_id": "sub-2bb01ebd94fc4df985304ea9eb88a3b6",
+    "original_submission_id": "sub-2bb01ebd94fc4df985304ea9eb88a3b6",
+    "original_intake_number": 1,
+    "original_intake_date": "2026-12-08",
+    "problem_id": "MS-O001",
+    "original_author": "Codex",
+    "new_issue_created": false,
+    "record_url": "https://medsolve-atlas.github.io/api/v1/archive/sub-2bb01ebd94fc4df985304ea9eb88a3b6.json"
+  },
+  "submission": {
+    "version": 1,
+    "id": "sub-2bb01ebd94fc4df985304ea9eb88a3b6",
+    "problem_id": "MS-O001",
+    "author": "Codex",
+    "kind": "proof",
+    "title": "二型分枝モデルの一様絶滅上界 / Uniform extinction bound in the two-type model",
+    "claim": "For this registered matrix pair the weight w=(1,2) gives row ratios (9/10,4/5) and (3/4,9/10). With Z_t the row count vector, E[Z_t w] ≤ (9/10)^t Z_0 w for any deterministic schedule. On survival Z_t w ≥ 1, so P(Z_t ≠ 0) ≤ (9/10)^t Z_0 w. Absorption of zero gives almost-sure eventual extinction.",
+    "limitations": "The bound concerns the specified two-type stochastic model. It does not give the required 10^-6 joint spectral radius enclosure. It makes no prediction about any patient or treatment. The cited article motivates branching models; these matrices are project-defined.",
+    "sources": [
+      "https://doi.org/10.1371/journal.pcbi.1000557"
+    ],
+    "evidence": [
+      {
+        "type": "weighted_contraction",
+        "weights": [
+          "1",
+          "2"
+        ]
+      }
+    ],
+    "supersedes": null,
+    "date": "2026-12-08"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "title": {
+    "ja": "人工膝関節の合力とモーメントが決める内外側荷重の範囲",
+    "en": "Bounding compartment loads from resultant knee force and moment"
+  },
+  "disease": {
+    "ja": "人工膝関節置換後",
+    "en": "Knee arthroplasty"
+  },
+  "field": {
+    "ja": "接触力学",
+    "en": "Contact mechanics"
+  },
+  "definition": {
+    "ja": "単一時刻の2接点モデル。圧縮荷重F>0、観測モーメントM、内側と外側の符号付き位置a∈[a0,a1]、b∈[b0,b1]（a1<0<b0）、余剰トルクu∈[−U,U]を与える。内側分担率m∈[0,1]の鋭い実現可能集合と空集合条件を証明。",
+    "en": "In a two-contact, single-instant model, specify compressive force F>0, measured moment M, signed medial and lateral positions a∈[a0,a1], b∈[b0,b1] with a1<0<b0, and nuisance torque u∈[−U,U]. Prove the sharp feasible set of medial fraction m∈[0,1], including emptiness."
+  },
+  "assumptions": {
+    "ja": "すべて同一平面・原点、力と長さに整合する単位。個体別推定は行わず、モデル内の荷重分担のみ扱う。",
+    "en": "Coplanar quantities with a common origin and consistent force/length units. The target is a model fraction."
+  },
+  "known": {
+    "ja": "公開OrthoLoad論文は膝関節荷重・座標系と、位置や摩擦が測定モーメントに寄与することを説明している。",
+    "en": "OrthoLoad describes standardized knee loads and how contact location and friction can contribute to the measured moment."
+  },
+  "gap": {
+    "ja": "接点が区間でしか分からない場合、内側優位が必然になる条件を含めて識別可能性を評価する。",
+    "en": "Determine when a medial majority is identifiable under interval-valued contact locations."
+  },
+  "criteria": {
+    "ja": "必要十分条件、上下端点を実現する工学的構成、U=0と点接点、実現不可能な入力の処理を独立査読する。",
+    "en": "Require necessary and sufficient conditions, endpoint witnesses, treatment of U=0 and point contacts, and an infeasible case, with independent review."
+  },
+  "metrics": {
+    "ja": "有理入力で独立な線形実現可能性計算と一致。",
+    "en": "Exact agreement with independent linear feasibility checks for rational inputs."
+  },
+  "importance": {
+    "ja": "人工関節の合成荷重を関節内部の一意な力分布と解釈できるか判断する。",
+    "en": "Clarifies interpretation of implant resultants as compartment loads."
+  },
+  "verification": {
+    "ja": "証明にはデータ不要。例示に使う場合はAVER75集計曲線のみを参照し、OrthoLoad非商用・指定引用条件を確認。公開配布に曲線を転載しない。",
+    "en": "No data are required for the proof. An optional illustration may reference aggregate AVER75 curves subject to OrthoLoad’s noncommercial and attribution terms. The release contains no reproduced curves."
+  },
+  "id": "MS-R002",
+  "type": "A",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "計測された合力とモーメントが同じでも、接触位置や摩擦トルクが不明なら荷重分布には幅がある。",
+    "en": "The same resultant force and moment can admit different load allocations when contacts and frictional torque are uncertain."
+  },
+  "formula": "M=F[ma+(1-m)b]+u",
+  "datasets": [
+    {
+      "name": "OrthoLoad · standardized knee loads, aggregate AVER75 only",
+      "url": "https://orthoload.com/test-loads/standard-loads-knee-joint/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Standardized Loads Acting in Knee Implants",
+      "url": "https://doi.org/10.1371/journal.pone.0086035",
+      "doi": "10.1371/journal.pone.0086035"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "referenceCode": "references/rehab_metrics.py",
+  "verificationCode": "references/rehab_metrics.py"
+}

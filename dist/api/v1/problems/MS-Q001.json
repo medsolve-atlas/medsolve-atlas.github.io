@@ -1,0 +1,87 @@
+{
+  "id": "MS-Q001",
+  "type": "C",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "\\Delta_s=P_s(|\\hat G_{cr,cys}-G_m|\\leq0.3G_m)-P_s(|\\hat G_{cr}-G_m|\\leq0.3G_m)",
+  "history": [],
+  "datasets": [
+    {
+      "name": "UK eGFR-C final report, ethnicity performance table",
+      "url": "https://njl-admin.nihr.ac.uk/document/download/2045679"
+    },
+    {
+      "name": "AIM CKD UK — aggregate comparator only",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13527474/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NICE NG203 — diagnostic accuracy of eGFR equations: research recommendation",
+      "url": "https://www.nice.org.uk/guidance/ng203/chapter/Recommendations-for-research"
+    },
+    {
+      "title": "Accuracy of glomerular filtration rate estimation using creatinine and cystatin C: eGFR-C study",
+      "url": "https://njl-admin.nihr.ac.uk/document/download/2045679"
+    },
+    {
+      "title": "AIM CKD UK multicentre study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42676916/"
+    }
+  ],
+  "title": {
+    "ja": "英国の多様な集団で腎機能推算を改善するマーカーは何か",
+    "en": "Which markers improve kidney-function estimation across UK populations?"
+  },
+  "disease": {
+    "ja": "慢性腎臓病",
+    "en": "Chronic kidney disease"
+  },
+  "field": {
+    "ja": "臨床検査疫学",
+    "en": "Clinical measurement epidemiology"
+  },
+  "background": {
+    "ja": "NICE NG203は、英国の少数民族集団のCKD患者で、民族属性以外のマーカーや要因がeGFRの精度を改善するかを研究課題とした。",
+    "en": "NICE NG203 identifies a research gap in finding biomarkers or other factors that improve GFR estimation for UK ethnic minority groups without using ethnicity as a predictor."
+  },
+  "definition": {
+    "ja": "公開集計で検討できる部分として、英国eGFR-C研究の民族群別表8から、同一参加者群におけるクレアチニン単独式とクレアチニン＋シスタチンC式のP30差を再構成する。同じCKD-EPI系列の式を対にし、使用年版、測定基準、民族係数の有無を明記する。",
+    "en": "For the aggregate analysis, extract matched-family CKD-EPI creatinine-only and creatinine–cystatin C estimates from the eGFR-C report’s ethnicity-stratified Table 8. Compare P30 in the same participants and record equations, versions, reference and any ethnicity coefficient."
+  },
+  "assumptions": {
+    "ja": "指標は実測GFRに対する±30%以内の割合。研究内で集団・分母・測定時点が一致する組のみ。民族係数が式で異なる比較からは、追加マーカー単独の効果を主張しない。",
+    "en": "P30 is the fraction within 30% of measured GFR. Require matching group, denominator and visit. A comparison changing an ethnicity coefficient as well as a marker cannot isolate marker value."
+  },
+  "known": {
+    "ja": "2024年のeGFR-C報告には二つの測定法の情報がある。2026年のAIM CKD UKはクレアチニン式の成績に集団差を示したが、シスタチンC追加の独立追試には使えない。",
+    "en": "The 2024 eGFR-C report evaluates marker combinations. The 2026 AIM CKD UK study reported subgroup variation for creatinine-based equations and does not independently replicate addition of cystatin C."
+  },
+  "gap": {
+    "ja": "英国の各集団で追加マーカーの利益が一定か。小規模群、式の変更、小児への一般化が残る。",
+    "en": "Consistency of incremental marker value across UK populations remains uncertain, particularly for small groups and children."
+  },
+  "criteria": {
+    "ja": "同一民族係数条件の成人群で、報告された各P30の信頼区間から保守的差区間[L₂−U₁,U₂−L₁]を計算。一律5ポイント超という感度仮説は全対象群で下限>0.05なら支持、どれかで上限≤0.05なら反証、それ以外は保留。対応データがないため差区間に95%同時保証を主張しない。",
+    "en": "For adult strata with comparable coefficient policies, form sensitivity intervals [L₂−U₁,U₂−L₁] from reported P30 limits. Uniform gain above five points is supported only if every lower bound exceeds .05, contradicted if any upper bound is ≤.05, otherwise unresolved. Do not assign 95% joint coverage to these bounds."
+  },
+  "metrics": {
+    "ja": "群別P30差・感度区間、利用不能群、分母。",
+    "en": "Stratum-specific P30 difference, sensitivity interval, missing groups and denominators."
+  },
+  "importance": {
+    "ja": "既存の検査式と、対象集団で追加検証が必要な候補を切り分ける。",
+    "en": "Indicates where external marker validation is still needed."
+  },
+  "verification": {
+    "ja": "二人で式名・分母と区間を抽出し、比較不能な表は理由付きで残す。後発の英国の独立mGFR検証を検索し、重複標本を除外。可否を年齢と集団ごとに報告する。",
+    "en": "Independently double-extract equations, denominators and intervals. Document incomparable rows and search for later independent UK mGFR validations, checking cohort overlap; report scope by age and subgroup."
+  },
+  "resolutionScope": {
+    "en": "Only the specified aggregate analysis can receive computational verification. Closing the broader medical priority requires a new evidence assessment.",
+    "ja": "計算検証の対象は記載した集計解析に限る。医学的な優先課題全体の解決には別途エビデンス評価を要する。"
+  },
+  "verificationCode": "api/verification.md"
+}

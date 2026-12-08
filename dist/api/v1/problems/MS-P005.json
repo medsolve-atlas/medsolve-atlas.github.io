@@ -1,0 +1,81 @@
+{
+  "id": "MS-P005",
+  "type": "B",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "K=\\bigcap_s\\{k:\\exists a\\in I_{A,s},\\ v\\in I_{V,s},\\ v=ka\\}",
+  "sources": [
+    {
+      "title": "Geographic atrophy: From slowing lesions to preserving vision",
+      "url": "https://doi.org/10.1097/ICU.0000000000001224",
+      "doi": "10.1097/ICU.0000000000001224"
+    },
+    {
+      "title": "OAKS and DERBY: two multicentre phase 3 trials",
+      "url": "https://doi.org/10.1016/S0140-6736(23)01520-9",
+      "doi": "10.1016/S0140-6736(23)01520-9"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "OAKS · registry outcomes",
+      "url": "https://clinicaltrials.gov/study/NCT03525613?tab=results"
+    },
+    {
+      "name": "DERBY · registry outcomes",
+      "url": "https://clinicaltrials.gov/study/NCT03525600?tab=results"
+    }
+  ],
+  "verificationCode": "verification/clinical_priorities.py",
+  "disease": {
+    "ja": "地図状萎縮（加齢黄斑変性）",
+    "en": "Geographic atrophy in age-related macular degeneration"
+  },
+  "field": {
+    "ja": "構造と機能の対応",
+    "en": "Structure–function correspondence"
+  },
+  "title": {
+    "ja": "網膜萎縮の進行抑制から視機能の保持を推定できるか",
+    "en": "Does slower retinal atrophy reliably imply preserved visual function?"
+  },
+  "background": {
+    "ja": "地図状萎縮では病変面積と患者の視機能は異なる評価項目であり、その対応が研究されている。",
+    "en": "In geographic atrophy, changes in lesion area and in visual function are distinct endpoints whose relationship remains under study."
+  },
+  "definition": {
+    "ja": "MedSolveの範囲はOAKSとDERBYの24カ月時点の月1回投与対シャム。面積増加の群間抑制量A（mm²）と最高矯正視力の群間保持量V（文字数）を抽出する。両試験の集計が共通傾きkの記述モデルV=kAと両立する範囲を求める。",
+    "en": "For the platform gate, extract monthly-versus-sham 24-month contrasts in lesion area growth prevented A (mm²) and best-corrected visual acuity preserved V (letters) in OAKS and DERBY. Bound the descriptive slopes k compatible with both studies under V=kA."
+  },
+  "assumptions": {
+    "ja": "推定対象・時点・符号を統一。4つの区間を同時95%にする場合は各98.75%区間を使う。標準誤差からの正規近似は明記。",
+    "en": "Align estimand, follow-up and sign. For 95% simultaneous coverage of four contrasts, use individual 98.75% intervals. Label normal approximations from reported standard errors."
+  },
+  "known": {
+    "ja": "二つの第3相試験で病変拡大と機能評価が報告された。形態変化と視力の関係は時間・評価法に依存しうる。",
+    "en": "Two phase 3 trials report structural and functional outcomes. Their relationship may depend on the time horizon and measurement."
+  },
+  "gap": {
+    "ja": "試験集計だけで、どの比例関係まで否定できるかが限定した問いである。",
+    "en": "The narrow question is which proportional relationships are excluded by aggregate contrasts alone."
+  },
+  "criteria": {
+    "ja": "4推定値と区間の由来、共通集合K、符号の取り方を提出する。面積区間が0を含む場合も区間除算を正しく扱う。推定値が足りなければその位置を特定する。",
+    "en": "Document four estimates and interval provenance, return K and sign conventions, allowing unbounded or disconnected ratio sets when area uncertainty crosses zero. Identify any missing input explicitly."
+  },
+  "metrics": {
+    "ja": "許容傾き範囲（文字/mm²）と0の包含。",
+    "en": "Compatible slope set in letters/mm² and inclusion of zero."
+  },
+  "importance": {
+    "ja": "集計値から得られる反証と、個人レベルの代替指標の妥当性を区別できる。",
+    "en": "Separates falsification from aggregate contrasts from validation of an individual-level surrogate."
+  },
+  "verification": {
+    "ja": "独立抽出と区間内端点・0付近の数値チェックを実施する。2試験で普遍的代理評価項目を確立することはできない。",
+    "en": "Use independent extraction and check endpoint and zero-crossing cases. Two trials cannot establish general surrogacy."
+  }
+}

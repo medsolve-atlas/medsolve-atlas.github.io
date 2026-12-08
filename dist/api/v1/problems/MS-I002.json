@@ -1,0 +1,80 @@
+{
+  "title": {
+    "ja": "電気インピーダンス断層法の位置推定を別の水槽に移せるか",
+    "en": "Can EIT localization transfer to a different measurement tank?"
+  },
+  "disease": {
+    "ja": "呼吸・循環モニタリング",
+    "en": "Cardiorespiratory monitoring"
+  },
+  "field": {
+    "ja": "電気インピーダンス断層法",
+    "en": "Electrical impedance tomography"
+  },
+  "definition": {
+    "ja": "フィンランドの平面水槽データのみで開発し、Rostock v3の単一円筒データを外部評価に使う。メタデータによる電極位置・順序と水槽半径の正規化を許す。全4サイズ・隣接注入の全有効位置について既知の円筒中心を推定。",
+    "en": "Develop on the Finnish flat-tank data. Externally test single-cylinder placements from Rostock v3, using metadata for electrode order, geometry and tank-radius normalization. Predict the known center for every documented position across all four sizes with adjacent injection."
+  },
+  "assumptions": {
+    "ja": "予測器は電圧・注入パターンのみを使い、試験位置を表すファイル名、格子番号、位置ラベルは評価者が分離。目標物なしの参照測定が必要な実装では利用可能性を確認する。",
+    "en": "Only voltages and injection patterns enter prediction. A scorer separates filenames, grid indices and labels that could reveal position. Methods requiring blank references must verify their availability."
+  },
+  "known": {
+    "ja": "フィンランドとRostockは異なる装置による実測ファントムを提供し、両データはCC BY 4.0。",
+    "en": "The Finnish and Rostock projects distribute separate physical-tank acquisitions under CC BY 4.0."
+  },
+  "gap": {
+    "ja": "装置を越えた単一物体の位置再構成を、同一位置の繰り返し測定で成績を水増しせず評価する。",
+    "en": "Assess cross-device localization without treating repeated readings of one position as independent placements."
+  },
+  "criteria": {
+    "ja": "物体サイズごとに位置別平均eの中央値≤0.10かつ中心点だけを返す基準より30%以上低いこと。位置の近接性に配慮し同心距離帯別にも集計。",
+    "en": "For each size require median of placement-averaged e ≤0.10 and ≥30% lower than predicting the tank center. Also stratify by radial distance to reveal spatial dependence."
+  },
+  "metrics": {
+    "ja": "半径で規格化した誤差の中央値・90百分位、サイズ別・半径帯別結果。",
+    "en": "Median and 90th percentile error as fractions of tank radius, by size and radial band."
+  },
+  "importance": {
+    "ja": "計測系が異なる条件での逆問題の頑健性を評価する。",
+    "en": "Tests an inverse solver’s robustness across measurement setups."
+  },
+  "verification": {
+    "ja": "開発用・外部用のハッシュ、電極と座標の変換、独立位置数を固定。位置非開示の順不同入力を使い、集計を第三者が再実行する。",
+    "en": "Freeze development/test hashes, electrode and coordinate transforms and unique placement counts. Score independently on shuffled, position-blinded inputs."
+  },
+  "id": "MS-I002",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "difficulty": "expert",
+  "background": {
+    "ja": "水槽の電極配置や駆動方式が変わると、同じ位置推定アルゴリズムでも誤差が変わる。",
+    "en": "Changes in tank electrodes or drive patterns can affect target-localization error."
+  },
+  "formula": "e_i=\\|\\hat c_i-c_i\\|_2/R",
+  "datasets": [
+    {
+      "name": "FIPS 2D EIT · development",
+      "url": "https://doi.org/10.5281/zenodo.1203914"
+    },
+    {
+      "name": "Rostock water tank v3 · external test",
+      "url": "https://zenodo.org/records/8133612"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Open 2D electrical impedance tomography dataset",
+      "url": "https://arxiv.org/abs/1704.01178"
+    },
+    {
+      "title": "An Extensive Dataset of Geometric Objects Placed in a Watertank for Electrical Impedance Tomography",
+      "url": "https://doi.org/10.5281/zenodo.8133612",
+      "doi": "10.5281/zenodo.8133612"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

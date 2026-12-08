@@ -1,0 +1,75 @@
+{
+  "id": "MS-H007",
+  "type": "C",
+  "difficulty": "advanced",
+  "origin": "literature",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "D=\\sum_j (w_{Bj}-w_{Wj})(s_{Bj}+s_{Wj})/2+\\sum_j(w_{Bj}+w_{Wj})(s_{Bj}-s_{Wj})/2",
+  "datasets": [
+    {
+      "name": "NCI SEER · CSR Table 4.13, stage distribution and relative survival",
+      "url": "https://seer.cancer.gov/archive/csr/1975_2016/results_single/sect_04_table.13.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cancer Grand Challenges · Cancer inequities",
+      "url": "https://www.cancergrandchallenges.org/challenges/active-challenges/cancer-inequities"
+    },
+    {
+      "title": "NCI SEER Cancer Statistics Review 1975–2016 · female breast",
+      "url": "https://seer.cancer.gov/archive/csr/1975_2016/results_merged/sect_04_breast.pdf"
+    }
+  ],
+  "history": [],
+  "verificationCode": "verification/hematology_priorities.py",
+  "title": {
+    "ja": "乳がんの生存格差は診断時病期と病期内の何に由来するか",
+    "en": "What underlies survival inequities across and within breast cancer stages?"
+  },
+  "disease": {
+    "ja": "乳がん",
+    "en": "Breast cancer"
+  },
+  "field": {
+    "ja": "がん疫学・公平性",
+    "en": "Cancer epidemiology and equity"
+  },
+  "background": {
+    "ja": "Cancer Grand ChallengesのSAMBAIは社会的要因などががんの格差に及ぼす仕組みを研究している。公開集計から判断できる最初の問いは、格差のうち記録された病期の構成と関係する部分の大きさである。",
+    "en": "SAMBAI studies how social and other factors contribute to cancer inequities. Published aggregates first allow a descriptive assessment of the contribution of recorded stage mix."
+  },
+  "definition": {
+    "ja": "SEER Cancer Statistics Review 1975–2016のTable 4.13で、2009–2015年の浸潤性女性乳がんについて、表に記載されたBlack・Whiteの2群を比較。病期別の5年相対生存と病期割合から重み付き合成値を作り、Kitagawaの対称分解で病期構成差と病期内差に分ける。50歳未満と50歳以上を別々に計算。",
+    "en": "Use SEER CSR 1975–2016 Table 4.13 for invasive female breast cancer in 2009–2015. Compare the Black and White categories as recorded in the table. Within ages <50 and ≥50 separately, form stage-weighted five-year relative-survival summaries and apply a symmetric Kitagawa decomposition to stage mix and within-stage differences."
+  },
+  "assumptions": {
+    "ja": "限局・領域・遠隔の3病期で群内割合を再正規化し、未確定病期の割合を別記。公表された人種区分は社会的な分類。合成した相対生存は個票から計算した全体の相対生存と一致するとは限らない。",
+    "en": "Renormalize localized, regional and distant-stage fractions within each group and disclose unstaged fractions. Race categories follow the source’s social classification. The synthetic weighted summary can differ from pooled relative survival."
+  },
+  "known": {
+    "ja": "SEERは病期構成や病期別生存の差を公表している。社会的要因と医療アクセス等に関する機序の解明は継続課題。",
+    "en": "SEER reports stage distributions and stage-specific survival. Mechanisms involving social determinants and access remain under investigation."
+  },
+  "gap": {
+    "ja": "記録上の病期構成だけでどの程度の差が記述できるかを調べる。この分解は生物学、差別、介入効果を同定しない。",
+    "en": "This contribution quantifies the descriptive role of stage mix. The decomposition cannot identify biological causes, discrimination or intervention effects."
+  },
+  "criteria": {
+    "ja": "両年齢層について構成差と病期内差の和が固定された合成値の差に10⁻⁸以内で一致し、使用した表の丸め誤差と未知病期を報告する。原因の解明は別のデータと研究デザインを要する。",
+    "en": "For both age groups, independently reproduce the decomposition with identity residual <10⁻⁸ and report rounding and unstaged fractions. Causal resolution requires other data and study designs."
+  },
+  "metrics": {
+    "ja": "病期構成・病期内の寄与（パーセントポイント）、合成値、丸め感度。",
+    "en": "Stage-mix and within-stage contributions in percentage points, synthetic gaps and rounding sensitivity."
+  },
+  "importance": {
+    "ja": "観測される格差のどこに追加調査が必要かを個人データに触れずに絞り込める。",
+    "en": "Locates gaps meriting further investigation without individual records."
+  },
+  "verification": {
+    "ja": "原表の病期分類・年齢・分母を二重抽出。生存率が「>99」等の区間表記なら定数に置換せず範囲として端点を再計算する。",
+    "en": "Double-extract the source stage, age and denominator. Re-evaluate the decomposition over endpoints of interval-coded values such as >99 rather than substituting a single number."
+  }
+}

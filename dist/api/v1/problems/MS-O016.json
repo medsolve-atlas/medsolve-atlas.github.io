@@ -1,0 +1,66 @@
+{
+  "id": "MS-O016",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "expert",
+  "status": "OPEN",
+  "formula": "P_0=h S_1^2+(1-h)S_2^2,\\quad P_2=h(1-S_1)^2+(1-h)(1-S_2)^2",
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Mutation and cancer: statistical study of retinoblastoma",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/5279523/"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "網膜芽細胞腫の二段階モデルで潜在群を識別できるか",
+    "en": "Identifying latent groups in a two-stage retinoblastoma model"
+  },
+  "disease": {
+    "ja": "網膜芽細胞腫",
+    "en": "Retinoblastoma"
+  },
+  "field": {
+    "ja": "数理腫瘍学",
+    "en": "Mathematical oncology"
+  },
+  "background": {
+    "ja": "片側・両側に現れる時期は二段階発生仮説の古典的な手がかりとなった。",
+    "en": "Timing and laterality were key observations behind the classic two-event hypothesis."
+  },
+  "definition": {
+    "ja": "潜在群Hの割合hでは各眼の待ち時間は独立な率λの指数分布、残りは各眼で独立な率μの指数2段階の和とする。群を固定すると左右は独立。全時刻tでの「未発生の眼が2個」の確率P₀(t)と「両眼に発生」の確率P₂(t)から、(h,λ,μ)の観測同値類を全て求める。",
+    "en": "A latent fraction h has independent exponential waiting times of rate λ per eye. In the remaining group each eye follows the sum of two independent exponential stages of common rate μ. Eyes are independent given group. Characterize all triples (h,λ,μ) producing identical curves for neither eye affected P₀(t) and both affected P₂(t) at every t≥0."
+  },
+  "assumptions": {
+    "ja": "S₁(t)=exp(−λt)、S₂(t)=exp(−μt)(1+μt)。0≤h≤1、λ,μ>0。出生時刻を共通の原点とし、打切り・測定誤差のない理想モデルとする。",
+    "en": "S₁(t)=exp(−λt), S₂(t)=exp(−μt)(1+μt), 0≤h≤1, λ,μ>0. Take birth as time zero with no censoring or measurement error."
+  },
+  "known": {
+    "ja": "Knudsonは網膜芽細胞腫の症例に基づく二段階発生仮説を提唱した。ここでの混合分布と眼ごとの独立性は独自の単純化。",
+    "en": "Knudson proposed a two-event account based on retinoblastoma cases. The mixture distributions and conditional independence here are project simplifications."
+  },
+  "gap": {
+    "ja": "理想化した2本の観測曲線から潜在群の混合比と段階速度が一意に復元できる条件を問う。",
+    "en": "This task asks when two idealized observable curves identify group proportions and stage rates."
+  },
+  "criteria": {
+    "ja": "0<h<1、h=0、h=1、λ=μを含む同値類の必要十分条件を証明し、識別可能な量について決定的な復元手順を示す。",
+    "en": "Prove necessary and sufficient equivalence conditions including 0<h<1, h=0, h=1 and λ=μ. Give a deterministic recovery procedure for identifiable quantities."
+  },
+  "metrics": {
+    "ja": "全境界ケースの網羅、観測写像の両方向の証明。",
+    "en": "Complete coverage of parameter boundaries and a two-direction proof of the observation map."
+  },
+  "importance": {
+    "ja": "理想化モデルの情報限界を調べることで、形だけ合う曲線への過剰解釈を避けられる。",
+    "en": "Maps the information content of idealized incidence curves."
+  },
+  "verification": {
+    "ja": "両眼数の確率和と端点を確認し、指数多項式の独立性又はラプラス変換で同値性を独立に検算する。小児患者のリスク推定には用いない。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Check endpoints and probability normalization, then verify equivalence via exponential-polynomial independence or Laplace transforms. Scope is model identifiability. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

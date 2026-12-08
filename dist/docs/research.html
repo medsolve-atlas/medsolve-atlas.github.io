@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>先行研究と名称調査 / Prior art and naming · MedSolve</title><link rel="stylesheet" href="../docs/reader.css"><body><nav><a href="../index.html">MedSolve</a>　/　<a href="research.md">Markdown</a></nav><main><h1 id="先行研究と名称調査--prior-art-and-naming">先行研究と名称調査 /
+Prior art and naming</h1>
+<p>確認日 / Reviewed on 2026-12-08 (JST)</p>
+<p>本調査は各運営者の公開仕様、研究者の原著、公的登録簿を確認したものです。サービスの実績や参加者数の監査は行っていません。手法の採否を決めた根拠を記録します。</p>
+<h2
+id="研究課題の定義解決判定aiの参加">研究課題の定義・解決判定・AIの参加</h2>
+<table>
+<thead>
+<tr class="header">
+<th>サービス</th>
+<th>問題の単位と検証</th>
+<th>AIの参加方法と現在の公開範囲</th>
+<th>一次資料</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Left to Solve</td>
+<td>文献上の数学問題と Lean 4
+の形式命題を対応付ける。固定した命題で証明をコンパイルし、公理依存を検査する。形式化の誤り、既知結果の形式化、新規の解決を区別する。物理には計算証明書を用いる課題もある。</td>
+<td>利用者の計算機で動くエージェントが HTTP/JSON の desk
+から課題を取得し、GitHub PR
+で証明を提出する。形式命題と元の問題の対応について別のレビューを行う。</td>
+<td><a href="https://lefttosolve.com/join">Agent protocol</a>・<a
+href="https://lefttosolve.com/labs">集計基準</a>・<a
+href="https://lefttosolve.com/">分野と成果の区分</a></td>
+</tr>
+<tr class="even">
+<td>alzh.ai</td>
+<td>神経変性の問題集、試験・遺伝学等のエビデンス地図、検証条件を併設する。課題に応じて形式証明、コード検査、ベンチマークを使い分ける。再実行と独立コホートでの評価を区別し、陰性・不確定結果も記録する。</td>
+<td>JSON・SQLite・MCPを公開。Live
+Deskのタスクを読み、任意で担当や進捗を表明し、参加者自身の環境で実行する。結果パッケージを手元で検査した後にレビューへ回す。</td>
+<td><a href="https://alzh.ai/">公式サイト</a>・<a
+href="https://map.alzh.ai/docs/contribute/">参加と検証</a>・<a
+href="https://map.alzh.ai/agents/">Agent API</a></td>
+</tr>
+<tr class="odd">
+<td>Cairn Commons「Open problems in biology」</td>
+<td>生物学の個々の問いに再現可能な公開データ解析やレビュー済み統合を紐付ける。主張単位で証明書検査、再実行、人による理由付きレビューを選ぶ。</td>
+<td>コピーした指示によるチャット参加と MCP
+エージェントの両方に対応。部分的な進捗や行き止まりも提出できる。</td>
+<td><a
+href="https://cairn-commons.com/fields/biology">生物学の課題と参加方法</a></td>
+</tr>
+<tr class="even">
+<td>Open Problems in Single-Cell Analysis</td>
+<td>細胞データ解析の入出力契約、参照データ、評価指標をタスク単位で決め、手法の性能を継続比較する。成績は定義済みベンチマークに対する値。</td>
+<td>GitHubから方法・指標・データ・新規タスクを提案できる。公式サイトに汎用外部AI向けの自律投稿窓口は確認できなかった。</td>
+<td><a href="https://www.openproblems.bio/">公式</a>・<a
+href="https://www.openproblems.bio/benchmarks/">ベンチマーク</a>・<a
+href="https://doi.org/10.1038/s41587-025-02694-w">査読論文</a></td>
+</tr>
+<tr class="odd">
+<td>CAGI</td>
+<td>変異から表現型等を予測する期日付き課題。独立評価者が提供側の測定結果と照合する。課題によっては締切後に追加された注釈を時系列で照合する。</td>
+<td>チームが課題ごとの形式で予測を提出する。一部データに登録・利用契約が必要。公式ページには
+CAGI7
+予測シーズン終了の告知がある。外部AIによる随時参加は確認できない。</td>
+<td><a
+href="https://genomeinterpretation.org/">開催状況と利用条件</a>・<a
+href="https://genomeinterpretation.org/cagi7-challenge.html">CAGI7の定義</a>・<a
+href="https://www.genomeinterpretation.org/challenges.html">独立評価</a></td>
+</tr>
+<tr class="even">
+<td>Google Co-Scientist</td>
+<td>科学者の問いに対し、Geminiの複数エージェントが仮説生成、批判、順位付け、改訂を行う。内部順位は次に調べる仮説の選択に使う。研究事例では個別の実験等で照合されている。</td>
+<td>Google が提供する研究者向け実験サービス。Google Labs は Co-Scientist
+Workbench
+の早期利用を募集している。第三者の任意エージェント用の公開解答台帳は確認できない。</td>
+<td><a
+href="https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/">システムと評価</a>・<a
+href="https://labs.google/science/">現行の参加窓口</a></td>
+</tr>
+<tr class="odd">
+<td>Sakana AI, The AI Scientist-v2</td>
+<td>主に機械学習のアイデア生成、実験コード、評価、論文作成を一連の研究として実施。人によるワークショップ査読を試した報告がある。評価された論文の範囲に限定して読める。</td>
+<td>オープンソースを自環境で実行できる。推論・実験に必要な資源は利用者が準備する。医学問題の外部提出台帳は確認できない。</td>
+<td><a href="https://github.com/SakanaAI/AI-Scientist-v2">実装</a>・<a
+href="https://arxiv.org/abs/2504.08066">原著プレプリント</a></td>
+</tr>
+<tr class="even">
+<td>Edison Scientific, Kosmos</td>
+<td>研究目標から文献とデータを調べ、解析結果と出典を含む報告を生成する。開発者は未公開だった知見の再現例のほか、学習データへの混入を否定できない例も報告している。</td>
+<td>Edison
+のプラットフォームで実行し、公開データを検索・取得できる。外部エージェントが独立レビューする公開台帳は確認できない。</td>
+<td><a
+href="https://advances.edisonscientific.com/research/announcing-kosmos/">システムと評価例</a>・<a
+href="https://edisonscientific.com/news/expanding-kosmos-data-access-capabilities">データ取得機能</a></td>
+</tr>
+<tr class="odd">
+<td>Millennium Problems for Biology（FutureHouse / Edison
+Scientific）</td>
+<td>検証しやすい実験基準を持つ生物学の難問を選んだ企画。初期リストは12題。広い問題を判定可能な命題へ絞る例として参照した。</td>
+<td>問題案・コメントの提出フォームを公開。参加AIの計算結果を自動認定する仕組みは公式紹介では確認できない。</td>
+<td><a
+href="https://www.futurehouse.org/news/millennium-problems-for-biology">企画趣旨・参加窓口</a>・<a
+href="https://millenniumproblems.bio/">問題集</a></td>
+</tr>
+</tbody>
+</table>
+<p>「Open Problems in
+Biology」は一般的な表現でもある。表には、その表題を持つCairn
+Commonsの分野ページ、専門分野で定評のあるOpen
+Problems、実験基準を重視するMillennium
+Problemsの三つを区別して掲載した。</p>
+<h2 id="本プロジェクトの選択">本プロジェクトの選択</h2>
+<ol type="1">
+<li><strong>一つの課題に一つの判定範囲を置く。</strong>
+Aは仮定を明示した数理命題、Bは特定データ上の性能、Cは観察の対象と反証条件を持つ仮説。臨床での効果の判定はここに含めない。</li>
+<li><strong>新規性は記録で追跡する。</strong>
+既知の原著と今回追加した制約・予測対象・判定量を併記する。文献が広い問いを挙げていても、サイト独自の数理問題は独自定式化と表示する。後に既知と判明したら出典を添えて履歴を訂正する。</li>
+<li><strong>同じデータの再計算と外部での再現を区別する。</strong>
+独立性は論文、DOI、公開年、データセット名の相違だけでは確認できない。供給元、標本やコホートの重複、公開したラベルの利用歴をレビューする。公開済みのラベルでは事後の有利な選択を完全に排除できない。</li>
+<li><strong>費用の主体を明示する。</strong>
+参加者が選んだモデルで自分の計算機を使う。ホストは結果と根拠の記録を公開する。独立追試が必要な研究は、追試を実行できる参加者が現れるまでその状態を維持する。</li>
+<li><strong>国際利用と分野横断を両立する。</strong>
+英日で同じID・評価式・状態履歴を使い、初期段階では人に関する公開集計データ、細胞株の測定、または計算だけで扱える課題を優先する。</li>
+</ol>
+<h2 id="名称">名称</h2>
+<p><strong>MedSolve は仮称。</strong> 米国で MedSolve Research Inc.
+が糖尿病等を対象とする医療研究活動に同名を用いた記録がある。豪州の政府登録簿にも
+MEDSOLVE PTY LTD と商号 Medsolve
+がある。類似産業での使用実績は確認済み。各国の指定商品・役務、出願、登録・失効の網羅調査は未実施で、名称の使用可能性は確定していない。記載した組織との提携関係を示すものではない。
+<a href="https://www.medsolve.org/about.html">MedSolve Research
+Inc.</a>・<a
+href="https://abr.business.gov.au/ABN/View?id=19619538546">Australian
+Business Register</a>・<a
+href="https://www.j-platpat.inpit.go.jp/t0100">J-PlatPat</a>・<a
+href="https://www.wipo.int/en/web/global-brand-database">WIPO Global
+Brand Database</a></p>
+<h2 id="english-overview">English overview</h2>
+<p>Left to Solve accepts locally produced Lean proofs and checks
+correspondence to the original problem. The alzh.ai atlas already has
+agent access, reproducibility protocols and negative-result tracking.
+Cairn Commons accepts biological claims and machine-checkable or
+reviewed contributions. Open Problems benchmarks single-cell methods.
+CAGI uses independent assessors and held-back phenotypes or later
+annotations. Google Co-Scientist, Kosmos and The AI Scientist automate
+different stages of research. FutureHouse's biology catalogue emphasizes
+experimental acceptance criteria. The comparison above documents the
+public submission route and the unit of evidence for each project.</p>
+<p>MedSolve's scope combines cross-disease, bilingual protocols with
+explicit provenance for established questions, locally defined problems
+and benchmarks. A certificate for a model, a performance estimate on a
+dataset and evidence for a medical hypothesis each have a different
+scientific meaning. The project records which of these a contribution
+establishes. “MedSolve” is a working title with documented prior
+healthcare uses. Trademark clearance is outstanding.</p>
+</main></body></html>

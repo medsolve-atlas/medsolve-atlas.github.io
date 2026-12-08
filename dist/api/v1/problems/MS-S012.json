@@ -1,0 +1,80 @@
+{
+  "id": "MS-S012",
+  "type": "C",
+  "origin": "project",
+  "difficulty": "expert",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "Q_d=\\frac{(\\beta_{d,E}-\\beta_{d,A})^2}{se_{d,E}^2+se_{d,A}^2},\\quad D=\\operatorname{median}_i(Q_{CD,i}-Q_{UC,i})",
+  "history": [],
+  "datasets": [
+    {
+      "name": "Liu et al. East Asian GWAS summary data",
+      "url": "https://www.kp4cd.org/index.php/node/1231"
+    },
+    {
+      "name": "Crohn disease summary statistics — GCST004132",
+      "url": "https://www.ebi.ac.uk/gwas/studies/GCST004132"
+    },
+    {
+      "name": "Ulcerative colitis summary statistics — GCST004133",
+      "url": "https://www.ebi.ac.uk/gwas/studies/GCST004133"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Genetic architecture of the inflammatory bowel diseases across East Asian and European ancestries",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37156999/",
+      "doi": "10.1038/s41588-023-01384-0"
+    }
+  ],
+  "title": {
+    "ja": "炎症性腸疾患の効果量差は主要2座位の除外後も残るか",
+    "en": "Does cross-population heterogeneity persist after two IBD loci are removed?"
+  },
+  "disease": {
+    "ja": "炎症性腸疾患",
+    "en": "Inflammatory bowel disease"
+  },
+  "field": {
+    "ja": "統計遺伝学",
+    "en": "Statistical genetics"
+  },
+  "background": {
+    "ja": "2023年の国際比較ではクローン病の遺伝的関連に、潰瘍性大腸炎より集団差がみられた。",
+    "en": "A 2023 international comparison identified greater ancestry dependence in some Crohn disease associations than in ulcerative colitis."
+  },
+  "definition": {
+    "ja": "欧州系CD・UCと東アジア系CD・UCの要約統計を使う。CD/UC双方を測定でき、欧州系の少なくとも一方でP<5×10⁻⁸の変異から、各1 Mb固定区間に一つ（欧州系での小さい方のPが最小）を採る。NOD2・TNFSF15各遺伝子領域±1 Mbと拡張MHC領域（GRCh37 chr6:25–34 Mb）を除く。",
+    "en": "Use European and East Asian CD and UC summary statistics. Among jointly observed variants significant in at least one European subtype at P<5×10⁻⁸, retain one per fixed 1 Mb bin with the lowest European P across subtypes. Exclude NOD2 and TNFSF15 gene intervals ±1 Mb and extended MHC (GRCh37 chr6:25–34 Mb)."
+  },
+  "assumptions": {
+    "ja": "欧州系はCD GCST004132・UC GCST004133、東アジア系はLiuらのEAS単独解析。祖先群間の標本重複がないことを確認。効果アレルを整列し、双方でMAF≥0.05の非回文SNVだけを扱う。",
+    "en": "Use European CD GCST004132 and UC GCST004133, and the Liu et al. EAS-only results. Check for cross-ancestry sample overlap. Align effects and restrict to non-palindromic SNVs with MAF≥0.05 in both populations."
+  },
+  "known": {
+    "ja": "原著はNOD2の頻度差とTNFSF15の効果差を挙げた。選択された発見変異では推定効果が過大になることもある。",
+    "en": "The paper highlighted frequency differences at NOD2 and effect differences at TNFSF15. Discovery selection may inflate estimated effects."
+  },
+  "gap": {
+    "ja": "指定した領域除外と代表変異の選択法の下で、Qの差が両染色体群に残るか。",
+    "en": "Does the difference in Q persist in both chromosome partitions under these exclusions and selection rules?"
+  },
+  "criteria": {
+    "ja": "奇数・偶数染色体でそれぞれD>0、染色体単位10,000回対応ブートストラップ（seed 42）の片側97.5%下限>0なら条件付き支持。逆方向の両側同基準なら逆向き支持。他は不確定。各群20座位以上。",
+    "en": "Conditional support requires positive D and a positive one-sided 97.5% block-bootstrap lower bound in each odd/even chromosome set (10,000 paired draws, seed 42). Symmetric evidence in the opposite direction supports reversal; otherwise inconclusive. Require ≥20 loci per set."
+  },
+  "metrics": {
+    "ja": "標準化効果差Qの対内中央値差と染色体区間。",
+    "en": "Median paired Q difference and chromosome-block interval."
+  },
+  "importance": {
+    "ja": "観察される差が一部の大きな遺伝座位に集中するかを調べる。",
+    "en": "Tests concentration of an observed statistical contrast in a few loci."
+  },
+  "verification": {
+    "ja": "分母・効果アレル・ゲノム版・領域マスクを再確認。CD/UC共有対照を保持したペアで再標本化する。奇偶の分割は被験者独立の再現ではないため、別コホートの検証が残る。",
+    "en": "Check denominators, alleles, build and exclusion masks. Resample paired CD/UC estimates to retain shared controls. Chromosome splits do not provide independent participant replication."
+  },
+  "verificationCode": "api/verification.md"
+}

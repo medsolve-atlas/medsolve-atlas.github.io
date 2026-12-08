@@ -1,0 +1,67 @@
+{
+  "id": "MS-S003",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "expert",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "\\dot G=-p_1(G-G_b)-XG,\\qquad \\dot X=-pX+bu",
+  "history": [],
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Quantitative estimation of insulin sensitivity",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/443421/",
+      "doi": "10.1152/ajpendo.1979.236.6.E667"
+    }
+  ],
+  "title": {
+    "ja": "インスリン作用の減衰率を観測から同定できる条件",
+    "en": "When is insulin-action decay identifiable from a glucose trajectory?"
+  },
+  "disease": {
+    "ja": "糖代謝異常",
+    "en": "Glucose regulation disorders"
+  },
+  "field": {
+    "ja": "数理モデル",
+    "en": "Mathematical modeling"
+  },
+  "background": {
+    "ja": "糖消失の最小モデルでは、インスリンの作用を潜在状態で表す。",
+    "en": "Minimal models of glucose disappearance represent insulin action with a latent state."
+  },
+  "definition": {
+    "ja": "定数G_b>0とp₁>0は既知とする。G>0を区間[0,T]上で連続観測し、入力uは既知、真の入力利得b>0と減衰率p>0は未知。データを生成し得る全(p,b)を特徴づけ、一意性の必要十分条件を証明する。X(0)は未知。",
+    "en": "Take known G_b>0 and p₁>0, observed positive G on [0,T], known input u and unknown gains p,b>0. Characterize every parameter pair compatible with the observation and prove a necessary and sufficient condition for uniqueness with X(0) unknown."
+  },
+  "assumptions": {
+    "ja": "GはC²、uは連続、T>0。モデルと一致する無雑音観測が少なくとも一つ存在する。",
+    "en": "Assume G is C², u continuous and T>0. At least one admissible pair generates the noise-free trajectory."
+  },
+  "known": {
+    "ja": "Bergmanらは最小モデルでインスリン感受性の推定を検討した。ここでは入力利得と初期値の仮定を固定する。",
+    "en": "Bergman et al. studied estimation of insulin sensitivity. This task fixes a specific observation and unknown-input-gain model."
+  },
+  "gap": {
+    "ja": "常に励起される入力を仮定せず、退化する入力に対する解集合まで示すこと。",
+    "en": "A solution must also describe the parameter set for degenerate inputs."
+  },
+  "criteria": {
+    "ja": "指定区間での両方向の証明、u≡0とX≡0を含む退化例、有効な正パラメータ族の構成、原方程式への代入による再構成を独立査読。",
+    "en": "Independent review must check both implications, degeneracies including u≡0 and X≡0, a construction of admissible parameter families and substitution into the original equations."
+  },
+  "metrics": {
+    "ja": "必要十分性、正値性、全退化例の証明義務の充足。",
+    "en": "Completeness of equivalence, positivity and degeneracy obligations."
+  },
+  "importance": {
+    "ja": "測定からモデル内で区別できる量を示す。",
+    "en": "Determines which model quantities can be distinguished by observation."
+  },
+  "verification": {
+    "ja": "実データは不要。査読者は線形独立・従属・ゼロの場合を点検し、比較用の既知解で式を検算する。数値例だけでは未解決。",
+    "en": "No dataset is needed. A reviewer checks independent, dependent and zero regressors, and verifies identities on known solutions. Numerical examples alone do not close the task."
+  },
+  "verificationCode": "api/verification.md"
+}

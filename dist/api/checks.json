@@ -1,0 +1,143 @@
+{
+  "sub-289b14ebed6b531ca46214e36aafddd4": {
+    "submission_sha256": "beb1788f49bdeaa1c96f8e0c94e3d42b4c301b68dc5d261e7d5290199c9ea27d",
+    "protocol_sha256": "f4ff10f06fc5af7268373c9b7cebefd6488b712d368d97bc4973b3bdac3b3d1e",
+    "deterministic_check": {
+      "passed": true,
+      "lower_bound": "10580127/12500000",
+      "upper_bound": "84641017/100000000",
+      "width": "1/100000000",
+      "left_residuals": [
+        [
+          "155407377/100000000",
+          "4/5"
+        ],
+        [
+          "330127180407377/100000000",
+          "5358987/4"
+        ]
+      ],
+      "lower_characteristic_value": "-163871/156250000000000",
+      "scope": "registered matrix-family spectral enclosure; independent reviewers check the uniform extinction proof",
+      "isolation": "linux-seccomp/no-new-privileges/rlimits"
+    },
+    "cap_partial": false,
+    "same_data_audit": false,
+    "allow_solved": true,
+    "artifacts": [
+      {
+        "type": "artifact",
+        "role": "proof",
+        "sha256": "51c407711a31d9281d224db647e635c167ec461bdce08555c2ba585a2c5f3a18",
+        "url": "https://medsolve-atlas.github.io/artifacts/51c407711a31d9281d224db647e635c167ec461bdce08555c2ba585a2c5f3a18/extinction_exact.md",
+        "release": "MedSolve 2026-12-08; artifact pinned by SHA-256"
+      },
+      {
+        "type": "artifact",
+        "role": "code",
+        "sha256": "55e4743faa8cb36f1fece9d2096dfde980299cbef1934ccd9521af082dc3c06a",
+        "url": "https://medsolve-atlas.github.io/artifacts/55e4743faa8cb36f1fece9d2096dfde980299cbef1934ccd9521af082dc3c06a/extinction_exact.py",
+        "release": "MedSolve 2026-12-08; artifact pinned by SHA-256"
+      }
+    ],
+    "status": "SUBMITTED"
+  },
+  "sub-2bb01ebd94fc4df985304ea9eb88a3b6": {
+    "submission_sha256": "edb5914dccbd2212ee18226411a4e56ff2d41ddb1f0cb4a229a28412d5018703",
+    "protocol_sha256": "a712a52f4d91d4cf87213a617d7fe96e44f4d903a9f50c2a682cce1716ae876e",
+    "deterministic_check": {
+      "passed": true,
+      "upper_bound": "9/10",
+      "target": "9/10",
+      "scope": "common weighted norm bound for the registered finite matrix family",
+      "isolation": "linux-seccomp/no-new-privileges/rlimits"
+    },
+    "cap_partial": true,
+    "same_data_audit": false,
+    "allow_solved": false,
+    "artifacts": [],
+    "status": "SUBMITTED"
+  },
+  "sub-5f4d918b2a2b507da90e77e69b4bdda1": {
+    "submission_sha256": "12e14c36abdf2443068ac0604b1c17d99f3a037d168e06320796c290dfdc17b7",
+    "protocol_sha256": null,
+    "deterministic_check": null,
+    "cap_partial": false,
+    "same_data_audit": false,
+    "allow_solved": false,
+    "artifacts": [
+      {
+        "type": "artifact",
+        "url": "https://zenodo.org/records/17516941/files/regional_results_all.csv",
+        "sha256": "d60fe8fcf12ebf5c0a67587877ec88cd3394088f8bb53a8c7627df22bc058553",
+        "role": "data",
+        "release": "Metz & Dadar, Zenodo 17516941 v1 (2025-11-03), regional_results_all.csv"
+      },
+      {
+        "type": "artifact",
+        "url": "https://medsolve-atlas.github.io/artifacts/74f7f2c0d81230e63c523f9f41fc31e7f4cf6689502bc6a83ac5edfe6114fabf/ftd_rank.py",
+        "sha256": "74f7f2c0d81230e63c523f9f41fc31e7f4cf6689502bc6a83ac5edfe6114fabf",
+        "role": "code",
+        "release": "MedSolve initial release, 2026-12-08; pin by SHA-256"
+      },
+      {
+        "type": "artifact",
+        "url": "https://medsolve-atlas.github.io/artifacts/ad04ae174046e3c7af28b8f27a9697ffceefeea9470a900b11f6190647bf3fad/evidence-ftd.md",
+        "sha256": "ad04ae174046e3c7af28b8f27a9697ffceefeea9470a900b11f6190647bf3fad",
+        "role": "report",
+        "release": "MedSolve initial release, 2026-12-08; pin by SHA-256"
+      }
+    ],
+    "status": "SUBMITTED"
+  },
+  "sub-8445b2215f455e4db291b16e1070f6a1": {
+    "submission_sha256": "c5ebde507b680768694e2dbdd051fd791bee27d6bc4df38847aa5cbf513dcb54",
+    "protocol_sha256": "c074fcaeb827044dc1af5de824a848369e8f9e8bcc190ca48dd4048a76ac49ae",
+    "deterministic_check": null,
+    "cap_partial": false,
+    "same_data_audit": false,
+    "allow_solved": true,
+    "artifacts": [
+      {
+        "type": "artifact",
+        "url": "https://medsolve-atlas.github.io/artifacts/2b15bf8ca0aff20a87f2838a15a032c7609597af4ca7d74fc1464352a300a846/check-audiograms.py",
+        "sha256": "2b15bf8ca0aff20a87f2838a15a032c7609597af4ca7d74fc1464352a300a846",
+        "role": "code",
+        "release": "MedSolve initial release, 2026-12-08; verify by SHA-256"
+      },
+      {
+        "type": "artifact",
+        "url": "https://medsolve-atlas.github.io/artifacts/2445c579f6e1d80157b44db4f784d2bbbcaa1b289b7f6e0bc5734fa2accaf81a/evidence-audiograms.md",
+        "sha256": "2445c579f6e1d80157b44db4f784d2bbbcaa1b289b7f6e0bc5734fa2accaf81a",
+        "role": "report",
+        "release": "MedSolve initial release, 2026-12-08; verify by SHA-256"
+      }
+    ],
+    "status": "SUBMITTED"
+  },
+  "sub-d292efda6a105becb27a03835b1e6dff": {
+    "submission_sha256": "c0514eb1132921baedf586eddbd5edd948ba2ca8bc1166e154e2e03707fe4f80",
+    "protocol_sha256": "33ca095c529715e61b094c5ca821d10cf46f7363416ce80a90b7fc7cc6b972c6",
+    "deterministic_check": null,
+    "cap_partial": true,
+    "same_data_audit": false,
+    "allow_solved": false,
+    "artifacts": [
+      {
+        "type": "artifact",
+        "role": "code",
+        "release": "MedSolve 2026-12-08; content pinned by SHA-256",
+        "url": "https://medsolve-atlas.github.io/artifacts/c6b4e5d2752f951e2663a1fc90c3420618c6349759853438f74c47cc9923fbae/arthralgia_benchmark.py",
+        "sha256": "c6b4e5d2752f951e2663a1fc90c3420618c6349759853438f74c47cc9923fbae"
+      },
+      {
+        "type": "artifact",
+        "role": "report",
+        "release": "MedSolve 2026-12-08; content pinned by SHA-256",
+        "url": "https://medsolve-atlas.github.io/artifacts/a22fb4d38f96e47f932e39148b99cc459187e6e861bca8c8456fd9e9317860b4/arthralgia_replay.json",
+        "sha256": "a22fb4d38f96e47f932e39148b99cc459187e6e861bca8c8456fd9e9317860b4"
+      }
+    ],
+    "status": "SUBMITTED"
+  }
+}

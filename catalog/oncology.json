@@ -1,0 +1,1283 @@
+[
+  {
+    "id": "MS-O001",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "expert",
+    "status": "OPEN",
+    "formula": "\\widehat\\rho=\\limsup_{n\\to\\infty}\\max_{s_1,\\ldots,s_n}\\|M_{s_1}\\cdots M_{s_n}\\|^{1/n}",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Evolution of resistance to targeted anti-cancer therapies during continuous and pulsed administration strategies",
+        "url": "https://doi.org/10.1371/journal.pcbi.1000557",
+        "doi": "10.1371/journal.pcbi.1000557"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "変異を伴う二型がん細胞集団の一様絶滅率",
+      "en": "Uniform extinction bounds for a switching two-type tumor"
+    },
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "数理腫瘍学",
+      "en": "Mathematical oncology"
+    },
+    "background": {
+      "ja": "細胞型が変わり得る腫瘍では、環境の切り替わりが集団の減少速度を変える。",
+      "en": "Switching environments can alter how fast a tumor with heritable type changes declines."
+    },
+    "definition": {
+      "ja": "初期集団は有限非零。各世代に全個体が同じ環境0か1にあり、親iの型jの子の数は独立な平均 Mₛ[i,j] のポアソン変数とする。M₀=((1/2,1/5),(3/5,1/2))、M₁=((1/4,1/4),(1,2/5))。任意の決定論的な環境列について絶滅を証明し、平均行列族の同時スペクトル半径を上下から挟む。",
+      "en": "Start from any finite nonzero population. A common deterministic environment s=0 or 1 is selected each generation. A type-i parent has independent Poisson counts of type-j offspring with means Mₛ[i,j]. M₀=((1/2,1/5),(3/5,1/2)), M₁=((1/4,1/4),(1,2/5)). Prove extinction for every schedule and enclose the joint spectral radius of the mean matrices."
+    },
+    "assumptions": {
+      "ja": "世代非重複、個体間独立、外部からの流入なし。零集団は吸収状態。行は親型で、係数は無次元の課題設定値。",
+      "en": "Nonoverlapping generations, independent parents, no immigration, absorbing zero population. Rows index parents. Entries are dimensionless project parameters."
+    },
+    "known": {
+      "ja": "がんの分枝モデルでは変異と環境変動を明示的に記述できる。一次モーメントとマルコフ不等式は生存確率の上界を与える。",
+      "en": "Cancer branching models describe mutation and varying conditions. A first moment and Markov’s inequality bound survival probability."
+    },
+    "gap": {
+      "ja": "指定行列に対する最悪の環境列の増幅率を所定精度で求め、その上界を絶滅と結ぶ独自課題。",
+      "en": "The registry asks for a certified worst-case rate for this particular matrix pair and its implication for extinction."
+    },
+    "criteria": {
+      "ja": "全ての切替列に共通する証明と、同時スペクトル半径の幅10⁻⁶以下の保証区間を提出する。区間上端は1未満。単一の収縮証明は部分成果。",
+      "en": "Provide a proof uniform over schedules and a certified interval of width ≤10⁻⁶ for the joint spectral radius, with upper endpoint <1. A coarse contraction certificate is a partial result."
+    },
+    "metrics": {
+      "ja": "上下界の差、区間演算誤差、全切替列への適用範囲。",
+      "en": "Certified enclosure width, rounding error and coverage across all schedules."
+    },
+    "importance": {
+      "ja": "期待集団サイズの減少と生存確率を区別しつつ、モデル内の絶滅保証を定量化できる。",
+      "en": "Quantifies an extinction guarantee while distinguishing mean growth from survival probability."
+    },
+    "verification": {
+      "ja": "正の重みwで全行について Mₛw≤qw, q<1 を有理数で再検算。任意の周期積は下界候補。最終区間の導出と確率論の議論は独立査読する。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Recompute Mₛw≤qw for positive w and q<1 exactly for every row. Periodic products yield lower-bound candidates. Independently review the final enclosure and probabilistic implication. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O002",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "formula": "\\min_{\\sum u_t=6}\\ \\max_{a\\in[0.02,0.12]}(1,2)M_{u_{12}}(a)\\cdots M_{u_1}(a)x_0",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Understanding therapeutic tolerance through a mathematical model of drug-induced resistance",
+        "url": "https://doi.org/10.1038/s41540-025-00511-3",
+        "doi": "10.1038/s41540-025-00511-3"
+      },
+      {
+        "title": "Evolution of resistance to targeted anti-cancer therapies during continuous and pulsed administration strategies",
+        "url": "https://doi.org/10.1371/journal.pcbi.1000557",
+        "doi": "10.1371/journal.pcbi.1000557"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "耐性型を含む腫瘍モデルのミニマックス制御",
+      "en": "Minimax control in a tumor model with a resistant compartment"
+    },
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "数理腫瘍学",
+      "en": "Mathematical oncology"
+    },
+    "background": {
+      "ja": "耐性への移行率が不明な場合、単一のパラメータで得た最適解は過度に楽観的になり得る。",
+      "en": "A schedule optimized at a single resistance-transition rate may be optimistic."
+    },
+    "definition": {
+      "ja": "列ベクトル x₀=(1,0)。12時刻の二値列で1を6回使う。0では M₀=((1.1,0.03),(0.01,0.95))、1では M₁(a)=((0.65,0.02),(a,1.05)) を左から掛ける。aは期間を通じ[0.02,0.12]内の同じ値。終端損失 x₁+2x₂ の最大値を最小化する全列を求める。",
+      "en": "Use x₀=(1,0) as a column. Choose twelve binary steps with exactly six ones. Left-multiply by M₀=((1.1,0.03),(0.01,0.95)) or M₁(a)=((0.65,0.02),(a,1.05)). The same a lies in [0.02,0.12] throughout. Find all schedules minimizing the worst terminal x₁+2x₂."
+    },
+    "assumptions": {
+      "ja": "無次元の離散時間モデル。小数は正確な有理数。薬剤名や臨床投与量に対応しない。",
+      "en": "Dimensionless discrete model with exact rational coefficients and no mapping to clinical doses or named drugs."
+    },
+    "known": {
+      "ja": "数理研究では治療刺激、耐性移行、終端の腫瘍量を関連づけた最適制御が扱われている。",
+      "en": "Optimal-control research has linked treatment pressure, resistance transitions and terminal tumor burden."
+    },
+    "gap": {
+      "ja": "この有限条件でのロバストな最適列と同率解は本プロジェクトの検証対象。",
+      "en": "Robust optimal schedules and ties for this finite instance are a project-defined verification task."
+    },
+    "criteria": {
+      "ja": "全924列を網羅し、連続区間の上限処理を証明し、最悪損失の厳密値と同率最小化列の全体を示す。",
+      "en": "Cover all 924 schedules, justify the supremum over the continuum, and provide the exact optimal loss and complete set of ties."
+    },
+    "metrics": {
+      "ja": "厳密な最適性ギャップ0。丸めによる同率判定を禁じる。",
+      "en": "Zero certified optimality gap with exact tie handling."
+    },
+    "importance": {
+      "ja": "計算上のロバスト性と実際の治療効果を区別して評価できる。",
+      "en": "Provides a reproducible test of robustness within a treatment-response abstraction."
+    },
+    "verification": {
+      "ja": "独立実装で有理数行列積を列挙。境界で最大となること又は区間内の上限を証明し、査読者が順序と全数を確認。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Re-enumerate rational matrix products independently. Prove where the maximum occurs or bound the interval, and audit multiplication order and completeness. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O003",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "formula": "-\\log S(t)=ap\\int_0^t e^s(1-e^{-b(t-s)})\\,ds",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Cancer recurrence times from a branching process model",
+        "url": "https://doi.org/10.1371/journal.pcbi.1007423",
+        "doi": "10.1371/journal.pcbi.1007423"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "転移検出曲線から播種率と遅延を識別できるか",
+      "en": "Identifiability of seeding and delay from metastatic detection"
+    },
+    "disease": {
+      "ja": "転移性がん",
+      "en": "Metastatic cancer"
+    },
+    "field": {
+      "ja": "数理腫瘍学",
+      "en": "Mathematical oncology"
+    },
+    "background": {
+      "ja": "初回検出時点には転移の開始と検出までの潜伏時間が混在する。",
+      "en": "First detection combines seeding and latency to detection."
+    },
+    "definition": {
+      "ja": "時刻0以後、既知の一次腫瘍量 n(t)=exp(t) から率 a n(t) のポアソン過程で病変が生じる。各病変は確率 p で検出可能になり、独立な率 b の指数遅延後に検出される。厳密な全時刻の初回検出生存曲線 S(t) から識別できる (a,p,b) の同値類を全て特徴づける。",
+      "en": "From t=0, lesions arise as a Poisson process of intensity a exp(t). Each is detectable with probability p after an independent exponential delay of rate b. Characterize all parameter equivalence classes from the exact first-detection survival curve S(t) for all t≥0."
+    },
+    "assumptions": {
+      "ja": "a,b>0、0<p≤1。観測誤差、打切り、術後変化なし。比較として p=0 の境界を別扱いする。",
+      "en": "a,b>0, 0<p≤1, with no measurement error, censoring or resection. Treat the boundary p=0 separately."
+    },
+    "known": {
+      "ja": "播種と検出までの確率過程を組み合わせる再発モデルが既にある。",
+      "en": "Existing recurrence models combine stochastic seeding and time to detectable size."
+    },
+    "gap": {
+      "ja": "この簡略化した指数遅延モデルについて、観測曲線を保つ変換が全てかを証明する課題。",
+      "en": "The project asks for a complete identifiability characterization of this simplified exponential-delay model."
+    },
+    "criteria": {
+      "ja": "同値性の両方向とp=0の境界を証明し、異なるパラメータで同じ曲線となる数値例を添える。",
+      "en": "Prove both directions of the equivalence, handle p=0 and give a numerical example of distinct parameters with identical curves."
+    },
+    "metrics": {
+      "ja": "必要十分性。シミュレーションの一致だけでは証明完了にならない。",
+      "en": "Necessity and sufficiency, with numerical agreement as a secondary check."
+    },
+    "importance": {
+      "ja": "検出記録だけで推定できる量を明確にし、過剰な機序解釈を防ぐ。",
+      "en": "Shows which model parameters detection histories can support."
+    },
+    "verification": {
+      "ja": "積分と t=0 での導関数又はラプラス変換を独立に再導出し、境界での特異性を確認。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Independently derive the integral and its derivatives at zero or its Laplace transform, including the degenerate boundary. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O004",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "formula": "E=\\operatorname{median}_i|\\log \\widehat V_{i4}-\\log V_{i4}|",
+    "datasets": [
+      {
+        "name": "Lewis lung carcinoma · Zenodo 3572401",
+        "url": "https://zenodo.org/records/3572401"
+      },
+      {
+        "name": "Breast xenograft · Zenodo 3593919",
+        "url": "https://zenodo.org/records/3593919"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Classical mathematical models for description and prediction of experimental tumor growth",
+        "url": "https://doi.org/10.1371/journal.pcbi.1003800",
+        "doi": "10.1371/journal.pcbi.1003800"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "別の腫瘍モデルで増殖の短期予測を再現する",
+      "en": "Transfer of short-horizon tumor growth forecasts"
+    },
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "数理腫瘍学",
+      "en": "Mathematical oncology"
+    },
+    "background": {
+      "ja": "少数点からの体積予測は実験系によって精度が異なる。",
+      "en": "Forecasts from a few tumor-volume observations can vary between experimental systems."
+    },
+    "definition": {
+      "ja": "肺がんマウス系列でモデルを選択。固定後、独立した乳がん異種移植マウス系列で最初の3個の正の実測値から4個目の体積を予測する。各個体の時刻は既知。基準は初期3点の対数体積の時間回帰。",
+      "en": "Select the model on the lung cohort. Lock it, then predict each separate breast-xenograft mouse’s fourth positive observed volume from its first three positive volumes and known observation times. Baseline is log-linear regression on the first three points."
+    },
+    "assumptions": {
+      "ja": "移植時の仮定値、欠測補間、同一個体の重複を除く。時刻順に4点以上ある系列のみ。患者への外挿はしない。",
+      "en": "Exclude imputed implantation volumes, interpolations and duplicate animals. Require four distinct measurement times per animal. Scope is preclinical."
+    },
+    "known": {
+      "ja": "Benzekryらは二つの系で古典モデルの予測力に違いを報告した。",
+      "en": "Benzekry et al. found different predictive behavior for classical growth models in two systems."
+    },
+    "gap": {
+      "ja": "固定3点入力で別実験に移す際の優位性は、この採点規則で評価する。",
+      "en": "This protocol measures transfer to a separate cohort under a fixed three-observation input rule."
+    },
+    "criteria": {
+      "ja": "外部コホートで基準に対し誤差中央値を10%以上低減し、個体単位の対応ブートストラップによる差の95%区間が0をまたがない。",
+      "en": "Reduce median absolute log error by ≥10% on the external cohort with a paired mouse-bootstrap 95% interval for improvement entirely above zero."
+    },
+    "metrics": {
+      "ja": "外部コホートの対数絶対誤差中央値と差の区間。",
+      "en": "External median absolute log error and paired interval for the difference."
+    },
+    "importance": {
+      "ja": "初期観測のみからの予測がどこまで異なる腫瘍系に転用できるかを定量化する。",
+      "en": "Quantifies transfer across growth systems using limited early observations."
+    },
+    "verification": {
+      "ja": "2件のZenodo固定レコードから個体単位で再現。入力に4点目以降の値がないか確認し、適格個体数、脱落数を報告。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Replay from both versioned Zenodo records. Check that later volumes never enter features and report eligible and excluded counts. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O005",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "formula": "\\mathrm{mAP}=\\frac{1}{G}\\sum_{g=1}^{G}\\mathrm{AP}_g",
+    "datasets": [
+      {
+        "name": "Dempster et al. 2019 · separate institute matrices · v1",
+        "url": "https://doi.org/10.6084/m9.figshare.7970993.v1"
+      },
+      {
+        "name": "DepMap Public 24Q2 · expression and Model metadata",
+        "url": "https://forum.depmap.org/t/announcing-the-24q2-release/3312"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Agreement between two large pan-cancer CRISPR-Cas9 gene dependency data sets",
+        "url": "https://doi.org/10.1038/s41467-019-13805-y",
+        "doi": "10.1038/s41467-019-13805-y"
+      },
+      {
+        "title": "Integrated cross-study datasets of genetic dependencies in cancer",
+        "url": "https://doi.org/10.1038/s41467-021-21898-7",
+        "doi": "10.1038/s41467-021-21898-7"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "細胞選択的な依存性は別施設でも順位を保つか",
+      "en": "Cross-laboratory ranking of selective cancer dependencies"
+    },
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "がん依存性",
+      "en": "Cancer dependencies"
+    },
+    "background": {
+      "ja": "施設が異なると同じ細胞株への依存性測定にも技術差が生じる。",
+      "en": "Independent laboratories can measure different effect sizes in the same cancer cell line."
+    },
+    "definition": {
+      "ja": "Dempster v1の2施設別遺伝子スコアを使う。両施設で共通の細胞株をID昇順に並べ、5件に1件（0始まり番号 mod 5=0）をテストにする。Broad訓練株で分散上位100遺伝子を選択。24Q2の発現と系統のみから各遺伝子について保留株を順位づけし、Sangerで依存性が強い下位10%を検索する。",
+      "en": "Use separate institute scores from Dempster v1. Sort shared cell-line IDs and hold out zero-based positions divisible by five. Select 100 genes with highest variance in Broad training cells. Rank held-out cells per gene using only 24Q2 expression and lineage to retrieve the strongest Sanger dependencies (lowest 10%)."
+    },
+    "assumptions": {
+      "ja": "別名重複を統合し、全株で両機関のスコアと発現が揃う遺伝子・株を使用。遺伝子同順位はHGNC名順、正例数は切上げ、Sanger同順位は株ID順。",
+      "en": "Deduplicate aliases and restrict to complete gene/cell intersections. Break gene ties by HGNC symbol, round positive counts up, and break Sanger ties by cell ID."
+    },
+    "known": {
+      "ja": "両施設の独立スクリーンに共通するシグナルが報告済み。統合行列も公開されている。",
+      "en": "The independent screens share signal, and integrated matrices have been published."
+    },
+    "gap": {
+      "ja": "未使用株かつ別施設という条件で、どれほど選択的な依存を予測できるかを採点する。",
+      "en": "The challenge measures dependency ranking under simultaneous cell-line and institute holdout."
+    },
+    "criteria": {
+      "ja": "比較基準はBroad訓練株の系統別・遺伝子別中央値（未知系統は全体）。mAPを0.05以上改善し、株単位の対応再標本化で差の95%区間下限>0。",
+      "en": "Improve mAP by ≥0.05 over per-lineage, per-gene Broad training medians with overall-median fallback, with lower 95% paired cell-line bootstrap bound above zero."
+    },
+    "metrics": {
+      "ja": "平均適合率の遺伝子間平均、適格遺伝子・株数、系統別結果。",
+      "en": "Mean average precision, eligible gene/cell counts and lineage-stratified results."
+    },
+    "importance": {
+      "ja": "培養細胞での再現性ある依存シグナルと施設固有の変動を定量的に区別できる。",
+      "en": "Measures transfer of a cell-model dependency signal across institutes."
+    },
+    "verification": {
+      "ja": "統合・バッチ補正済みの施設横断行列と全保留ラベルを訓練から除外。独立査読者がID対応と原ファイルのハッシュから再採点。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Exclude cross-institute integrated matrices and all held-out labels from training. Independently rescore from file hashes and the published ID map. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O006",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "expert",
+    "status": "OPEN",
+    "formula": "R=\\operatorname{median}_{d}\\rho_{\\mathrm{Spearman}}(\\widehat{AUC}_{di},AUC_{di})",
+    "datasets": [
+      {
+        "name": "PRISM Repurposing · Corsello study secondary screen",
+        "url": "https://depmap.org/repurposing/"
+      },
+      {
+        "name": "GDSC2 Release 8.5 · fitted responses",
+        "url": "https://www.cancerrxgene.org/downloads/bulk_download"
+      },
+      {
+        "name": "DepMap Public 24Q2 · expression and Model metadata",
+        "url": "https://forum.depmap.org/t/announcing-the-24q2-release/3312"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Discovering the anticancer potential of non-oncology drugs by systematic viability profiling",
+        "url": "https://doi.org/10.1038/s43018-019-0018-6",
+        "doi": "10.1038/s43018-019-0018-6"
+      },
+      {
+        "title": "Inconsistency in large pharmacogenomic studies",
+        "url": "https://doi.org/10.1038/nature12831",
+        "doi": "10.1038/nature12831"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "薬剤応答予測は未知の細胞株と別の測定系で通用するか",
+      "en": "Drug-response transfer to unseen cell lines and a second assay"
+    },
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "薬理ゲノミクス",
+      "en": "Pharmacogenomics"
+    },
+    "background": {
+      "ja": "薬剤応答は測定系によって尺度や再現性が変わる。",
+      "en": "Drug-response scales and reproducibility differ across assays."
+    },
+    "definition": {
+      "ja": "PRISM二次スクリーニングのAUCで学習し、GDSC2 8.5のAUCで評価する。化合物は同じ構造キー（完全InChIKey）、細胞株は一対一の公的対応で照合。ソートした共通株IDの0始まり順位 mod 3=0 を外部測定のテストに割り当て、PRISM側からも全て保留する。入力は株の24Q2発現、系統、化合物ID。",
+      "en": "Train on PRISM secondary AUC and evaluate on GDSC2 8.5 AUC. Require identical full InChIKeys and unambiguous public cell-line mappings. Reserve sorted shared cell IDs whose zero-based ranks are divisible by three for external testing; remove them completely from PRISM training. Inputs are 24Q2 expression, lineage and compound ID."
+    },
+    "assumptions": {
+      "ja": "同一化合物・株の反復値は中央値。両方で低いAUCが高感受性を表すことをREADMEで確認。訓練とテストが各20株以上の薬剤に限定。",
+      "en": "Use median responses per compound/cell. Verify the direction of both AUC scales from their dictionaries. Require ≥20 measured training and ≥20 measured test lines per compound."
+    },
+    "known": {
+      "ja": "PRISMは細胞株群の薬剤応答を公開している。薬理ゲノミクス研究間の差も報告されている。",
+      "en": "PRISM provides cell-line drug responses. Cross-study response discrepancies have been documented."
+    },
+    "gap": {
+      "ja": "事前に保留した別施設の株で、系統別基準を上回るかを評価する。",
+      "en": "This project tests whether a locked predictor outperforms a lineage-only baseline in the held-out assay."
+    },
+    "criteria": {
+      "ja": "基準はPRISMの薬剤・系統別AUC中央値、未知系統は薬剤中央値。薬剤別順位相関の中央値を0.05以上改善し、対応する薬剤単位95%区間の下限>0。適格薬剤10未満は判定保留。",
+      "en": "Beat PRISM per-drug/lineage median AUC (per-drug fallback) by ≥0.05 in median per-drug rank correlation; the paired drug-bootstrap 95% lower bound must exceed zero. Fewer than ten eligible drugs yields an inconclusive result."
+    },
+    "metrics": {
+      "ja": "薬剤別Spearman相関、比較差、薬剤数。定数予測の相関は採点上0。",
+      "en": "Per-drug Spearman correlation, improvement and number of drugs. Score constant predictions as zero correlation."
+    },
+    "importance": {
+      "ja": "モデルを作った実験系だけで高精度に見える問題を定量化する。",
+      "en": "Measures how much predictive performance transfers beyond its original assay."
+    },
+    "verification": {
+      "ja": "株の別名・重複と薬剤構造を監査。GDSC2は設計固定後に一度評価。外部検証は培養細胞に限られ、患者での薬効は対象外。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Audit cell aliases and compound mappings. Evaluate GDSC2 once after protocol lock. Validation is confined to cell models. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O007",
+    "type": "C",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "formula": "H:\\ \\#\\{g:r_{g,\\mathrm{within}}<0,\\ q_g<0.05\\}\\geq10",
+    "datasets": [
+      {
+        "name": "Dempster et al. 2019 · separate institute matrices · v1",
+        "url": "https://doi.org/10.6084/m9.figshare.7970993.v1"
+      },
+      {
+        "name": "DepMap Public 24Q2 · expression and Model metadata",
+        "url": "https://forum.depmap.org/t/announcing-the-24q2-release/3312"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Agreement between two large pan-cancer CRISPR-Cas9 gene dependency data sets",
+        "url": "https://doi.org/10.1038/s41467-019-13805-y",
+        "doi": "10.1038/s41467-019-13805-y"
+      },
+      {
+        "title": "Integrated cross-study datasets of genetic dependencies in cancer",
+        "url": "https://doi.org/10.1038/s41467-021-21898-7",
+        "doi": "10.1038/s41467-021-21898-7"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "遺伝子発現と細胞依存性の相関は系統内でも残るか",
+      "en": "Do expression–dependency associations persist within lineages?"
+    },
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "機序仮説",
+      "en": "Mechanistic hypotheses"
+    },
+    "background": {
+      "ja": "系統を混ぜた相関は、各系統内の関係とは異なる場合がある。",
+      "en": "Pooled correlations can differ from associations within individual lineages."
+    },
+    "definition": {
+      "ja": "Dempster v1の共通株をID昇順で奇数順位と偶数順位に二分（0始まり）。Broad奇数群で同一遺伝子の発現と依存性スコアのSpearman相関が最も負の20遺伝子を固定し、Sanger偶数群で系統内順位を平均中心化してから相関を再計算する。仮説は「20件のうち半数以上に系統内の負の関係が残る」。",
+      "en": "Split shared Dempster v1 cells by odd/even zero-based rank of sorted ID. Freeze the 20 genes with strongest negative same-gene expression/dependency rank correlation in odd Broad cells. In even Sanger cells, rank and center each variable within lineage and correlate the residual ranks. Hypothesis: at least half retain a negative within-lineage association."
+    },
+    "assumptions": {
+      "ja": "各検証系統に5株以上。遺伝子は両施設で完全、各変数が非定数。発現はDepMap 24Q2、系統はそのModel表。適格な検証系統3未満は保留。",
+      "en": "Require ≥5 validation lines per lineage, complete data in both institutes and nonconstant variables. Use 24Q2 expression and Model lineage. Fewer than three eligible validation lineages is inconclusive."
+    },
+    "known": {
+      "ja": "施設をまたぐ依存性シグナルや、遺伝子発現と依存度の相関を利用する解析が報告されている。",
+      "en": "Cross-lab dependencies and analyses of relationships between expression and dependency have been reported."
+    },
+    "gap": {
+      "ja": "プールした相関のうち系統調整後も残る割合を独立測定で評価するプロジェクト仮説。",
+      "en": "The project asks how many pooled associations persist after lineage adjustment in independent measurements."
+    },
+    "criteria": {
+      "ja": "系統内置換1万回の片側検定を20件一括でBH補正し、10件以上で負かつq<0.05なら計算上の支持。因果機序の確定には独立の実験的裏付けが必要。",
+      "en": "Computational support requires ≥10 negative associations with q<0.05 after 10,000 within-lineage permutations and BH across all 20 genes. Establishing a causal mechanism requires independent experimental evidence."
+    },
+    "metrics": {
+      "ja": "検証相関、補正q値、帰無分布、除外系統、符号の再現率。",
+      "en": "Validation correlations, adjusted q-values, null distributions, excluded lineages and sign concordance."
+    },
+    "importance": {
+      "ja": "依存性を機序として解釈する前に、系統による交絡を評価できる。",
+      "en": "Quantifies lineage confounding before mechanistic interpretation."
+    },
+    "verification": {
+      "ja": "株・施設の分離を検査。遺伝子の候補選定に検証スコアを使わず、置換は系統を保存し、固定乱数種42で再現する。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Audit disjoint cells and laboratories. Select genes without validation scores. Reproduce permutations within lineage with seed 42. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O008",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "expert",
+    "status": "OPEN",
+    "formula": "\\mathrm{BS}=N^{-1}\\sum_i(p_i-y_i)^2",
+    "datasets": [
+      {
+        "name": "ClinVar · archived monthly variant-level XML (VCV)",
+        "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "ClinVar archived monthly files and aggregation levels",
+        "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/ftp_primer/"
+      },
+      {
+        "title": "ClinVar changes supporting germline and somatic classifications",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11701624/"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "ClinVarの意義不明変異に対する将来の分類を予測する",
+      "en": "Forecast later ClinVar classifications of uncertain variants"
+    },
+    "disease": {
+      "ja": "遺伝性疾患",
+      "en": "Hereditary disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    },
+    "background": {
+      "ja": "意義不明変異の一部は新しい根拠により再分類される。",
+      "en": "A subset of uncertain variants acquire new classifications as evidence accumulates."
+    },
+    "definition": {
+      "ja": "GRCh38の単一遺伝子・ミスセンス・単一アレルのうち、2023年1月月次VCVで生殖細胞系列VUS、2025年1月版で専門家パネル以上の良性/おそらく良性又は病原性/おそらく病原性となったものを評価。2023年版の確定的な二値分類で学習し、遺伝子別事前確率を超える予測が可能かを問う。",
+      "en": "Select single-gene, single-allele GRCh38 missense variants marked germline VUS in the January 2023 monthly VCV and expert-panel-or-higher B/LB or P/LP in January 2025. Train on determinate binary labels in the 2023 release. Predict later classifications beyond a gene-level prior."
+    },
+    "assumptions": {
+      "ja": "基準の遺伝子別P/LP確率は加1平滑、未知遺伝子は全体確率。複数の矛盾した疾患分類、体細胞、有害性以外の判定、複合アレルを除く。将来のラベルを含む事前学習モデルは不可。",
+      "en": "Use add-one smoothed per-gene training P/LP prevalence, or overall prevalence for unseen genes. Exclude discordant condition-specific interpretations, somatic/other classifications and compound alleles. No predictors trained on future labels."
+    },
+    "known": {
+      "ja": "ClinVarは月次リリースを保存し、変異単位と疾患別の集約記録を区別している。",
+      "en": "ClinVar archives monthly releases and distinguishes variant-level from condition-specific aggregations."
+    },
+    "gap": {
+      "ja": "この時間窓と厳しい根拠水準で、再分類された集団の予測較正を比較する。",
+      "en": "The benchmark compares calibration within the reclassified subset using fixed dates and evidence standards."
+    },
+    "criteria": {
+      "ja": "保留集団のBrierスコアを基準より0.02以上下げ、遺伝子単位の対応95%区間で改善。各クラス20以上かつ5遺伝子以上。未再分類例に結果を一般化しない。",
+      "en": "Reduce Brier score by ≥0.02 with a positive lower 95% paired gene-bootstrap bound for improvement. Require ≥20 observations per class and ≥5 genes. Report the selection effect of unresolved variants."
+    },
+    "metrics": {
+      "ja": "Brierスコア、適格母数、全VUSに占める再分類率。",
+      "en": "Brier score, eligible counts and reclassification fraction among all initial VUS."
+    },
+    "importance": {
+      "ja": "後から得られた根拠が過去の予測に混入する問題を実データで検査できる。",
+      "en": "Tests how predictive methods behave when later evidence is temporally separated."
+    },
+    "verification": {
+      "ja": "古いXML形式と新しいXML形式を正規化し、同一コドンの訓練例をテストから隔離。変異IDの併合と除外を監査。患者の個票を取得・公開しない。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Normalize old/new XML formats, remove training examples sharing a test codon and audit merged IDs and exclusions. Use only variant-level aggregate fields. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O009",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "formula": "\\mathrm{AUC}=P(S_{P}<S_{B})+\\tfrac{1}{2}P(S_{P}=S_{B})",
+    "datasets": [
+      {
+        "name": "ClinVar · January 2018 archived condition-level XML (ClinVarFullRelease_2018-01.xml.gz)",
+        "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/"
+      },
+      {
+        "name": "Findlay et al. · measured variant scores in supplementary data",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6181777/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Accurate classification of BRCA1 variants with saturation genome editing",
+        "url": "https://doi.org/10.1038/s41586-018-0461-z",
+        "doi": "10.1038/s41586-018-0461-z"
+      },
+      {
+        "title": "ClinVar archived monthly files and aggregation levels",
+        "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/ftp_primer/"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "既存BRCA1機能スコアの独立した分類能力",
+      "en": "Independent discrimination of published BRCA1 function scores"
+    },
+    "disease": {
+      "ja": "遺伝性乳がん・卵巣がん",
+      "en": "Hereditary breast and ovarian cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    },
+    "background": {
+      "ja": "同じ機能研究を参照する臨床分類を答えに使うと、評価が循環する。",
+      "en": "Using clinical classifications informed by the same functional assay produces circular validation."
+    },
+    "definition": {
+      "ja": "Findlayらの公開実測機能スコアを、発表前の2018年1月ClinVar月次版のBRCA1生殖細胞系列ミスセンス分類と照合。アッセイスコアが低いほどP/LPと予測し、専門家パネル以上でP/LPまたはB/LBの1アレル・単一塩基変化を対象とする。",
+      "en": "Compare measured Findlay BRCA1 functional scores with germline missense labels from January 2018 ClinVar, before publication. Lower scores predict P/LP. Include single-allele single-nucleotide variants with expert-panel-or-higher P/LP or B/LB labels."
+    },
+    "assumptions": {
+      "ja": "実測値のみ。1ゲノム置換につき1行とし、疾患間で分類が矛盾する変異は除外。未掲載・VUSを陰性にしない。",
+      "en": "Use measured scores only, one row per genomic substitution. Exclude contradictory condition interpretations. Unlisted variants and VUS are unlabeled."
+    },
+    "known": {
+      "ja": "Findlayらは限られたBRCA1エクソンについて、多数の変異の機能を測定し臨床分類との一致を示した。",
+      "en": "Findlay et al. measured variants in selected BRCA1 exons and reported concordance with clinical classifications."
+    },
+    "gap": {
+      "ja": "先行する専門家判定だけを使う制限下での判別能と、その推定精度を測る再解析課題。",
+      "en": "This reanalysis estimates discrimination and precision using only earlier expert labels."
+    },
+    "criteria": {
+      "ja": "事前固定したAUROCの95%下限>0.75、各クラス15以上を条件とする。満たせない場合は推定値と制限を報告する。",
+      "en": "Require a codon-bootstrap lower 95% AUROC bound >0.75 and ≥15 variants per class. Otherwise report the estimate with insufficient-evidence status."
+    },
+    "metrics": {
+      "ja": "AUROC、コドン単位に再標本化した95%区間、対象エクソンとカバレッジ。",
+      "en": "AUROC with codon-clustered 95% interval, exons covered and coverage."
+    },
+    "importance": {
+      "ja": "機能値が持つ情報と、同じ根拠を二重に数えた精度とを区別できる。",
+      "en": "Measures evidence from the assay while reducing circular validation."
+    },
+    "verification": {
+      "ja": "基準ゲノムと鎖向きを照合し保留表を固定。査読者は分類日・歴史的引用とクラス数を監査し、遺伝子全体の臨床性能と解釈しない。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Audit build, strand, historical references and the frozen expert-label set. Restrict inference to the covered assay region. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O010",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "formula": "\\mathrm{Se}=\\frac{a+x}{a+b+x+y},\\quad 0\\leq x\\leq u,\\ 0\\leq y\\leq v,\\ L\\leq x+y\\leq U",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Saturation-scale functional evidence supports clinical variant interpretation in Lynch syndrome",
+        "url": "https://doi.org/10.1186/s13059-022-02839-z",
+        "doi": "10.1186/s13059-022-02839-z"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "未分類のMSH2変異が残るときの感度の鋭い範囲",
+      "en": "Sharp sensitivity bounds with unclassified MSH2 variants"
+    },
+    "disease": {
+      "ja": "リンチ症候群",
+      "en": "Lynch syndrome"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    },
+    "background": {
+      "ja": "機能検査が既知の病原性変異を正しく識別しても、ラベルのない多数の変異に対する推定は一意に決まらない。",
+      "en": "Agreement on clinically classified variants does not identify sensitivity on the full measured set."
+    },
+    "definition": {
+      "ja": "二値の固定予測と既知ラベルから得た真陽性a、偽陰性b、ラベル未知で予測陽性u、予測陰性vを考える。未知中の真の陽性総数は整数区間[L,U]内と仮定。全変異における感度の達成可能な最大・最小を一般の整数入力について求める。",
+      "en": "Given a fixed binary classifier, let a,b be known true positives and false negatives, and u,v the numbers of unlabeled predicted positives and negatives. The unknown number of actual positives among unlabeled variants lies in integer interval [L,U]. Derive the sharp upper and lower full-set sensitivity for arbitrary admissible counts."
+    },
+    "assumptions": {
+      "ja": "全て非負整数、L≤U≤u+v。分母0の配置を除外し、全てが分母0の場合は未定義と返す。L,Uは臨床的推定ではなく感度分析入力。",
+      "en": "All counts are nonnegative integers, L≤U≤u+v. Exclude assignments with zero denominator and return undefined if none remains. L,U are sensitivity-analysis inputs."
+    },
+    "known": {
+      "ja": "MSH2の測定と臨床分類の照合が文献にある。未分類変異の疾患ラベルは機能値だけでは確定しない。",
+      "en": "MSH2 studies compared functional scores and clinical classifications. Disease labels for unclassified variants are not determined by assay scores alone."
+    },
+    "gap": {
+      "ja": "欠測ラベル数と許容陽性数を条件とした鋭い境界を返す、独自の数学的課題。",
+      "en": "The project asks for sharp bounds conditional on unlabeled counts and an allowed positive-count interval."
+    },
+    "criteria": {
+      "ja": "全境界例を含む証明と、両端点を達成する整数配置を返すアルゴリズムを提出。入力値の大きさに対して算術演算回数O(1)。",
+      "en": "Give a proof covering boundary cases and an algorithm returning attaining integer assignments for both extremes in O(1) arithmetic operations."
+    },
+    "metrics": {
+      "ja": "極値の厳密性、境界での定義、独立全列挙との完全一致。",
+      "en": "Sharpness, correct behavior at undefined boundaries, exact agreement with independent enumeration."
+    },
+    "importance": {
+      "ja": "既知ラベルに偏った評価から、どこまで言えるかを明示する。",
+      "en": "Makes the identification limits of selective clinical labeling explicit."
+    },
+    "verification": {
+      "ja": "a,b,u,v=0…5の全組合せと全L,Uを独立に全列挙する。公開機能値は背景資料であり、証明に患者データは不要。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Independently enumerate all counts 0…5 and every admissible L,U. Published functional measurements are context; the proof requires no individual records. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O011",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "formula": "\\Delta=\\rho(U_{\\mathrm{map}},U_{\\mathrm{image}})-\\rho(A_{\\mathrm{map}},U_{\\mathrm{image}})",
+    "datasets": [
+      {
+        "name": "LDLR functional map · supplementary CSV files",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12726852/"
+      },
+      {
+        "name": "Islam et al. · variant-level supplementary material",
+        "url": "https://www.jacc.org/doi/10.1016/j.jacbts.2024.10.006"
+      }
+    ],
+    "sources": [
+      {
+        "title": "The functional landscape of coding variation in the familial hypercholesterolemia gene LDLR",
+        "url": "https://doi.org/10.1126/science.ady7186",
+        "doi": "10.1126/science.ady7186"
+      },
+      {
+        "title": "Large-Scale Functional Characterization of Low-Density Lipoprotein Receptor Gene Variants Improves Risk Assessment in Cardiovascular Disease",
+        "url": "https://doi.org/10.1016/j.jacbts.2024.10.006",
+        "doi": "10.1016/j.jacbts.2024.10.006"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "LDLR機能の順位は独立した測定法で再現するか",
+      "en": "Replication of LDLR functional ranks across assays"
+    },
+    "disease": {
+      "ja": "家族性高コレステロール血症",
+      "en": "Familial hypercholesterolemia"
+    },
+    "field": {
+      "ja": "機能ゲノミクス",
+      "en": "Functional genomics"
+    },
+    "background": {
+      "ja": "LDL受容体の表面量とLDL取り込みは異なる機能情報を含む。",
+      "en": "Cell-surface abundance and LDL uptake can capture different facets of receptor function."
+    },
+    "definition": {
+      "ja": "Scienceの公開機能表とIslamらの独立した画像測定で共通するLDLR単一ミスセンス置換を照合する。画像測定での正規化LDL取り込みを目的変数とし、Science表のLDL取り込み順位と、比較基準である同表の表面量順位を比較する。",
+      "en": "Map single LDLR missense substitutions shared by the Science functional map and the independent imaging study by Islam et al. Predict normalized LDL uptake in the imaging study using published uptake ranks versus the surface-abundance ranks in the Science map."
+    },
+    "assumptions": {
+      "ja": "同一転写産物・アミノ酸変化のみ。実測スコア・両特徴が揃った変異を使用。欠測や補完値を除く。方向を両原著の辞書で合わせる。",
+      "en": "Match transcript and amino-acid change. Require measured values for all three variables and exclude imputation. Orient scales from the papers’ dictionaries."
+    },
+    "known": {
+      "ja": "両研究は多数のLDLR変異に対する取り込み活性を測定し、片方は細胞表面量も大規模に測定した。",
+      "en": "Both studies measured uptake for many LDLR variants; one also produced a large-scale cell-surface abundance map."
+    },
+    "gap": {
+      "ja": "独立測定への順位再現性において、取り込み測定を追加する利得を比較する。",
+      "en": "The benchmark quantifies the gain from an uptake-specific readout on an independent measurement system."
+    },
+    "criteria": {
+      "ja": "共通する30置換以上でΔ≥0.05、コドン単位の対応ブートストラップ95%区間下限>0。閾値未達も報告。",
+      "en": "Require ≥30 common substitutions, Δ≥0.05 and a paired codon-bootstrap 95% lower bound above zero. Report outcomes below threshold as well."
+    },
+    "metrics": {
+      "ja": "2個のSpearman相関と対応差、置換数とコドン数。",
+      "en": "Two Spearman correlations, paired difference and counts of substitutions and codons."
+    },
+    "importance": {
+      "ja": "同じ遺伝子の機能を測る異なる手法の再現性を評価できる。",
+      "en": "Measures agreement of two functional assays without extrapolating to individual disease risk."
+    },
+    "verification": {
+      "ja": "論文付録のバージョンと照合キーを固定。同じ検査法の重複測定は平均してから採点し、個人単位の臨床アウトカムは使用しない。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Freeze supplementary-file versions and mapping keys. Average technical repetitions within assay before scoring. Use only variant-level functional measurements. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O012",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "advanced",
+    "status": "OPEN",
+    "formula": "\\mathrm{MRR}=N^{-1}\\sum_i1/\\mathrm{rank}_i",
+    "datasets": [
+      {
+        "name": "HPO and HPOA · archived releases",
+        "url": "https://github.com/obophenotype/human-phenotype-ontology/releases"
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Human Phenotype Ontology in 2024: phenotypes around the world",
+        "url": "https://doi.org/10.1093/nar/gkad1005",
+        "doi": "10.1093/nar/gkad1005"
+      },
+      {
+        "title": "HPO annotation file format",
+        "url": "https://obophenotype.github.io/human-phenotype-ontology/annotations/introduction/"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "新たに登録された表現型から希少疾患を検索する",
+      "en": "Retrieving rare disorders from newly annotated phenotypes"
+    },
+    "disease": {
+      "ja": "希少疾患",
+      "en": "Rare disease"
+    },
+    "field": {
+      "ja": "表現型情報学",
+      "en": "Phenotype informatics"
+    },
+    "background": {
+      "ja": "疾患の表現型注釈は継続的に拡充され、登録済み特徴だけのテストでは汎化性能が見えにくい。",
+      "en": "Disease annotations evolve; testing on already indexed features can overstate retrieval quality."
+    },
+    "definition": {
+      "ja": "2024-07-01 HPO/HPOAでORPHA疾患を索引化し、2025-01-16で追加された肯定的な直接注釈のみをクエリにする。両版の共通疾患につき、旧版になく旧版注釈の祖先でもない、新規のHP用語IDを昇順に最大3個採用。旧版に索引がありクエリ2個以上の疾患を評価。",
+      "en": "Index ORPHA disorders using the 2024-07-01 HPO/HPOA release. Query with direct positive annotations added by 2025-01-16. Per common disorder, take up to three new HP terms in sorted ID order absent from its earlier annotations and their ancestry. Require an old profile and ≥2 eligible query terms."
+    },
+    "assumptions": {
+      "ja": "旧版に存在したHP用語のみ。頻度修飾、否定注釈、廃止IDを除外。順位同率はORPHA番号順。開発に新版を使わない。",
+      "en": "Use terms present in the earlier ontology. Exclude modifiers, negated annotations and obsolete IDs. Break ties by numeric ORPHA ID. No tuning on the new release."
+    },
+    "known": {
+      "ja": "HPOは疾患表現型の標準化と意味的な類似性の計算に用いられている。",
+      "en": "HPO supports standardized phenotypes and ontology-based similarity calculations."
+    },
+    "gap": {
+      "ja": "将来追加された注釈で検索する時点分割で、既存の疾患をどの程度回収できるかを採点する。",
+      "en": "The task measures retrieval of known disorders from later additions to their profiles."
+    },
+    "criteria": {
+      "ja": "基準は旧版のis_a祖先閉包のJaccard係数（HP:0000001を除外）。MRRを0.03以上改善、疾患単位の対応95%区間下限>0。適格30疾患未満は保留。",
+      "en": "Improve MRR by ≥0.03 over Jaccard of earlier is_a ancestor closures excluding HP:0000001, with a positive paired disease-bootstrap lower 95% bound. Require ≥30 eligible disorders."
+    },
+    "metrics": {
+      "ja": "MRR、Recall@10、適格疾患数、新規用語数。",
+      "en": "MRR, recall@10, eligible disorder count and query-term count."
+    },
+    "importance": {
+      "ja": "患者記録を扱わず、表現型検索の時間的な汎化を点検できる。",
+      "en": "Audits temporal generalization without individual medical records."
+    },
+    "verification": {
+      "ja": "2つのリリースに含まれるアノテーション自体の日付とSHA-256を記録。旧版の疾患プロフィール・用語階層を凍結して再計算し、HPOと原注釈の条件を守る。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Record dates and hashes of annotation files inside both releases. Recompute from frozen old profiles and ontology under HPO and source annotation terms. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O013",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "expert",
+    "status": "OPEN",
+    "formula": "u_{is}=f_{is}-\\sum_{j:\\,p(j)=i} f_{js}\\geq0",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Crowd-sourced benchmarking of single-sample tumor subclonal reconstruction",
+        "url": "https://doi.org/10.1038/s41587-024-02250-y",
+        "doi": "10.1038/s41587-024-02250-y"
+      },
+      {
+        "title": "A practical guide to cancer subclonal reconstruction from DNA sequencing",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7867630/"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "同じ測定頻度を説明する腫瘍クローン系統樹の全列挙",
+      "en": "All clonal trees consistent with two bulk frequency profiles"
+    },
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "腫瘍系統推定",
+      "en": "Tumor phylogenetics"
+    },
+    "background": {
+      "ja": "変異頻度が同じでも、複数のクローン系統樹がデータを説明することがある。",
+      "en": "Several clonal trees can reproduce the same aggregate frequency observations."
+    },
+    "definition": {
+      "ja": "根0の割合を両検体で1とする。クラスタA,B,C,D,Eの2検体における保有細胞割合はそれぞれ(.75,.70),(.45,.25),(.26,.38),(.18,.10),(.09,.16)。全ラベル付き根付き樹を考え、各節・各検体で子の割合の和が親以下となる樹を全て数え、解を重複せず列挙する。",
+      "en": "Root 0 has prevalence 1 in both samples. Mutation clusters A,B,C,D,E have respective prevalence pairs (.75,.70),(.45,.25),(.26,.38),(.18,.10),(.09,.16). Count and enumerate every labeled rooted tree for which the sum of direct child prevalences never exceeds the parent in either sample."
+    },
+    "assumptions": {
+      "ja": "再獲得・喪失なし。各変異クラスタは一度だけ生じる。観測はノイズのない細胞割合で、リードの生の対立遺伝子頻度ではない。",
+      "en": "No recurrent gains or losses. Each cluster arises once. Observations are exact cell prevalences, distinct from raw read allele fractions."
+    },
+    "known": {
+      "ja": "バルク試料でのサブクローン系統推定は非一意になる場合があり、再構成アルゴリズムの比較が行われている。",
+      "en": "Bulk subclonal reconstruction may admit multiple topologies, and algorithms have been benchmarked systematically."
+    },
+    "gap": {
+      "ja": "独自の固定入力で、全解を保証するアルゴリズムと、指定された2検体でも識別不能な関係を調べる。",
+      "en": "For this fixed instance, the project asks for a complete solution set and the ancestor relations left ambiguous by two samples."
+    },
+    "criteria": {
+      "ja": "全樹の親配列と個数、全てに共通の祖先関係、各樹を実現する非負の残差頻度を示し、制約の必要十分性を証明。",
+      "en": "Provide all parent arrays, count, invariant ancestor relations and nonnegative residual clone frequencies, with a necessity/sufficiency proof."
+    },
+    "metrics": {
+      "ja": "全列挙との完全一致、重複0。全入力は百分率の整数で処理可能。",
+      "en": "Exact matching with independent enumeration, no duplicate trees, using integer percentage units."
+    },
+    "importance": {
+      "ja": "同じ観測から断定できるクローン関係の限界を明示する。",
+      "en": "Shows which ancestral relationships aggregate samples actually determine."
+    },
+    "verification": {
+      "ja": "親代入の総当たりで閉路・非連結を除外。2検体それぞれで残差を厳密に計算し、子孫の残差和が観測値を復元することを検算。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Independently enumerate parent assignments, reject cycles/disconnected graphs, and verify integer residuals and reconstruction in each sample. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O014",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "intermediate",
+    "status": "OPEN",
+    "formula": "\\mathrm{MAE}=N^{-1}\\sum_{s,t}|r_{st}-\\widehat r_{st}|",
+    "datasets": [
+      {
+        "name": "USCS · CDC WONDER public incidence tables",
+        "url": "https://wonder.cdc.gov/cancer.html"
+      }
+    ],
+    "sources": [
+      {
+        "title": "US Cancer Statistics public information data",
+        "url": "https://wonder.cdc.gov/cancer.html"
+      },
+      {
+        "title": "CDC suppression of rates and counts",
+        "url": "https://www.cdc.gov/united-states-cancer-statistics/technical-notes/suppression.html"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "公開集計から州別大腸がん罹患率を予測する",
+      "en": "Forecast state colorectal cancer incidence from public aggregates"
+    },
+    "disease": {
+      "ja": "大腸がん",
+      "en": "Colorectal cancer"
+    },
+    "field": {
+      "ja": "がん疫学",
+      "en": "Cancer epidemiology"
+    },
+    "background": {
+      "ja": "公衆衛生の集計値は地域ごとに推移が異なり、将来年での予測評価が必要になる。",
+      "en": "Regional cancer incidence trends differ and require evaluation in future years."
+    },
+    "definition": {
+      "ja": "CDC WONDERのUSCS 1999–2023において州×年、全性・全年齢・全人種、Colon and Rectumの年齢調整罹患率を使う。50州をFIPSでソートし、0始まり順位 mod 5=0 を検証州とする。開発州の2015–2019年のみで方式を固定。検証州の同期間の率から2021–2023年を一括予測する。",
+      "en": "From USCS 1999–2023 on CDC WONDER, query state/year age-adjusted colon and rectum incidence, all sexes, ages and races. Sort the 50 states by FIPS and reserve zero-based index mod 5=0. Develop using 2015–2019 in other states only. Using the held-out states’ own 2015–2019 rates as inputs, forecast 2021–2023 at once."
+    },
+    "assumptions": {
+      "ja": "同一リリース、米2000年標準人口。公表済みの率のみ。抑制値・欠測は対象外、再構成しない。2020年を入力にも評価にも使わない。",
+      "en": "Use a single release and the 2000 US standard population. Only published rates may be used. Exclude suppressed/missing cells without reconstruction. Omit 2020 from both inputs and evaluation."
+    },
+    "known": {
+      "ja": "CDCとNCIは地域・年別の集計を提供し、小数症例に対する抑制規則を設けている。",
+      "en": "CDC and NCI supply aggregate rates with suppression rules for small counts."
+    },
+    "gap": {
+      "ja": "事前に保留した州と年で直近率の持続モデルを上回るかを比較する。",
+      "en": "The challenge tests whether a forecast beats persistence in reserved states and future years."
+    },
+    "criteria": {
+      "ja": "2019年の州別率を一定とする基準より外部MAEを10%以上改善し、州単位の対応95%区間で改善。適格8州以上。",
+      "en": "Reduce held-out MAE ≥10% versus a fixed 2019 state-rate baseline with a positive paired state-bootstrap 95% lower bound for improvement. Require ≥8 eligible states."
+    },
+    "metrics": {
+      "ja": "人口10万対罹患率の平均絶対誤差、州別差、完全な州・年数。",
+      "en": "MAE in cases per 100,000, per-state differences and complete state-year counts."
+    },
+    "importance": {
+      "ja": "個票を収集せず、時間・地域をまたぐ予測の妥当性を測れる。",
+      "en": "Measures spatiotemporal generalization using only published aggregates."
+    },
+    "verification": {
+      "ja": "照会条件・取得日・集計ファイルハッシュを固定。検証の目的年の率と説明変数の作成時点を監査し、地域単位で再標本化。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Record query settings, retrieval date and table hash. Audit outcome-year masking and feature dates, and resample at state level. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O015",
+    "type": "B",
+    "origin": "benchmark",
+    "difficulty": "intermediate",
+    "status": "OPEN",
+    "formula": "F_{\\mathrm{macro}}=\\frac{1}{9}\\sum_{k=1}^{9}\\frac{2TP_k}{2TP_k+FP_k+FN_k}",
+    "datasets": [
+      {
+        "name": "NCT-CRC-HE-100K and CRC-VAL-HE-7K · Zenodo",
+        "url": "https://zenodo.org/records/1214456"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Predicting survival from colorectal cancer histology slides using deep learning: a retrospective multicenter study",
+        "url": "https://doi.org/10.1371/journal.pmed.1002730",
+        "doi": "10.1371/journal.pmed.1002730"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "小型モデルで大腸がん組織の9分類を外部評価する",
+      "en": "External nine-class colorectal tissue classification on a budget"
+    },
+    "disease": {
+      "ja": "大腸がん",
+      "en": "Colorectal cancer"
+    },
+    "field": {
+      "ja": "計算病理学",
+      "en": "Computational pathology"
+    },
+    "background": {
+      "ja": "組織画像の分類性能はデータ分割とモデル規模に左右される。",
+      "en": "Histology classification performance depends on the evaluation split and model size."
+    },
+    "definition": {
+      "ja": "NCT-CRC-HE-100Kの正規化画像だけで開発し、CRC-VAL-HE-7Kの9組織分類を行う。保存モデル上限5 MiB。対照は各画像のRGB各16ビンの正規化ヒストグラムを連結し、その学習クラス別平均までのユークリッド距離で分類する最近傍重心法。",
+      "en": "Develop using normalized NCT-CRC-HE-100K only and classify nine tissue types in independent CRC-VAL-HE-7K. Limit the complete saved model to 5 MiB. Baseline: concatenate normalized 16-bin R, G and B histograms and pick the nearest training-class mean by Euclidean distance."
+    },
+    "assumptions": {
+      "ja": "公開タイルのみ。追加データ・事前学習済み重み・検証データによるモデル選定なし。カスタム学習済みテーブルもサイズに含める。",
+      "en": "Use published image tiles only. No external data, pretrained weights or selection on validation images. Count all learned lookup tables toward the size cap."
+    },
+    "known": {
+      "ja": "Katherらは独立検証コホートで9種の組織を分類した。組織ラベルはがんの病期や患者転帰を表さない。",
+      "en": "Kather et al. classified nine tissues in an independent cohort. Tissue labels refer to morphology, rather than stage or patient outcome."
+    },
+    "gap": {
+      "ja": "固定アーカイブ上で、5 MiB以下のゼロから学習したモデルの性能を測る。",
+      "en": "This benchmark measures external performance of a model trained from scratch within a fixed storage budget."
+    },
+    "criteria": {
+      "ja": "独立セット全体でmacro-F1≥0.85かつ対照より0.05以上改善。9クラスの混同行列とモデルサイズを公開。有限アーカイブについてのみ判定。",
+      "en": "On the complete external archive, require macro-F1≥0.85 and ≥0.05 improvement over baseline. Report the nine-class confusion matrix and model bytes; the decision concerns this finite archive only."
+    },
+    "metrics": {
+      "ja": "macro-F1、クラス別再現率、モデル容量、推論1枚あたりの時間と計測環境。",
+      "en": "Macro-F1, class recalls, model bytes and hardware-specific time per image."
+    },
+    "importance": {
+      "ja": "計算資源が限られた参加者でも病理画像モデルの外部性能を比較できる。",
+      "en": "Makes external histology benchmarking accessible under a modest model budget."
+    },
+    "verification": {
+      "ja": "独立者が配布元チェックサムと重複タイルを検査し再採点。スライドIDが利用できなければタイル独立を仮定した信頼区間は報告しない。公開物には集計とコードのみを含める。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "An independent reviewer verifies archive checksums, checks duplicate tiles and scores predictions. Without slide identifiers, omit confidence intervals assuming tile independence. Publish only aggregates and code. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O016",
+    "type": "A",
+    "origin": "project",
+    "difficulty": "expert",
+    "status": "OPEN",
+    "formula": "P_0=h S_1^2+(1-h)S_2^2,\\quad P_2=h(1-S_1)^2+(1-h)(1-S_2)^2",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Mutation and cancer: statistical study of retinoblastoma",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/5279523/"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "title": {
+      "ja": "網膜芽細胞腫の二段階モデルで潜在群を識別できるか",
+      "en": "Identifying latent groups in a two-stage retinoblastoma model"
+    },
+    "disease": {
+      "ja": "網膜芽細胞腫",
+      "en": "Retinoblastoma"
+    },
+    "field": {
+      "ja": "数理腫瘍学",
+      "en": "Mathematical oncology"
+    },
+    "background": {
+      "ja": "片側・両側に現れる時期は二段階発生仮説の古典的な手がかりとなった。",
+      "en": "Timing and laterality were key observations behind the classic two-event hypothesis."
+    },
+    "definition": {
+      "ja": "潜在群Hの割合hでは各眼の待ち時間は独立な率λの指数分布、残りは各眼で独立な率μの指数2段階の和とする。群を固定すると左右は独立。全時刻tでの「未発生の眼が2個」の確率P₀(t)と「両眼に発生」の確率P₂(t)から、(h,λ,μ)の観測同値類を全て求める。",
+      "en": "A latent fraction h has independent exponential waiting times of rate λ per eye. In the remaining group each eye follows the sum of two independent exponential stages of common rate μ. Eyes are independent given group. Characterize all triples (h,λ,μ) producing identical curves for neither eye affected P₀(t) and both affected P₂(t) at every t≥0."
+    },
+    "assumptions": {
+      "ja": "S₁(t)=exp(−λt)、S₂(t)=exp(−μt)(1+μt)。0≤h≤1、λ,μ>0。出生時刻を共通の原点とし、打切り・測定誤差のない理想モデルとする。",
+      "en": "S₁(t)=exp(−λt), S₂(t)=exp(−μt)(1+μt), 0≤h≤1, λ,μ>0. Take birth as time zero with no censoring or measurement error."
+    },
+    "known": {
+      "ja": "Knudsonは網膜芽細胞腫の症例に基づく二段階発生仮説を提唱した。ここでの混合分布と眼ごとの独立性は独自の単純化。",
+      "en": "Knudson proposed a two-event account based on retinoblastoma cases. The mixture distributions and conditional independence here are project simplifications."
+    },
+    "gap": {
+      "ja": "理想化した2本の観測曲線から潜在群の混合比と段階速度が一意に復元できる条件を問う。",
+      "en": "This task asks when two idealized observable curves identify group proportions and stage rates."
+    },
+    "criteria": {
+      "ja": "0<h<1、h=0、h=1、λ=μを含む同値類の必要十分条件を証明し、識別可能な量について決定的な復元手順を示す。",
+      "en": "Prove necessary and sufficient equivalence conditions including 0<h<1, h=0, h=1 and λ=μ. Give a deterministic recovery procedure for identifiable quantities."
+    },
+    "metrics": {
+      "ja": "全境界ケースの網羅、観測写像の両方向の証明。",
+      "en": "Complete coverage of parameter boundaries and a two-direction proof of the observation map."
+    },
+    "importance": {
+      "ja": "理想化モデルの情報限界を調べることで、形だけ合う曲線への過剰解釈を避けられる。",
+      "en": "Maps the information content of idealized incidence curves."
+    },
+    "verification": {
+      "ja": "両眼数の確率和と端点を確認し、指数多項式の独立性又はラプラス変換で同値性を独立に検算する。小児患者のリスク推定には用いない。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+      "en": "Check endpoints and probability normalization, then verify equivalence via exponential-polynomial independence or Laplace transforms. Scope is model identifiability. Run verification/oncology.py --formats to inspect the local checker input."
+    },
+    "verificationCode": "verification/oncology.py"
+  },
+  {
+    "id": "MS-O017",
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "checked": "2026-12-08",
+    "history": [],
+    "formula": "\\Delta=\\operatorname{mean}_{d}\\bigl[\\mathrm{AP}_d(s)-\\mathrm{AP}_d(b)\\bigr]",
+    "verificationCode": "verification/oncology.py",
+    "title": {
+      "ja": "既存薬の細胞応答から後に記録されたヒト標的を推定できるか",
+      "en": "Can cell-response profiles anticipate later evidence for human drug targets?"
+    },
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "創薬・機序仮説",
+      "en": "Drug discovery and mechanisms"
+    },
+    "background": {
+      "ja": "既存薬の細胞応答は共有する分子標的を反映し得るが、応答の類似だけでは直接結合を証明できない。",
+      "en": "Similar cell responses can reflect shared drug targets. Profile similarity alone cannot establish binding."
+    },
+    "definition": {
+      "ja": "仮説は、公開PRISM応答が似た承認済み薬には共通するヒト標的が多いこと。ChEMBL 34で最大開発相4の親低分子のみ。標的は同版で承認済み抗腫瘍薬（ATC L01）の作用機序に掲載されたヒト単一タンパク質に限定。ある薬剤と標的について、旧版で結合根拠のある他薬とのPRISM一次スクリーニング応答順位相関の最大値を候補スコアにする。",
+      "en": "Hypothesis: approved drugs with similar PRISM response profiles share human targets. Use parent small molecules with maximum phase 4 in ChEMBL 34. Restrict targets to human single proteins annotated as mechanism targets for ATC L01 antineoplastics in that release. Score a drug–target pair by its highest PRISM primary-profile Spearman correlation with another earlier binder of the target."
+    },
+    "assumptions": {
+      "ja": "薬剤は完全InChIKeyで照合し、共通の細胞株50以上。ChEMBLの直接結合アッセイ（B、confidence 9、標準関係=、Ki/Kd）を使う。陽性pChEMBL≥6、陰性≤5。複数値は中央値、両極端が混在するペアは除外。未測定を陰性にしない。",
+      "en": "Match drugs by full InChIKey and require ≥50 shared cell lines. Use direct binding assays (type B, confidence 9, relation =, Ki/Kd). Positive pChEMBL≥6, negative ≤5. Use the median, excluding pairs with observations in both extremes. Untested pairs are unlabeled."
+    },
+    "known": {
+      "ja": "PRISMは既存化合物の細胞応答を、ChEMBLは出典・測定条件を伴う活性記録を公開している。",
+      "en": "PRISM provides existing compound response profiles, and ChEMBL archives assay records with their provenance."
+    },
+    "gap": {
+      "ja": "細胞応答の類似性から、旧版には標的・活性として登録のなかった組合せの後日の結合根拠を識別できるかを問う。",
+      "en": "The project tests whether profile similarity discriminates later binding evidence for pairs absent as both targets and activities from the earlier release."
+    },
+    "criteria": {
+      "ja": "3点を固定する。評価はChEMBL 36の追加レコードで、2025年以降の原著にあるペアのみ。各薬で陽性・陰性を1つ以上含み、5薬以上で薬別AP平均が標的頻度基準より0.05以上高く、薬単位の対応95%区間下限>0なら計算上の支持。未確認ペアは仮説のままとする。",
+      "en": "Evaluate ChEMBL 36 additions from original papers dated 2025 or later. Require both positive and negative pairs per drug, at least five eligible drugs, mean AP improvement ≥0.05 over target prevalence and a paired drug-bootstrap 95% lower bound above zero. Unconfirmed pairs remain hypotheses."
+    },
+    "metrics": {
+      "ja": "薬別APの平均、旧版の各標的の陽性薬数をスコアとする基準との差、評価対象数と未測定数。",
+      "en": "Mean per-drug AP, difference against the count of positive drugs per target in the old release, eligible and unmeasured counts."
+    },
+    "importance": {
+      "ja": "既存データだけで、薬剤再利用の候補づけが後日の分子根拠に結びつく範囲を測れる。",
+      "en": "Measures how often a repurposing hypothesis anticipates independent molecular evidence."
+    },
+    "verification": {
+      "ja": "PRISM元表とChEMBL二版のハッシュ、構造と標的の照合、原著の出版日を確認。旧版と同じ文献・重複試験を除外し、候補に旧版の結合記録がある場合は除く。機序や治療効果を解決済みにしない。verification/oncology.py --formats で採点入力を確認。",
+      "en": "Verify hashes of PRISM and both ChEMBL releases, target/structure mappings and source publication dates. Remove duplicated assays/papers and all candidate pairs already represented in release 34. The result concerns retrospective biochemical evidence; treatment effects require separate evidence. Use verification/oncology.py --formats."
+    },
+    "datasets": [
+      {
+        "name": "PRISM · original primary-screen response matrix",
+        "url": "https://depmap.org/repurposing/"
+      },
+      {
+        "name": "ChEMBL 34",
+        "url": "https://doi.org/10.6019/CHEMBL.database.34"
+      },
+      {
+        "name": "ChEMBL 36",
+        "url": "https://doi.org/10.6019/CHEMBL.database.36"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Discovering the anticancer potential of non-oncology drugs by systematic viability profiling",
+        "doi": "10.1038/s43018-019-0018-6",
+        "url": "https://doi.org/10.1038/s43018-019-0018-6"
+      },
+      {
+        "title": "The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods",
+        "doi": "10.1093/nar/gkad1004",
+        "url": "https://doi.org/10.1093/nar/gkad1004"
+      },
+      {
+        "title": "ChEMBL release downloads and DOI inventory",
+        "url": "https://chembl.gitbook.io/chembl-interface-documentation/downloads"
+      }
+    ]
+  }
+]

@@ -1,0 +1,746 @@
+[
+  {
+    "id": "MS-H001",
+    "type": "C",
+    "difficulty": "advanced",
+    "origin": "literature",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "Q=\\frac{r_{35-39,2015-19}/r_{60-64,2015-19}}{r_{35-39,2000-04}/r_{60-64,2000-04}}",
+    "datasets": [
+      {
+        "name": "NORDCAN 2.0 · aggregate incidence and population by age, country, sex and period",
+        "url": "https://nordcan.iarc.who.int/en/dataviz"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cancer Grand Challenges · Early-onset cancers",
+        "url": "https://www.cancergrandchallenges.org/challenges/active-challenges/early-onset-cancers"
+      },
+      {
+        "title": "Colorectal cancer incidence trends in younger versus older adults: an analysis of population-based cancer registry data",
+        "url": "https://doi.org/10.1016/S1470-2045(24)00600-4",
+        "doi": "10.1016/S1470-2045(24)00600-4"
+      },
+      {
+        "title": "IARC · Increase of early-onset colorectal cancer: a cohort effect",
+        "url": "https://www.iarc.who.int/news-events/increase-of-early-onset-colorectal-cancer-a-cohort-effect/"
+      }
+    ],
+    "history": [],
+    "verificationCode": "verification/hematology_priorities.py",
+    "title": {
+      "ja": "若年発症大腸がんの増加を何が説明するか",
+      "en": "What explains increasing early-onset colorectal cancer?"
+    },
+    "disease": {
+      "ja": "若年発症大腸がん",
+      "en": "Early-onset colorectal cancer"
+    },
+    "field": {
+      "ja": "がん疫学",
+      "en": "Cancer epidemiology"
+    },
+    "background": {
+      "ja": "Cancer Grand ChallengesのPROSPECTは若年発症がんの増加理由を研究している。ここでは原因候補が説明すべき年齢別の地域パターンを定量化する。",
+      "en": "PROSPECT is investigating why early-onset cancers are increasing. This contribution quantifies age-specific patterns that causal explanations must accommodate."
+    },
+    "definition": {
+      "ja": "NORDCANでデンマークの大腸（結腸＋直腸）がん、男性・女性別に、35–39歳と60–64歳の罹患率の比を2000–2004年と2015–2019年で比較する。同じコードを修正せずノルウェーで反復。分子は症例数合計、分母は同じ期間の延べ人口。",
+      "en": "For colorectal cancer (colon plus rectum), compute age-specific incidence rate ratios for 35–39 versus 60–64 in Denmark by recorded sex, comparing 2000–2004 to 2015–2019. Repeat unchanged in Norway. Sum incident cases and corresponding person-years within each period."
+    },
+    "assumptions": {
+      "ja": "年齢・国・性別・部位の定義を2期間で揃える。抑制値を推定しない。登録・検診・診断行動の変化を別記する。",
+      "en": "Harmonize age, country, sex and tumor definitions across periods. Preserve suppressed cells. Document screening, diagnosis and registration changes."
+    },
+    "known": {
+      "ja": "50カ国の調査や年齢・時代・出生コホート解析で、国や年齢により異なる増加が観察されている。",
+      "en": "A 50-country analysis and age-period-cohort work have found trends differing across countries and ages."
+    },
+    "gap": {
+      "ja": "増加の原因は現行の共同研究課題。2国の年齢対比は、この原因仮説を制約する独自の部分検証。",
+      "en": "The causes remain an active consortium question. The two-country age contrast is a project-defined partial test."
+    },
+    "criteria": {
+      "ja": "国・性別4通りの比と対数ポアソン区間を二重抽出で再現し、Q>1が両国で同方向か報告する。因果説明の解決には曝露・検診を識別する別の証拠が必要。",
+      "en": "Independently reproduce all four ratios and log-Poisson intervals; report whether both countries agree on Q>1 for each sex. Causal resolution requires evidence separating exposure, screening and ascertainment."
+    },
+    "metrics": {
+      "ja": "各セルの件数・延べ人口、比の比、95%区間（層別探索）、国間の方向一致。",
+      "en": "Case counts, person-years, ratio of ratios, descriptive 95% intervals and direction across countries."
+    },
+    "importance": {
+      "ja": "既知の罹患率増加から、どの集団で増えているのかを厳密に切り分けられる。",
+      "en": "Defines demographic patterns that any proposed explanation must fit."
+    },
+    "verification": {
+      "ja": "NORDCANの版、検索条件、両国のエクスポートのハッシュを記録。低頻度セルは保留。配布条件に従い入力表を転載せず派生統計を示す。",
+      "en": "Log the NORDCAN version, query and hashes. Mark suppressed/zero cells as non-estimable. Cite the source under its terms and share derived statistics."
+    }
+  },
+  {
+    "id": "MS-H002",
+    "type": "C",
+    "difficulty": "advanced",
+    "origin": "literature",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "(\\Delta M_j,\\Delta G_j)=(M_{j,I}-M_{j,C},G_{j,I}-G_{j,C})",
+    "datasets": [
+      {
+        "name": "ROMANA 1 and 2 · published aggregate efficacy outcomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26906526/"
+      },
+      {
+        "name": "Gastric cancer trial · published aggregate changes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12572812/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cancer Grand Challenges · Cachexia",
+        "url": "https://www.cancergrandchallenges.org/challenges/active-challenges/cachexia"
+      },
+      {
+        "title": "Anamorelin in patients with non-small-cell lung cancer and cachexia (ROMANA 1 and ROMANA 2)",
+        "url": "https://doi.org/10.1016/S1470-2045(15)00558-6",
+        "doi": "10.1016/S1470-2045(15)00558-6"
+      },
+      {
+        "title": "Efficacy and safety of anamorelin for cancer cachexia in patients with unresectable or recurrent gastric cancer",
+        "url": "https://doi.org/10.1016/j.eclinm.2025.103500",
+        "doi": "10.1016/j.eclinm.2025.103500"
+      }
+    ],
+    "history": [],
+    "verificationCode": "verification/hematology_priorities.py",
+    "title": {
+      "ja": "がん悪液質で体重・筋量と身体機能はともに回復するか",
+      "en": "Can wasting and physical function in cancer cachexia recover together?"
+    },
+    "disease": {
+      "ja": "がん悪液質",
+      "en": "Cancer cachexia"
+    },
+    "field": {
+      "ja": "アウトカム研究",
+      "en": "Outcomes research"
+    },
+    "background": {
+      "ja": "Cancer Grand ChallengesのCANCANは悪液質と身体機能低下の解明・改善を研究している。体組成と機能を別々に測る必要がある。",
+      "en": "CANCAN studies wasting and declining physical performance in cancer cachexia. Body composition and function are distinct outcomes."
+    },
+    "definition": {
+      "ja": "ROMANA 1・2を独立試験として抽出し、胃がんでの2025年公表無作為試験を外部対照にする。各試験の主要評価時点（肺12週、胃8週）で、除脂肪体重と握力について介入群と対照群の変化の差を抽出。平均と中央値は原著の種類を保つ。",
+      "en": "Extract ROMANA 1 and 2 individually and use the independently published 2025 gastric cancer randomized trial for external comparison. At the primary time point (12 weeks lung; 8 weeks gastric), extract between-arm differences in change for lean mass and handgrip strength. Preserve original mean/median estimands."
+    },
+    "assumptions": {
+      "ja": "両端点とも大きい値を改善方向とする。脱落・測定法・解析集団を記録。平均と中央値、8週と12週の差をプールしない。",
+      "en": "Orient both endpoints toward improvement. Record attrition, instruments and analysis populations. Keep means, medians and time horizons separate."
+    },
+    "known": {
+      "ja": "ROMANAは筋量と握力を別々に評価した。胃がんの後続試験にも両指標がある。",
+      "en": "ROMANA reported separate mass and strength outcomes. A later gastric cancer trial reported both as well."
+    },
+    "gap": {
+      "ja": "筋量を改善する介入が機能にも意味のある利益をもたらす条件は、広い未解決課題の一部。3試験では試験レベルの整合性を調べる。",
+      "en": "When changes in mass yield meaningful functional benefit remains part of the broad question. The three trials identify concordance at trial level only."
+    },
+    "criteria": {
+      "ja": "比較可能な3試験それぞれの効果方向・公表区間・欠測を照合し、両方が正か、方向不一致か、計算不能かを識別する。機能の推定が不精確なら未確定とし、患者ごとの相関や代替性を結論しない。",
+      "en": "Reproduce paired effect directions, reported intervals and missingness per trial. Classify positive concordance, discordance or indeterminacy. Imprecise strength estimates remain inconclusive; trial aggregates cannot establish individual surrogacy."
+    },
+    "metrics": {
+      "ja": "試験別のkg差と握力差、区間、整合試験数。区間不明は空欄。",
+      "en": "Per-trial differences in lean mass and handgrip, intervals, and count of concordant trials. Mark unavailable intervals missing."
+    },
+    "importance": {
+      "ja": "体格の変化を機能回復と同一視しない評価につながる。",
+      "en": "Separates changes in body composition from meaningful functional recovery."
+    },
+    "verification": {
+      "ja": "試験ID・母数を原著と照合し重複の統合解析を除く。群別の値しかない場合、群間差の区間や有意性を創作しない。",
+      "en": "Check trial IDs and denominators; exclude pooled reanalyses. If only arm estimates are available, leave unavailable between-arm uncertainty unfilled."
+    }
+  },
+  {
+    "id": "MS-H003",
+    "type": "C",
+    "difficulty": "expert",
+    "origin": "literature",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "x_j=\\log OR_{j,\\mathrm{MRD-CR}},\\qquad y_j=-\\log HR_{j,\\mathrm{OS}}",
+    "datasets": [
+      {
+        "name": "PubMed · bibliographic search and full-text links",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/"
+      },
+      {
+        "name": "ClinicalTrials.gov · study-level protocol and aggregate results",
+        "url": "https://clinicaltrials.gov/data-api/api"
+      }
+    ],
+    "sources": [
+      {
+        "title": "2025 update on MRD in acute myeloid leukemia: a consensus document from the ELN-DAVID MRD Working Party",
+        "url": "https://doi.org/10.1182/blood.2025031480",
+        "doi": "10.1182/blood.2025031480"
+      },
+      {
+        "title": "Measurable residual disease assessment as an early end point of treatment efficacy in acute myeloid leukemia: a multinational PETHEMA study",
+        "url": "https://doi.org/10.1038/s41375-026-03153-4",
+        "doi": "10.1038/s41375-026-03153-4"
+      },
+      {
+        "title": "MPAACT consortium perspectives on MRD as a surrogate end point",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203635/"
+      }
+    ],
+    "history": [],
+    "verificationCode": "verification/hematology_priorities.py",
+    "title": {
+      "ja": "急性骨髄性白血病で残存病変の陰性化は生存利益の代替指標になるか",
+      "en": "Can MRD negativity serve as a surrogate for survival benefit in AML?"
+    },
+    "disease": {
+      "ja": "急性骨髄性白血病",
+      "en": "Acute myeloid leukemia"
+    },
+    "field": {
+      "ja": "血液腫瘍学",
+      "en": "Hematologic oncology"
+    },
+    "background": {
+      "ja": "ELN–DAVIDのコンセンサスはMRDを潜在的な生存の代替指標として位置付ける。予後因子としての関連だけでは、治療間の生存差を予測できるとは限らない。",
+      "en": "ELN–DAVID identifies MRD as a potential survival surrogate. Individual prognosis and prediction of between-treatment survival differences are distinct estimands."
+    },
+    "definition": {
+      "ja": "2026年12月8日までに公開された成人新規診断・非APLの無作為化比較試験をPubMedとClinicalTrials.govで検索。主解析は導入1又は2コース後の骨髄フローMRD（陰性閾値0.1%）に固定。ITT全例を分母とした寛解かつMRD陰性の群別件数と、同じ試験全体のOSハザード比を対にする。",
+      "en": "Search PubMed and ClinicalTrials.gov through 2026-12-08 for randomized adult newly diagnosed non-APL AML trials. Primary analysis requires marrow flow MRD at a 0.1% cutoff after one or two induction cycles. Pair arm-level complete-remission-with-MRD-negativity counts on the randomized denominator with the OS hazard ratio from the same trial population."
+    },
+    "assumptions": {
+      "ja": "両指標の集団・群の向きを一致させる。非寛解を陰性扱いしない。測定不能例数を示し、ITTが不明なら主解析から除く。重複集団と異なる測定法は別に扱う。",
+      "en": "Align populations and arm direction for both endpoints. Nonremission is not an MRD-negative response. Record missing assays; exclude unavailable ITT denominators. Separate overlapping cohorts and different assay methods."
+    },
+    "known": {
+      "ja": "PETHEMAの2026年報告は臨床集団でMRDと予後の関連を評価した。コンソーシアムは複数治療にわたる代替性の検証を継続している。",
+      "en": "A 2026 PETHEMA cohort studied MRD and prognosis. Consortium work continues to evaluate surrogacy across treatment comparisons."
+    },
+    "gap": {
+      "ja": "治療がMRD陰性率を改善した幅で生存利益まで予測できるかは、評価法と治療法に依存する未解決点。",
+      "en": "Whether an improvement in MRD response predicts the size of a survival benefit across regimens is an unresolved context-dependent question."
+    },
+    "criteria": {
+      "ja": "主解析の相関、試験を一つずつ除いた予測誤差、yを他試験の平均とする比較基準を再現する。独立比較8件未満は不足とする。どの結果も単独で代替指標の承認や一般的妥当性を確定しない。",
+      "en": "Reproduce the trial-effect correlation, leave-one-trial-out prediction error and an intercept-only training-mean baseline. Fewer than eight independent comparisons is insufficient. These results do not establish broad or regulatory surrogacy."
+    },
+    "metrics": {
+      "ja": "独立試験数、Pearson相関、交差検証平均二乗誤差と定数基準。全群に0.5を加えたオッズ比を用いる。",
+      "en": "Independent trial count, Pearson correlation and LOOCV MSE versus intercept-only. Use a 0.5 correction in every odds-ratio cell."
+    },
+    "importance": {
+      "ja": "臨床試験を短縮する候補指標が、どの条件まで役立つかを問える。",
+      "en": "Quantifies a limitation of candidate early endpoints used in trial design."
+    },
+    "verification": {
+      "ja": "試験登録・論文・集計表の抽出値を二人で照合。対数MRDオッズ比から生存効果の単回帰を各訓練分割内で推定。被験者ごとの生存値は使わない。",
+      "en": "Double-extract trial registration, publications and tables. Fit unweighted OLS to predict survival effect from log MRD odds ratio within each training fold. No participant-level survival records."
+    }
+  },
+  {
+    "id": "MS-H004",
+    "type": "C",
+    "difficulty": "advanced",
+    "origin": "literature",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "F_a(10)=f_a+(1-f_a)h_a,\\quad D=F_{\\mathrm{monitor}}(10)-F_{\\mathrm{usual}}(10)",
+    "datasets": [
+      {
+        "name": "COMET randomized trial · published aggregate event outcomes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11920841/"
+      },
+      {
+        "name": "COMET · NCT02926911",
+        "url": "https://clinicaltrials.gov/study/NCT02926911"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Active Monitoring With or Without Endocrine Therapy for Low-Risk Ductal Carcinoma In Situ: The COMET Randomized Clinical Trial",
+        "url": "https://doi.org/10.1001/jama.2024.26698",
+        "doi": "10.1001/jama.2024.26698"
+      },
+      {
+        "title": "The COMET trial: a phase III randomised controlled clinical trial for low-risk ductal carcinoma in situ",
+        "url": "https://doi.org/10.1136/bmjopen-2018-026797",
+        "doi": "10.1136/bmjopen-2018-026797"
+      },
+      {
+        "title": "Editorial: focus on the COMET trial",
+        "url": "https://doi.org/10.1038/s44276-026-00223-z",
+        "doi": "10.1038/s44276-026-00223-z"
+      }
+    ],
+    "history": [],
+    "verificationCode": "verification/hematology_priorities.py",
+    "title": {
+      "ja": "低リスク非浸潤性乳管がんの経過観察で長期の浸潤リスクはどう変わるか",
+      "en": "What is the long-term invasive risk under monitoring for low-risk DCIS?"
+    },
+    "disease": {
+      "ja": "非浸潤性乳管がん",
+      "en": "Ductal carcinoma in situ"
+    },
+    "field": {
+      "ja": "長期リスク推定",
+      "en": "Long-term risk estimation"
+    },
+    "background": {
+      "ja": "COMETの無作為化比較は2年の結果を報告した。より長い期間の浸潤リスクは別の評価項目。",
+      "en": "COMET reported randomized two-year outcomes. Invasive risk at longer horizons is a distinct endpoint."
+    },
+    "definition": {
+      "ja": "COMET論文の割付群別2年同側浸潤がん累積リスクfₐを固定する。2年に浸潤がん未診断の人が10年までに新規診断される条件付き確率hₐについて、各群で0≤hₐ≤cを仮定し、c=0,0.05,0.10,0.20,1の全てで10年の群間リスク差の鋭い区間を算出する。",
+      "en": "Use randomized-arm two-year ipsilateral invasive diagnosis risks fₐ from COMET. Bound ten-year risk differences given 0≤hₐ≤c, where hₐ is the conditional probability of a new diagnosis by year ten among people without this diagnosis at year two. Evaluate c=0,0.05,0.10,0.20,1."
+    },
+    "assumptions": {
+      "ja": "同側診断を扱い、観測されずに存在する病変は含めない。cはデータによる推定値ではなく仮定。公表された2年推定値を固定した識別幅と標本誤差を区別。",
+      "en": "Use diagnosed ipsilateral events. c is a sensitivity assumption. Separate the identification interval conditional on the published two-year estimates from their sampling uncertainty."
+    },
+    "known": {
+      "ja": "2年の限定的な非劣性評価が公表され、試験計画は長期追跡も定めている。",
+      "en": "The published noninferiority result concerns two years; the protocol also specifies longer follow-up."
+    },
+    "gap": {
+      "ja": "10年における群間差を短期情報だけでは同定できない。ここでは追加仮定の強さとリスク差の幅の関係を調べる。",
+      "en": "Two-year data alone do not identify the ten-year contrast. This contribution measures how the bounds depend on extrapolation assumptions."
+    },
+    "criteria": {
+      "ja": "各cで上下界と達成例を示し、2年推定値を原著に照合する。長期比較の臨床的な答えには適切な追跡とイベント判定が必要。",
+      "en": "For every c, return attainable bounds and verify two-year inputs against the original report. Clinical resolution needs suitable follow-up and event ascertainment."
+    },
+    "metrics": {
+      "ja": "群間リスク差の識別区間、幅、差の符号が決まるか。",
+      "en": "Risk-difference identification interval, width and whether its sign is identified."
+    },
+    "importance": {
+      "ja": "短い追跡を長期の治療判断に読み替えた場合の不確実性を可視化する。",
+      "en": "Quantifies uncertainty involved in extending short follow-up to long-term conclusions."
+    },
+    "verification": {
+      "ja": "2群のhの4隅を独立計算。追跡期間・解析対象・クロスオーバーを原著から記録し、実測の10年リスクと表記しない。",
+      "en": "Independently enumerate the four corners for h across arms and audit follow-up, analysis population and crossover. Label extrapolations as bounds."
+    }
+  },
+  {
+    "id": "MS-H005",
+    "type": "B",
+    "difficulty": "advanced",
+    "origin": "literature",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "p\\in\\left[\\frac{F}{N},\\frac{F+U}{N}\\right]",
+    "datasets": [
+      {
+        "name": "ClinicalTrials.gov · study-level protocol and aggregate results",
+        "url": "https://clinicaltrials.gov/data-api/api"
+      }
+    ],
+    "sources": [
+      {
+        "title": "More Than Half the Population, Less Than Half the Evidence: Findings and Recommendations From the National Bleeding Disorders Foundation Research Roundtable",
+        "url": "https://doi.org/10.1111/hae.70432",
+        "doi": "10.1111/hae.70432"
+      },
+      {
+        "title": "The XX Factor in Hemophilia: Diagnostic, Therapeutic, and Research Gaps for Women and Girls",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42533850/"
+      },
+      {
+        "title": "ClinicalTrials.gov · how to read study results",
+        "url": "https://clinicaltrials.gov/study-basics/how-to-read-study-results"
+      }
+    ],
+    "history": [],
+    "verificationCode": "verification/hematology_priorities.py",
+    "title": {
+      "ja": "女性・女児の血友病について試験結果の証拠不足をどう埋めるか",
+      "en": "Where are trial evidence gaps for women and girls with hemophilia?"
+    },
+    "disease": {
+      "ja": "血友病A・B",
+      "en": "Hemophilia A and B"
+    },
+    "field": {
+      "ja": "研究デザイン・公平性",
+      "en": "Study design and equity"
+    },
+    "background": {
+      "ja": "National Bleeding Disorders Foundationの専門家会議は、試験への参加条件と結果指標が女性の臨床的特徴を扱いきれていないと報告した。",
+      "en": "The National Bleeding Disorders Foundation roundtable identified shortcomings in eligibility and outcome coverage for female participants."
+    },
+    "definition": {
+      "ja": "ClinicalTrials.govで血友病A/Bの先天性患者を対象に、2015–2024年に試験開始、2026年12月8日までに完了・集計結果公表となった介入試験を収集。全性別を登録可能とした試験に限定し、参加者数と性別集計から女性として報告された割合、その割合が判定不能な人数を研究単位で記録する。",
+      "en": "Identify interventional trials in congenital hemophilia A/B started in 2015–2024, completed, with aggregate results available by 2026-12-08. Among trials open to all recorded sexes, extract total enrollment, baseline counts labeled female and numbers with unresolved sex counts."
+    },
+    "assumptions": {
+      "ja": "試験単位で重複を排除。母数はベースラインの1回だけ計上した全参加者数。登録上のsexを使い性自認を推測しない。クロスオーバーは実人数のみ。男女別不明分はU。",
+      "en": "Deduplicate trials. Denominator counts each baseline participant once. Use the registry’s reported sex categories, with no gender inference. For crossover trials count unique participants and assign unresolved counts to U."
+    },
+    "known": {
+      "ja": "2026年のラウンドテーブルは出血性疾患研究での女性の低い参加と、評価指標を見直す必要性を報告した。",
+      "en": "The 2026 roundtable documented low female participation in bleeding-disorder research and called for changes to outcome selection."
+    },
+    "gap": {
+      "ja": "参加可能としても実際の登録や性別別アウトカムがどこまで報告されるかを、血友病の固定期間で更新可能にする。",
+      "en": "The local audit asks whether inclusive eligibility translates into reported enrollment and sex-disaggregated outcomes in a fixed hemophilia cohort."
+    },
+    "criteria": {
+      "ja": "2015–2019年と2020–2024年開始の2群で下限・上限、適格試験数、臨床主要評価項目を性別に報告した試験数を二重抽出で一致させる。これだけで女性の治療効果は推定できない。",
+      "en": "Independently reproduce lower/upper fractions, eligible trial counts and counts with sex-stratified primary clinical outcomes for the two start periods. This contribution measures reporting; treatment-effect evidence requires appropriate outcome data."
+    },
+    "metrics": {
+      "ja": "女性参加割合の識別範囲、登録可能でも人数不明の試験数、性別別主要転帰の報告率。",
+      "en": "Bounds on female representation, missing-enrollment breakdowns and fraction reporting the primary outcome by sex."
+    },
+    "importance": {
+      "ja": "どの不足が参加条件、実際の登録、結果の報告に生じているかを見分けられる。",
+      "en": "Distinguishes gaps in eligibility, enrollment and outcome reporting."
+    },
+    "verification": {
+      "ja": "検索式、照会日、NCT番号、バージョンと集計結果欄を保存。適格性を独立判定し、結果未公表試験は別件数にする。患者レコードは使用しない。",
+      "en": "Save the query, date, NCT IDs, result versions and aggregate field pointers. Adjudicate eligibility independently; count studies without results separately."
+    }
+  },
+  {
+    "id": "MS-H006",
+    "type": "C",
+    "difficulty": "expert",
+    "origin": "literature",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "D_{jk}(24)=S_j(24)-S_k(24)",
+    "datasets": [
+      {
+        "name": "MRD2STOP · aggregate survival estimates",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458825/"
+      },
+      {
+        "name": "ASCO–Ontario Health · trials and sources",
+        "url": "https://doi.org/10.1200/JCO-25-02587"
+      },
+      {
+        "name": "DRAMMATIC · NCT04071457",
+        "url": "https://clinicaltrials.gov/study/NCT04071457"
+      }
+    ],
+    "sources": [
+      {
+        "title": "How should multiple myeloma research change in a patient-oriented world? Findings and lessons from the pan-Canadian myeloma priority setting partnership",
+        "url": "https://doi.org/10.1186/s40900-023-00476-9",
+        "doi": "10.1186/s40900-023-00476-9"
+      },
+      {
+        "title": "Discontinuation of maintenance therapy in multiple myeloma guided by multimodal measurable residual disease negativity (MRD2STOP)",
+        "url": "https://doi.org/10.1038/s41408-024-01156-x",
+        "doi": "10.1038/s41408-024-01156-x"
+      },
+      {
+        "title": "Treatment of Multiple Myeloma: ASCO–Ontario Health Living Guideline",
+        "url": "https://doi.org/10.1200/JCO-25-02587",
+        "doi": "10.1200/JCO-25-02587"
+      }
+    ],
+    "history": [],
+    "verificationCode": "verification/hematology_priorities.py",
+    "title": {
+      "ja": "多発性骨髄腫の維持療法をどうすれば安全に終了できるか",
+      "en": "When can maintenance therapy safely end in multiple myeloma?"
+    },
+    "disease": {
+      "ja": "多発性骨髄腫",
+      "en": "Multiple myeloma"
+    },
+    "field": {
+      "ja": "血液腫瘍学",
+      "en": "Hematologic oncology"
+    },
+    "background": {
+      "ja": "患者・医療者による優先課題に、病勢制御を保ちながら維持薬を減量・終了する問いがある。MRD陰性を使う中止戦略を扱う研究が進んでいる。",
+      "en": "Patient and clinician research priorities include reducing or stopping medications while preserving disease control. MRD-guided cessation is under study."
+    },
+    "definition": {
+      "ja": "2026年12月8日までのMRD2STOP、GEM2014MAIN及びその後の独立した前向き終了コホートの集計から、中止時点を原点とする無増悪生存（PFS）を抽出する。中止後24カ月の同一エンドポイントを比較。図から読む場合は独立に2回読取り、時点が観測範囲内の場合だけ採用。",
+      "en": "Extract PFS measured from maintenance cessation in MRD2STOP, GEM2014MAIN and subsequent independent prospective stopping cohorts published through 2026-12-08. Compare PFS at 24 months after cessation. Double-digitize published curves only when the horizon is within observed follow-up."
+    },
+    "assumptions": {
+      "ja": "対象は中止前の維持期間が1年以上で、その時点の骨髄MRD陰性を条件としたコホート。診断・移植・無作為化からのPFSは混ぜない。PET・MRD検出限界、継続対照の有無を記録。",
+      "en": "Require ≥1 year of maintenance and negative marrow MRD at cessation. Exclude survival from diagnosis, transplant or initial randomization. Record PET requirements, assay sensitivity and concurrent control design."
+    },
+    "known": {
+      "ja": "MRD2STOPなどのコホートが中止後経過を報告し、ASCO–Ontario Healthは継続対中止の無作為比較を含む研究を議論している。",
+      "en": "Cessation cohorts such as MRD2STOP reported follow-up. The ASCO–Ontario Health guideline discusses ongoing randomized comparisons of continuing versus stopping."
+    },
+    "gap": {
+      "ja": "選択された中止群の経過から同じ患者が継続した場合の転帰は同定できない。基準の違う研究間で中止後リスクの範囲を確かめる。",
+      "en": "Selected stopping cohorts do not identify counterfactual outcomes under continued therapy. This partial contribution measures between-cohort variability."
+    },
+    "criteria": {
+      "ja": "同じ24カ月時点を持つ独立コホート2件以上について、生存率、報告区間、群間の記述的な差を再現する。時点の異なる3年・4年の率は比較しない。維持療法中止の安全性の認定には割付比較など別の証拠が必要。",
+      "en": "Reproduce 24-month estimates, reported intervals and descriptive differences in ≥2 independent cohorts. Do not compare three- versus four-year rates directly. A safety judgment about stopping requires separate comparative evidence."
+    },
+    "metrics": {
+      "ja": "24カ月のPFS範囲、各群のリスク集合、証拠不足の群数。",
+      "en": "Range of 24-month PFS, numbers at risk and cohorts with inadequate data."
+    },
+    "importance": {
+      "ja": "観察された良好な経過と、治療を終了すること自体の因果効果とを分けて評価する。",
+      "en": "Separates observed outcomes after cessation from the causal effect of stopping."
+    },
+    "verification": {
+      "ja": "中止日を起点に、PFSのイベント定義（進行又は死亡）とリスク集合を確認。曲線読取の2者差が1ポイントを超えれば再抽出し、観測外時点を外挿しない。",
+      "en": "Confirm cessation origin, progression/death endpoint and risk sets. Re-extract discrepancies above one percentage point; do not extrapolate beyond follow-up."
+    }
+  },
+  {
+    "id": "MS-H007",
+    "type": "C",
+    "difficulty": "advanced",
+    "origin": "literature",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "D=\\sum_j (w_{Bj}-w_{Wj})(s_{Bj}+s_{Wj})/2+\\sum_j(w_{Bj}+w_{Wj})(s_{Bj}-s_{Wj})/2",
+    "datasets": [
+      {
+        "name": "NCI SEER · CSR Table 4.13, stage distribution and relative survival",
+        "url": "https://seer.cancer.gov/archive/csr/1975_2016/results_single/sect_04_table.13.pdf"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cancer Grand Challenges · Cancer inequities",
+        "url": "https://www.cancergrandchallenges.org/challenges/active-challenges/cancer-inequities"
+      },
+      {
+        "title": "NCI SEER Cancer Statistics Review 1975–2016 · female breast",
+        "url": "https://seer.cancer.gov/archive/csr/1975_2016/results_merged/sect_04_breast.pdf"
+      }
+    ],
+    "history": [],
+    "verificationCode": "verification/hematology_priorities.py",
+    "title": {
+      "ja": "乳がんの生存格差は診断時病期と病期内の何に由来するか",
+      "en": "What underlies survival inequities across and within breast cancer stages?"
+    },
+    "disease": {
+      "ja": "乳がん",
+      "en": "Breast cancer"
+    },
+    "field": {
+      "ja": "がん疫学・公平性",
+      "en": "Cancer epidemiology and equity"
+    },
+    "background": {
+      "ja": "Cancer Grand ChallengesのSAMBAIは社会的要因などががんの格差に及ぼす仕組みを研究している。公開集計から判断できる最初の問いは、格差のうち記録された病期の構成と関係する部分の大きさである。",
+      "en": "SAMBAI studies how social and other factors contribute to cancer inequities. Published aggregates first allow a descriptive assessment of the contribution of recorded stage mix."
+    },
+    "definition": {
+      "ja": "SEER Cancer Statistics Review 1975–2016のTable 4.13で、2009–2015年の浸潤性女性乳がんについて、表に記載されたBlack・Whiteの2群を比較。病期別の5年相対生存と病期割合から重み付き合成値を作り、Kitagawaの対称分解で病期構成差と病期内差に分ける。50歳未満と50歳以上を別々に計算。",
+      "en": "Use SEER CSR 1975–2016 Table 4.13 for invasive female breast cancer in 2009–2015. Compare the Black and White categories as recorded in the table. Within ages <50 and ≥50 separately, form stage-weighted five-year relative-survival summaries and apply a symmetric Kitagawa decomposition to stage mix and within-stage differences."
+    },
+    "assumptions": {
+      "ja": "限局・領域・遠隔の3病期で群内割合を再正規化し、未確定病期の割合を別記。公表された人種区分は社会的な分類。合成した相対生存は個票から計算した全体の相対生存と一致するとは限らない。",
+      "en": "Renormalize localized, regional and distant-stage fractions within each group and disclose unstaged fractions. Race categories follow the source’s social classification. The synthetic weighted summary can differ from pooled relative survival."
+    },
+    "known": {
+      "ja": "SEERは病期構成や病期別生存の差を公表している。社会的要因と医療アクセス等に関する機序の解明は継続課題。",
+      "en": "SEER reports stage distributions and stage-specific survival. Mechanisms involving social determinants and access remain under investigation."
+    },
+    "gap": {
+      "ja": "記録上の病期構成だけでどの程度の差が記述できるかを調べる。この分解は生物学、差別、介入効果を同定しない。",
+      "en": "This contribution quantifies the descriptive role of stage mix. The decomposition cannot identify biological causes, discrimination or intervention effects."
+    },
+    "criteria": {
+      "ja": "両年齢層について構成差と病期内差の和が固定された合成値の差に10⁻⁸以内で一致し、使用した表の丸め誤差と未知病期を報告する。原因の解明は別のデータと研究デザインを要する。",
+      "en": "For both age groups, independently reproduce the decomposition with identity residual <10⁻⁸ and report rounding and unstaged fractions. Causal resolution requires other data and study designs."
+    },
+    "metrics": {
+      "ja": "病期構成・病期内の寄与（パーセントポイント）、合成値、丸め感度。",
+      "en": "Stage-mix and within-stage contributions in percentage points, synthetic gaps and rounding sensitivity."
+    },
+    "importance": {
+      "ja": "観測される格差のどこに追加調査が必要かを個人データに触れずに絞り込める。",
+      "en": "Locates gaps meriting further investigation without individual records."
+    },
+    "verification": {
+      "ja": "原表の病期分類・年齢・分母を二重抽出。生存率が「>99」等の区間表記なら定数に置換せず範囲として端点を再計算する。",
+      "en": "Double-extract the source stage, age and denominator. Re-evaluate the decomposition over endpoints of interval-coded values such as >99 rather than substituting a single number."
+    }
+  },
+  {
+    "id": "MS-H008",
+    "type": "C",
+    "difficulty": "advanced",
+    "origin": "literature",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "B=\\sum_k\\sqrt{p_kq_k},\\qquad P_e^*(n)=(1-\\mathrm{TV}(p^{\\otimes n},q^{\\otimes n}))/2",
+    "datasets": [
+      {
+        "name": "COSMIC v3.6 · SBS40a · numerical profile",
+        "url": "https://cancer.sanger.ac.uk/signatures/sbs/sbs40a/"
+      },
+      {
+        "name": "COSMIC v3.6 · SBS5 · numerical profile",
+        "url": "https://cancer.sanger.ac.uk/signatures/sbs/sbs5/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cancer Grand Challenges · mechanisms driving mutational signatures",
+        "url": "https://www.cancergrandchallenges.org/mechanisms-driving-mutational-signatures"
+      },
+      {
+        "title": "COSMIC · SBS40a proposed aetiology and provenance",
+        "url": "https://cancer.sanger.ac.uk/signatures/sbs/sbs40a/"
+      },
+      {
+        "title": "COSMIC · SBS5 proposed aetiology and provenance",
+        "url": "https://cancer.sanger.ac.uk/signatures/sbs/sbs5/"
+      }
+    ],
+    "history": [],
+    "verificationCode": "verification/hematology_priorities.py",
+    "title": {
+      "ja": "原因不明の体細胞変異シグネチャーをどこまで識別できるか",
+      "en": "Can unexplained somatic mutation signatures be distinguished reliably?"
+    },
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "がんゲノム統計",
+      "en": "Cancer genome statistics"
+    },
+    "background": {
+      "ja": "Cancer Grand Challengesは起源が説明されていない変異シグネチャーを研究課題とする。COSMIC v3.6はSBS40aとSBS5の提案病因を不明としている。",
+      "en": "Cancer Grand Challenges identifies unexplained mutational signatures as an open challenge. COSMIC v3.6 lists the proposed etiologies of SBS40a and SBS5 as unknown."
+    },
+    "definition": {
+      "ja": "ヒト腫瘍由来の集計プロファイルのみでSBS40aの混在が識別できる理論的限界を調べる。COSMIC v3.6 GRCh37の96区分SBS5をp、SBS40aをs、q=0.9p+0.1sとする。固定変異数n=100,1000,10000で、pかqかを等確率で選んだ場合の最適二値判別誤り率に保証上下界を与える。",
+      "en": "Using only aggregate human tumor profiles, ask how detectable a small SBS40a contribution is. Set p to the 96-channel COSMIC v3.6 GRCh37 SBS5 profile, s to SBS40a and q=0.9p+0.1s. Bound optimal equal-prior classification error between p and q at n=100,1000,10000 mutations."
+    },
+    "assumptions": {
+      "ja": "96区分を同じラベル順で正規化し、条件付き独立・同分布と仮定。これは理想化した二仮説比較。実在組織の背景変動や誤読はモデル外。",
+      "en": "Match and normalize the 96 channels by label. Assume independent identically distributed events conditional on the hypothesis. Other biological sources and measurement noise lie outside this two-hypothesis model."
+    },
+    "known": {
+      "ja": "SBS5は年齢との関連があるものの、その起源はCOSMICでも未確定。集計シグネチャーの数値データが公開されている。",
+      "en": "SBS5 shows age association while its underlying cause remains unresolved in COSMIC. Both numerical aggregate profiles are available."
+    },
+    "gap": {
+      "ja": "シグネチャーの原因解明は学術課題。ここで採点するのは、与えた混合比が理想データから統計的に判別可能かという必要条件。",
+      "en": "The literature question concerns etiology. The scoped computation asks how well even ideal observations could separate two specified mixtures."
+    },
+    "criteria": {
+      "ja": "Bの積分解と全変動距離との関係から各nで誤り率を上下から挟み、保証区間を独立計算で再現する。既存シグネチャーの原因、曝露、疾患機序はこの結果から認定しない。",
+      "en": "Derive and reproduce two-sided affinity/total-variation error bounds at each n. This partial result establishes no etiology, exposure or disease mechanism."
+    },
+    "metrics": {
+      "ja": "Bhattacharyya係数、各nでの下限と上限、数値丸め誤差。",
+      "en": "Bhattacharyya affinity, certified analytical lower/upper expressions and numerical rounding error for each n."
+    },
+    "importance": {
+      "ja": "原因を推定する前に、集計データだけで識別できる信号の限界が分かる。",
+      "en": "Quantifies statistical resolution before biological attribution."
+    },
+    "verification": {
+      "ja": "同じゲノムと版の2列を参加者が公式サイトから取得。チャネルの欠損・順序・和を監査し、利用条件に従い参照表は再配布しない。高精度でBのべきと区間を再計算。",
+      "en": "Participants obtain the two official columns for the identical genome/release, respecting access terms. Check labels, missing cells and normalization. Recompute powers and bounds with high precision; reference matrices are not redistributed."
+    }
+  },
+  {
+    "id": "MS-H009",
+    "type": "C",
+    "difficulty": "expert",
+    "origin": "literature",
+    "status": "OPEN",
+    "checked": "2026-12-08",
+    "formula": "A=(C+T/2)/(E N),\\quad A_{\\mathrm{refined}}\\in[C/(E N),(C+T)/(E N)]",
+    "datasets": [
+      {
+        "name": "Weeks et al. · Figure 3e aggregate risk-tier counts",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10361696/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cancer Grand Challenges · Normal phenotypes",
+        "url": "https://www.cancergrandchallenges.org/challenges/active-challenges/normal-phenotypes"
+      },
+      {
+        "title": "Prediction of risk for myeloid malignancy in clonal hematopoiesis",
+        "url": "https://doi.org/10.1056/EVIDoa2200310",
+        "doi": "10.1056/EVIDoa2200310"
+      },
+      {
+        "title": "Clinical progression of clonal hematopoiesis is determined by a combination of mutation timing, fitness, and clonal structure",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11908133/"
+      }
+    ],
+    "history": [],
+    "verificationCode": "verification/hematology_priorities.py",
+    "title": {
+      "ja": "クローン性造血が骨髄系腫瘍へ移行する個人を識別できるか",
+      "en": "Who with clonal hematopoiesis progresses to a myeloid neoplasm?"
+    },
+    "disease": {
+      "ja": "クローン性造血",
+      "en": "Clonal hematopoiesis"
+    },
+    "field": {
+      "ja": "血液腫瘍学",
+      "en": "Hematologic oncology"
+    },
+    "background": {
+      "ja": "正常に見える組織が、がん関連変異を保有しながらいつ腫瘍へ移行するかはCancer Grand Challengesの課題。造血ではCHRSによるリスク層別化がすでに報告されている。",
+      "en": "Cancer Grand Challenges asks how apparently normal tissues with oncogenic mutations progress. The CHRS already stratifies risk in clonal hematopoiesis."
+    },
+    "definition": {
+      "ja": "WeeksらFigure 3eのDFCI/BWHとPaviaの別々の臨床コホートで、低・中・高CHRS別の人数と追跡中の骨髄系腫瘍イベント数を読む。順序のある3階級で計算した二値AUROCと、階級順を保ったまま階級内を任意に並べ替える際の達成可能なAUROC範囲を集計から求める。",
+      "en": "For each of the separate DFCI/BWH and Pavia cohorts in Weeks et al. Fig. 3e, extract individuals and observed incident myeloid neoplasms per low/intermediate/high CHRS category. Compute binary AUROC of three ordered groups and the sharp range attainable if ties within groups can be resolved arbitrarily while preserving group order."
+    },
+    "assumptions": {
+      "ja": "Eは観測イベント数、Nは非イベント数。Cは高い階級にイベント、低い階級に非イベントを持つ組数、Tは同階級のイベント・非イベント組数。各コホートの観測期間が不均一で右打切りを含む。",
+      "en": "E and N are observed event and nonevent counts. C counts higher-tier events paired with lower-tier nonevents; T counts within-tier event–nonevent pairs. Follow-up differs across and within cohorts and can be censored."
+    },
+    "known": {
+      "ja": "原著は英国データからCHRSを開発し、臨床コホートでも階級別のイベント件数と時間情報を使ったC統計量を報告した。",
+      "en": "The study developed CHRS using UK data and reported category-specific events and time-to-event concordance in clinical cohorts."
+    },
+    "gap": {
+      "ja": "同じ階級内でも誰が進行するのかは未確定。局所課題は、公開された3分類のみから識別し得る情報と失われた順位情報の範囲を測る。",
+      "en": "Progression for individuals within a tier remains uncertain. The local contribution measures how much ordering information the released coarse categories can express."
+    },
+    "criteria": {
+      "ja": "両施設で集計AUROCと鋭い境界を独立再現し、両端点を実現する順序を構成する。右打切りと追跡期間があるため、得た数値はC統計量や固定年限リスクとは呼ばない。",
+      "en": "Reproduce the aggregate AUROC and sharp bounds for both cohorts, exhibiting orderings attaining the endpoints. Because of censoring and varying follow-up, these are not concordance indices or fixed-horizon risks."
+    },
+    "metrics": {
+      "ja": "コホート別の二値AUROC、同順位組数、達成可能な幅、報告された総人数。",
+      "en": "Per-cohort binary AUROC, tied-pair count, range width and reconciled totals."
+    },
+    "importance": {
+      "ja": "既知のリスクスコアが識別できる範囲と、個別の発症過程を説明する問題を区別できる。",
+      "en": "Separates information in a known categorical score from the open question of malignant progression."
+    },
+    "verification": {
+      "ja": "区分ごとの人数と観測イベントをFigure 3eから独立抽出し、全イベント対非イベントの対数と突き合わせる。個人データと個人の遺伝子型は不要。",
+      "en": "Double-extract Figure 3e, verify category totals and reconcile all event–nonevent pairs. Only aggregate counts enter the calculation."
+    }
+  }
+]

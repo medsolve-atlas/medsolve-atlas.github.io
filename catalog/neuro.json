@@ -1,0 +1,1222 @@
+[
+  {
+    "title": {
+      "ja": "限られた観測部位から拡散の起点を識別する",
+      "en": "When do partial observations identify a diffusion seed?"
+    },
+    "disease": {
+      "ja": "アルツハイマー病",
+      "en": "Alzheimer’s disease"
+    },
+    "field": {
+      "ja": "グラフ逆問題",
+      "en": "Graph inverse problems"
+    },
+    "definition": {
+      "ja": "正の有理重みの連結無向グラフで L を組合せラプラシアンとする。既知の有理数 h は 0<h≤1/max degree（重み付き）。単位質量の未知の1頂点と非空の観測集合 S に対し、時刻0からの観測で任意の2起点が区別できる必要十分条件と有限の判定期限を証明せよ。",
+      "en": "Let L be the combinatorial Laplacian of a connected undirected graph with positive rational weights. The known rational step h satisfies 0<h≤1/max weighted degree. For an unknown unit seed on a single vertex and nonempty sensor set S, characterize when the observations starting at time zero distinguish every pair of seeds and prove a finite decision horizon."
+    },
+    "assumptions": {
+      "ja": "頂点数 n≥2。雑音なし、共通の時計、既知のラベル。重複固有値も許す。",
+      "en": "At least two vertices, no noise, common clock and known labels. Repeated eigenvalues are allowed."
+    },
+    "known": {
+      "ja": "認知症のネットワーク拡散と一般の情報源推定は報告済み。",
+      "en": "Dementia network diffusion and general network source localization have published precedents."
+    },
+    "gap": {
+      "ja": "この離散モデルの厳密な提出物を募集する。関連する可観測性の既知定理を正しく適用した提出も可。",
+      "en": "This register seeks an exact derivation for its discrete specification. Correct applications of existing observability theorems qualify."
+    },
+    "criteria": {
+      "ja": "任意の許容グラフに対する両方向の証明、判定期限、区別できない具体的な頂点対と区別できる例を提出し、独立査読を受ける。",
+      "en": "Supply a biconditional and horizon proof for all admissible graphs plus an ambiguous pair and a distinguishable example, with independent review."
+    },
+    "metrics": {
+      "ja": "整数または有理数での判定一致。有限例は一般証明の補足。",
+      "en": "Exact integer or rational agreement on fixtures; finite tests supplement the general proof."
+    },
+    "importance": {
+      "ja": "観測範囲によるモデルの識別限界を明らかにする。",
+      "en": "Identifies measurement limits of the model."
+    },
+    "verification": {
+      "ja": "患者データ不要。references/diffusion_seed.py が有理数の対照例を生成する。査読者は反復固有値・グラフ対称性・有限期限を吟味する。",
+      "en": "No patient data required. references/diffusion_seed.py generates exact rational controls. Reviewers inspect repeated eigenvalues, graph symmetries and the finite horizon."
+    },
+    "id": "MS-N001",
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "脳結合上の拡散モデルには、観測できない領域があると起点を区別できない場合がある。",
+      "en": "In a connectome diffusion model, restricting observations can make different seeds indistinguishable."
+    },
+    "formula": "y_k=P_S(I-hL)^k e_j",
+    "datasets": [
+      {
+        "name": "ENIGMA Toolbox · averaged structural connectivity",
+        "url": "https://enigma-toolbox.readthedocs.io/en/latest/pages/05.HCP/index.html"
+      }
+    ],
+    "sources": [
+      {
+        "title": "A network diffusion model of disease progression in dementia",
+        "url": "https://doi.org/10.1016/j.neuron.2011.12.040",
+        "doi": "10.1016/j.neuron.2011.12.040"
+      },
+      {
+        "title": "Optimal localization of diffusion sources in complex networks",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5414272/"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "referenceCode": "references/diffusion_seed.py"
+  },
+  {
+    "title": {
+      "ja": "タウ蓄積モデルで局所増殖率と拡散率を切り分ける",
+      "en": "Separating growth and diffusion rates in a tau model"
+    },
+    "disease": {
+      "ja": "アルツハイマー病",
+      "en": "Alzheimer’s disease"
+    },
+    "field": {
+      "ja": "数理神経科学",
+      "en": "Mathematical neuroscience"
+    },
+    "definition": {
+      "ja": "既知の連結グラフで既知の初期値 x0≠0 と、1時点 t>0 の全頂点観測を用いる。実数 r、非負の d が一意かどうかを x0 の固有空間への射影だけで特徴づけ、非一意の場合は整合する全パラメーター対を記述せよ。",
+      "en": "For a known connected graph, nonzero known initial state and full observation at one known positive time, characterize uniqueness of real growth r and nonnegative diffusion d using spectral projections of the initial state. Describe all consistent pairs when uniqueness fails."
+    },
+    "assumptions": {
+      "ja": "対称な組合せラプラシアン、厳密な時間、初期量、無雑音の全状態。",
+      "en": "Symmetric combinatorial Laplacian, exact time and initial state, noiseless full state."
+    },
+    "known": {
+      "ja": "複数の人由来データを用いた既報では、病期によって局所複製が律速しうることを検討した。",
+      "en": "Published analyses of human data have examined local replication as a rate-limiting process at particular disease stages."
+    },
+    "gap": {
+      "ja": "この単純化された逆問題で、情報を与える観測方向を特定する。",
+      "en": "The task identifies the informative observation directions in this simplified inverse problem."
+    },
+    "criteria": {
+      "ja": "射影の数と異なる固有値の区別、d=0 と定常モードを含む完全な証明、反例、独立査読。",
+      "en": "Provide a full proof distinguishing distinct eigenvalues from projection multiplicity, covering zero diffusion and the constant mode, a counterexample and independent review."
+    },
+    "metrics": {
+      "ja": "全パラメーター集合の厳密な同定。",
+      "en": "Exact characterization of the full parameter set."
+    },
+    "importance": {
+      "ja": "病理の伝播速度に関する解釈が、測定法にどう依存するかを示す。",
+      "en": "Clarifies which assumptions support a model-based estimate of propagation speed."
+    },
+    "verification": {
+      "ja": "2頂点と対称な3頂点グラフで固有モードを再計算し、その後、任意サイズの証明を検算する。",
+      "en": "Recompute eigenmode examples on two- and three-node graphs, then review the arbitrary-size argument."
+    },
+    "id": "MS-N002",
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "タウ蓄積には局所増殖と領域間移動が寄与しうる。全体量だけを測ると両者の識別が難しい。",
+      "en": "Tau models distinguish local replication from regional movement. Whole-brain totals can hide their separate contributions."
+    },
+    "formula": "x(t)=\\exp[(rI-dL)t]x_0",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "A network diffusion model of disease progression in dementia",
+        "url": "https://doi.org/10.1016/j.neuron.2011.12.040",
+        "doi": "10.1016/j.neuron.2011.12.040"
+      },
+      {
+        "title": "In vivo rate-determining steps of tau seed accumulation in Alzheimer’s disease",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34714685/",
+        "doi": "10.1126/sciadv.abh1448"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "追跡脱落を含むALS機能低下の取り得る範囲",
+      "en": "Sharp bounds on ALS functional decline with missing follow-up"
+    },
+    "disease": {
+      "ja": "筋萎縮性側索硬化症",
+      "en": "Amyotrophic lateral sclerosis"
+    },
+    "field": {
+      "ja": "部分識別",
+      "en": "Partial identification"
+    },
+    "definition": {
+      "ja": "基準時と24週の両方で生存した有限集団を固定する。基準時スコアの整数ヒストグラム、観測できた人の24週ヒストグラム、欠測人数だけが分かる。個人のスコアが増えない仮定のもと、全生存者の平均変化の鋭い上下限と入力の整合可能性を求めよ。",
+      "en": "Fix the finite cohort alive at baseline and week 24. Only its baseline integer histogram, the observed week-24 histogram and missing count are known. Under personwise nonincrease, derive sharp bounds on total mean change and characterize feasible inputs."
+    },
+    "assumptions": {
+      "ja": "0～48の整数。単調性と死亡状況の完全把握はモデル仮定。補填用に死亡後のスコアは定義しない。",
+      "en": "Integer scores 0–48. Monotonicity and complete vital-status ascertainment are assumptions. No score after death is defined."
+    },
+    "known": {
+      "ja": "ALSFRS-Rは機能指標。生存と機能を組み合わせると推定対象が変わることが指摘されている。",
+      "en": "ALSFRS-R measures function. Published estimand work shows that combining function with survival changes the target."
+    },
+    "gap": {
+      "ja": "匿名の周辺度数しか残らない場合に必要な対応付けの不確実性を定量化する。",
+      "en": "Quantify uncertainty in pairing when only aggregate margins survive."
+    },
+    "criteria": {
+      "ja": "全整合表で境界が成立し、両端が整数表で達成可能である証明、実現不可能例、第三者確認。",
+      "en": "Prove validity over all compatible tables and attainment at integer tables, give an infeasible example and obtain independent review."
+    },
+    "metrics": {
+      "ja": "少数例の全列挙で上下限が厳密に一致。",
+      "en": "Exact agreement of both bounds with enumeration on small populations."
+    },
+    "importance": {
+      "ja": "追跡法の違いを明示して進行指標を解釈できる。",
+      "en": "Makes explicit how follow-up assumptions affect progression summaries."
+    },
+    "verification": {
+      "ja": "0～3点、人数1～5の全表で列挙結果と照合。48点全域で妥当な一般証明を別途審査する。",
+      "en": "Check exhaustive tables for scores 0–3 and populations 1–5, then independently review the proof for all 49 levels."
+    },
+    "id": "MS-N003",
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "ALSFRS-Rの欠測と死亡は異なる。残存例の平均のみから全生存者の変化を復元できるとは限らない。",
+      "en": "Missing function scores and death are distinct. The average decline of all survivors may differ from the average for observed survivors."
+    },
+    "formula": "\\Delta=N^{-1}\\sum_i(Y_{i,24}-Y_{i,0}),\\quad 0\\le Y_{i,24}\\le Y_{i,0}\\le48",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "The ALSFRS-R: a revised ALS functional rating scale that incorporates assessments of respiratory function",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10540002/"
+      },
+      {
+        "title": "Functional Loss and Mortality in Randomized Clinical Trials for Amyotrophic Lateral Sclerosis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8940672/"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "相関する前駆症状から推定できる発症リスクの限界",
+      "en": "Bounds on onset risk from dependent prodromal markers"
+    },
+    "disease": {
+      "ja": "パーキンソン病",
+      "en": "Parkinson’s disease"
+    },
+    "field": {
+      "ja": "確率・予測",
+      "en": "Probability and prediction"
+    },
+    "definition": {
+      "ja": "固定した予測期間内の発症 D と二値マーカー A,B を考える。罹患確率と D 別のマーカー周辺陽性率の5数から、両方が陽性となる人の発症確率の実現可能な全範囲を導け。",
+      "en": "For fixed-horizon onset D and binary markers A and B, derive the full attainable range of onset probability among double positives from prevalence and the four class-conditional marker marginals."
+    },
+    "assumptions": {
+      "ja": "罹患確率は0より大きく1未満。与えた率は正確。分母が0の分布は条件付き確率の定義域外。",
+      "en": "Prevalence strictly between zero and one, exact input rates. Distributions with zero conditioning mass are outside the estimand."
+    },
+    "known": {
+      "ja": "MDS基準は前駆期マーカーの尤度比を統合している。",
+      "en": "MDS research criteria integrate likelihood ratios of prodromal markers."
+    },
+    "gap": {
+      "ja": "周辺度数が同じで依存性だけが異なるモデルの識別限界を導く。",
+      "en": "Determine the identification limits among models with the same marginals and different dependence."
+    },
+    "criteria": {
+      "ja": "非空条件、退化境界、端点の達成可能性を含む証明と、条件付き独立の計算が外れる明示例を独立査読する。",
+      "en": "Independent review of the proof covering existence, degenerate boundaries and attainable endpoints, with an example where conditional independence misestimates risk."
+    },
+    "metrics": {
+      "ja": "実現可能な2×2×2表と境界の完全一致。",
+      "en": "Exact match to feasible 2×2×2 tables."
+    },
+    "importance": {
+      "ja": "複数指標から得られる確実性の過大評価を検討できる。個人診断への適用は対象外。",
+      "en": "Quantifies possible overconfidence from combining markers; intended for methodology."
+    },
+    "verification": {
+      "ja": "両クラスの周辺率について0、1/4、1/2、3/4、1を含む格子の端点を列挙し、ゼロ分母を扱う。",
+      "en": "Enumerate extremal tables over a marginal-rate grid including 0, 1/4, 1/2, 3/4 and 1 in both classes. Handle zero conditioning mass."
+    },
+    "id": "MS-N004",
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "前駆期の所見を組み合わせる際、その条件付き依存性が不明な場合がある。",
+      "en": "Dependence between prodromal markers can be unknown when combining evidence."
+    },
+    "formula": "P(D=1\\mid A=B=1)",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Update of the MDS research criteria for prodromal Parkinson’s disease",
+        "url": "https://doi.org/10.1002/mds.27802",
+        "doi": "10.1002/mds.27802"
+      },
+      {
+        "title": "Risk and predictors of dementia and parkinsonism in idiopathic REM sleep behaviour disorder: a multicentre study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391615/"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "競合する初発診断を区別する累積リスクの復元",
+      "en": "Recovering cause-specific risk from pooled phenoconversion"
+    },
+    "disease": {
+      "ja": "パーキンソン病",
+      "en": "Parkinson’s disease"
+    },
+    "field": {
+      "ja": "生存時間解析",
+      "en": "Survival analysis"
+    },
+    "definition": {
+      "ja": "初期人数Nの閉じた集団で打切りはなく、K時点までの初回転換累積数と、最終時点の診断別総数（PD、認知症優位、その他）だけが分かる。各時点のPD累積率の鋭い点ごとの範囲と、候補経路が同時に実現可能となる条件を証明せよ。",
+      "en": "In a closed cohort of N without censoring, observe pooled cumulative first conversions at K visits and only final totals by diagnosis (PD, dementia-first, other). Prove sharp pointwise bounds for PD cumulative incidence and characterize jointly attainable trajectories."
+    },
+    "assumptions": {
+      "ja": "一人の初回イベントは1種類だけ。報告時刻の間に起きたイベントの順序を仮定しない。",
+      "en": "Each person has one first-event category. Within-interval event order is unknown."
+    },
+    "known": {
+      "ja": "多施設のiRBD研究は認知症やパーキンソニズムへの転換を追跡した。",
+      "en": "A multicentre iRBD study tracked conversion to dementia or parkinsonism."
+    },
+    "gap": {
+      "ja": "総転換曲線を特定疾患の曲線と取り違えた場合に生じる不確実性を識別する。",
+      "en": "Quantify uncertainty in reading a pooled conversion curve as a disease-specific one."
+    },
+    "criteria": {
+      "ja": "全離散入力に対する構成的証明、境界を実現する表、点ごとの制約と同時制約の違いを示す。",
+      "en": "Submit a constructive proof for all discrete inputs, attainable tables and an explanation of the difference between pointwise and joint constraints."
+    },
+    "metrics": {
+      "ja": "全列挙での集合一致。",
+      "en": "Exact agreement of attainable sets with enumeration."
+    },
+    "importance": {
+      "ja": "公表された集約転帰だけで答えられる問いを明確にする。",
+      "en": "Clarifies which questions can be answered from pooled outcome reports."
+    },
+    "verification": {
+      "ja": "K≤4、N≤6の表で補助検算し、欠測・競合死を含まない定理の範囲を明記する。",
+      "en": "Check auxiliary tables with K≤4 and N≤6. Explicitly restrict the theorem to the stated complete follow-up model."
+    },
+    "id": "MS-N005",
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "睡眠行動異常症から複数の神経変性疾患に進む研究では総転換率と診断別の割合が異なる情報を含む。",
+      "en": "In sleep-behavior-disorder cohorts, pooled phenoconversion and the distribution of first diagnoses encode different information."
+    },
+    "formula": "F_{\\rm PD}(t_k)=N^{-1}\\sum_{j\\le k} n_{j,\\rm PD}",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Risk and predictors of dementia and parkinsonism in idiopathic REM sleep behaviour disorder: a multicentre study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391615/"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "細胞集団の変化と細胞内発現変化の分解限界",
+      "en": "Limits of separating cellular composition from expression change"
+    },
+    "disease": {
+      "ja": "老化・細胞老化",
+      "en": "Aging and cellular senescence"
+    },
+    "field": {
+      "ja": "混合モデル",
+      "en": "Mixture models"
+    },
+    "definition": {
+      "ja": "2つの年齢群、2細胞型、1遺伝子を考える。群ごとの混合平均と細胞型1の割合の既知の区間から、若齢時の混合比を基準にした細胞内変化成分の最も狭い範囲を導け。",
+      "en": "For two ages, two cell types and one gene, observe bulk means and an interval for the type-1 proportion at each age. Derive sharp bounds on the within-type change component standardized to the younger composition."
+    },
+    "assumptions": {
+      "ja": "細胞型あたりの平均発現 u,v は既知範囲[0,1]。pの閉区間は[0,1]の部分集合。計測の重みは細胞比率に一致する理想化。",
+      "en": "Type-specific means u,v belong to known [0,1]. Closed proportion intervals lie in [0,1]. Measurement weights equal cell proportions in this idealization."
+    },
+    "known": {
+      "ja": "マウスの臓器データでは加齢による細胞組成および細胞型別発現の変化が報告された。",
+      "en": "Mouse tissue atlases report both composition shifts and cell-type-specific changes with age."
+    },
+    "gap": {
+      "ja": "区間しか分からない場合に細胞内変化の符号が決まる条件を明示する。",
+      "en": "Determine when interval information is sufficient to identify the sign of within-type change."
+    },
+    "criteria": {
+      "ja": "境界と端点を達成する構成、p=0,1への対応、符号が同定できる条件を査読する。",
+      "en": "Review sharp bounds with endpoint witnesses, treatment of p=0 and 1, and conditions for sign identification."
+    },
+    "metrics": {
+      "ja": "理論境界と独立の区間最適化の一致。",
+      "en": "Agreement of the analytic bounds with independent interval optimization."
+    },
+    "importance": {
+      "ja": "老化のバルク転写データの解釈限界を示す。",
+      "en": "Clarifies interpretation limits of bulk aging transcriptomics."
+    },
+    "verification": {
+      "ja": "経験データは不要。区間が一点の場合、群平均が0または1の場合を含めて反例探索と一般証明を照合する。",
+      "en": "No empirical records needed. Review the proof against point-valued intervals and bulk means at zero and one."
+    },
+    "id": "MS-N006",
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "組織の発現量は細胞型の構成比と各細胞の発現量の両方で変わる。",
+      "en": "Bulk expression may change through shifts in cell composition or within-cell-type expression."
+    },
+    "formula": "m_a=p_a u_a+(1-p_a)v_a,\\quad W=p_0(u_1-u_0)+(1-p_0)(v_1-v_0)",
+    "datasets": [
+      {
+        "name": "GSE132042",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132042"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Ageing hallmarks exhibit organ-specific temporal signatures",
+        "url": "https://doi.org/10.1038/s41586-020-2499-y",
+        "doi": "10.1038/s41586-020-2499-y"
+      },
+      {
+        "title": "A single-cell transcriptomic atlas characterizes ageing tissues in the mouse",
+        "url": "https://doi.org/10.1038/s41586-020-2496-1",
+        "doi": "10.1038/s41586-020-2496-1"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "萎縮部位の順位は画像処理法を替えても保たれるか",
+      "en": "Do atrophy rankings survive changes in image processing?"
+    },
+    "disease": {
+      "ja": "前頭側頭型認知症",
+      "en": "Frontotemporal dementia"
+    },
+    "field": {
+      "ja": "神経画像の再現性",
+      "en": "Neuroimaging reproducibility"
+    },
+    "definition": {
+      "ja": "公開されている集計CSVから、BV、SV、PNFAそれぞれの間接DBM対直接DBMの領域別効果量を対応づける。両法で共通な領域の効果を萎縮方向にそろえ、全体順位相関と上位10領域の重複を求める。",
+      "en": "Match regional effects from indirect and direct DBM within BV, SV and PNFA in the public summary CSV. Orient all effects toward atrophy, intersect named regions and compare overall rankings and overlap of the top ten regions."
+    },
+    "assumptions": {
+      "ja": "同一集団の手法間比較。効果の符号を資料で照合。欠測領域は対で除外。境界の同順位は領域名順。",
+      "en": "Methods use the same cohort. Audit effect directions against documentation, drop missing pairs and break cutoff ties by region name."
+    },
+    "known": {
+      "ja": "この資料は同一研究の異なる登録法による集団別効果を公開している。",
+      "en": "The release provides group-level effects from different registration routes within one study."
+    },
+    "gap": {
+      "ja": "指定した極端順位と全体順位が三つの亜型で同時に頑健かを検査する。",
+      "en": "Test whether extreme and full regional rankings are simultaneously stable in all three subtypes."
+    },
+    "criteria": {
+      "ja": "全亜型でSpearman ρ≥0.80かつ共通する上位領域が7個以上ならこのデータ内で支持。未達なら各値と反例を記録する。",
+      "en": "Support within this release requires Spearman ρ≥0.80 and at least seven shared top-ten regions in every subtype. Otherwise report values and counterexamples."
+    },
+    "metrics": {
+      "ja": "亜型別ρ、上位10件のJaccard指数、共通領域数。",
+      "en": "Subtype-specific Spearman correlation, top-ten Jaccard index and number of shared parcels."
+    },
+    "importance": {
+      "ja": "前頭側頭型認知症の比較研究で手法依存の順位を区別できる。",
+      "en": "Helps identify processing-dependent features of FTD maps."
+    },
+    "verification": {
+      "ja": "元CSVのチェックサムと集計表を固定し、第三者が全3対を再計算する。別登録法は独立コホートではない。臨床一般化には新たな独立集団が必要。",
+      "en": "Pin the source checksum and table. A second analyst recomputes all three pairs. These processing variants share participants; generalization requires an independent cohort."
+    },
+    "id": "MS-N007",
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "background": {
+      "ja": "前頭側頭型認知症の集団萎縮マップには、診断亜型と画像処理法の双方が影響しうる。",
+      "en": "Subtype and processing choices may both influence an FTD group atrophy map."
+    },
+    "formula": "J_{10}=|T_{10}^{\\rm dir}\\cap T_{10}^{\\rm indir}|/|T_{10}^{\\rm dir}\\cup T_{10}^{\\rm indir}|",
+    "datasets": [
+      {
+        "name": "Zenodo 17516941 · regional_results_all.csv",
+        "url": "https://zenodo.org/records/17516941"
+      }
+    ],
+    "sources": [
+      {
+        "title": "DBM/VBM-derived Atrophy Pattern Maps of Frontotemporal Dementia variants",
+        "url": "https://doi.org/10.5281/zenodo.17516941",
+        "doi": "10.5281/zenodo.17516941"
+      },
+      {
+        "title": "Quantifying brain atrophy in Frontotemporal Dementia: a head-to-head comparison of neuroimaging techniques",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12636687/"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": [],
+    "referenceCode": "references/ftd_rank.py"
+  },
+  {
+    "title": {
+      "ja": "細胞分布を用いたレビー小体型認知症の萎縮予測は空間ブロックを越えるか",
+      "en": "Can a cell-abundance model predict DLB atrophy across spatial blocks?"
+    },
+    "disease": {
+      "ja": "レビー小体型認知症",
+      "en": "Dementia with Lewy bodies"
+    },
+    "field": {
+      "ja": "空間統計",
+      "en": "Spatial statistics"
+    },
+    "definition": {
+      "ja": "HarperのDLB対対照の未閾値集団マップを目的変数に、Pakの6細胞地図を同一空間の共有灰白質内に合わせる。MNIのx座標を5等頻度の連続ブロックに分割する。各外側評価で境界から10 mm以内の訓練点を除き、座標二次式と、同式に細胞量を加えたリッジ回帰を比較。",
+      "en": "Use the unthresholded DLB-versus-control group contrast from Harper and the six Pak cell maps in common gray matter. In MNI space form five consecutive equal-frequency blocks of x coordinates. Exclude training voxels within 10 mm of each test block; compare quadratic xyz regression against the same basis plus ridge-regularized cell maps."
+    },
+    "assumptions": {
+      "ja": "公開された集団マップのみ。テンプレート・変換・ボクセル寸法を記録。列の標準化と、λ∈{0.1,1,10,100}の選択は訓練ブロック内。",
+      "en": "Only published group maps. Record template transforms and voxel spacing. Fit scaling and choose λ in {0.1,1,10,100} by inner spatial folds using training blocks."
+    },
+    "known": {
+      "ja": "原著は神経変性疾患の組織障害と細胞分布との空間的な関係を報告した。",
+      "en": "Published work links spatial distributions of cell types and tissue damage across neurodegenerative conditions."
+    },
+    "gap": {
+      "ja": "あらかじめ決めた空間分割と座標ベースラインを超える予測改善を測る。",
+      "en": "Measure incremental prediction under the specified buffer and coordinate baseline."
+    },
+    "criteria": {
+      "ja": "全外部予測をまとめたΔR²≥0.05かつ5ブロック中4以上で残差平方和が小さければ支持。陰性・符号反転も報告する。",
+      "en": "Support requires pooled ΔR²≥0.05 and lower error in at least four of five blocks. Report negative or reversed results."
+    },
+    "metrics": {
+      "ja": "主要指標は外側予測のSSE比。ブロック別RMSEを併記。",
+      "en": "Primary metric is the out-of-fold SSE ratio; report RMSE per block."
+    },
+    "importance": {
+      "ja": "空間相関による説明と細胞組成の追加情報を比較できる。神経細胞死の原因の証明は別に必要。",
+      "en": "Tests incremental spatial information. Establishing a cause of neuronal loss requires other evidence."
+    },
+    "verification": {
+      "ja": "画像ID・マスク・変換・ブロックを固定し、独立者が再実行。ボクセルは独立患者ではなく、別集団がなければ本データ内の支持に限定する。",
+      "en": "Freeze image IDs, transforms, mask and blocks. Require an independent rerun. Voxels are not independent patients; within-map support does not establish cohort replication."
+    },
+    "id": "MS-N008",
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "background": {
+      "ja": "細胞分布と疾患別萎縮は広い空間勾配を共有しうる。空間的に近いボクセルを訓練・評価に分けると成績解釈が難しい。",
+      "en": "Cell abundance and atrophy may share smooth spatial gradients. Nearby training and test voxels can inflate apparent agreement."
+    },
+    "formula": "\\Delta R^2_{\\rm OOF}=1-\\mathrm{SSE}_{\\rm full}/\\mathrm{SSE}_{\\rm coordinate}",
+    "datasets": [
+      {
+        "name": "NeuroVault 1818 · group atrophy contrasts",
+        "url": "https://neurovault.org/collections/1818/"
+      },
+      {
+        "name": "neuropm-lab/cellmaps · regional cell abundance estimates",
+        "url": "https://github.com/neuropm-lab/cellmaps"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Distinctive whole-brain cell types predict tissue damage patterns in thirteen neurodegenerative conditions",
+        "url": "https://doi.org/10.7554/eLife.89368",
+        "doi": "10.7554/eLife.89368"
+      },
+      {
+        "title": "Patterns of atrophy in pathologically confirmed dementias: a voxelwise analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28473626/"
+      },
+      {
+        "title": "On testing for spatial correspondence between maps of human brain structure and function",
+        "url": "https://doi.org/10.1016/j.neuroimage.2018.05.070",
+        "doi": "10.1016/j.neuroimage.2018.05.070"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "統合失調症と双極症の皮質厚マップは空間帰無分布を超えて一致するか",
+      "en": "Do schizophrenia and bipolar cortical-thickness maps align beyond a spatial null?"
+    },
+    "disease": {
+      "ja": "統合失調症・双極症",
+      "en": "Schizophrenia and bipolar disorder"
+    },
+    "field": {
+      "ja": "比較神経画像",
+      "en": "Comparative neuroimaging"
+    },
+    "definition": {
+      "ja": "ENIGMAの統合失調症の全症例対対照と、双極症の成人対対照のCohen dを領域名で照合。皮質厚のSpearman相関を、左右の対応を保った球面回転9,999回の両側帰無分布と比較する。",
+      "en": "Align regional Cohen d for all schizophrenia cases versus controls and adult bipolar cases versus controls in ENIGMA. Compare the cortical-thickness Spearman correlation to a two-sided null from 9,999 paired-hemisphere spherical rotations."
+    },
+    "assumptions": {
+      "ja": "Desikan–Killiany共通領域のみ。全脳平均、未対応領域、皮質下を除外。seed=20261208。回転対応は一対一で固定。",
+      "en": "Use common Desikan–Killiany parcels, excluding global, unmatched and subcortical entries. Seed 20261208. Freeze a one-to-one rotational correspondence."
+    },
+    "known": {
+      "ja": "原著はそれぞれの疾患で皮質厚の症例対対照差を公開した。",
+      "en": "Each source study reports case–control differences in cortical thickness."
+    },
+    "gap": {
+      "ja": "指定した空間対照と効果量閾値に対する疾患横断の一致を検証する。",
+      "en": "Test cross-disorder alignment against a prespecified spatial null and a minimum effect size."
+    },
+    "criteria": {
+      "ja": "ρ≥0.40かつ空間p<0.05で両集団マップの一致を支持。対象者の重複が否定できない場合は独立再現と認定しない。",
+      "en": "Support map alignment if ρ≥0.40 and spin p<0.05. Treat unresolved cohort overlap as a barrier to independent replication."
+    },
+    "metrics": {
+      "ja": "相関係数、回転p、回転帰無の2.5・97.5百分位。",
+      "en": "Correlation, rotation p and 2.5th/97.5th null percentiles."
+    },
+    "importance": {
+      "ja": "異なる精神疾患の表現型の共通性を検討しつつ、診断への飛躍を防ぐ。",
+      "en": "Tests phenotypic overlap between disorders at the group level."
+    },
+    "verification": {
+      "ja": "データ版を固定し、表結合・半球対応・回転に対する二重実装で照合。解剖学的相関から共通原因は特定できない。",
+      "en": "Pin versions and independently reproduce table alignment, hemisphere conventions and rotations. Anatomical correlation cannot identify a common cause."
+    },
+    "id": "MS-N009",
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "疾患間で似た皮質変化は、空間的に滑らかな変化を比較した結果でも生じうる。",
+      "en": "Two disorders may show similar cortical patterns partly because both maps are spatially smooth."
+    },
+    "formula": "p=(1+\\#\\{|r_b|\\ge |r_{\\rm obs}|\\})/10000",
+    "datasets": [
+      {
+        "name": "ENIGMA Toolbox · group effect-size tables",
+        "url": "https://enigma-toolbox.readthedocs.io/en/stable/pages/04.loadsumstats/index.html"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cortical Brain Abnormalities in 4474 Individuals With Schizophrenia and 5098 Control Subjects via the ENIGMA Consortium",
+        "url": "https://doi.org/10.1016/j.biopsych.2018.04.023",
+        "doi": "10.1016/j.biopsych.2018.04.023"
+      },
+      {
+        "title": "Cortical abnormalities in bipolar disorder: an MRI analysis of 6503 individuals from the ENIGMA Bipolar Disorder Working Group",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28461699/"
+      },
+      {
+        "title": "On testing for spatial correspondence between maps of human brain structure and function",
+        "url": "https://doi.org/10.1016/j.neuroimage.2018.05.070",
+        "doi": "10.1016/j.neuroimage.2018.05.070"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "うつ病の再発群で皮質厚と表面積の地域差は連動するか",
+      "en": "Do thickness and surface-area contrasts track one another in recurrent depression?"
+    },
+    "disease": {
+      "ja": "大うつ病性障害",
+      "en": "Major depressive disorder"
+    },
+    "field": {
+      "ja": "精神疾患の画像表現型",
+      "en": "Psychiatric imaging phenotypes"
+    },
+    "definition": {
+      "ja": "ENIGMA成人の再発例対対照について、皮質厚と表面積のdの領域順位相関を求める。初回エピソード対対照を事前指定した別の病歴層とし、同じ計算を繰り返す。",
+      "en": "Compute the parcel-wise rank correlation between case–control effects on thickness and surface area in ENIGMA adults with recurrent MDD. Repeat for the prespecified first-episode stratum."
+    },
+    "assumptions": {
+      "ja": "同一のアトラス名・半球だけで照合し、全体平均は外す。共通の対照がありうる。年齢層は原研究の定義に従う。",
+      "en": "Join matching hemisphere and parcel names and exclude global summaries. Strata may share controls. Respect the source age definition."
+    },
+    "known": {
+      "ja": "ENIGMAは成人の初回例と再発例の皮質厚・面積の別々の効果表を提供する。",
+      "en": "ENIGMA provides separate thickness and area effect tables for adult first-episode and recurrent groups."
+    },
+    "gap": {
+      "ja": "一方の形態指標の局所順位が他方を代表するかを、病歴層ごとに調べる。",
+      "en": "Test whether one morphometric ranking represents the other within each illness-history stratum."
+    },
+    "criteria": {
+      "ja": "両層でρ≥0.40かつ半球対応の9,999球面回転による両側pのHolm補正値<0.05なら支持。片方のみなら層別に報告。",
+      "en": "Support requires ρ≥0.40 in both strata and Holm-adjusted two-sided p<0.05 across the two 9,999-spin tests. Otherwise report each stratum separately."
+    },
+    "metrics": {
+      "ja": "層別ρ、補正p、共通領域数。",
+      "en": "Stratum-specific correlation, adjusted p and number of parcels."
+    },
+    "importance": {
+      "ja": "集団レベルのうつ病画像指標の交換可能性を評価できる。",
+      "en": "Assesses interchangeability of group-level MDD imaging summaries."
+    },
+    "verification": {
+      "ja": "乱数seed=20261208、固定アトラスで再現し、共有対照と表面積の補正共変量を記録。独立研究で同じ対比を試すまで外部再現は保留。",
+      "en": "Reproduce with seed 20261208 and the frozen atlas. Record shared controls and covariate adjustments. External replication requires matched contrasts from an independent study."
+    },
+    "id": "MS-N010",
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "background": {
+      "ja": "同じ皮質でも厚さと表面積は異なる指標である。",
+      "en": "Cortical thickness and surface area measure different properties of the same cortex."
+    },
+    "formula": "r_g=\\rho_{\\rm Spearman}(d_{\\rm thickness,g},d_{\\rm area,g})",
+    "datasets": [
+      {
+        "name": "ENIGMA Toolbox · group effect-size tables",
+        "url": "https://enigma-toolbox.readthedocs.io/en/stable/pages/04.loadsumstats/index.html"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cortical abnormalities in adults and adolescents with major depression based on brain scans from 20 cohorts worldwide",
+        "url": "https://doi.org/10.1038/mp.2016.60",
+        "doi": "10.1038/mp.2016.60"
+      },
+      {
+        "title": "On testing for spatial correspondence between maps of human brain structure and function",
+        "url": "https://doi.org/10.1016/j.neuroimage.2018.05.070",
+        "doi": "10.1016/j.neuroimage.2018.05.070"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "腎臓の老化シグネチャーは独立した糸球体データまで再現するか",
+      "en": "Does a renal aging signature transfer to an independent glomerular dataset?"
+    },
+    "disease": {
+      "ja": "老化・細胞老化",
+      "en": "Aging and cellular senescence"
+    },
+    "field": {
+      "ja": "転写シグネチャー",
+      "en": "Transcriptomic signatures"
+    },
+    "definition": {
+      "ja": "公開SenMayoマウス遺伝子集合を固定。GSE132040の全腎で3月齢と24月齢、別研究GSE240373で原著の若齢対老齢の糸球体を比較する。各ライブラリ内で全共通遺伝子の発現を百分位順位にし、集合内平均を個体または独立プール単位で集約する。",
+      "en": "Freeze the published mouse SenMayo set. Compare 3- versus 24-month whole kidney in GSE132040 and source-defined young versus aged glomeruli in GSE240373. Rank expression by percentile within each library over shared genes and average signature ranks per animal or independent pool."
+    },
+    "assumptions": {
+      "ja": "年齢と組織をメタデータで確認。遺伝子名と未対応率を公開し、元の署名の70%以上が両研究で一意に対応すること。技術反復は統合。",
+      "en": "Verify age and tissue metadata, disclose gene mapping and attrition, require unique mapping of ≥70% of the original signature in both studies and merge technical replicates."
+    },
+    "known": {
+      "ja": "SenMayoは複数の組織・種で検討済み。Tabula Muris Senisには加齢に伴う組織別の発現変化が記録されている。",
+      "en": "SenMayo has been examined in several tissues and species. Tabula Muris Senis documents organ-specific age-related expression."
+    },
+    "gap": {
+      "ja": "この全腎から糸球体への固定プロトコルの転移を測る。特定の細胞を老化細胞と同定する課題とは異なる。",
+      "en": "Test transfer from whole kidney to glomeruli under this protocol. The endpoint is a tissue score."
+    },
+    "criteria": {
+      "ja": "両研究で老齢−若齢の平均差が正、かつ独立な糸球体実験単位の片側ラベル置換p≤0.05なら支持。検定分解能が不足すれば結論保留。",
+      "en": "Support requires a positive mean difference in both studies and one-sided age-label permutation p≤0.05 over independent glomerular experimental units. Insufficient permutation resolution is inconclusive."
+    },
+    "metrics": {
+      "ja": "年齢群別平均差、独立単位数、正確な外部置換p。",
+      "en": "Age-group mean difference, independent unit counts and exact external permutation p."
+    },
+    "importance": {
+      "ja": "マウス由来の組織レベルの老化指標が試料構成を越えて再現する条件を明確にする。",
+      "en": "Tests transferability of a mouse tissue-level aging marker across sample compositions."
+    },
+    "verification": {
+      "ja": "両アクセッションの試料出所と生物学的独立性を監査。プールの対応が不明なら記述値だけを公開する。",
+      "en": "Audit source accessions, biological independence and pooling. Report descriptive values only if pooling cannot be resolved."
+    },
+    "id": "MS-N011",
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "全腎と糸球体では組織構成が異なる。加齢に伴う発現の順位変化が両方に現れるか検証できる。",
+      "en": "Whole kidney and glomeruli have different cell compositions. Age-associated shifts in gene ranks may or may not transfer."
+    },
+    "formula": "S_i=|G|^{-1}\\sum_{g\\in G}\\operatorname{rankpct}_i(g)",
+    "datasets": [
+      {
+        "name": "GSE132040",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132040"
+      },
+      {
+        "name": "GSE240373",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240373"
+      },
+      {
+        "name": "SenMayo mouse signature · original supplement",
+        "url": "https://www.nature.com/articles/s41467-022-32552-1#Sec21"
+      }
+    ],
+    "sources": [
+      {
+        "title": "A new gene set identifies senescent cells and predicts senescence-associated pathways across tissues",
+        "url": "https://doi.org/10.1038/s41467-022-32552-1",
+        "doi": "10.1038/s41467-022-32552-1"
+      },
+      {
+        "title": "Ageing hallmarks exhibit organ-specific temporal signatures",
+        "url": "https://doi.org/10.1038/s41586-020-2499-y",
+        "doi": "10.1038/s41586-020-2499-y"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "再生芽と無傷肢を区別する発現指標は別研究に移せるか",
+      "en": "Can a regeneration-state score transfer between axolotl studies?"
+    },
+    "disease": {
+      "ja": "組織再生",
+      "en": "Tissue regeneration"
+    },
+    "field": {
+      "ja": "単一細胞ベンチマーク",
+      "en": "Single-cell benchmarking"
+    },
+    "definition": {
+      "ja": "GSE106269の成人結合組織で無傷と再生芽（3、5、8、11、18日）の二値分類を開発。独立したGSE121737で著者注釈の間葉系のみを対象に、無傷とearly/medium budを判別する。創傷治癒期は評価外。試料単位のスコアは細胞予測の中央値。",
+      "en": "Develop an intact-versus-blastema classifier on adult connective tissue from GSE106269 (3,5,8,11,18 days for blastema). On independent GSE121737 author-annotated mesenchyme, distinguish intact from early/medium-bud samples; exclude wound healing. Use median cell prediction per biological sample."
+    },
+    "assumptions": {
+      "ja": "共有する一対一の転写産物・遺伝子を同定し、対応表をロック。細胞やライブラリを独立動物の代用にしない。テストラベルで閾値を選ばない。",
+      "en": "Freeze one-to-one transcript/gene mappings. Do not count cells or technical libraries as independent animals. Do not tune thresholds on test labels."
+    },
+    "known": {
+      "ja": "原著は結合組織の再生過程と再生芽の細胞多様性を報告している。",
+      "en": "The source studies document connective-tissue trajectories and cellular diversity in the blastema."
+    },
+    "gap": {
+      "ja": "固定した集団・段階を用い、分野横断の生物種一般化を仮定せず、研究間の性能差を測る。",
+      "en": "Measure cross-study performance under a fixed stage and population definition within one species."
+    },
+    "criteria": {
+      "ja": "外部のbalanced accuracy≥0.75、訓練データで固定した最近傍セントロイド法より≥0.05改善、独立実験単位を層別再標本化した95%区間の差の下限>0。単位数が各クラス3未満なら記述評価のみ。",
+      "en": "Require external balanced accuracy ≥0.75, ≥0.05 gain over the training-only nearest-centroid classifier and a positive lower 95% stratified bootstrap bound for the paired difference. Fewer than three independent test units per class permits descriptive evaluation only."
+    },
+    "metrics": {
+      "ja": "独立試料ごとのbalanced accuracy、対応差と95%区間。",
+      "en": "Balanced accuracy over biological samples, paired difference and 95% interval."
+    },
+    "importance": {
+      "ja": "種や臨床疾患に外挿する前に、再生状態の測定が研究間で再現できるか評価できる。",
+      "en": "Tests whether a regeneration-state measurement transfers between experiments before broader biological claims."
+    },
+    "verification": {
+      "ja": "試料別にlog1p(CPM)平均を作り、共通遺伝子のクラス重心とのユークリッド距離をベースラインにする。パラメーターは訓練のみ、外部再標本化10,000回、seed=20261208。",
+      "en": "Build sample means of log1p(CPM); the baseline uses Euclidean distance to training class centroids on shared genes. Fit on development data only; use 10,000 external bootstrap draws, seed 20261208."
+    },
+    "id": "MS-N012",
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "異なる研究がウーパールーパーの無傷肢と再生芽を単一細胞で測定した。実験系の違いが予測を難しくする。",
+      "en": "Two studies profiled intact axolotl limbs and regenerating blastemas at single-cell resolution. Protocol differences complicate transfer."
+    },
+    "formula": "\\Delta A=\\operatorname{BA}_{\\rm new}-\\operatorname{BA}_{\\rm centroid}",
+    "datasets": [
+      {
+        "name": "GSE106269",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106269"
+      },
+      {
+        "name": "GSE121737",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121737"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Single-cell analysis uncovers convergence of cell identities during axolotl limb regeneration",
+        "url": "https://doi.org/10.1126/science.aaq0681",
+        "doi": "10.1126/science.aaq0681"
+      },
+      {
+        "title": "Transcriptomic landscape of the blastema niche in regenerating adult axolotl limbs at single-cell resolution",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121737"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "ALS年齢別発症率は、外部集団でもべき乗則と指数則を区別できるか",
+      "en": "Can external ALS incidence curves distinguish a power law from an exponential?"
+    },
+    "disease": {
+      "ja": "筋萎縮性側索硬化症",
+      "en": "Amyotrophic lateral sclerosis"
+    },
+    "field": {
+      "ja": "数理疫学",
+      "en": "Mathematical epidemiology"
+    },
+    "definition": {
+      "ja": "欧州5登録合算の公表点でlog率を目的変数に、年齢またはlog年齢を説明変数としたOLS傾きを各1つ推定。外部評価は日本と韓国。各国の30～74歳で中心年齢までの最若2階層だけを使い各モデルの切片を再較正し、それより高齢の共通年齢範囲の誤差を比較する。",
+      "en": "Fit two OLS slopes to the published pooled five-register European log-incidence points, using age or log age, restricted to bin midpoints from 30 to 74. Externally test Japan and South Korea. Recalibrate the intercept for each country/model using only its two youngest eligible bins and score the remaining common age range."
+    },
+    "assumptions": {
+      "ja": "男女合算・公表率が正の年齢層、年齢区分の中心値を採用。国内の登記・診断定義の差を記録。図しかない場合は2人が独立読取しログ率の差≤0.05を要求。",
+      "en": "Use sex-combined positive age-specific rates at bin midpoints. Record registry and diagnostic differences. If only a chart is available, require two independent digitizations agreeing within 0.05 log-rate units."
+    },
+    "known": {
+      "ja": "欧州とアジアの研究はlog–log直線性を報告。一方、後の再解析は年齢の指数関数を支持し、機序解釈に異議を唱えた。",
+      "en": "European and Asian studies reported log–log linearity. A later reanalysis favored an exponential fit and challenged the mechanistic interpretation."
+    },
+    "gap": {
+      "ja": "研究間で固定した傾きを使った地域外予測と、年齢層の読取誤差に対する頑健性を判定する。",
+      "en": "Determine out-of-region predictive performance of locked slopes and robustness to digitization uncertainty."
+    },
+    "criteria": {
+      "ja": "日本・韓国の双方で他方より対数率MAEが0.05以上小さく、2種類の読取の両方で同じモデルが勝つとき、その範囲で支持。異なる場合は識別不能と報告。病因段階数は確定しない。",
+      "en": "Support one curve within this age range only if log-rate MAE is ≥0.05 lower in both countries with both digitizations. Otherwise record failure to distinguish. Incidence fit alone cannot establish the number of pathogenic steps."
+    },
+    "metrics": {
+      "ja": "国別log率MAE、年齢層数、読取変動。",
+      "en": "Country-wise log-rate MAE, age-bin counts and digitization variation."
+    },
+    "importance": {
+      "ja": "説明可能な複数のモデルを、標本内の高い決定係数以外で比較できる。",
+      "en": "Compares mechanistic interpretations beyond high in-sample goodness of fit."
+    },
+    "verification": {
+      "ja": "同じ国・レジストリを再利用する第三論文は背景としてだけ引用する。外部資料も既に公表済みなので過去データでの再評価と表示。個人履歴は使用しない。",
+      "en": "Use the reanalysis as context only because it reuses registers. The external curves are already public; label this retrospective evaluation. Use aggregate data only."
+    },
+    "id": "MS-N013",
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "background": {
+      "ja": "ALSの年齢別発症率を多段階過程として解釈する研究に対し、指数関数の適合を示す再解析がある。本課題はこの実在する論点を、地域外予測で検討する独自の手順を定める。",
+      "en": "Published multistep interpretations of ALS age–incidence have been challenged by an exponential reanalysis. This register specifies an external-region prediction protocol for that documented dispute."
+    },
+    "formula": "\\log I(a)=\\alpha+\\beta\\log a\\quad\\text{or}\\quad \\log I(a)=\\gamma+\\delta a",
+    "datasets": [
+      {
+        "name": "Al-Chalabi et al. · aggregate incidence graphs",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4197338/"
+      },
+      {
+        "name": "Population-specific incidence graphs",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7251515/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Analysis of amyotrophic lateral sclerosis as a multistep process: a population-based modelling study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4197338/"
+      },
+      {
+        "title": "ALS is a multistep process in South Korean, Japanese, and Australian patients",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32071166/"
+      },
+      {
+        "title": "The multistep pathogenic hypothesis of amyotrophic lateral sclerosis is incompatible with the epidemiological data",
+        "url": "https://doi.org/10.1007/s10654-025-01289-8",
+        "doi": "10.1007/s10654-025-01289-8"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "領域別萎縮と細胞分布の相関から効果の符号を特定できる条件",
+      "en": "When can an atrophy–cell correlation identify the sign of an effect?"
+    },
+    "disease": {
+      "ja": "神経変性疾患",
+      "en": "Neurodegenerative disorders"
+    },
+    "field": {
+      "ja": "因果推論",
+      "en": "Causal inference"
+    },
+    "definition": {
+      "ja": "標準化した領域別細胞量Xと障害指標Yの相関rは既知。構造式Y=bX+Eで相関Corr(X,E)の絶対値≤ηを仮定し、bの鋭い識別集合と符号が確定する条件を求めよ。",
+      "en": "Given the observed correlation r between standardized cell abundance X and damage Y across regions, in the structural equation Y=bX+E with |Corr(X,E)|≤η, derive the sharp identified set of b and conditions for its sign to be fixed."
+    },
+    "assumptions": {
+      "ja": "−1<r<1、0≤η<1、分散は有限正。構造式とηは感度分析の仮定。空間標本の独立性は証明の条件に含めない。",
+      "en": "−1<r<1, 0≤η<1 and finite positive variance. The structural equation and η are sensitivity assumptions; the identification proof does not require spatially independent samples."
+    },
+    "known": {
+      "ja": "組織障害地図と細胞量の関連が報告され、交絡への感度分析には一般的な枠組みがある。",
+      "en": "Cell abundance has been linked to tissue damage maps, and general regression sensitivity frameworks exist."
+    },
+    "gap": {
+      "ja": "明示した感度制約のもとで、観測された関連に整合する構造係数の範囲を与える。",
+      "en": "Give the range of structural coefficients compatible with the observed association under the specified sensitivity constraint."
+    },
+    "criteria": {
+      "ja": "全候補値に対する必要十分条件、端点を実現する分布、η=0とr=0を含む証明を独立査読。",
+      "en": "Review necessary and sufficient conditions, endpoint distributions, and a proof covering η=0 and r=0."
+    },
+    "metrics": {
+      "ja": "解析的な境界、数値的な共分散行列による検算。",
+      "en": "Analytic bounds with independent covariance-matrix checks."
+    },
+    "importance": {
+      "ja": "単一の関連から神経細胞死の原因を断定できる範囲を明示する。",
+      "en": "Shows what assumptions would be needed to interpret one association mechanistically."
+    },
+    "verification": {
+      "ja": "経験マップは応用例に限る。査読者は標準化と誤差分散、端点の鋭さを確認し、モデルの証明を生物学的因果検証として扱わない。",
+      "en": "The empirical maps are optional illustrations. Audit standardization, residual variance and endpoint sharpness. The theorem establishes a model property."
+    },
+    "id": "MS-N014",
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "脳領域間の共変動には、疾患以外の空間勾配や組成差も寄与しうる。",
+      "en": "Spatial gradients and compositional differences can contribute to regional covariation in neurodegeneration."
+    },
+    "formula": "Y=bX+E,\\quad |\\operatorname{Corr}(X,E)|\\le\\eta",
+    "datasets": [
+      {
+        "name": "neuropm-lab/cellmaps · regional cell abundance estimates",
+        "url": "https://github.com/neuropm-lab/cellmaps"
+      },
+      {
+        "name": "NeuroVault 1818 · group atrophy contrasts",
+        "url": "https://neurovault.org/collections/1818/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Distinctive whole-brain cell types predict tissue damage patterns in thirteen neurodegenerative conditions",
+        "url": "https://doi.org/10.7554/eLife.89368",
+        "doi": "10.7554/eLife.89368"
+      },
+      {
+        "title": "Making Sense of Sensitivity: Extending Omitted Variable Bias",
+        "url": "https://doi.org/10.1111/rssb.12348",
+        "doi": "10.1111/rssb.12348"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "二時点の細胞数から系譜の移行量をどこまで同定できるか",
+      "en": "How tightly do two cell snapshots constrain lineage flow?"
+    },
+    "disease": {
+      "ja": "組織再生",
+      "en": "Tissue regeneration"
+    },
+    "field": {
+      "ja": "離散最適輸送",
+      "en": "Discrete optimal transport"
+    },
+    "definition": {
+      "ja": "同数の細胞を含む2時点でクラス別個数と許容遷移の二部グラフEが既知。指定された辺eの流量の最小・最大を求め、両値の一致をグラフまたは流量の条件で特徴づけよ。",
+      "en": "For two equal-size snapshots, suppose state counts and an admissible bipartite transition graph E are known. Derive minimum and maximum feasible flow on a specified edge e and a graph- or flow-based condition for the bounds to coincide."
+    },
+    "assumptions": {
+      "ja": "閉鎖系、増殖・死亡なし、整数周辺度数。現実の細胞集団でこの仮定を検証したとは扱わない。",
+      "en": "Ideal closed system, no proliferation or death and integer counts. These assumptions need separate validation for real tissues."
+    },
+    "known": {
+      "ja": "最適輸送による運命推定や、状態を系譜追跡と結びつけた研究がある。",
+      "en": "Optimal transport has been used for fate inference, and lineage studies have linked cell state to fate."
+    },
+    "gap": {
+      "ja": "費用関数を事後に選ばず、観測周辺度数と許容辺だけから何が決まるかを判定する。",
+      "en": "Characterize what is identified from margins and support alone, without post hoc transport costs."
+    },
+    "criteria": {
+      "ja": "空集合を検出し、両端の整数解を構成する正しさの証明と多項式時間アルゴリズム、0流量・非連結例の扱いを独立査読。",
+      "en": "Supply a polynomial-time algorithm with a proof of feasibility detection and attaining integer endpoints; independently review zero flows and disconnected components."
+    },
+    "metrics": {
+      "ja": "小規模整数表の全列挙との一致、頂点・辺数に対する計算量。",
+      "en": "Exact agreement with enumerated small contingency tables and complexity in graph size."
+    },
+    "importance": {
+      "ja": "系譜測定が実際に追加しうる情報を、数理モデル内で定量化できる。",
+      "en": "Quantifies what lineage measurements could add to the idealized model."
+    },
+    "verification": {
+      "ja": "各側3クラス以下、合計6以下を列挙して独立実装と照合。実際の動物データは証明に不要。",
+      "en": "Compare an independent implementation to exhaustive tables with at most three classes per side and total count six. The proof requires no animal data."
+    },
+    "id": "MS-N015",
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "background": {
+      "ja": "再生過程の単一細胞データでは、二時点の細胞状態を測れても同じ細胞の運命を追えない場合がある。",
+      "en": "A regenerative time course can provide two cell-state distributions without tracking the fate of individual cells."
+    },
+    "formula": "\\sum_j f_{ij}=a_i,\\quad\\sum_i f_{ij}=b_j,\\quad f_{ij}\\in\\mathbb{Z}_{\\ge0},\\quad f_{ij}=0\\ ((i,j)\\notin E)",
+    "datasets": [
+      {
+        "name": "GSE106269",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106269"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Single-cell analysis uncovers convergence of cell identities during axolotl limb regeneration",
+        "url": "https://doi.org/10.1126/science.aaq0681",
+        "doi": "10.1126/science.aaq0681"
+      },
+      {
+        "title": "Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming",
+        "url": "https://doi.org/10.1016/j.cell.2019.01.006",
+        "doi": "10.1016/j.cell.2019.01.006"
+      },
+      {
+        "title": "Lineage tracing on transcriptional landscapes links state to fate during differentiation",
+        "url": "https://doi.org/10.1126/science.aaw3381",
+        "doi": "10.1126/science.aaw3381"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  },
+  {
+    "title": {
+      "ja": "症例だけの発症年齢分布は集団の発症リスクをどこまで決めるか",
+      "en": "What can a case-only onset distribution identify about population risk?"
+    },
+    "disease": {
+      "ja": "パーキンソン病",
+      "en": "Parkinson’s disease"
+    },
+    "field": {
+      "ja": "遺伝疫学",
+      "en": "Genetic epidemiology"
+    },
+    "definition": {
+      "ja": "2つの遺伝型gで追跡完了年齢τまでの症例の条件付き発症時刻分布H_gと、集団での遺伝型比率π、τまでの全集団発症率qが分かる。年齢t≤τでの遺伝型別累積発症率差の鋭い識別区間を導け。",
+      "en": "For two genotypes observe their within-case onset CDFs H_g through ascertainment age τ, the population genotype proportion π and overall cumulative incidence q by τ. Derive sharp bounds on the genotype-specific cumulative incidence difference at any t≤τ."
+    },
+    "assumptions": {
+      "ja": "0<π,q<1、両遺伝型に症例あり。τまでに発症しない人の時刻はτより後または無限。集団内の競合死、症例捕捉の偏りを除外したモデル。",
+      "en": "0<π,q<1; each genotype has cases. Other event times exceed τ or equal infinity. Model assumes no competing death or differential case ascertainment."
+    },
+    "known": {
+      "ja": "PDの発症年齢GWASは症例の発症時刻を解析している。",
+      "en": "PD age-at-onset GWASs analyze onset timing in cases."
+    },
+    "gap": {
+      "ja": "独自の集約設定において、期間内の発症率差が正負いずれも取りうる条件を判定する。",
+      "en": "Determine when the risk difference can have either sign under this aggregate-data specification."
+    },
+    "criteria": {
+      "ja": "端点を達成できる場合と上限・下限に留まる場合を区別し、各許容差を生成する分布と識別条件を証明する。",
+      "en": "Distinguish attained endpoints from suprema or infima, construct distributions for allowable differences and prove identification conditions."
+    },
+    "metrics": {
+      "ja": "分布の構成による鋭い上下限、t=τの整合性。",
+      "en": "Sharp bounds by construction and consistency at t=τ."
+    },
+    "importance": {
+      "ja": "症例集団の研究結果を絶対発症リスクの予測として解釈できる条件を明らかにする。",
+      "en": "Clarifies assumptions needed to translate case-only findings into absolute risk."
+    },
+    "verification": {
+      "ja": "人工的な有限分布で代数境界を照合し、独立査読で条件付けと集団比率の混同を点検。実患者の遺伝情報は不要。",
+      "en": "Cross-check algebraic bounds on constructed finite distributions and independently review population versus case conditioning. No patient genotypes required."
+    },
+    "id": "MS-N016",
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "background": {
+      "ja": "患者における発症年齢との関連と、一般集団の発症確率は別の推定対象である。",
+      "en": "Age at onset among cases and onset probability in the population are different targets."
+    },
+    "formula": "H_g(t)=P(T\\le t\\mid T\\le\\tau,G=g),\\quad q=\\sum_g P(G=g)P(T\\le\\tau\\mid G=g)",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Parkinson’s disease age at onset genome-wide association study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30957308/"
+      },
+      {
+        "title": "Genome-wide Association and Meta-analysis of Age at Onset in Parkinson Disease",
+        "url": "https://doi.org/10.1212/WNL.0000000000200699",
+        "doi": "10.1212/WNL.0000000000200699"
+      }
+    ],
+    "checked": "2026-12-08",
+    "history": []
+  }
+]

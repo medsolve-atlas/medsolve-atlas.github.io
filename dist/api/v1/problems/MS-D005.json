@@ -1,0 +1,86 @@
+{
+  "id": "MS-D005",
+  "type": "C",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "\\Delta_j=\\operatorname{median}(WPI\\mid IENFD_{\\rm low})-\\operatorname{median}(WPI\\mid IENFD_{\\rm normal})",
+  "datasets": [
+    {
+      "name": "Male cohort subgroup summaries, Supplementary Table 4 via the published article",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11543218/"
+    },
+    {
+      "name": "Study tables and eligible source cohorts in 2026 skin-biopsy systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13022971/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Reduction of skin innervation is associated with a severe fibromyalgia phenotype",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31376174/",
+      "doi": "10.1002/ana.25565"
+    },
+    {
+      "title": "Pain and small fiber pathology in men with fibromyalgia syndrome",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39512584/",
+      "doi": "10.1097/PR9.0000000000001212"
+    },
+    {
+      "title": "Evaluating skin biopsy findings in fibromyalgia: a systematic review",
+      "url": "https://doi.org/10.5114/reum/209912",
+      "doi": "10.5114/reum/209912"
+    }
+  ],
+  "title": {
+    "ja": "線維筋痛症の小径神経線維減少は痛みの分布と関連するか",
+    "en": "Does reduced skin innervation track the extent of pain in fibromyalgia?"
+  },
+  "disease": {
+    "ja": "線維筋痛症",
+    "en": "Fibromyalgia"
+  },
+  "field": {
+    "ja": "疼痛表現型",
+    "en": "Pain phenotyping"
+  },
+  "background": {
+    "ja": "皮膚の小径神経線維の変化が、線維筋痛症の何を説明できるかは検討が続いている。一部の標本では広範な痛みとの関連が報告された。",
+    "en": "Reviews continue to evaluate how small-fiber abnormalities relate to the fibromyalgia phenotype. Some cohorts report associations with widespread pain."
+  },
+  "definition": {
+    "ja": "発表済みの独立成人コホートで、遠位下腿か近位大腿のどちらかで表皮内神経線維密度が施設の正常下限未満の群と、両部位正常の群のWidespread Pain Index（WPI 0–19）の中央値差を集計。男性コホートの補足表4を転記基準とし、2026年レビューから重複のない施設を確認する。",
+    "en": "In published adult cohorts compare median Widespread Pain Index (WPI, 0–19) for participants below the laboratory’s skin-innervation limit at either distal leg or proximal thigh versus normal at both sites. Use Supplementary Table 4 of the male cohort as the extraction anchor; search the 2026 review for nonoverlapping centers."
+  },
+  "assumptions": {
+    "ja": "年齢・性別に合った参照範囲と採取部位を記録。剖検や角膜の所見、患者対健康者の比較、同じ人を含む論文の二重計上は除外する。痛み強度とWPIを混同しない。",
+    "en": "Record site and age/sex normative limits. Exclude corneal or autopsy measures, case-versus-healthy contrasts and duplicated participants. Distinguish WPI from pain-intensity scales."
+  },
+  "known": {
+    "ja": "2019年の女性標本で分布型に伴う重症度差が、2024年男性標本では異常部位あり群で高いWPIが報告された。両研究の施設が同じ場合は一つにまとめる。",
+    "en": "A 2019 female cohort described severity differences by denervation pattern. The 2024 male study reported higher WPI with abnormal innervation at one or more sites. Cohorts from one center provide one center-level assessment."
+  },
+  "gap": {
+    "ja": "観察された関連が、独立施設・同一WPI・固定した部位分類で再現するか。広がりの機序と症状との関連は文献上の問い、以下の水準は本サイトの仕様。",
+    "en": "Is the association reproducible across sites under a fixed anatomical and WPI definition? Clinical significance of small-fiber abnormalities is the literature question; thresholds below define this test."
+  },
+  "criteria": {
+    "ja": "同一施設に複数の独立集団があれば各群別差の中央値を一票とする。独立5施設以上で施設差の中央値≥2点かつ、符号の片側正確二項検定（同点除外）p<0.05で支持。適合施設数不足・中央値非公表は根拠不足に分ける。",
+    "en": "For each center use the median of the differences from its nonoverlapping cohorts. Require ≥5 independent centers, a median center difference ≥2 WPI points and a one-sided exact sign test p<0.05, excluding ties. Separate incompatible outcomes and missing medians from negative results."
+  },
+  "metrics": {
+    "ja": "施設別WPI中央値差、方向一致率、符号検定、独立施設数と重複除外。",
+    "en": "Center median differences, direction concordance, sign-test p, independent-site counts and overlap exclusions."
+  },
+  "verification": {
+    "ja": "査読者2名が同一部位・同一WPI・同一定義を確認し、図だけの場合は精度を明記。組織所見が痛みを引き起こすかはこの観察解析では確定できない。",
+    "en": "Two readers verify site, WPI and definitions, recording precision for digitized plots. Causal direction cannot be established by these observational summaries."
+  },
+  "importance": {
+    "ja": "痛みの強さと痛みの広がりを区別し、末梢所見がどの症状と結び付くかを検証できる。",
+    "en": "Separates the distribution of pain from its intensity when assessing a peripheral correlate."
+  },
+  "verificationCode": "api/verification.md"
+}

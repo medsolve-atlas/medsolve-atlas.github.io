@@ -1,0 +1,75 @@
+{
+  "id": "MS-O008",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "expert",
+  "status": "OPEN",
+  "formula": "\\mathrm{BS}=N^{-1}\\sum_i(p_i-y_i)^2",
+  "datasets": [
+    {
+      "name": "ClinVar · archived monthly variant-level XML (VCV)",
+      "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ClinVar archived monthly files and aggregation levels",
+      "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/ftp_primer/"
+    },
+    {
+      "title": "ClinVar changes supporting germline and somatic classifications",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11701624/"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "ClinVarの意義不明変異に対する将来の分類を予測する",
+    "en": "Forecast later ClinVar classifications of uncertain variants"
+  },
+  "disease": {
+    "ja": "遺伝性疾患",
+    "en": "Hereditary disease"
+  },
+  "field": {
+    "ja": "統計遺伝学",
+    "en": "Statistical genetics"
+  },
+  "background": {
+    "ja": "意義不明変異の一部は新しい根拠により再分類される。",
+    "en": "A subset of uncertain variants acquire new classifications as evidence accumulates."
+  },
+  "definition": {
+    "ja": "GRCh38の単一遺伝子・ミスセンス・単一アレルのうち、2023年1月月次VCVで生殖細胞系列VUS、2025年1月版で専門家パネル以上の良性/おそらく良性又は病原性/おそらく病原性となったものを評価。2023年版の確定的な二値分類で学習し、遺伝子別事前確率を超える予測が可能かを問う。",
+    "en": "Select single-gene, single-allele GRCh38 missense variants marked germline VUS in the January 2023 monthly VCV and expert-panel-or-higher B/LB or P/LP in January 2025. Train on determinate binary labels in the 2023 release. Predict later classifications beyond a gene-level prior."
+  },
+  "assumptions": {
+    "ja": "基準の遺伝子別P/LP確率は加1平滑、未知遺伝子は全体確率。複数の矛盾した疾患分類、体細胞、有害性以外の判定、複合アレルを除く。将来のラベルを含む事前学習モデルは不可。",
+    "en": "Use add-one smoothed per-gene training P/LP prevalence, or overall prevalence for unseen genes. Exclude discordant condition-specific interpretations, somatic/other classifications and compound alleles. No predictors trained on future labels."
+  },
+  "known": {
+    "ja": "ClinVarは月次リリースを保存し、変異単位と疾患別の集約記録を区別している。",
+    "en": "ClinVar archives monthly releases and distinguishes variant-level from condition-specific aggregations."
+  },
+  "gap": {
+    "ja": "この時間窓と厳しい根拠水準で、再分類された集団の予測較正を比較する。",
+    "en": "The benchmark compares calibration within the reclassified subset using fixed dates and evidence standards."
+  },
+  "criteria": {
+    "ja": "保留集団のBrierスコアを基準より0.02以上下げ、遺伝子単位の対応95%区間で改善。各クラス20以上かつ5遺伝子以上。未再分類例に結果を一般化しない。",
+    "en": "Reduce Brier score by ≥0.02 with a positive lower 95% paired gene-bootstrap bound for improvement. Require ≥20 observations per class and ≥5 genes. Report the selection effect of unresolved variants."
+  },
+  "metrics": {
+    "ja": "Brierスコア、適格母数、全VUSに占める再分類率。",
+    "en": "Brier score, eligible counts and reclassification fraction among all initial VUS."
+  },
+  "importance": {
+    "ja": "後から得られた根拠が過去の予測に混入する問題を実データで検査できる。",
+    "en": "Tests how predictive methods behave when later evidence is temporally separated."
+  },
+  "verification": {
+    "ja": "古いXML形式と新しいXML形式を正規化し、同一コドンの訓練例をテストから隔離。変異IDの併合と除外を監査。患者の個票を取得・公開しない。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Normalize old/new XML formats, remove training examples sharing a test codon and audit merged IDs and exclusions. Use only variant-level aggregate fields. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

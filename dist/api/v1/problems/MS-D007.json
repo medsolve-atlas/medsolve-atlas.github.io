@@ -1,0 +1,80 @@
+{
+  "id": "MS-D007",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "\\inf_{P}\\int_0^1x\\,dP(x),\\quad\\sup_{P}\\int_0^1x\\,dP(x),\\qquad l_t\\le P(X\\ge t)\\le u_t",
+  "datasets": [
+    {
+      "name": "TRuE-V1 trial record / week 24 F-VASI50, 75 and 90",
+      "url": "https://clinicaltrials.gov/study/NCT04052425"
+    },
+    {
+      "name": "TRuE-V2 trial record / week 24 F-VASI50, 75 and 90",
+      "url": "https://clinicaltrials.gov/study/NCT04057573"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Two phase 3, randomized, controlled trials of ruxolitinib cream for vitiligo",
+      "url": "https://doi.org/10.1056/NEJMoa2118828",
+      "doi": "10.1056/NEJMoa2118828"
+    },
+    {
+      "title": "Meaningful Changes in What Matters to Individuals with Vitiligo: Content Validity and Meaningful Change Thresholds of the VASI",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9245872/"
+    }
+  ],
+  "title": {
+    "ja": "白斑試験の3つの反応率から顔面色素改善の平均をどこまで絞れるか",
+    "en": "How tightly do three vitiligo responder thresholds bound average facial improvement?"
+  },
+  "disease": {
+    "ja": "尋常性白斑",
+    "en": "Vitiligo"
+  },
+  "field": {
+    "ja": "部分識別・測定理論",
+    "en": "Partial identification and measurement"
+  },
+  "background": {
+    "ja": "白斑試験は顔面VASIが50%、75%、90%以上改善した割合を報告している。反応率が同じでも、閾値の間にある人の改善量は異なり得る。",
+    "en": "Trials report proportions with at least 50%, 75% or 90% facial VASI improvement. Those rates leave improvement between thresholds unobserved."
+  },
+  "definition": {
+    "ja": "Xを改善割合を[0,1]へ切った量（悪化は0）とする。q_t=P(X≥t)をt=0.50,0.75,0.90でのみ知る。公表の丸め区間q_t∈[l_t,u_t]を許し、単調制約の下でE[X]の鋭い下限・上限（上限値と上限の到達可否を区別）を導く。",
+    "en": "Let X be proportional improvement clipped to [0,1], assigning worsening zero. Observe q_t=P(X≥t) only at t=0.50,0.75,0.90, each inside a closed reporting interval [l_t,u_t]. Derive the sharp bounds on E[X] over monotone response probabilities, distinguishing the supremum from an attained maximum."
+  },
+  "assumptions": {
+    "ja": "F-VASIのベースラインが正である同一集団・同じ時点を仮定する。群平均は悪化量を切った仮想量。別の解析分母や補完法の推定値を未調整の患者分布と同一視しない。",
+    "en": "Assume a common population at one time and positive baseline F-VASI. The estimand clips worsening. Rates from separate denominators or imputations are not exact observations of an empirical distribution."
+  },
+  "known": {
+    "ja": "2本の第III相試験が24週時点の3つの顔面反応率を公表した。別の研究は、患者が重要とみなす色素改善を調べている。",
+    "en": "Two phase III trials report the three facial-response thresholds at week 24. Qualitative work has studied what magnitude of repigmentation matters to participants."
+  },
+  "gap": {
+    "ja": "異なる閾値の反応率しかない場合に平均のどの差まで判別できるかを数理問題とした。各治療の有効性を再判定するものではない。",
+    "en": "The project asks what can be distinguished about a bounded mean from several response rates alone. The estimand is a mathematical summary."
+  },
+  "criteria": {
+    "ja": "区間制約の整合条件、極値問題、端点の実現または近似分布を証明。TRuE-V1/V2の24週時点の各群で、表示の最終桁±0.5単位の丸め区間を用いて数値境界を示す。補完による推定値である場合、結果は公表確率を制約としたモデルに限定する。",
+    "en": "Prove feasibility conditions, sharp bounds and attaining or approximating distributions. Give numerical bounds per trial arm at week 24 for TRuE-V1 and V2 using half of the last displayed unit for rounding. For imputed arm estimates, interpret bounds only in the model constrained by those published probabilities."
+  },
+  "metrics": {
+    "ja": "下限、上限、幅、到達可能性、独立計算との有理数一致。",
+    "en": "Infimum, supremum, width, attainability and exact agreement with independent calculations."
+  },
+  "verification": {
+    "ja": "独立者が臨床指標の定義と対応する行を照合し、3つの尾確率と区間質量の線形計画を有理数で再計算する。厳密不等号の右端を含まない区間の取り扱いを査読する。",
+    "en": "Verify endpoint definitions and source rows independently; compute a rational linear program in the tail probabilities and bin masses. Review the open upper endpoints of the lower bins in the proof."
+  },
+  "importance": {
+    "ja": "二値化された改善指標が保存している分布情報の量を明示できる。",
+    "en": "Quantifies the information about improvement retained after thresholding."
+  },
+  "verificationCode": "api/priority_calculations.py"
+}

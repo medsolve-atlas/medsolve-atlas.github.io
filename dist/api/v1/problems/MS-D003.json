@@ -1,0 +1,76 @@
+{
+  "id": "MS-D003",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "intermediate",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "h=\\sum_i{\\bf1}\\{\\sum_w A_{iw}\\ge6,\\ \\sum_w B_{iw}\\ge6,\\ \\sum_w A_{iw}B_{iw}<6\\}",
+  "datasets": [
+    {
+      "name": "FDA NDA 202811 label (2021), IBS-C Table 4, six of 12 weeks",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/202811s018lbl.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FDA Clinical Review of NDA 202811, endpoints in studies MCP-103-302 and LIN-MD-31",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/202811orig1s000medr.pdf"
+    },
+    {
+      "title": "Outcome measures for irritable bowel syndrome: a scoping review",
+      "url": "https://doi.org/10.1186/s12874-025-02718-8",
+      "doi": "10.1186/s12874-025-02718-8"
+    }
+  ],
+  "title": {
+    "ja": "腹痛と排便の改善が同じ週に起きたと集計値から言える条件",
+    "en": "How much IBS symptom improvement must have coincided in the same weeks?"
+  },
+  "disease": {
+    "ja": "便秘型過敏性腸症候群",
+    "en": "Irritable bowel syndrome with constipation"
+  },
+  "field": {
+    "ja": "組合せ論・評価指標",
+    "en": "Combinatorics and endpoint design"
+  },
+  "background": {
+    "ja": "便秘型IBS試験の複合反応者は12週中6週以上で2症状が同じ週に基準を満たした人。各症状を別々に6週以上達成した人とは集計が異なる。",
+    "en": "In historical IBS-C trials a composite responder met two conditions in the same week for at least six of twelve weeks. Reporting separate component responders discards their timing."
+  },
+  "definition": {
+    "ja": "N人それぞれに2×12の0/1行列を想定する。各成分が6週以上1だった人数をa,b、両成分同週1が6週以上の人数をcとする。それぞれが6週以上を満たしたものの、同週達成が6週に達しなかった人数hの整数実現可能集合を導出する。",
+    "en": "Represent each of N participants by two length-12 binary sequences. Let a,b count those positive on each component in ≥6 weeks, and c count those jointly positive in ≥6 of the same weeks. Characterize all integer values of h, the number meeting both separate endpoints but missing the same-week composite."
+  },
+  "assumptions": {
+    "ja": "0≤a,b,c≤Nは整数、欠測なし。端数処理した集計への応用時は報告精度内のすべての整数に拡張し、調整済み率を未調整人数へ変換しない。",
+    "en": "Assume complete binary histories and integer counts between 0 and N. With rounded percentages enumerate compatible integers; adjusted estimates cannot be converted into unadjusted counts."
+  },
+  "known": {
+    "ja": "公表されたFDA試験資料が複合条件と成分別の12週間の結果を提示している。",
+    "en": "The public FDA trial report defines same-week and separate component endpoints and presents 12-week summaries."
+  },
+  "gap": {
+    "ja": "この研究課題は記録が失った同期情報の鋭い境界を問う独自定式化。治療効果に関する未解決性を主張しない。",
+    "en": "The project-defined question concerns sharp limits on the synchrony information lost in aggregation."
+  },
+  "criteria": {
+    "ja": "すべての整数N,a,b,cで不可能な入力の判定とhの上下限を証明し、両端とその間の全整数を実現する週列の構成を与える。独立者がN≤4で全実現可能な個人パターンの要約を列挙して照合する。",
+    "en": "For all integer inputs prove feasibility conditions and sharp bounds on h, with a constructive schedule for every integer between bounds. Independently enumerate abstract participant patterns and all their combinations for N≤4."
+  },
+  "metrics": {
+    "ja": "実現可能性、上下限、各整数の実現証明、有限例の不一致件数。",
+    "en": "Feasibility, sharp bounds, constructive attainability and count of mismatching finite examples."
+  },
+  "verification": {
+    "ja": "単独症状と複合反応の論理含意を証明し、必要な各個人分類に実際の12週列を対応させる。FDA表4は応用例。サイトは患者列を保存しない。",
+    "en": "Prove the logical implications and exhibit actual twelve-week sequences realizing each required participant category. Use FDA Table 4 as an application. No individual histories are collected."
+  },
+  "importance": {
+    "ja": "複合評価指標だけを公表した試験で復元できる情報を明確にする。",
+    "en": "Clarifies what a composite endpoint can recover from aggregate trial reporting."
+  },
+  "verificationCode": "api/priority_calculations.py"
+}

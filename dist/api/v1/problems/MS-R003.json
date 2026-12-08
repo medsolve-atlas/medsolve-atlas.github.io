@@ -1,0 +1,79 @@
+{
+  "title": {
+    "ja": "車いすタイヤの抵抗は荷重比だけで別試験の結果を予測できるか",
+    "en": "Can proportional loading predict wheelchair tire resistance on another rig?"
+  },
+  "disease": {
+    "ja": "車いす移動・運動障害",
+    "en": "Wheelchair mobility impairment"
+  },
+  "field": {
+    "ja": "福祉機器のベンチ試験",
+    "en": "Assistive-device bench testing"
+  },
+  "definition": {
+    "ja": "ドラム試験の単因子・後輪データを開発に用い、別の2009年コーストダウン研究にある各タイヤの3荷重条件で固定評価する。各タイヤの最軽量条件のみで倍率を決め、重い2条件の抵抗力を推定。公表荷重はタイヤに対応する実荷重に単位換算する。",
+    "en": "Develop on published single-factor rear-wheel drum testing. Externally evaluate each tire at the three load conditions in the separate 2009 coast-down study. Set the per-tire scale using only the lightest condition; predict the next two resistance forces using comparable per-tire vertical loads."
+  },
+  "assumptions": {
+    "ja": "基準p=1。候補pは開発データの正の抵抗・荷重についてタイヤ別切片付きlog–log回帰で決める。試験速度・圧・表面・タイヤ仕様を記録。",
+    "en": "Baseline p=1. Estimate candidate p by fitting log-force versus log-load with tire-specific intercepts on positive development measurements. Record speeds, inflation, surfaces and tire specifications."
+  },
+  "known": {
+    "ja": "2009年研究は複数の車いすタイヤを3荷重で比較し、別のドラム研究は荷重やタイヤの条件を変えた。",
+    "en": "The 2009 study compared several tires at three loads; separate drum work varied load and tire conditions."
+  },
+  "gap": {
+    "ja": "試験装置とタイヤ構成の違いを越えて、一つの共有指数が比例則を上回るかを確かめる。",
+    "en": "Test whether one shared exponent improves on simple proportional scaling across rigs and tire sets."
+  },
+  "criteria": {
+    "ja": "試験タイヤを等重みとしたMAPEが比例則より20%以上低く、各タイヤの最大相対誤差が20%以下。元図の読取誤差を両端に振って結論が変われば保留。",
+    "en": "Require tire-balanced external MAPE ≥20% below the proportional rule and maximum relative error ≤20% for each tire. Mark inconclusive if plausible chart-digitization bounds reverse the result."
+  },
+  "metrics": {
+    "ja": "タイヤ単位のMAPE、条件別誤差、p、同一データでの比例則の誤差。",
+    "en": "Tire-balanced MAPE, condition-wise error, exponent and proportional-baseline error."
+  },
+  "importance": {
+    "ja": "移動補助機器の機械的抵抗を、利用者への介入なしに比較できる。",
+    "en": "Compares mechanical resistance estimates without interventions on wheelchair users."
+  },
+  "verification": {
+    "ja": "2人が独立に公表条件値を読み取り、機器校正後の抵抗力に統一。鉛直荷重の割当・単位が復元できない条件は理由とともに除き、全タイヤで3条件を照合できなければベンチマーク達成は保留。",
+    "en": "Have two analysts independently extract published conditions and harmonize calibrated forces. If load allocation or units cannot be recovered, document exclusions and withhold a pass unless all three loads are available for every tire."
+  },
+  "id": "MS-R003",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "difficulty": "intermediate",
+  "background": {
+    "ja": "同じタイヤでも鉛直荷重で転がり抵抗が変わる。装置の異なる実測結果は、一つの荷重則の適用範囲を検査する材料になる。",
+    "en": "Wheelchair tire rolling resistance changes with vertical load. Independently measured rig data can test the transfer of a load-scaling rule."
+  },
+  "formula": "\\hat F_r(W)=F_r(W_0)(W/W_0)^p",
+  "datasets": [
+    {
+      "name": "Single-factor drum data · public article figures/tables",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8049518/"
+    },
+    {
+      "name": "Coast-down tire tests · public paper",
+      "url": "https://www.nj.gov/health/spinalcord/documents/reports_pubs/2006/06-3054_01.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Evaluation of rolling resistance in manual wheelchair wheels and casters using drum-based testing",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32924657/"
+    },
+    {
+      "title": "Evaluation of wheelchair tire rolling resistance using dynamometer-based coast-down tests",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20104415/"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}
