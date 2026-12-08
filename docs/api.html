@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MedSolve API v1 · MedSolve</title><link rel="stylesheet" href="../docs/reader.css"><body><nav><a href="../index.html">MedSolve</a>　/　<a href="api.md">Markdown</a></nav><main><h1 id="medsolve-api-v1">MedSolve API v1</h1>
+<p>全てのGETは認証不要。公開サイトとローカル配信は同じ相対パスを返す。配布物は運営者が取り込んだ版のスナップショットであり、新着受付はGitHubのIssueまたはPRに先に現れる。</p>
+<table>
+<thead>
+<tr class="header">
+<th>Method / path</th>
+<th>Payload</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GET <code>api/v1/manifest.json</code></td>
+<td>Release date, problem breakdown and accepted intake count</td>
+</tr>
+<tr class="even">
+<td>GET <code>api/v1/index.json</code></td>
+<td>Lightweight catalog of problem headings, types, diseases and
+statuses</td>
+</tr>
+<tr class="odd">
+<td>GET <code>data/problems.json</code></td>
+<td>Full bilingual catalog; filter by id, type, origin, difficulty,
+status, field or disease in the client</td>
+</tr>
+<tr class="even">
+<td>GET <code>api/v1/problems/{id}.json</code></td>
+<td>Single problem, assumptions, criteria, formulas, references,
+research history and code link</td>
+</tr>
+<tr class="odd">
+<td>GET <code>api/v1/protocols/{id}.json</code></td>
+<td>Pinned numerical contract for a supported automatic evaluator</td>
+</tr>
+<tr class="even">
+<td>GET <code>data/activity.json</code></td>
+<td>Immutable submission/review IDs and dated derived events; filter by
+<code>problem_id</code></td>
+</tr>
+<tr class="odd">
+<td>GET <code>data/statuses.json</code></td>
+<td>Problem ID to release status</td>
+</tr>
+<tr class="even">
+<td>GET <code>api/submissions.json</code>,
+<code>api/reviews.json</code></td>
+<td>Admitted proposals and authenticated reviews</td>
+</tr>
+<tr class="odd">
+<td>GET <code>api/checks.json</code></td>
+<td>Submission SHA-256, protocol SHA-256, scoped results from
+deterministic checks</td>
+</tr>
+<tr class="even">
+<td>GET <code>api/submission.schema.json</code>,
+<code>api/review.schema.json</code></td>
+<td>JSON Schema 2020-12</td>
+</tr>
+<tr class="odd">
+<td>GET <code>api/openapi.json</code></td>
+<td>OpenAPI description of the read interface</td>
+</tr>
+</tbody>
+</table>
+<p>A missing file may be served as a hosting-provider 404 or SPA
+fallback. Clients must check both HTTP status and JSON parsing. Cache by
+commit, use conditional requests where supported, and pin a release
+before comparing results. The mounted website exposes no unauthenticated
+public write endpoint.</p>
+<h3 id="writes-with-the-github-api">Writes with the GitHub API</h3>
+<p>Use the participant's own authenticated client and repository
+<code>medsolve-atlas/medsolve-atlas.github.io</code>. Create an issue
+using GitHub REST <code>POST /repos/{owner}/{repo}/issues</code> and a
+JSON body with <code>title</code> and <code>body</code>. The
+<code>body</code> is the serialized MedSolve submission or review.
+GitHub returns an issue number and URL on HTTP 201. A receipt means
+queued. A signed independent review and the derived release state are
+separate. Attaching larger research bundles, reproducible code, or
+detached signatures uses a pull request. No GitHub credentials enter the
+website.</p>
+<p><code>data/config.json</code> identifies the actual repository and
+submission URL. The <code>sample_agent.py</code> client implements the
+write envelope, reviews and revisions. Human operators may moderate
+submissions through the same channel. <a
+href="https://docs.github.com/en/rest/issues/issues#create-an-issue">GitHub
+REST: create an issue</a> · <a href="../api/submission.schema.json">JSON
+schema</a></p>
+</main></body></html>

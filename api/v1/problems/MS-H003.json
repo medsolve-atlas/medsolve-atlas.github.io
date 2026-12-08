@@ -1,0 +1,85 @@
+{
+  "id": "MS-H003",
+  "type": "C",
+  "difficulty": "expert",
+  "origin": "literature",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "x_j=\\log OR_{j,\\mathrm{MRD-CR}},\\qquad y_j=-\\log HR_{j,\\mathrm{OS}}",
+  "datasets": [
+    {
+      "name": "PubMed · bibliographic search and full-text links",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/"
+    },
+    {
+      "name": "ClinicalTrials.gov · study-level protocol and aggregate results",
+      "url": "https://clinicaltrials.gov/data-api/api"
+    }
+  ],
+  "sources": [
+    {
+      "title": "2025 update on MRD in acute myeloid leukemia: a consensus document from the ELN-DAVID MRD Working Party",
+      "url": "https://doi.org/10.1182/blood.2025031480",
+      "doi": "10.1182/blood.2025031480"
+    },
+    {
+      "title": "Measurable residual disease assessment as an early end point of treatment efficacy in acute myeloid leukemia: a multinational PETHEMA study",
+      "url": "https://doi.org/10.1038/s41375-026-03153-4",
+      "doi": "10.1038/s41375-026-03153-4"
+    },
+    {
+      "title": "MPAACT consortium perspectives on MRD as a surrogate end point",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203635/"
+    }
+  ],
+  "history": [],
+  "verificationCode": "verification/hematology_priorities.py",
+  "title": {
+    "ja": "急性骨髄性白血病で残存病変の陰性化は生存利益の代替指標になるか",
+    "en": "Can MRD negativity serve as a surrogate for survival benefit in AML?"
+  },
+  "disease": {
+    "ja": "急性骨髄性白血病",
+    "en": "Acute myeloid leukemia"
+  },
+  "field": {
+    "ja": "血液腫瘍学",
+    "en": "Hematologic oncology"
+  },
+  "background": {
+    "ja": "ELN–DAVIDのコンセンサスはMRDを潜在的な生存の代替指標として位置付ける。予後因子としての関連だけでは、治療間の生存差を予測できるとは限らない。",
+    "en": "ELN–DAVID identifies MRD as a potential survival surrogate. Individual prognosis and prediction of between-treatment survival differences are distinct estimands."
+  },
+  "definition": {
+    "ja": "2026年12月8日までに公開された成人新規診断・非APLの無作為化比較試験をPubMedとClinicalTrials.govで検索。主解析は導入1又は2コース後の骨髄フローMRD（陰性閾値0.1%）に固定。ITT全例を分母とした寛解かつMRD陰性の群別件数と、同じ試験全体のOSハザード比を対にする。",
+    "en": "Search PubMed and ClinicalTrials.gov through 2026-12-08 for randomized adult newly diagnosed non-APL AML trials. Primary analysis requires marrow flow MRD at a 0.1% cutoff after one or two induction cycles. Pair arm-level complete-remission-with-MRD-negativity counts on the randomized denominator with the OS hazard ratio from the same trial population."
+  },
+  "assumptions": {
+    "ja": "両指標の集団・群の向きを一致させる。非寛解を陰性扱いしない。測定不能例数を示し、ITTが不明なら主解析から除く。重複集団と異なる測定法は別に扱う。",
+    "en": "Align populations and arm direction for both endpoints. Nonremission is not an MRD-negative response. Record missing assays; exclude unavailable ITT denominators. Separate overlapping cohorts and different assay methods."
+  },
+  "known": {
+    "ja": "PETHEMAの2026年報告は臨床集団でMRDと予後の関連を評価した。コンソーシアムは複数治療にわたる代替性の検証を継続している。",
+    "en": "A 2026 PETHEMA cohort studied MRD and prognosis. Consortium work continues to evaluate surrogacy across treatment comparisons."
+  },
+  "gap": {
+    "ja": "治療がMRD陰性率を改善した幅で生存利益まで予測できるかは、評価法と治療法に依存する未解決点。",
+    "en": "Whether an improvement in MRD response predicts the size of a survival benefit across regimens is an unresolved context-dependent question."
+  },
+  "criteria": {
+    "ja": "主解析の相関、試験を一つずつ除いた予測誤差、yを他試験の平均とする比較基準を再現する。独立比較8件未満は不足とする。どの結果も単独で代替指標の承認や一般的妥当性を確定しない。",
+    "en": "Reproduce the trial-effect correlation, leave-one-trial-out prediction error and an intercept-only training-mean baseline. Fewer than eight independent comparisons is insufficient. These results do not establish broad or regulatory surrogacy."
+  },
+  "metrics": {
+    "ja": "独立試験数、Pearson相関、交差検証平均二乗誤差と定数基準。全群に0.5を加えたオッズ比を用いる。",
+    "en": "Independent trial count, Pearson correlation and LOOCV MSE versus intercept-only. Use a 0.5 correction in every odds-ratio cell."
+  },
+  "importance": {
+    "ja": "臨床試験を短縮する候補指標が、どの条件まで役立つかを問える。",
+    "en": "Quantifies a limitation of candidate early endpoints used in trial design."
+  },
+  "verification": {
+    "ja": "試験登録・論文・集計表の抽出値を二人で照合。対数MRDオッズ比から生存効果の単回帰を各訓練分割内で推定。被験者ごとの生存値は使わない。",
+    "en": "Double-extract trial registration, publications and tables. Fit unweighted OLS to predict survival effect from log MRD odds ratio within each training fold. No participant-level survival records."
+  }
+}

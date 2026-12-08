@@ -1,0 +1,81 @@
+{
+  "title": {
+    "ja": "統合失調症と双極症の皮質厚マップは空間帰無分布を超えて一致するか",
+    "en": "Do schizophrenia and bipolar cortical-thickness maps align beyond a spatial null?"
+  },
+  "disease": {
+    "ja": "統合失調症・双極症",
+    "en": "Schizophrenia and bipolar disorder"
+  },
+  "field": {
+    "ja": "比較神経画像",
+    "en": "Comparative neuroimaging"
+  },
+  "definition": {
+    "ja": "ENIGMAの統合失調症の全症例対対照と、双極症の成人対対照のCohen dを領域名で照合。皮質厚のSpearman相関を、左右の対応を保った球面回転9,999回の両側帰無分布と比較する。",
+    "en": "Align regional Cohen d for all schizophrenia cases versus controls and adult bipolar cases versus controls in ENIGMA. Compare the cortical-thickness Spearman correlation to a two-sided null from 9,999 paired-hemisphere spherical rotations."
+  },
+  "assumptions": {
+    "ja": "Desikan–Killiany共通領域のみ。全脳平均、未対応領域、皮質下を除外。seed=20261208。回転対応は一対一で固定。",
+    "en": "Use common Desikan–Killiany parcels, excluding global, unmatched and subcortical entries. Seed 20261208. Freeze a one-to-one rotational correspondence."
+  },
+  "known": {
+    "ja": "原著はそれぞれの疾患で皮質厚の症例対対照差を公開した。",
+    "en": "Each source study reports case–control differences in cortical thickness."
+  },
+  "gap": {
+    "ja": "指定した空間対照と効果量閾値に対する疾患横断の一致を検証する。",
+    "en": "Test cross-disorder alignment against a prespecified spatial null and a minimum effect size."
+  },
+  "criteria": {
+    "ja": "ρ≥0.40かつ空間p<0.05で両集団マップの一致を支持。対象者の重複が否定できない場合は独立再現と認定しない。",
+    "en": "Support map alignment if ρ≥0.40 and spin p<0.05. Treat unresolved cohort overlap as a barrier to independent replication."
+  },
+  "metrics": {
+    "ja": "相関係数、回転p、回転帰無の2.5・97.5百分位。",
+    "en": "Correlation, rotation p and 2.5th/97.5th null percentiles."
+  },
+  "importance": {
+    "ja": "異なる精神疾患の表現型の共通性を検討しつつ、診断への飛躍を防ぐ。",
+    "en": "Tests phenotypic overlap between disorders at the group level."
+  },
+  "verification": {
+    "ja": "データ版を固定し、表結合・半球対応・回転に対する二重実装で照合。解剖学的相関から共通原因は特定できない。",
+    "en": "Pin versions and independently reproduce table alignment, hemisphere conventions and rotations. Anatomical correlation cannot identify a common cause."
+  },
+  "id": "MS-N009",
+  "type": "C",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "疾患間で似た皮質変化は、空間的に滑らかな変化を比較した結果でも生じうる。",
+    "en": "Two disorders may show similar cortical patterns partly because both maps are spatially smooth."
+  },
+  "formula": "p=(1+\\#\\{|r_b|\\ge |r_{\\rm obs}|\\})/10000",
+  "datasets": [
+    {
+      "name": "ENIGMA Toolbox · group effect-size tables",
+      "url": "https://enigma-toolbox.readthedocs.io/en/stable/pages/04.loadsumstats/index.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cortical Brain Abnormalities in 4474 Individuals With Schizophrenia and 5098 Control Subjects via the ENIGMA Consortium",
+      "url": "https://doi.org/10.1016/j.biopsych.2018.04.023",
+      "doi": "10.1016/j.biopsych.2018.04.023"
+    },
+    {
+      "title": "Cortical abnormalities in bipolar disorder: an MRI analysis of 6503 individuals from the ENIGMA Bipolar Disorder Working Group",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28461699/"
+    },
+    {
+      "title": "On testing for spatial correspondence between maps of human brain structure and function",
+      "url": "https://doi.org/10.1016/j.neuroimage.2018.05.070",
+      "doi": "10.1016/j.neuroimage.2018.05.070"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

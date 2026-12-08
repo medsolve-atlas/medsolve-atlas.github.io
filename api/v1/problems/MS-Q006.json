@@ -1,0 +1,95 @@
+{
+  "id": "MS-Q006",
+  "type": "C",
+  "origin": "literature",
+  "difficulty": "expert",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "x_i=\\log(\\mathrm{ratio}_{\\rm proteinuria}),\\quad e_i=\\Delta\\mathrm{slope}_i-(\\hat a+\\hat b x_i)",
+  "history": [],
+  "datasets": [
+    {
+      "name": "Inker et al. — published trial-level estimates and figures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8384669/"
+    },
+    {
+      "name": "PROTECT, final aggregate outcomes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37931634/"
+    },
+    {
+      "name": "NefIgArd, final aggregate outcomes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37591292/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "KDIGO 2025 Clinical Practice Guideline for IgAN and IgAV",
+      "url": "https://kdigo.org/wp-content/uploads/2025/09/KDIGO-2025-IgAN-IgAV-Guideline.pdf"
+    },
+    {
+      "title": "Association of Treatment Effects on Early Change in Urine Protein and Treatment Effects on GFR Slope in IgA Nephropathy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8384669/"
+    },
+    {
+      "title": "PROTECT 2-year results",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37931634/"
+    },
+    {
+      "title": "NefIgArd 2-year results",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37591292/"
+    }
+  ],
+  "title": {
+    "ja": "IgA腎症の蛋白尿を作用機序をまたぐ代替指標として使えるか",
+    "en": "Does proteinuria transport as a surrogate across mechanisms in IgA nephropathy?"
+  },
+  "disease": {
+    "ja": "IgA腎症",
+    "en": "IgA nephropathy"
+  },
+  "field": {
+    "ja": "代替評価項目",
+    "en": "Surrogate endpoints"
+  },
+  "background": {
+    "ja": "KDIGO 2025は、蛋白尿の減少と腎機能保護の関係が、主に糸球体血行動態に作用する介入と免疫複合体産生に作用する介入とで異なり得ると指摘している。",
+    "en": "KDIGO 2025 highlights uncertainty about whether the proteinuria–kidney-protection relationship transfers between predominantly hemodynamic and immune-complex-directed interventions."
+  },
+  "definition": {
+    "ja": "Inkerらの原著が示した試験別の対数蛋白尿効果量とeGFR傾き差を、その測定時点・総傾きか慢性傾きかを記録して抽出。長期転帰が公表済みのPROTECTとNefIgArdについて、同定義・同時間窓の組に限り、歴史的関係の外部整合性を測る。",
+    "en": "Extract trial-level log proteinuria contrasts and eGFR slope differences reported by Inker et al., recording the proteinuria visit and total versus chronic slope. In PROTECT and NefIgArd compare external observations with the historical relationship only when endpoint definitions and windows match."
+  },
+  "assumptions": {
+    "ja": "原メタ解析の6・9・12か月等の定義は混合しない。同じ蛋白尿尺度、同じ相対尺度、同じ傾きの追跡長±3か月を要求。時間平均eGFR差を傾きへ換算しない。試験ごとの機序は公表計画に基づき、混合機序を明示する。",
+    "en": "Keep distinct early visits separate. Require matching proteinuria scale, contrast and slope follow-up within three months. Never convert a time-averaged eGFR difference into a slope. Use documented mechanism classifications and flag mixed mechanisms."
+  },
+  "known": {
+    "ja": "試験全体の早期蛋白尿とeGFR傾きには既存のメタ解析がある。PROTECTとNefIgArdは新しい公表結果を提供するが、主要評価項目は互換とは限らない。",
+    "en": "A trial-level meta-analysis already evaluated early proteinuria and GFR slope. PROTECT and NefIgArd supply newer evidence but their main outcomes are not interchangeable."
+  },
+  "gap": {
+    "ja": "歴史的な試験間関係が、新しい機序や異なる背景治療でも妥当かはなお不確実。",
+    "en": "It remains unclear how well the historical trial-level relationship generalizes across newer mechanisms and background therapy."
+  },
+  "criteria": {
+    "ja": "時点・定義別に歴史的試験が5以上ある層で、傾き差を対数蛋白尿比で単回帰する（切片あり、試験等重み）。外部観測の残差と95%予測区間を示す。外部2試験がすべて区間内なら整合的、区間外なら不整合、同一定義のデータが不足なら「判定不能」。機序別の代替性の証明にはしない。",
+    "en": "Within matching endpoint/visit strata with ≥5 historical trials fit unweighted OLS with an intercept to slope difference versus log proteinuria ratio. Report external residuals and 95% prediction intervals. Classify both matching external observations inside as compatible, outside as discrepant, inadequate matches as unassessable. No criterion establishes mechanism-specific surrogacy."
+  },
+  "metrics": {
+    "ja": "外部試験別残差、予測区間、比較不能の理由、歴史的試験数。",
+    "en": "External residuals, prediction intervals, reasons for noncomparability and historical trial count."
+  },
+  "importance": {
+    "ja": "短期マーカーの結果だけで長期の疾患転帰を保証できるかを、試験設計の差を含めて吟味する。",
+    "en": "Tests the boundary of a commonly used surrogate while exposing endpoint mismatches."
+  },
+  "verification": {
+    "ja": "独立抽出、出典の図表と単位の記録、治験登録番号で重複除去。一次解析の予測区間は通常の独立・等分散・正規残差を仮定するため、外れ値を一試験ずつ除く感度分析を併記。",
+    "en": "Double-extract data with source table and units; deduplicate by trial registration. The primary prediction interval assumes independent homoscedastic normal errors; report a leave-one-trial-out sensitivity analysis."
+  },
+  "resolutionScope": {
+    "en": "Only the specified aggregate analysis can receive computational verification. Closing the broader medical priority requires a new evidence assessment.",
+    "ja": "計算検証の対象は記載した集計解析に限る。医学的な優先課題全体の解決には別途エビデンス評価を要する。"
+  },
+  "verificationCode": "api/verification.md"
+}

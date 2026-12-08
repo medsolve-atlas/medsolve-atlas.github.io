@@ -1,0 +1,75 @@
+{
+  "id": "MS-S017",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "\\mathcal{L}=\\frac{1}{K}\\sum_{c=1}^{K}\\frac{1}{n_c}\\sum_i|\\hat x_{ci}-x_{ci}|",
+  "history": [],
+  "datasets": [
+    {
+      "name": "WHO ambient air quality database 2024 v6.1 — data and update notes",
+      "url": "https://www.who.int/data/gho/data/themes/air-pollution/who-air-quality-database/2024"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WHO Air quality database 2024",
+      "url": "https://www.who.int/data/gho/data/themes/air-pollution/who-air-quality-database/2024"
+    },
+    {
+      "title": "WHO global air quality guidelines",
+      "url": "https://www.who.int/publications/b/59593"
+    }
+  ],
+  "title": {
+    "ja": "都市PM₂.₅の推定は測定国が変わっても成り立つか",
+    "en": "Can city-level fine-particle exposure estimates transfer to unseen countries?"
+  },
+  "disease": {
+    "ja": "心肺疾患の曝露研究",
+    "en": "Cardiopulmonary exposure research"
+  },
+  "field": {
+    "ja": "環境疫学",
+    "en": "Environmental epidemiology"
+  },
+  "background": {
+    "ja": "都市の粒子状物質の測定は、心肺疾患と環境曝露の研究に使われる。PM₁₀とPM₂.₅の両方を測定している地域に偏りがある。",
+    "en": "City particulate measurements support cardiopulmonary exposure research. Coverage differs between particle-size fractions."
+  },
+  "definition": {
+    "ja": "WHO 2024 v6.1で同一都市・年にPM₁₀とPM₂.₅の測定年平均が揃う行を抽出。ISO3コードのUTF-8 SHA-256先頭8桁を整数化して5で割り、余り0を外部国、1–4を開発国とする。入力はPM₁₀、年、WHO地域だけ。",
+    "en": "Select city-years with reported measured annual PM₁₀ and PM₂.₅ means in WHO 2024 v6.1. Assign countries using the first 8 hex digits of SHA-256 of each uppercase ISO3 UTF-8 code modulo five: remainder zero for holdout, 1–4 for development. Predict from PM₁₀, year and WHO region only."
+  },
+  "assumptions": {
+    "ja": "単位µg/m³。国・都市・年重複を除外して記録。換算・モデル値と示された行を落とし、元データで測定年と出典が照合できる都市年のみ。テストPM₂.₅の事前参照は禁止。",
+    "en": "Use µg/m³. Remove and log duplicate country/city/year keys. Exclude flagged converted/modeled values and require verified year and measurement provenance. Do not consult holdout PM₂.₅ during development."
+  },
+  "known": {
+    "ja": "WHO版には2010–2022年の都市・町の集計が含まれ、採用された測定法や観測範囲の違いがある。",
+    "en": "The release compiles settlement-level measurements for 2010–2022; monitoring coverage and methods vary."
+  },
+  "gap": {
+    "ja": "簡単なPM比の予測に比べた外部国での改善と失敗地域を確認する。",
+    "en": "Quantify the gain over a simple particle-ratio baseline and identify weak regions in held-out countries."
+  },
+  "criteria": {
+    "ja": "開発データのPM₂.₅/PM₁₀中央値×PM₁₀（PM₁₀>0）より国等重みMAEを10%以上減らす。独立国10か国以上、国ごとに5都市年以上、対応国ブートストラップ10,000回seed 42で改善の95%下限>0。",
+    "en": "Improve equal-country MAE by ≥10% over development median PM₂.₅/PM₁₀ times PM₁₀ (positive PM₁₀ only). Require at least ten independent countries with five eligible city-years each and a positive 95% paired country-bootstrap lower bound using 10,000 draws, seed 42."
+  },
+  "metrics": {
+    "ja": "国等重みMAE（µg/m³）、地域別誤差と対象割合。",
+    "en": "Equal-country MAE in µg/m³, regional errors and coverage."
+  },
+  "importance": {
+    "ja": "個人の健康影響を推定せずに、集計曝露データの外挿可能性を調べる。",
+    "en": "Characterizes transferability of aggregate exposure measurements."
+  },
+  "verification": {
+    "ja": "ハッシュ分割、単位、重複、欠測を確かめ、凍結予測を査読者が外部国のみで再採点する。WHOデータは配布元の規約に従う。",
+    "en": "Check hash assignments, units, duplicates and missingness; have a reviewer rescore frozen holdout predictions. Use the data under WHO provider terms."
+  },
+  "verificationCode": "api/systems_metrics.py"
+}

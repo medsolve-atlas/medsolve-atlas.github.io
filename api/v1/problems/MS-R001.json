@@ -1,0 +1,79 @@
+{
+  "title": {
+    "ja": "検査値がマスクされたときの脊髄損傷分類を正確に列挙できるか",
+    "en": "Can a classifier enumerate all grades compatible with masked examinations?"
+  },
+  "disease": {
+    "ja": "脊髄損傷",
+    "en": "Spinal cord injury"
+  },
+  "field": {
+    "ja": "分類ルールの検証",
+    "en": "Rule verification"
+  },
+  "definition": {
+    "ja": "2019年版ISNCSCIでの完全合成入力を使う。標準の各感覚検査は0～2、主要筋は0～5、仙髄の二値入力は両値を許す。非主要筋・非SCI障害は設定しない。各入力で1～3個の主要筋だけを隠し、許容するすべての補完が返すAISグレード集合と一致する高速判定器を実装する。",
+    "en": "Use fully synthetic exams under the 2019 ISNCSCI edition. Sensory grades range from 0–2, key-muscle grades 0–5, and sacral binary findings can take either value. Set no non-key-muscle or non-SCI modifiers. Hide one to three key-muscle entries and return exactly the set of AIS grades from all admissible completions."
+  },
+  "assumptions": {
+    "ja": "未知値の補完を比較する工学的課題。公式の「検査不能」欄の判定と混同しない。第9版（2026年）は別仕様として扱う。",
+    "en": "Engineering task comparing enumerated completions. A masked field does not mean the official not-testable classification. The 2026 ninth edition is a distinct specification."
+  },
+  "known": {
+    "ja": "2019年版のPraxis実装はApache 2.0で配布されている。最新版の規則とは版を区別できる。",
+    "en": "The Praxis implementation of the 2019 revision is distributed under Apache 2.0. The benchmark can pin an explicit edition."
+  },
+  "gap": {
+    "ja": "匿名の実例を使わず、完全入力で検証できる参照実装を、部分観測の集合値判定に拡張する。",
+    "en": "Extend a complete-exam reference to a set-valued benchmark without using any actual assessments."
+  },
+  "criteria": {
+    "ja": "独立した採点者が版を固定したPraxisの完全入力呼出しの全列挙と比較。マスク数別に256個以上、各AIS境界の人工ケースを含めて全件集合一致し、3欠測群で全列挙の中央値時間の半分以下。",
+    "en": "Require exact agreement with all-completion calls to independently pinned Praxis code on ≥256 synthetic fixtures per mask count, including grade-boundary cases. For three missing grades require median runtime ≤50% of exhaustive enumeration on the same machine."
+  },
+  "metrics": {
+    "ja": "集合の完全一致率、欠測数別中央値時間、境界例ごとの対称差。",
+    "en": "Exact set agreement, median times by mask count and symmetric differences by boundary case."
+  },
+  "importance": {
+    "ja": "不完全なデータから一意の重症度を仮定する誤りを工学的に検出できる。",
+    "en": "Detects software that assumes one grade from ambiguous inputs."
+  },
+  "verification": {
+    "ja": "採点者は候補の固定後に人工表・分類版・コーパスのSHA-256を公開し、各グレードを少なくとも一度含むことを確認。公式の診断サービスとしては提供しない。",
+    "en": "An independent scorer publishes synthetic fixtures, code version and corpus SHA-256 after candidate freeze. Check every grade appears. Outcome is a computational conformance test."
+  },
+  "id": "MS-R001",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "脊髄損傷の重症度分類には複数の診察所見が関与する。入力の欠損と、完全な入力を前提とした単一分類を区別する。",
+    "en": "Spinal cord injury classification uses multiple examination findings. Missing information can make more than one completed-exam grade possible."
+  },
+  "formula": "G(m)=\\{g(x):x\\text{ completes }m\\}",
+  "datasets": [
+    {
+      "name": "Praxis ISNCSCI source and Apache-2.0 terms",
+      "url": "https://isncscialgorithm.com/SourceCode"
+    },
+    {
+      "name": "Independent executable reference for synthetic exams",
+      "url": "https://github.com/praxis-isncsci/algorithm"
+    }
+  ],
+  "sources": [
+    {
+      "title": "International Standards for Neurological Classification of Spinal Cord Injury: Revised 2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8152171/"
+    },
+    {
+      "title": "ASIA · ISNCSCI resources and edition history",
+      "url": "https://asia-spinalinjury.org/isncsci-resources/"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

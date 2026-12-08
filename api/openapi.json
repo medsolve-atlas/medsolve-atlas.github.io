@@ -1,0 +1,268 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MedSolve Research Atlas",
+    "version": "1.0",
+    "description": "Public snapshots. Contributions enter the GitHub issues/PR queue on the participant account. See docs/api.md."
+  },
+  "servers": [
+    {
+      "url": "https://medsolve-atlas.github.io"
+    }
+  ],
+  "paths": {
+    "/api/v1/index.json": {
+      "get": {
+        "summary": "Lightweight bilingual catalog",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/manifest.json": {
+      "get": {
+        "summary": "Release summary",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/problems.json": {
+      "get": {
+        "summary": "List current bilingual problem definitions",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/problems/{id}.json": {
+      "get": {
+        "summary": "Fetch one problem",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown problem ID"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "MS-O001"
+            }
+          }
+        ]
+      }
+    },
+    "/data/activity.json": {
+      "get": {
+        "summary": "Read moderated research history",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/statuses.json": {
+      "get": {
+        "summary": "Lookup derived research states",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/submissions.json": {
+      "get": {
+        "summary": "Read admitted submissions",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews.json": {
+      "get": {
+        "summary": "Read independently signed reviews",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/checks.json": {
+      "get": {
+        "summary": "Read scoped automatic results by submission ID",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/submission.schema.json": {
+      "get": {
+        "summary": "Read submission JSON Schema",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/review.schema.json": {
+      "get": {
+        "summary": "Read review JSON Schema",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/protocols/MS-O001.exact.json": {
+      "get": {
+        "summary": "Fetch the optional dual joint-spectral-radius certificate protocol for MS-O001",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/archive.json": {
+      "get": {
+        "summary": "Read provenance of historically admitted submissions",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

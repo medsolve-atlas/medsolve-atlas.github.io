@@ -1,0 +1,77 @@
+{
+  "id": "MS-S009",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "D=\\frac{|A\\cup B|-|A\\cap B|}{|L|}",
+  "history": [],
+  "datasets": [
+    {
+      "name": "Stanzick et al. — summary data",
+      "url": "https://ckdgen.imbi.uni-freiburg.de/datasets/stanzick-et-al-2021/"
+    },
+    {
+      "name": "Article supplementary tables",
+      "url": "https://www.nature.com/articles/s41467-021-24491-0#Sec27"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Discovery and prioritization of variants and genes for kidney function in >1.2 million individuals",
+      "url": "https://doi.org/10.1038/s41467-021-24491-0",
+      "doi": "10.1038/s41467-021-24491-0"
+    }
+  ],
+  "title": {
+    "ja": "腎機能関連座位の支持は代替バイオマーカーの選択に依存するか",
+    "en": "How sensitive is kidney-locus support to the filtration marker?"
+  },
+  "disease": {
+    "ja": "慢性腎臓病",
+    "en": "Chronic kidney disease"
+  },
+  "field": {
+    "ja": "統計遺伝学",
+    "en": "Statistical genetics"
+  },
+  "background": {
+    "ja": "クレアチニン以外の指標は、濾過と関係する遺伝的シグナルの解釈を補う。",
+    "en": "Alternative markers can help interpret loci detected with creatinine-based kidney function."
+  },
+  "definition": {
+    "ja": "Stanzickらの公開補足表の424座位について、原著で定義した代表シグナルと代替指標の支持を復元する。次にシスタチンC由来eGFRとBUNの両方で検定可能な座位だけで、どちらかの指標の支持と両方の支持の差を定量化する。",
+    "en": "Reconstruct alternate-marker support for the 424 reported loci from the Stanzick supplements using the published signal-to-locus definitions. Among loci testable for both cystatin-based eGFR and BUN, quantify support under either marker versus both."
+  },
+  "assumptions": {
+    "ja": "効果アレルをそろえBUNでは期待方向を反転。指標欠測を非支持に置換しない。Lは両指標を観測できた座位集合。異なる表の同一座位を二重計上しない。",
+    "en": "Align alleles and reverse expected direction for BUN. Missing evidence is not a negative result. L is the jointly observed locus set. Do not double-count loci shared among tables."
+  },
+  "known": {
+    "ja": "原著は代替指標の少なくとも一方で支持された348座位を報告している。これは既知の再現目標。",
+    "en": "The paper reports 348 loci supported by at least one alternative biomarker, providing a published reproduction target."
+  },
+  "gap": {
+    "ja": "判定規則を「両指標」とした場合の感度を、欠測の影響と分けて評価する。",
+    "en": "Assess sensitivity to requiring both markers, separately from missingness."
+  },
+  "criteria": {
+    "ja": "原著全体で348を再現し、Lの2×2表からDを再計算する。独立実装で全セルと除外数が完全一致し、公開基準の閾値・多重補正・方向の対応が説明されれば完了。",
+    "en": "Reproduce 348 on the original analysis population, then compute D on L. Completion requires exact agreement on every cell and exclusion count with an independent implementation and a documented mapping of thresholds, multiplicity and directions to the paper."
+  },
+  "metrics": {
+    "ja": "原著再現数、2×2の件数、欠測数、D。",
+    "en": "Published-count reproduction, 2×2 counts, missingness and D."
+  },
+  "importance": {
+    "ja": "バイオマーカー選択で頑健性評価がどれだけ変わるかを定量化する。",
+    "en": "Measures marker dependence of a locus-support rule."
+  },
+  "verification": {
+    "ja": "代替指標間の標本重複を記録。二つの実装で照合する再現性ベンチマークであり、独立患者コホートでの検証は別に必要。",
+    "en": "Document overlapping biomarker samples. This endpoint is independent implementation of a published-data analysis; independent patient-cohort validation is a separate claim."
+  },
+  "verificationCode": "api/systems_metrics.py",
+  "protocolUrl": "api/v1/protocols/MS-S009.json"
+}

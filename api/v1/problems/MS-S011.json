@@ -1,0 +1,88 @@
+{
+  "id": "MS-S011",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "SUBMITTED",
+  "checked": "2026-12-08",
+  "formula": "B=\\frac{1}{N}\\sum_{k}\\{x_k(1-\\hat p_k)^2+(n_k-x_k)\\hat p_k^2\\}",
+  "history": [
+    {
+      "event_id": "sub-d292efda6a105becb27a03835b1e6dff",
+      "date": "2026-12-08",
+      "kind": "submission",
+      "title": {
+        "ja": "ACPA層別モデルは3コホートの改善基準に届かず / Stratified predictor missed the three-cohort benchmark",
+        "en": "ACPA層別モデルは3コホートの改善基準に届かず / Stratified predictor missed the three-cohort benchmark"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Three prospective arthralgia cohorts — tables",
+      "url": "https://doi.org/10.1093/rheumatology/keaa774"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Subclinical synovitis in arthralgia: how often does it result in clinical arthritis?",
+      "url": "https://doi.org/10.1093/rheumatology/keaa774",
+      "doi": "10.1093/rheumatology/keaa774"
+    },
+    {
+      "title": "EULAR/ACR risk stratification criteria for development of rheumatoid arthritis in the risk stage of arthralgia",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40447498/",
+      "doi": "10.1016/j.ard.2025.01.021"
+    }
+  ],
+  "title": {
+    "ja": "関節痛から炎症性関節炎への移行は施設間で再現するか",
+    "en": "Transporting one-year arthritis progression across arthralgia cohorts"
+  },
+  "disease": {
+    "ja": "関節リウマチ関連関節痛",
+    "en": "Arthralgia at risk of rheumatoid arthritis"
+  },
+  "field": {
+    "ja": "集団疫学",
+    "en": "Population epidemiology"
+  },
+  "background": {
+    "ja": "潜在性滑膜炎が画像で見えても、1年後に臨床的な炎症性関節炎に進行しない人がいる。",
+    "en": "Imaging-detected subclinical synovitis does not always precede clinical inflammatory arthritis within one year."
+  },
+  "definition": {
+    "ja": "原著3コホートの画像陽性例を対象に、ACPA陽性・陰性の二層について、2コホートの1年進行件数から残り1コホートの進行確率を推定。コホート単位で3回交代する。追加の個人指標や3年後の結果を入力に使わない。",
+    "en": "Use the three published imaging-positive cohorts. Predict one-year progression in both ACPA strata of the held-out cohort from the other two, cycling through each cohort. Do not use additional patient features or three-year results."
+  },
+  "assumptions": {
+    "ja": "1年時点の臨床的炎症性関節炎の発生を目的変数とし、RAの確定診断と混同しない。人数は表から抽出し、丸めた割合から逆算しない。",
+    "en": "Use one-year onset of clinical inflammatory arthritis, not confirmed RA. Extract counts from tables; do not reconstruct denominators from rounded percentages."
+  },
+  "known": {
+    "ja": "原著はACPA陽性者でも非進行例を各コホートで報告し、超音波とMRIを用いた。",
+    "en": "The paper reports nonprogression even among ACPA-positive participants and used ultrasound or MRI."
+  },
+  "gap": {
+    "ja": "抗体による層別とコホート間の縮小が、外部集団での平均予測誤差を減らすか。",
+    "en": "Does antibody stratification with shrinkage improve held-cohort predictions?"
+  },
+  "criteria": {
+    "ja": "両訓練コホート・全層を合算したBeta(1,1)事後平均を比較値とする。コホート等重みBrierを0.005以上改善し、3コホート中2以上で改善する。欠測で適格な6セルが揃わなければ保留。",
+    "en": "Compare to the Beta(1,1) posterior mean pooled across all training strata and cohorts. Improve equal-cohort Brier by ≥0.005 with improvement in at least two of three cohorts. Withhold if any of the six required cells lacks usable counts."
+  },
+  "metrics": {
+    "ja": "集計件数からのBrier、施設別の校正差、検査法。",
+    "en": "Count-based Brier score, cohort calibration difference and imaging modality."
+  },
+  "importance": {
+    "ja": "生物学的な自己免疫発症条件と、限られた観察指標による予測性能を区別する。",
+    "en": "Explores external predictability of the transition using aggregate measurements."
+  },
+  "verification": {
+    "ja": "2人の査読者が件数とコホート重複の有無を照合し、各除外コホートの学習を最初から再実行。",
+    "en": "Two reviewers check counts and cohort independence, then refit each holdout fold from scratch."
+  },
+  "verificationCode": "api/arthralgia_benchmark.py",
+  "protocolUrl": "api/v1/protocols/MS-S011.json"
+}

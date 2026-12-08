@@ -1,0 +1,89 @@
+{
+  "id": "MS-O017",
+  "type": "C",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "expert",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "\\Delta=\\operatorname{mean}_{d}\\bigl[\\mathrm{AP}_d(s)-\\mathrm{AP}_d(b)\\bigr]",
+  "verificationCode": "verification/oncology.py",
+  "title": {
+    "ja": "既存薬の細胞応答から後に記録されたヒト標的を推定できるか",
+    "en": "Can cell-response profiles anticipate later evidence for human drug targets?"
+  },
+  "disease": {
+    "ja": "がん",
+    "en": "Cancer"
+  },
+  "field": {
+    "ja": "創薬・機序仮説",
+    "en": "Drug discovery and mechanisms"
+  },
+  "background": {
+    "ja": "既存薬の細胞応答は共有する分子標的を反映し得るが、応答の類似だけでは直接結合を証明できない。",
+    "en": "Similar cell responses can reflect shared drug targets. Profile similarity alone cannot establish binding."
+  },
+  "definition": {
+    "ja": "仮説は、公開PRISM応答が似た承認済み薬には共通するヒト標的が多いこと。ChEMBL 34で最大開発相4の親低分子のみ。標的は同版で承認済み抗腫瘍薬（ATC L01）の作用機序に掲載されたヒト単一タンパク質に限定。ある薬剤と標的について、旧版で結合根拠のある他薬とのPRISM一次スクリーニング応答順位相関の最大値を候補スコアにする。",
+    "en": "Hypothesis: approved drugs with similar PRISM response profiles share human targets. Use parent small molecules with maximum phase 4 in ChEMBL 34. Restrict targets to human single proteins annotated as mechanism targets for ATC L01 antineoplastics in that release. Score a drug–target pair by its highest PRISM primary-profile Spearman correlation with another earlier binder of the target."
+  },
+  "assumptions": {
+    "ja": "薬剤は完全InChIKeyで照合し、共通の細胞株50以上。ChEMBLの直接結合アッセイ（B、confidence 9、標準関係=、Ki/Kd）を使う。陽性pChEMBL≥6、陰性≤5。複数値は中央値、両極端が混在するペアは除外。未測定を陰性にしない。",
+    "en": "Match drugs by full InChIKey and require ≥50 shared cell lines. Use direct binding assays (type B, confidence 9, relation =, Ki/Kd). Positive pChEMBL≥6, negative ≤5. Use the median, excluding pairs with observations in both extremes. Untested pairs are unlabeled."
+  },
+  "known": {
+    "ja": "PRISMは既存化合物の細胞応答を、ChEMBLは出典・測定条件を伴う活性記録を公開している。",
+    "en": "PRISM provides existing compound response profiles, and ChEMBL archives assay records with their provenance."
+  },
+  "gap": {
+    "ja": "細胞応答の類似性から、旧版には標的・活性として登録のなかった組合せの後日の結合根拠を識別できるかを問う。",
+    "en": "The project tests whether profile similarity discriminates later binding evidence for pairs absent as both targets and activities from the earlier release."
+  },
+  "criteria": {
+    "ja": "3点を固定する。評価はChEMBL 36の追加レコードで、2025年以降の原著にあるペアのみ。各薬で陽性・陰性を1つ以上含み、5薬以上で薬別AP平均が標的頻度基準より0.05以上高く、薬単位の対応95%区間下限>0なら計算上の支持。未確認ペアは仮説のままとする。",
+    "en": "Evaluate ChEMBL 36 additions from original papers dated 2025 or later. Require both positive and negative pairs per drug, at least five eligible drugs, mean AP improvement ≥0.05 over target prevalence and a paired drug-bootstrap 95% lower bound above zero. Unconfirmed pairs remain hypotheses."
+  },
+  "metrics": {
+    "ja": "薬別APの平均、旧版の各標的の陽性薬数をスコアとする基準との差、評価対象数と未測定数。",
+    "en": "Mean per-drug AP, difference against the count of positive drugs per target in the old release, eligible and unmeasured counts."
+  },
+  "importance": {
+    "ja": "既存データだけで、薬剤再利用の候補づけが後日の分子根拠に結びつく範囲を測れる。",
+    "en": "Measures how often a repurposing hypothesis anticipates independent molecular evidence."
+  },
+  "verification": {
+    "ja": "PRISM元表とChEMBL二版のハッシュ、構造と標的の照合、原著の出版日を確認。旧版と同じ文献・重複試験を除外し、候補に旧版の結合記録がある場合は除く。機序や治療効果を解決済みにしない。verification/oncology.py --formats で採点入力を確認。",
+    "en": "Verify hashes of PRISM and both ChEMBL releases, target/structure mappings and source publication dates. Remove duplicated assays/papers and all candidate pairs already represented in release 34. The result concerns retrospective biochemical evidence; treatment effects require separate evidence. Use verification/oncology.py --formats."
+  },
+  "datasets": [
+    {
+      "name": "PRISM · original primary-screen response matrix",
+      "url": "https://depmap.org/repurposing/"
+    },
+    {
+      "name": "ChEMBL 34",
+      "url": "https://doi.org/10.6019/CHEMBL.database.34"
+    },
+    {
+      "name": "ChEMBL 36",
+      "url": "https://doi.org/10.6019/CHEMBL.database.36"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Discovering the anticancer potential of non-oncology drugs by systematic viability profiling",
+      "doi": "10.1038/s43018-019-0018-6",
+      "url": "https://doi.org/10.1038/s43018-019-0018-6"
+    },
+    {
+      "title": "The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods",
+      "doi": "10.1093/nar/gkad1004",
+      "url": "https://doi.org/10.1093/nar/gkad1004"
+    },
+    {
+      "title": "ChEMBL release downloads and DOI inventory",
+      "url": "https://chembl.gitbook.io/chembl-interface-documentation/downloads"
+    }
+  ]
+}

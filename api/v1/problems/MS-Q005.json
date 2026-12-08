@@ -1,0 +1,83 @@
+{
+  "id": "MS-Q005",
+  "type": "B",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "I_{ab}=\\frac{N_{\\rm seq}(a)-N_{\\rm seq}(b)}{N_{\\rm case}(a)-N_{\\rm case}(b)},\\quad a<b",
+  "history": [],
+  "datasets": [
+    {
+      "name": "Published UK Biobank screen — Table 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11812690/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NICE research recommendation CG71/1",
+      "url": "https://www.nice.org.uk/about/what-we-do/research-and-development/research-recommendations/CG71/1"
+    },
+    {
+      "title": "Modelling a two-stage adult population screen for autosomal dominant familial hypercholesterolaemia",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11812690/"
+    },
+    {
+      "title": "2026 Guideline on the Management of Dyslipidemia",
+      "url": "https://doi.org/10.1016/j.jacc.2025.11.016"
+    }
+  ],
+  "title": {
+    "ja": "家族性高コレステロール血症の探索で閾値は発見効率をどう変えるか",
+    "en": "How do lipid thresholds change familial hypercholesterolaemia case-finding yield?"
+  },
+  "disease": {
+    "ja": "家族性高コレステロール血症",
+    "en": "Familial hypercholesterolaemia"
+  },
+  "field": {
+    "ja": "スクリーニング評価",
+    "en": "Screening evaluation"
+  },
+  "background": {
+    "ja": "NICEは、一次診療のLDLコレステロール閾値を変えたときの臨床的・費用対効果を研究推奨CG71/1に掲げる。",
+    "en": "NICE CG71/1 asks how differing LDL cholesterol thresholds affect the clinical and cost effectiveness of primary-care case finding."
+  },
+  "definition": {
+    "ja": "既存のUK Biobank二段階スクリーニング解析の表2で、10万人当たりの確認症例・見逃し・シーケンス件数から全候補閾値の効率を算出。1症例を追加発見するための追加検査数を、隣接する閾値ごとに求める。",
+    "en": "Use Table 2 of the published UK Biobank two-stage screen to reconstruct cases identified/missed and sequencing tests per 100,000 for every reported cut-off. Estimate incremental sequencing tests per additional case detected between adjacent cut-offs."
+  },
+  "assumptions": {
+    "ja": "両数は原著が標準化した10万人当たりのモデル値。VUSは確定例と数えない。ケース増分0を無限または同効率として別記し、コスト金額や長期便益を補わない。",
+    "en": "Use the published model values per 100,000. Do not count uncertain variants as confirmed cases. Handle zero incremental cases explicitly without inventing prices or downstream benefits."
+  },
+  "known": {
+    "ja": "既存UK Biobank解析では閾値とともに検査数・発見数が変わることが示されている。2026年の脂質ガイドラインも選択された集団で遺伝学的評価を扱う。",
+    "en": "UK Biobank estimates already show a yield–testing trade-off. The 2026 dyslipidemia guideline also addresses genetic evaluation in selected populations."
+  },
+  "gap": {
+    "ja": "バイオバンク集計から復元できる閾値の効率と、実際の一次診療の長期健康効果・費用対効果を分けて評価する。",
+    "en": "A biobank-derived efficiency curve only partially addresses the outstanding primary-care clinical and economic question."
+  },
+  "criteria": {
+    "ja": "全公表行で確認症例と検査数を±1人/10万人で再現。比較上、検査が同数以下で発見が同数以上の他の閾値があるか判定（少なくとも一方は厳密に改善）。丸め±0.5人でIの範囲を示し、独立実装で判定を一致させる。医学的優先課題全体は開いたまま。",
+    "en": "Reproduce reported tested and confirmed counts within one per 100,000. Identify domination by an alternative with no more tests and no fewer cases and at least one strict gain. Propagate ±0.5 rounding through incremental ratios and match decisions in a second implementation. The clinical research priority remains open."
+  },
+  "metrics": {
+    "ja": "閾値別の発見数、検査件数、追加発見当たりの追加検査数と丸め区間。",
+    "en": "Detected cases, tests and incremental tests per additional case with rounding bounds."
+  },
+  "importance": {
+    "ja": "対象者選定の効率に関する公表集計を精査し、地域別の費用・便益検証に必要な情報を明確にする。",
+    "en": "Makes study-level efficiency trade-offs available for subsequent independent assessment."
+  },
+  "verification": {
+    "ja": "原著の標準化母集団と変異分類を固定して再集計する。他国・一次診療標本が同一カットオフ・変異基準を公開する場合のみ外部比較する。利益・料金を仮定した推奨閾値は出さない。",
+    "en": "Pin the standardization population and variant classification. Compare external primary-care samples only at common thresholds and variant definitions; do not infer an optimal clinical or cost threshold."
+  },
+  "resolutionScope": {
+    "en": "Only the specified aggregate analysis can receive computational verification. Closing the broader medical priority requires a new evidence assessment.",
+    "ja": "計算検証の対象は記載した集計解析に限る。医学的な優先課題全体の解決には別途エビデンス評価を要する。"
+  },
+  "verificationCode": "api/verification.md"
+}

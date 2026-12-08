@@ -1,0 +1,72 @@
+{
+  "id": "MS-O002",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "formula": "\\min_{\\sum u_t=6}\\ \\max_{a\\in[0.02,0.12]}(1,2)M_{u_{12}}(a)\\cdots M_{u_1}(a)x_0",
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Understanding therapeutic tolerance through a mathematical model of drug-induced resistance",
+      "url": "https://doi.org/10.1038/s41540-025-00511-3",
+      "doi": "10.1038/s41540-025-00511-3"
+    },
+    {
+      "title": "Evolution of resistance to targeted anti-cancer therapies during continuous and pulsed administration strategies",
+      "url": "https://doi.org/10.1371/journal.pcbi.1000557",
+      "doi": "10.1371/journal.pcbi.1000557"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "耐性型を含む腫瘍モデルのミニマックス制御",
+    "en": "Minimax control in a tumor model with a resistant compartment"
+  },
+  "disease": {
+    "ja": "がん",
+    "en": "Cancer"
+  },
+  "field": {
+    "ja": "数理腫瘍学",
+    "en": "Mathematical oncology"
+  },
+  "background": {
+    "ja": "耐性への移行率が不明な場合、単一のパラメータで得た最適解は過度に楽観的になり得る。",
+    "en": "A schedule optimized at a single resistance-transition rate may be optimistic."
+  },
+  "definition": {
+    "ja": "列ベクトル x₀=(1,0)。12時刻の二値列で1を6回使う。0では M₀=((1.1,0.03),(0.01,0.95))、1では M₁(a)=((0.65,0.02),(a,1.05)) を左から掛ける。aは期間を通じ[0.02,0.12]内の同じ値。終端損失 x₁+2x₂ の最大値を最小化する全列を求める。",
+    "en": "Use x₀=(1,0) as a column. Choose twelve binary steps with exactly six ones. Left-multiply by M₀=((1.1,0.03),(0.01,0.95)) or M₁(a)=((0.65,0.02),(a,1.05)). The same a lies in [0.02,0.12] throughout. Find all schedules minimizing the worst terminal x₁+2x₂."
+  },
+  "assumptions": {
+    "ja": "無次元の離散時間モデル。小数は正確な有理数。薬剤名や臨床投与量に対応しない。",
+    "en": "Dimensionless discrete model with exact rational coefficients and no mapping to clinical doses or named drugs."
+  },
+  "known": {
+    "ja": "数理研究では治療刺激、耐性移行、終端の腫瘍量を関連づけた最適制御が扱われている。",
+    "en": "Optimal-control research has linked treatment pressure, resistance transitions and terminal tumor burden."
+  },
+  "gap": {
+    "ja": "この有限条件でのロバストな最適列と同率解は本プロジェクトの検証対象。",
+    "en": "Robust optimal schedules and ties for this finite instance are a project-defined verification task."
+  },
+  "criteria": {
+    "ja": "全924列を網羅し、連続区間の上限処理を証明し、最悪損失の厳密値と同率最小化列の全体を示す。",
+    "en": "Cover all 924 schedules, justify the supremum over the continuum, and provide the exact optimal loss and complete set of ties."
+  },
+  "metrics": {
+    "ja": "厳密な最適性ギャップ0。丸めによる同率判定を禁じる。",
+    "en": "Zero certified optimality gap with exact tie handling."
+  },
+  "importance": {
+    "ja": "計算上のロバスト性と実際の治療効果を区別して評価できる。",
+    "en": "Provides a reproducible test of robustness within a treatment-response abstraction."
+  },
+  "verification": {
+    "ja": "独立実装で有理数行列積を列挙。境界で最大となること又は区間内の上限を証明し、査読者が順序と全数を確認。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Re-enumerate rational matrix products independently. Prove where the maximum occurs or bound the interval, and audit multiplication order and completeness. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

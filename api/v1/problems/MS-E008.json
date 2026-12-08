@@ -1,0 +1,86 @@
+{
+  "id": "MS-E008",
+  "type": "C",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "下腿前面の超音波厚みで脂肪浮腫を別施設でも識別できるか",
+    "en": "Can pretibial ultrasound thickness distinguish lipedema in independent centers?"
+  },
+  "disease": {
+    "ja": "脂肪浮腫",
+    "en": "Lipedema"
+  },
+  "field": {
+    "ja": "画像バイオマーカー",
+    "en": "Imaging biomarkers"
+  },
+  "background": {
+    "ja": "脂肪浮腫の国際コンセンサスが客観的な確証検査の不足を明記している。Amatoらは超音波で測る下腿前面の厚みのカットオフを提案した。",
+    "en": "An international lipedema consensus identifies the absence of an approved confirmatory test. Amato et al. proposed a pretibial thickness cutoff measured by ultrasound."
+  },
+  "definition": {
+    "ja": "原著で指定した位置の皮膚・皮下組織の合計厚を用い、右下腿の厚さが11.7 mmを超えれば陽性と固定する。開発施設を除外し、連続登録した成人女性で超音波結果を伏せた臨床診断と比較した外部コホートの2×2表を既存公開資料から集める。",
+    "en": "At the original pretibial landmark use combined skin/subcutaneous thickness in the right leg, fixed positive above 11.7 mm. Exclude the derivation center. Recover 2×2 tables from published external consecutive cohorts of adult women with clinical assessment blinded to the index test."
+  },
+  "formula": "s=\\frac{TP}{TP+FN},\\qquad c=\\frac{TN}{TN+FP}",
+  "assumptions": {
+    "ja": "同一閾値・部位・側を使用。左側と平均した研究、一人を2肢として数えた表、典型例と健康対照だけを選んだ標本は主要解析から除外。同じ臨床診断基準を使用した群で評価。",
+    "en": "Match threshold, landmark and side. Exclude bilateral averages, tables counting two limbs per person and case–healthy-control series from the primary analysis. Evaluate groups that used compatible clinical criteria."
+  },
+  "known": {
+    "ja": "開発研究のROCによる提案、診断画像の系統的レビュー、2026年公表のコンセンサスを確認した。",
+    "en": "Published evidence includes a derivation ROC study, a systematic imaging review and an international consensus published in 2026."
+  },
+  "gap": {
+    "ja": "独立施設の同じ固定閾値で臨床上の鑑別対象まで含めて再現するか。診断の客観化は文献の未解決課題で、側や採択水準は本サイトの検証仕様。",
+    "en": "External accuracy with the fixed threshold among actual differential diagnoses remains to be established. Objective confirmation is the literature gap; laterality and acceptance thresholds are this project’s protocol."
+  },
+  "criteria": {
+    "ja": "開発施設と重ならない2施設以上で、それぞれ感度・特異度の片側98.75% Clopper–Pearson下限がともに0.70以上。施設が3つ以上なら2×施設数でBonferroni補正した片側下限を使う。適格表不足なら外部検証不能と記録。",
+    "en": "Require at least two independent external centers. At two centers require both sensitivity and specificity to have one-sided 98.75% Clopper–Pearson lower limits ≥0.70 in each center. For more centers use Bonferroni α=0.05/(2×number of centers). If suitable tables are absent, record insufficient external evidence."
+  },
+  "metrics": {
+    "ja": "施設別感度・特異度・二項正確区間、採否表、判定不能例数。",
+    "en": "Center-specific sensitivity, specificity, exact intervals, eligibility flow and indeterminate results."
+  },
+  "verification": {
+    "ja": "原著の推奨閾値とこのプロジェクトが固定した陽性規則の違いを明記。査読者が施設・重複・患者分母・閾値・点推定を確認する。計算上の再現は臨床試験や承認の代わりにならない。",
+    "en": "Record the original suggested cutoff and the project’s explicit positivity rule. Independently verify locations, overlap, participant denominators, thresholds and estimates. Preserve clinical validation as a separate question."
+  },
+  "importance": {
+    "ja": "画像測定の再現性と、比較可能な公開集計の不足を見分けられる。",
+    "en": "Distinguishes reproducible imaging evidence from a shortage of comparable public summaries."
+  },
+  "sources": [
+    {
+      "title": "Lipedema World Alliance Delphi Consensus-Based Position Paper on the Definition and Management of Lipedema",
+      "url": "https://www.nature.com/articles/s41467-025-68232-z",
+      "doi": "10.1038/s41467-025-68232-z"
+    },
+    {
+      "title": "Amato et al. Ultrasound criteria for lipedema diagnosis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33853452/",
+      "doi": "10.1177/02683555211002340"
+    },
+    {
+      "title": "Diagnostic imaging in lipedema: A systematic review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37789512/",
+      "doi": "10.1111/obr.13648"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Amato et al. published threshold tables (derivation; author-hosted full text)",
+      "url": "https://vascular.pro/wp-content/uploads/2021/11/Amato-et-al.-2021-Ultrasound-criteria-for-lipedema-diagnosis.pdf"
+    },
+    {
+      "name": "Eason et al. assessment-tool review, index to existing cohorts for eligibility screening",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40042124/"
+    }
+  ],
+  "verificationCode": "api/verification.md"
+}

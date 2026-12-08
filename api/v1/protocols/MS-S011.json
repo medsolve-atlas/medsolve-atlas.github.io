@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "problem_id": "MS-S011",
+  "method": "participant_cohort_holdout",
+  "full_criterion": false,
+  "max_state": "PARTIAL",
+  "reference": {
+    "doi": "10.1093/rheumatology/keaa774",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8328495/",
+    "attribution": "Cleo Rogier et al., Rheumatology 60 (2021), 3872–3878. Use Table 1 for imaging-positive denominators and Figure 1A caption for exact one-year events in ACPA-positive and ACPA-negative strata.",
+    "publisher_license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "distribution": "The source counts and patient records are not redistributed. Participants can transcribe the six aggregate [events, denominator] pairs locally, consistent with their permitted use."
+  },
+  "source_sha256": "0b7677e3dd607edb48178e41f0340094febd70a1ef6d15084b7c756ba43fbdbc",
+  "input_format": "JSON object with keys SONAR, CSA, SEROPOSITIVE for the original cohorts 1,2,3. Each maps positive and negative to [one-year inflammatory arthritis events, imaging-positive baseline denominator], integers. Hash sorted keys, compact separators, UTF-8, no newline. Counts must come directly from publication; rounded percentages are not sufficient.",
+  "folds": [
+    "SONAR",
+    "CSA",
+    "SEROPOSITIVE"
+  ],
+  "score": "Hold out one entire cohort per fold. Fit pooled Beta(1,1) rate across both remaining cohorts and strata as baseline. Candidate family mixes that rate with the two training cohorts' corresponding stratum-specific Beta(1,1) posterior mean. Freeze the weight before evaluation. Calculate per-cohort grouped Brier score and equal-cohort improvement. Numerical threshold is >=0.005 mean improvement and improvement in >=2/3 folds. Public outcomes are not a blind prospective validation; assess cohort overlap, pretraining and tuning separately.",
+  "replay": "python3 dist/api/arthralgia_benchmark.py LOCAL_AGGREGATES.json --stratum-weight 1",
+  "acceptance": "This standalone scorer evaluates a prespecified predictor family on three separate real cohorts. Its outputs can be attached for peer review. The signed release verifier currently grants no computational acceptance directly from standalone receipts."
+}

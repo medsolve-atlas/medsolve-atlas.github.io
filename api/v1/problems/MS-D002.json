@@ -1,0 +1,84 @@
+{
+  "id": "MS-D002",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "R_t=\\lambda\\pi(1-\\mathrm{Se}_t)+(1-\\pi)(1-\\mathrm{Sp}_t)",
+  "datasets": [
+    {
+      "name": "Tham et al., Table 1, study-level paired threshold counts",
+      "url": "https://doi.org/10.1177/1756284818785571"
+    },
+    {
+      "name": "2025 postoperative biomarker review, independent-study screening",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12354279/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tham et al. Fecal calprotectin for detection of postoperative endoscopic recurrence in Crohn’s disease",
+      "url": "https://doi.org/10.1177/1756284818785571",
+      "doi": "10.1177/1756284818785571"
+    },
+    {
+      "title": "Wright et al. Measurement of fecal calprotectin improves monitoring and detection of recurrence after surgery",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25620670/"
+    },
+    {
+      "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults: 2025",
+      "url": "https://gut.bmj.com/content/74/Suppl_2/s1/"
+    }
+  ],
+  "title": {
+    "ja": "術後クローン病で便中マーカー閾値を変えると誤分類の損失は逆転するか",
+    "en": "When does the preferred postoperative Crohn biomarker threshold switch?"
+  },
+  "disease": {
+    "ja": "クローン病",
+    "en": "Crohn’s disease"
+  },
+  "field": {
+    "ja": "意思決定モデル",
+    "en": "Decision analysis"
+  },
+  "background": {
+    "ja": "術後再発を捉える便中カルプロテクチンの判定値には感度と特異度の交換条件がある。",
+    "en": "Fecal calprotectin thresholds for postoperative recurrence have different sensitivity and specificity."
+  },
+  "definition": {
+    "ja": "Thamらの表1で、同じ参加者の同じ検査で100と150 µg/gの両方が報告され、回腸結腸内視鏡によるRutgeerts≥i2に基づく研究を使う。見逃しと偽陽性の相対損失λで、2閾値の期待損失の優劣が変わる領域を、標準化有病割合π=0.10,0.30,0.50ごとに計算する。",
+    "en": "In Tham et al. Table 1 select studies with 100 and 150 µg/g measured in the same participants and examination, and ileocolonoscopy with Rutgeerts ≥i2 as reference. For prevalences π=0.10,0.30,0.50 find the false-negative/false-positive loss ratios λ at which preference switches between the thresholds."
+  },
+  "assumptions": {
+    "ja": "研究内に複数時点があれば術後12か月に最も近い一時点、同距離なら早い方。同じ検査で入れ子の判定となること、両閾値の疾患・非疾患分母一致を確認。",
+    "en": "For repeated visits choose the examination nearest 12 months after surgery, breaking ties toward the earlier visit. Confirm nested thresholds on the same assay and matching case/noncase denominators."
+  },
+  "known": {
+    "ja": "2018年レビューは複数閾値の研究別2×2表を公表した。2025年のレビューが後続研究の確認に使える。",
+    "en": "The 2018 review publishes study-level 2×2 counts at several thresholds. A 2025 review identifies potential later validation studies."
+  },
+  "gap": {
+    "ja": "想定有病割合と損失比を動かした優劣の反転位置が研究をまたいで再現するかは、この合同条件で未評価。",
+    "en": "Cross-study agreement of switching points under these paired decision conditions is unassessed here."
+  },
+  "criteria": {
+    "ja": "各研究の感度差・特異度差を研究等重みで平均しR100=R150の境界を解析的に導出。1研究除外ごとにπ=0.30で境界が全体値の±25%以内か判定する。独立した後発報告でλ=2,5,10で符号が一致するか別記。外部表なしなら外部未検証。",
+    "en": "Average within-study sensitivity and specificity differences with equal study weights; derive the R100=R150 boundary analytically. Classify internal stability if all leave-one-study-out boundaries at π=0.30 lie within ±25% of the full finite estimate. Separately check agreement in sign for λ=2,5,10 in nonoverlapping later reports. Mark missing external tables unvalidated."
+  },
+  "metrics": {
+    "ja": "損失の交点、研究除外幅、同率・一方優位・交点なし、外部一致件数。",
+    "en": "Crossover ratio, leave-one-out range, ties/dominance, absent crossovers and external agreement counts."
+  },
+  "verification": {
+    "ja": "入れ子構造から低→高閾値で変化する件数を再計算し、各研究の分母を独立照合。仮定した損失単位での比較を報告し、臨床の判定値を推奨しない。",
+    "en": "Reconstruct transition counts implied by nested thresholds and independently audit denominators. Report comparisons in the assumed loss units without recommending a clinical cutoff."
+  },
+  "importance": {
+    "ja": "検査の性能比較が重視する誤りと研究集団にどう依存するかを可視化できる。",
+    "en": "Shows how an accuracy comparison depends on the study population and the error type being weighted."
+  },
+  "verificationCode": "api/priority_calculations.py"
+}

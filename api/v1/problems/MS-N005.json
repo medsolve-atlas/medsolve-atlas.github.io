@@ -1,0 +1,66 @@
+{
+  "title": {
+    "ja": "競合する初発診断を区別する累積リスクの復元",
+    "en": "Recovering cause-specific risk from pooled phenoconversion"
+  },
+  "disease": {
+    "ja": "パーキンソン病",
+    "en": "Parkinson’s disease"
+  },
+  "field": {
+    "ja": "生存時間解析",
+    "en": "Survival analysis"
+  },
+  "definition": {
+    "ja": "初期人数Nの閉じた集団で打切りはなく、K時点までの初回転換累積数と、最終時点の診断別総数（PD、認知症優位、その他）だけが分かる。各時点のPD累積率の鋭い点ごとの範囲と、候補経路が同時に実現可能となる条件を証明せよ。",
+    "en": "In a closed cohort of N without censoring, observe pooled cumulative first conversions at K visits and only final totals by diagnosis (PD, dementia-first, other). Prove sharp pointwise bounds for PD cumulative incidence and characterize jointly attainable trajectories."
+  },
+  "assumptions": {
+    "ja": "一人の初回イベントは1種類だけ。報告時刻の間に起きたイベントの順序を仮定しない。",
+    "en": "Each person has one first-event category. Within-interval event order is unknown."
+  },
+  "known": {
+    "ja": "多施設のiRBD研究は認知症やパーキンソニズムへの転換を追跡した。",
+    "en": "A multicentre iRBD study tracked conversion to dementia or parkinsonism."
+  },
+  "gap": {
+    "ja": "総転換曲線を特定疾患の曲線と取り違えた場合に生じる不確実性を識別する。",
+    "en": "Quantify uncertainty in reading a pooled conversion curve as a disease-specific one."
+  },
+  "criteria": {
+    "ja": "全離散入力に対する構成的証明、境界を実現する表、点ごとの制約と同時制約の違いを示す。",
+    "en": "Submit a constructive proof for all discrete inputs, attainable tables and an explanation of the difference between pointwise and joint constraints."
+  },
+  "metrics": {
+    "ja": "全列挙での集合一致。",
+    "en": "Exact agreement of attainable sets with enumeration."
+  },
+  "importance": {
+    "ja": "公表された集約転帰だけで答えられる問いを明確にする。",
+    "en": "Clarifies which questions can be answered from pooled outcome reports."
+  },
+  "verification": {
+    "ja": "K≤4、N≤6の表で補助検算し、欠測・競合死を含まない定理の範囲を明記する。",
+    "en": "Check auxiliary tables with K≤4 and N≤6. Explicitly restrict the theorem to the stated complete follow-up model."
+  },
+  "id": "MS-N005",
+  "type": "A",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "睡眠行動異常症から複数の神経変性疾患に進む研究では総転換率と診断別の割合が異なる情報を含む。",
+    "en": "In sleep-behavior-disorder cohorts, pooled phenoconversion and the distribution of first diagnoses encode different information."
+  },
+  "formula": "F_{\\rm PD}(t_k)=N^{-1}\\sum_{j\\le k} n_{j,\\rm PD}",
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Risk and predictors of dementia and parkinsonism in idiopathic REM sleep behaviour disorder: a multicentre study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391615/"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

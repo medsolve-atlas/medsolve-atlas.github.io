@@ -1,0 +1,80 @@
+{
+  "id": "MS-K006",
+  "type": "B",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "L=\\min_{n\\in\\mathcal F}\\frac{\\sum_{0\\le c-r\\le2}n_{rc}}{N},\\quad U=\\max_{n\\in\\mathcal F}\\frac{\\sum_{0\\le c-r\\le2}n_{rc}}{N}",
+  "sources": [
+    {
+      "title": "Systematic Review of Newborn Screening Programmes for Spinal Muscular Atrophy",
+      "url": "https://doi.org/10.3390/ijns10030049",
+      "doi": "10.3390/ijns10030049"
+    },
+    {
+      "title": "National Guideline: Newborn screening for SMA in Australia and New Zealand",
+      "url": "https://www.unsw.edu.au/content/dam/pdfs/medicine-health/clinical-medicine/research-reports/nbs-for-sma/2025-07-nbs-for-sma-technical-report.pdf"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "International systematic review · Table 5 and primary study references",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11270196/"
+    },
+    {
+      "name": "Australian and New Zealand guideline · communication question",
+      "url": "https://www.unsw.edu.au/content/dam/pdfs/medicine-health/clinical-medicine/research-reports/nbs-for-sma/2025-07-nbs-for-sma-technical-report.pdf"
+    }
+  ],
+  "verificationCode": "verification/development.py",
+  "disease": {
+    "ja": "脊髄性筋萎縮症",
+    "en": "Spinal muscular atrophy"
+  },
+  "field": {
+    "ja": "新生児スクリーニング運用",
+    "en": "Newborn screening operations"
+  },
+  "title": {
+    "ja": "新生児スクリーニングの集計時刻から家族連絡までの日数は分かるか",
+    "en": "Can aggregate screening milestones identify the delay before family contact?"
+  },
+  "background": {
+    "ja": "陽性結果の家族への通知時期についてガイドラインが検討している。多くの事業の報告は出生から各時点までの中央値で、個々の待ち時間とは異なる。",
+    "en": "Guidelines discuss when to communicate a positive screen. Programmes often report median age at each milestone rather than within-infant elapsed time."
+  },
+  "definition": {
+    "ja": "Table 5の初回陽性結果Rと家族連絡Cが同一群の暦日で記載された事業だけを使う。集計された人数・中央値・範囲・明示された分位の制約とC≥Rを満たす全整数度数表で、C−R≤2日の割合の上下限を求める。",
+    "en": "From published Table 5, retain programmes reporting initial positive result R and parent contact C on a shared cohort and calendar-day scale. Bound the fraction C−R≤2 over integer count tables satisfying all published counts, ranges, explicitly defined quantiles and C≥R."
+  },
+  "assumptions": {
+    "ja": "2日は研究用の比較幅。出生を0日または1日とする慣行、稼働日と暦日、中央値の定義と丸めをそろえる。",
+    "en": "Two days is a project comparison margin. Harmonize day-zero conventions, business versus calendar days and rounding/median definitions."
+  },
+  "known": {
+    "ja": "国際レビューは事業ごとの出生から各工程までの代表値を公開している。",
+    "en": "An international review tabulates programme-level ages at screening milestones."
+  },
+  "gap": {
+    "ja": "中央値の差から同一児の遅延分布は特定できない。特定可能な幅そのものがこの課題の対象。",
+    "en": "A difference of marginal medians does not identify a paired delay distribution. The width of the identified set is the target."
+  },
+  "criteria": {
+    "ja": "少なくとも2事業を原報まで監査。整数最適化で限界を達成する集計表と最適性証拠を示す。母集団・追跡数・時間上限を整合できない事業は不足と報告し、便宜的な日数上限を導入しない。",
+    "en": "Audit at least two programmes against primary reports. Supply attaining aggregate tables and certificates of optimality. Mark unmatched populations, unknown denominators or unsupported time domains insufficient rather than imposing an arbitrary final day."
+  },
+  "metrics": {
+    "ja": "2日以内連絡割合の識別区間と幅、比較可能な事業数。",
+    "en": "Identified interval and width for contact within two days and the number of comparable programmes."
+  },
+  "importance": {
+    "ja": "迅速な連絡の実態を測るために必要な追加集計を特定する。",
+    "en": "Identifies aggregate reporting needed to measure timely communication."
+  },
+  "verification": {
+    "ja": "同じ公表制約を第三者が再構成し、違反する表を棄却する。数学的に可能な表は実際の遅延例と区別する。",
+    "en": "Independently reconstruct marginal constraints and reject infeasible tables. Synthetic witnesses are not actual patient records."
+  }
+}

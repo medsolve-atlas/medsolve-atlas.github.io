@@ -1,0 +1,72 @@
+{
+  "id": "MS-S015",
+  "type": "C",
+  "origin": "project",
+  "difficulty": "intermediate",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "p_{c,d}=x_{c,d}/n_c,\\qquad d\\in\\{A,B\\}",
+  "history": [],
+  "datasets": [
+    {
+      "name": "Centralised European screening study — Table II",
+      "url": "https://doi.org/10.3109/07853890.2010.505931"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The prevalence of celiac disease in Europe: results of a centralized, international mass screening project",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21070098/",
+      "doi": "10.3109/07853890.2010.505931"
+    }
+  ],
+  "title": {
+    "ja": "セリアック病の二つの血清学的定義で国間順位は変わるか",
+    "en": "Are celiac screening rankings robust to the serologic definition?"
+  },
+  "disease": {
+    "ja": "セリアック病",
+    "en": "Celiac disease"
+  },
+  "field": {
+    "ja": "集団疫学",
+    "en": "Population epidemiology"
+  },
+  "background": {
+    "ja": "集団スクリーニングでは、どの抗体を陽性条件に含めるかによって有病割合の定義が変わる。",
+    "en": "Reported screening prevalence depends on which antibodies enter the serologic definition."
+  },
+  "definition": {
+    "ja": "Mustalahtiらの同一検査法による30–64歳のフィンランド・ドイツ・イタリアの集計を使用。同論文の定義A（既診断＋tTG陽性）とB（既診断＋tTG・EMA両陽性）の両方で同じ国間の厳密順序を支持できるか検定する。",
+    "en": "Use the centrally tested 30–64-year strata for Finland, Germany and Italy in Mustalahti et al. Test whether definition A (known diagnoses plus tTG positivity) and definition B (known diagnoses plus dual tTG/EMA positivity) support the same strict country ordering."
+  },
+  "assumptions": {
+    "ja": "同じ年齢帯・基礎集団と分母を使う。既診断を新規陽性例に重複加算しない。症例数・分母が正確に得られない行を丸め割合から復元しない。",
+    "en": "Require the same age stratum, source population and denominators. Do not double-count known diagnoses. Withhold rows lacking exact counts instead of inferring them from rounded prevalence."
+  },
+  "known": {
+    "ja": "原著は中央検査を使い二つの症例定義を示した。血清反応陽性は個別の確定診断と同義ではない。",
+    "en": "The study used centralized testing and two case definitions. These prevalence endpoints refer to the definitions in that report."
+  },
+  "gap": {
+    "ja": "同じ国の順序が、多重比較を考慮しても両定義で支持されるか。",
+    "en": "Do both definitions support a common ordering after allowing for multiple comparisons?"
+  },
+  "criteria": {
+    "ja": "各定義の3か国ペア、計6比較に両側Fisher正確検定＋Holm補正（家族誤差0.05）。6比較全て有意で3組の方向が両定義で一致すれば支持。補正有意な逆転は反証、残りは不確定。",
+    "en": "Use six two-sided Fisher exact tests for the three country pairs under each definition and Holm adjustment at 0.05. Support requires six rejections and concordant directions for all three pairs. A significant reversal under both definitions refutes; otherwise inconclusive."
+  },
+  "metrics": {
+    "ja": "絶対有病率差、6個の未補正・Holm補正P値、各国の分母。",
+    "en": "Absolute differences, six raw and Holm-adjusted P values and country denominators."
+  },
+  "importance": {
+    "ja": "国間差の解釈が抗体条件にどの程度依存するかを定量化する。",
+    "en": "Quantifies sensitivity of a geographic comparison to ascertainment."
+  },
+  "verification": {
+    "ja": "独立抽出した人数の照合、入れ子の定義B≤Aの点検、別実装の正確検定で再現する。対象年齢・年代・3か国に限定する。 表IIのtTG境界値・EMA陽性列を厳格なBの分子から除き、加えた感度解析も示す。",
+    "en": "Verify independent extraction, check B≤A within each country and rerun exact tests in a second implementation. Restrict inference to the sampled age band, period and countries. Exclude the separate borderline-tTG/EMA-positive column from strict B and report a sensitivity analysis including it."
+  },
+  "verificationCode": "api/systems_metrics.py"
+}

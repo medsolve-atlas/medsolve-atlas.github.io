@@ -1,0 +1,2035 @@
+[
+  {
+    "id": "MS-D001",
+    "title": {
+      "ja": "関節痛を伴う乾癬の発症リスク曲線は別コホートへ移せるか",
+      "en": "Can arthritis risk curves in psoriasis with arthralgia transfer between cohorts?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "乾癬・乾癬性関節炎",
+      "en": "Psoriasis and psoriatic arthritis"
+    },
+    "field": {
+      "ja": "予後モデル",
+      "en": "Prognostic modeling"
+    }
+  },
+  {
+    "id": "MS-D002",
+    "title": {
+      "ja": "術後クローン病で便中マーカー閾値を変えると誤分類の損失は逆転するか",
+      "en": "When does the preferred postoperative Crohn biomarker threshold switch?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "クローン病",
+      "en": "Crohn’s disease"
+    },
+    "field": {
+      "ja": "意思決定モデル",
+      "en": "Decision analysis"
+    }
+  },
+  {
+    "id": "MS-D003",
+    "title": {
+      "ja": "腹痛と排便の改善が同じ週に起きたと集計値から言える条件",
+      "en": "How much IBS symptom improvement must have coincided in the same weeks?"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "disease": {
+      "ja": "便秘型過敏性腸症候群",
+      "en": "Irritable bowel syndrome with constipation"
+    },
+    "field": {
+      "ja": "組合せ論・評価指標",
+      "en": "Combinatorics and endpoint design"
+    }
+  },
+  {
+    "id": "MS-D004",
+    "title": {
+      "ja": "反復流産後の生児出生予後は別の医療集団でも較正されるか",
+      "en": "Is next-pregnancy live-birth prognosis calibrated outside its derivation registry?"
+    },
+    "type": "B",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "反復流産",
+      "en": "Recurrent pregnancy loss"
+    },
+    "field": {
+      "ja": "予後予測の外的妥当性",
+      "en": "Prognostic model transport"
+    }
+  },
+  {
+    "id": "MS-D005",
+    "title": {
+      "ja": "線維筋痛症の小径神経線維減少は痛みの分布と関連するか",
+      "en": "Does reduced skin innervation track the extent of pain in fibromyalgia?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "線維筋痛症",
+      "en": "Fibromyalgia"
+    },
+    "field": {
+      "ja": "疼痛表現型",
+      "en": "Pain phenotyping"
+    }
+  },
+  {
+    "id": "MS-D006",
+    "title": {
+      "ja": "アトピー性皮膚炎試験で登録された患者報告指標の公表漏れを検出できるか",
+      "en": "Can missing registered patient-reported eczema outcomes be detected automatically?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "アトピー性皮膚炎",
+      "en": "Atopic dermatitis"
+    },
+    "field": {
+      "ja": "臨床試験メタ研究",
+      "en": "Trial meta-research"
+    }
+  },
+  {
+    "id": "MS-D007",
+    "title": {
+      "ja": "白斑試験の3つの反応率から顔面色素改善の平均をどこまで絞れるか",
+      "en": "How tightly do three vitiligo responder thresholds bound average facial improvement?"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "尋常性白斑",
+      "en": "Vitiligo"
+    },
+    "field": {
+      "ja": "部分識別・測定理論",
+      "en": "Partial identification and measurement"
+    }
+  },
+  {
+    "id": "MS-E001",
+    "title": {
+      "ja": "標準聴力図を識別できる最少の測定周波数",
+      "en": "Fewest frequencies that distinguish ten reference audiograms"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "SUBMITTED",
+    "difficulty": "intermediate",
+    "disease": {
+      "ja": "難聴",
+      "en": "Hearing loss"
+    },
+    "field": {
+      "ja": "組合せ最適化",
+      "en": "Combinatorial optimization"
+    }
+  },
+  {
+    "id": "MS-E002",
+    "title": {
+      "ja": "視野測定の下限があるときに進行速度を絞れる条件",
+      "en": "Sharp slope limits for floor-censored visual fields"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "緑内障",
+      "en": "Glaucoma"
+    },
+    "field": {
+      "ja": "逆問題",
+      "en": "Inverse problems"
+    }
+  },
+  {
+    "id": "MS-E003",
+    "title": {
+      "ja": "別試験の途中経過から変形性関節症の最終疼痛スコアを予測できるか",
+      "en": "Forecasting final osteoarthritis pain scores in held-out trials"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "変形性関節症",
+      "en": "Osteoarthritis"
+    },
+    "field": {
+      "ja": "縦断データ解析",
+      "en": "Longitudinal analysis"
+    }
+  },
+  {
+    "id": "MS-E004",
+    "title": {
+      "ja": "片頭痛試験の2時間無痛率から24時間持続無痛率を予測する",
+      "en": "Predicting sustained migraine pain freedom from the two-hour endpoint"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "片頭痛",
+      "en": "Migraine"
+    },
+    "field": {
+      "ja": "エンドポイント予測",
+      "en": "Endpoint prediction"
+    }
+  },
+  {
+    "id": "MS-E005",
+    "title": {
+      "ja": "超音波による血栓検出感度は症状別に推定した方が別研究へ移せるか",
+      "en": "Does symptom stratification transport ultrasound sensitivity across DVT studies?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "深部静脈血栓症",
+      "en": "Deep vein thrombosis"
+    },
+    "field": {
+      "ja": "診断精度の外部検証",
+      "en": "External validation of diagnostic accuracy"
+    }
+  },
+  {
+    "id": "MS-E006",
+    "title": {
+      "ja": "多発性硬化症の複合指標を構成要素だけからどこまで予測できるか",
+      "en": "Transporting a composite MS endpoint from its component rates"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "disease": {
+      "ja": "多発性硬化症",
+      "en": "Multiple sclerosis"
+    },
+    "field": {
+      "ja": "複合エンドポイント",
+      "en": "Composite endpoints"
+    }
+  },
+  {
+    "id": "MS-E007",
+    "title": {
+      "ja": "通常聴力の耳鳴りで聴性脳幹反応I波の低振幅は再現するか",
+      "en": "Does reduced ABR wave-I amplitude replicate in tinnitus with normal hearing?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "自覚的耳鳴り",
+      "en": "Subjective tinnitus"
+    },
+    "field": {
+      "ja": "聴覚電気生理学",
+      "en": "Auditory electrophysiology"
+    }
+  },
+  {
+    "id": "MS-E008",
+    "title": {
+      "ja": "下腿前面の超音波厚みで脂肪浮腫を別施設でも識別できるか",
+      "en": "Can pretibial ultrasound thickness distinguish lipedema in independent centers?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脂肪浮腫",
+      "en": "Lipedema"
+    },
+    "field": {
+      "ja": "画像バイオマーカー",
+      "en": "Imaging biomarkers"
+    }
+  },
+  {
+    "id": "MS-H001",
+    "title": {
+      "ja": "若年発症大腸がんの増加を何が説明するか",
+      "en": "What explains increasing early-onset colorectal cancer?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年発症大腸がん",
+      "en": "Early-onset colorectal cancer"
+    },
+    "field": {
+      "ja": "がん疫学",
+      "en": "Cancer epidemiology"
+    }
+  },
+  {
+    "id": "MS-H002",
+    "title": {
+      "ja": "がん悪液質で体重・筋量と身体機能はともに回復するか",
+      "en": "Can wasting and physical function in cancer cachexia recover together?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "がん悪液質",
+      "en": "Cancer cachexia"
+    },
+    "field": {
+      "ja": "アウトカム研究",
+      "en": "Outcomes research"
+    }
+  },
+  {
+    "id": "MS-H003",
+    "title": {
+      "ja": "急性骨髄性白血病で残存病変の陰性化は生存利益の代替指標になるか",
+      "en": "Can MRD negativity serve as a surrogate for survival benefit in AML?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "急性骨髄性白血病",
+      "en": "Acute myeloid leukemia"
+    },
+    "field": {
+      "ja": "血液腫瘍学",
+      "en": "Hematologic oncology"
+    }
+  },
+  {
+    "id": "MS-H004",
+    "title": {
+      "ja": "低リスク非浸潤性乳管がんの経過観察で長期の浸潤リスクはどう変わるか",
+      "en": "What is the long-term invasive risk under monitoring for low-risk DCIS?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "非浸潤性乳管がん",
+      "en": "Ductal carcinoma in situ"
+    },
+    "field": {
+      "ja": "長期リスク推定",
+      "en": "Long-term risk estimation"
+    }
+  },
+  {
+    "id": "MS-H005",
+    "title": {
+      "ja": "女性・女児の血友病について試験結果の証拠不足をどう埋めるか",
+      "en": "Where are trial evidence gaps for women and girls with hemophilia?"
+    },
+    "type": "B",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "血友病A・B",
+      "en": "Hemophilia A and B"
+    },
+    "field": {
+      "ja": "研究デザイン・公平性",
+      "en": "Study design and equity"
+    }
+  },
+  {
+    "id": "MS-H006",
+    "title": {
+      "ja": "多発性骨髄腫の維持療法をどうすれば安全に終了できるか",
+      "en": "When can maintenance therapy safely end in multiple myeloma?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "多発性骨髄腫",
+      "en": "Multiple myeloma"
+    },
+    "field": {
+      "ja": "血液腫瘍学",
+      "en": "Hematologic oncology"
+    }
+  },
+  {
+    "id": "MS-H007",
+    "title": {
+      "ja": "乳がんの生存格差は診断時病期と病期内の何に由来するか",
+      "en": "What underlies survival inequities across and within breast cancer stages?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "乳がん",
+      "en": "Breast cancer"
+    },
+    "field": {
+      "ja": "がん疫学・公平性",
+      "en": "Cancer epidemiology and equity"
+    }
+  },
+  {
+    "id": "MS-H008",
+    "title": {
+      "ja": "原因不明の体細胞変異シグネチャーをどこまで識別できるか",
+      "en": "Can unexplained somatic mutation signatures be distinguished reliably?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "がんゲノム統計",
+      "en": "Cancer genome statistics"
+    }
+  },
+  {
+    "id": "MS-H009",
+    "title": {
+      "ja": "クローン性造血が骨髄系腫瘍へ移行する個人を識別できるか",
+      "en": "Who with clonal hematopoiesis progresses to a myeloid neoplasm?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "クローン性造血",
+      "en": "Clonal hematopoiesis"
+    },
+    "field": {
+      "ja": "血液腫瘍学",
+      "en": "Hematologic oncology"
+    }
+  },
+  {
+    "id": "MS-I001",
+    "title": {
+      "ja": "超音波の点像を狭めても嚢胞コントラストを保てるか",
+      "en": "Can a beamformer sharpen point targets while preserving cyst contrast?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "疾患横断・超音波画像",
+      "en": "Cross-disease ultrasound"
+    },
+    "field": {
+      "ja": "ビームフォーミング",
+      "en": "Ultrasound beamforming"
+    }
+  },
+  {
+    "id": "MS-I002",
+    "title": {
+      "ja": "電気インピーダンス断層法の位置推定を別の水槽に移せるか",
+      "en": "Can EIT localization transfer to a different measurement tank?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "呼吸・循環モニタリング",
+      "en": "Cardiorespiratory monitoring"
+    },
+    "field": {
+      "ja": "電気インピーダンス断層法",
+      "en": "Electrical impedance tomography"
+    }
+  },
+  {
+    "id": "MS-I003",
+    "title": {
+      "ja": "造影MRIの遅延があるときも透過パラメーターを推定できるか",
+      "en": "Can a DCE-MRI fit recover transfer parameters under timing delay?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "がん・血管画像",
+      "en": "Oncology and vascular imaging"
+    },
+    "field": {
+      "ja": "薬物動態モデリング",
+      "en": "Tracer kinetics"
+    }
+  },
+  {
+    "id": "MS-I004",
+    "title": {
+      "ja": "網目の粗い心筋モデルで興奮到達時間の精度は保てるか",
+      "en": "Can a coarse cardiac model preserve activation-time accuracy?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "心臓の電気伝導",
+      "en": "Cardiac conduction"
+    },
+    "field": {
+      "ja": "数値電気生理",
+      "en": "Numerical electrophysiology"
+    }
+  },
+  {
+    "id": "MS-I005",
+    "title": {
+      "ja": "母体・胎児由来の成分が混ざる合成信号で胎児の拍を検出する",
+      "en": "Detecting fetal beats in synthetic maternal–fetal mixtures"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "胎児心拍モニタリング",
+      "en": "Fetal cardiac monitoring"
+    },
+    "field": {
+      "ja": "心電信号処理",
+      "en": "ECG signal processing"
+    }
+  },
+  {
+    "id": "MS-I006",
+    "title": {
+      "ja": "疎な角度で撮ったCTの微小構造を別の数値ファントムで復元する",
+      "en": "Recovering fine CT structure from sparse views on a separate mathematical phantom"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "疾患横断・CT",
+      "en": "Cross-disease CT"
+    },
+    "field": {
+      "ja": "断層再構成",
+      "en": "Tomographic reconstruction"
+    }
+  },
+  {
+    "id": "MS-I007",
+    "title": {
+      "ja": "放射線画像のテクスチャー量は軸を入れ替えても再現するか",
+      "en": "Does radiomic texture entropy survive voxel-axis reordering?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "disease": {
+      "ja": "がん画像解析",
+      "en": "Oncologic imaging"
+    },
+    "field": {
+      "ja": "ラジオミクス",
+      "en": "Radiomics"
+    }
+  },
+  {
+    "id": "MS-K001",
+    "title": {
+      "ja": "未知の語族で幼児の語彙獲得率を予測できるか",
+      "en": "Can word-production rates transfer to an unseen language family?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "初期言語発達",
+      "en": "Early language development"
+    },
+    "field": {
+      "ja": "言語間の発達予測",
+      "en": "Cross-linguistic development"
+    }
+  },
+  {
+    "id": "MS-K002",
+    "title": {
+      "ja": "外から聞こえる発話だけで回復を数えると何を見落とすか",
+      "en": "How much persistent stuttering can an overt-only recovery rule miss?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "発達性吃音",
+      "en": "Developmental stuttering"
+    },
+    "field": {
+      "ja": "回復定義の一致",
+      "en": "Recovery definition agreement"
+    }
+  },
+  {
+    "id": "MS-K003",
+    "title": {
+      "ja": "小児大動脈径の基準式が異なる判定を返す範囲はどこか",
+      "en": "Where do pediatric aortic-root reference equations disagree?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "小児マルファン症候群",
+      "en": "Pediatric Marfan syndrome"
+    },
+    "field": {
+      "ja": "数値境界の検証",
+      "en": "Numerical boundary verification"
+    }
+  },
+  {
+    "id": "MS-K004",
+    "title": {
+      "ja": "少数の節点で運動発達の参照曲線をどこまで再現できるか",
+      "en": "What is the smallest faithful representation of motor reference curves?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脳性麻痺",
+      "en": "Cerebral palsy"
+    },
+    "field": {
+      "ja": "参照曲線の最適近似",
+      "en": "Optimal reference-chart approximation"
+    }
+  },
+  {
+    "id": "MS-K005",
+    "title": {
+      "ja": "文献の重複を除くと発達障害の遺伝子・疾患評価はどれだけ一致するか",
+      "en": "How much gene–disease agreement remains after accounting for shared citations?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "遺伝性発達障害",
+      "en": "Inherited developmental disorders"
+    },
+    "field": {
+      "ja": "独立した文献評価の一致",
+      "en": "Independent curation agreement"
+    }
+  },
+  {
+    "id": "MS-K006",
+    "title": {
+      "ja": "新生児スクリーニングの集計時刻から家族連絡までの日数は分かるか",
+      "en": "Can aggregate screening milestones identify the delay before family contact?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脊髄性筋萎縮症",
+      "en": "Spinal muscular atrophy"
+    },
+    "field": {
+      "ja": "新生児スクリーニング運用",
+      "en": "Newborn screening operations"
+    }
+  },
+  {
+    "id": "MS-K007",
+    "title": {
+      "ja": "発達障害研究の公開遺伝子集計は、どこまで減少率を識別できるか",
+      "en": "What fraction of developmental-panel summaries can resolve a depletion margin?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "単一遺伝子性発達障害",
+      "en": "Monogenic developmental disorders"
+    },
+    "field": {
+      "ja": "公開集計の統計的検出限界",
+      "en": "Statistical resolution of aggregate data"
+    }
+  },
+  {
+    "id": "MS-L001",
+    "title": {
+      "ja": "子宮内膜症の血液マーカーは独立コホートで精度基準を満たすか",
+      "en": "Can a blood biomarker for endometriosis meet accuracy thresholds in independent cohorts?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "子宮内膜症",
+      "en": "Endometriosis"
+    },
+    "field": {
+      "ja": "診断精度のエビデンス統合",
+      "en": "Diagnostic evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-N001",
+    "title": {
+      "ja": "限られた観測部位から拡散の起点を識別する",
+      "en": "When do partial observations identify a diffusion seed?"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "アルツハイマー病",
+      "en": "Alzheimer’s disease"
+    },
+    "field": {
+      "ja": "グラフ逆問題",
+      "en": "Graph inverse problems"
+    }
+  },
+  {
+    "id": "MS-N002",
+    "title": {
+      "ja": "タウ蓄積モデルで局所増殖率と拡散率を切り分ける",
+      "en": "Separating growth and diffusion rates in a tau model"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "アルツハイマー病",
+      "en": "Alzheimer’s disease"
+    },
+    "field": {
+      "ja": "数理神経科学",
+      "en": "Mathematical neuroscience"
+    }
+  },
+  {
+    "id": "MS-N003",
+    "title": {
+      "ja": "追跡脱落を含むALS機能低下の取り得る範囲",
+      "en": "Sharp bounds on ALS functional decline with missing follow-up"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "筋萎縮性側索硬化症",
+      "en": "Amyotrophic lateral sclerosis"
+    },
+    "field": {
+      "ja": "部分識別",
+      "en": "Partial identification"
+    }
+  },
+  {
+    "id": "MS-N004",
+    "title": {
+      "ja": "相関する前駆症状から推定できる発症リスクの限界",
+      "en": "Bounds on onset risk from dependent prodromal markers"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "パーキンソン病",
+      "en": "Parkinson’s disease"
+    },
+    "field": {
+      "ja": "確率・予測",
+      "en": "Probability and prediction"
+    }
+  },
+  {
+    "id": "MS-N005",
+    "title": {
+      "ja": "競合する初発診断を区別する累積リスクの復元",
+      "en": "Recovering cause-specific risk from pooled phenoconversion"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "パーキンソン病",
+      "en": "Parkinson’s disease"
+    },
+    "field": {
+      "ja": "生存時間解析",
+      "en": "Survival analysis"
+    }
+  },
+  {
+    "id": "MS-N006",
+    "title": {
+      "ja": "細胞集団の変化と細胞内発現変化の分解限界",
+      "en": "Limits of separating cellular composition from expression change"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "老化・細胞老化",
+      "en": "Aging and cellular senescence"
+    },
+    "field": {
+      "ja": "混合モデル",
+      "en": "Mixture models"
+    }
+  },
+  {
+    "id": "MS-N007",
+    "title": {
+      "ja": "萎縮部位の順位は画像処理法を替えても保たれるか",
+      "en": "Do atrophy rankings survive changes in image processing?"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "SUBMITTED",
+    "difficulty": "intermediate",
+    "disease": {
+      "ja": "前頭側頭型認知症",
+      "en": "Frontotemporal dementia"
+    },
+    "field": {
+      "ja": "神経画像の再現性",
+      "en": "Neuroimaging reproducibility"
+    }
+  },
+  {
+    "id": "MS-N008",
+    "title": {
+      "ja": "細胞分布を用いたレビー小体型認知症の萎縮予測は空間ブロックを越えるか",
+      "en": "Can a cell-abundance model predict DLB atrophy across spatial blocks?"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "レビー小体型認知症",
+      "en": "Dementia with Lewy bodies"
+    },
+    "field": {
+      "ja": "空間統計",
+      "en": "Spatial statistics"
+    }
+  },
+  {
+    "id": "MS-N009",
+    "title": {
+      "ja": "統合失調症と双極症の皮質厚マップは空間帰無分布を超えて一致するか",
+      "en": "Do schizophrenia and bipolar cortical-thickness maps align beyond a spatial null?"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "統合失調症・双極症",
+      "en": "Schizophrenia and bipolar disorder"
+    },
+    "field": {
+      "ja": "比較神経画像",
+      "en": "Comparative neuroimaging"
+    }
+  },
+  {
+    "id": "MS-N010",
+    "title": {
+      "ja": "うつ病の再発群で皮質厚と表面積の地域差は連動するか",
+      "en": "Do thickness and surface-area contrasts track one another in recurrent depression?"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "disease": {
+      "ja": "大うつ病性障害",
+      "en": "Major depressive disorder"
+    },
+    "field": {
+      "ja": "精神疾患の画像表現型",
+      "en": "Psychiatric imaging phenotypes"
+    }
+  },
+  {
+    "id": "MS-N011",
+    "title": {
+      "ja": "腎臓の老化シグネチャーは独立した糸球体データまで再現するか",
+      "en": "Does a renal aging signature transfer to an independent glomerular dataset?"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "老化・細胞老化",
+      "en": "Aging and cellular senescence"
+    },
+    "field": {
+      "ja": "転写シグネチャー",
+      "en": "Transcriptomic signatures"
+    }
+  },
+  {
+    "id": "MS-N012",
+    "title": {
+      "ja": "再生芽と無傷肢を区別する発現指標は別研究に移せるか",
+      "en": "Can a regeneration-state score transfer between axolotl studies?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "組織再生",
+      "en": "Tissue regeneration"
+    },
+    "field": {
+      "ja": "単一細胞ベンチマーク",
+      "en": "Single-cell benchmarking"
+    }
+  },
+  {
+    "id": "MS-N013",
+    "title": {
+      "ja": "ALS年齢別発症率は、外部集団でもべき乗則と指数則を区別できるか",
+      "en": "Can external ALS incidence curves distinguish a power law from an exponential?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "筋萎縮性側索硬化症",
+      "en": "Amyotrophic lateral sclerosis"
+    },
+    "field": {
+      "ja": "数理疫学",
+      "en": "Mathematical epidemiology"
+    }
+  },
+  {
+    "id": "MS-N014",
+    "title": {
+      "ja": "領域別萎縮と細胞分布の相関から効果の符号を特定できる条件",
+      "en": "When can an atrophy–cell correlation identify the sign of an effect?"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "神経変性疾患",
+      "en": "Neurodegenerative disorders"
+    },
+    "field": {
+      "ja": "因果推論",
+      "en": "Causal inference"
+    }
+  },
+  {
+    "id": "MS-N015",
+    "title": {
+      "ja": "二時点の細胞数から系譜の移行量をどこまで同定できるか",
+      "en": "How tightly do two cell snapshots constrain lineage flow?"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "組織再生",
+      "en": "Tissue regeneration"
+    },
+    "field": {
+      "ja": "離散最適輸送",
+      "en": "Discrete optimal transport"
+    }
+  },
+  {
+    "id": "MS-N016",
+    "title": {
+      "ja": "症例だけの発症年齢分布は集団の発症リスクをどこまで決めるか",
+      "en": "What can a case-only onset distribution identify about population risk?"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "パーキンソン病",
+      "en": "Parkinson’s disease"
+    },
+    "field": {
+      "ja": "遺伝疫学",
+      "en": "Genetic epidemiology"
+    }
+  },
+  {
+    "id": "MS-O001",
+    "title": {
+      "ja": "変異を伴う二型がん細胞集団の一様絶滅率",
+      "en": "Uniform extinction bounds for a switching two-type tumor"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "SUBMITTED",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "数理腫瘍学",
+      "en": "Mathematical oncology"
+    }
+  },
+  {
+    "id": "MS-O002",
+    "title": {
+      "ja": "耐性型を含む腫瘍モデルのミニマックス制御",
+      "en": "Minimax control in a tumor model with a resistant compartment"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "数理腫瘍学",
+      "en": "Mathematical oncology"
+    }
+  },
+  {
+    "id": "MS-O003",
+    "title": {
+      "ja": "転移検出曲線から播種率と遅延を識別できるか",
+      "en": "Identifiability of seeding and delay from metastatic detection"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "転移性がん",
+      "en": "Metastatic cancer"
+    },
+    "field": {
+      "ja": "数理腫瘍学",
+      "en": "Mathematical oncology"
+    }
+  },
+  {
+    "id": "MS-O004",
+    "title": {
+      "ja": "別の腫瘍モデルで増殖の短期予測を再現する",
+      "en": "Transfer of short-horizon tumor growth forecasts"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "数理腫瘍学",
+      "en": "Mathematical oncology"
+    }
+  },
+  {
+    "id": "MS-O005",
+    "title": {
+      "ja": "細胞選択的な依存性は別施設でも順位を保つか",
+      "en": "Cross-laboratory ranking of selective cancer dependencies"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "がん依存性",
+      "en": "Cancer dependencies"
+    }
+  },
+  {
+    "id": "MS-O006",
+    "title": {
+      "ja": "薬剤応答予測は未知の細胞株と別の測定系で通用するか",
+      "en": "Drug-response transfer to unseen cell lines and a second assay"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "薬理ゲノミクス",
+      "en": "Pharmacogenomics"
+    }
+  },
+  {
+    "id": "MS-O007",
+    "title": {
+      "ja": "遺伝子発現と細胞依存性の相関は系統内でも残るか",
+      "en": "Do expression–dependency associations persist within lineages?"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "機序仮説",
+      "en": "Mechanistic hypotheses"
+    }
+  },
+  {
+    "id": "MS-O008",
+    "title": {
+      "ja": "ClinVarの意義不明変異に対する将来の分類を予測する",
+      "en": "Forecast later ClinVar classifications of uncertain variants"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "遺伝性疾患",
+      "en": "Hereditary disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-O009",
+    "title": {
+      "ja": "既存BRCA1機能スコアの独立した分類能力",
+      "en": "Independent discrimination of published BRCA1 function scores"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "遺伝性乳がん・卵巣がん",
+      "en": "Hereditary breast and ovarian cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-O010",
+    "title": {
+      "ja": "未分類のMSH2変異が残るときの感度の鋭い範囲",
+      "en": "Sharp sensitivity bounds with unclassified MSH2 variants"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "リンチ症候群",
+      "en": "Lynch syndrome"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-O011",
+    "title": {
+      "ja": "LDLR機能の順位は独立した測定法で再現するか",
+      "en": "Replication of LDLR functional ranks across assays"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "家族性高コレステロール血症",
+      "en": "Familial hypercholesterolemia"
+    },
+    "field": {
+      "ja": "機能ゲノミクス",
+      "en": "Functional genomics"
+    }
+  },
+  {
+    "id": "MS-O012",
+    "title": {
+      "ja": "新たに登録された表現型から希少疾患を検索する",
+      "en": "Retrieving rare disorders from newly annotated phenotypes"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "希少疾患",
+      "en": "Rare disease"
+    },
+    "field": {
+      "ja": "表現型情報学",
+      "en": "Phenotype informatics"
+    }
+  },
+  {
+    "id": "MS-O013",
+    "title": {
+      "ja": "同じ測定頻度を説明する腫瘍クローン系統樹の全列挙",
+      "en": "All clonal trees consistent with two bulk frequency profiles"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "腫瘍系統推定",
+      "en": "Tumor phylogenetics"
+    }
+  },
+  {
+    "id": "MS-O014",
+    "title": {
+      "ja": "公開集計から州別大腸がん罹患率を予測する",
+      "en": "Forecast state colorectal cancer incidence from public aggregates"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "disease": {
+      "ja": "大腸がん",
+      "en": "Colorectal cancer"
+    },
+    "field": {
+      "ja": "がん疫学",
+      "en": "Cancer epidemiology"
+    }
+  },
+  {
+    "id": "MS-O015",
+    "title": {
+      "ja": "小型モデルで大腸がん組織の9分類を外部評価する",
+      "en": "External nine-class colorectal tissue classification on a budget"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "disease": {
+      "ja": "大腸がん",
+      "en": "Colorectal cancer"
+    },
+    "field": {
+      "ja": "計算病理学",
+      "en": "Computational pathology"
+    }
+  },
+  {
+    "id": "MS-O016",
+    "title": {
+      "ja": "網膜芽細胞腫の二段階モデルで潜在群を識別できるか",
+      "en": "Identifying latent groups in a two-stage retinoblastoma model"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "網膜芽細胞腫",
+      "en": "Retinoblastoma"
+    },
+    "field": {
+      "ja": "数理腫瘍学",
+      "en": "Mathematical oncology"
+    }
+  },
+  {
+    "id": "MS-O017",
+    "title": {
+      "ja": "既存薬の細胞応答から後に記録されたヒト標的を推定できるか",
+      "en": "Can cell-response profiles anticipate later evidence for human drug targets?"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "がん",
+      "en": "Cancer"
+    },
+    "field": {
+      "ja": "創薬・機序仮説",
+      "en": "Drug discovery and mechanisms"
+    }
+  },
+  {
+    "id": "MS-P001",
+    "title": {
+      "ja": "睡眠時無呼吸の生理指標は、別集団でも一晩で再現できるか",
+      "en": "How reproducible are single-night sleep apnea endotypes across cohorts?"
+    },
+    "type": "B",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "閉塞性睡眠時無呼吸",
+      "en": "Obstructive sleep apnea"
+    },
+    "field": {
+      "ja": "測定の信頼性",
+      "en": "Measurement reliability"
+    }
+  },
+  {
+    "id": "MS-P002",
+    "title": {
+      "ja": "近視治療中止後の眼軸伸長は年齢によってどう変わるか",
+      "en": "Does age modify axial elongation after stopping myopia control?"
+    },
+    "type": "B",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "小児近視",
+      "en": "Childhood myopia"
+    },
+    "field": {
+      "ja": "交互作用の識別",
+      "en": "Effect modification"
+    }
+  },
+  {
+    "id": "MS-P003",
+    "title": {
+      "ja": "耳鳴の意味ある変化量は測定条件を越えて共通化できるか",
+      "en": "Is a meaningful change in tinnitus impact transferable across settings?"
+    },
+    "type": "B",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "耳鳴",
+      "en": "Tinnitus"
+    },
+    "field": {
+      "ja": "患者報告アウトカム",
+      "en": "Patient-reported outcomes"
+    }
+  },
+  {
+    "id": "MS-P004",
+    "title": {
+      "ja": "呼吸リハビリ維持期の監督頻度を他の介入成分から分離できるか",
+      "en": "Can supervision frequency be disentangled from other maintenance rehabilitation components?"
+    },
+    "type": "B",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性閉塞性肺疾患",
+      "en": "Chronic obstructive pulmonary disease"
+    },
+    "field": {
+      "ja": "介入成分の識別",
+      "en": "Intervention component identification"
+    }
+  },
+  {
+    "id": "MS-P005",
+    "title": {
+      "ja": "網膜萎縮の進行抑制から視機能の保持を推定できるか",
+      "en": "Does slower retinal atrophy reliably imply preserved visual function?"
+    },
+    "type": "B",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "地図状萎縮（加齢黄斑変性）",
+      "en": "Geographic atrophy in age-related macular degeneration"
+    },
+    "field": {
+      "ja": "構造と機能の対応",
+      "en": "Structure–function correspondence"
+    }
+  },
+  {
+    "id": "MS-P006",
+    "title": {
+      "ja": "判定不能例を含む未熟児網膜症AIの検出率はどこまで特定できるか",
+      "en": "How well is autonomous ROP detection identified when examinations are ungradable?"
+    },
+    "type": "B",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "未熟児網膜症",
+      "en": "Retinopathy of prematurity"
+    },
+    "field": {
+      "ja": "検査対象の欠測と一般化",
+      "en": "Diagnostic missingness and transportability"
+    }
+  },
+  {
+    "id": "MS-Q001",
+    "title": {
+      "ja": "英国の多様な集団で腎機能推算を改善するマーカーは何か",
+      "en": "Which markers improve kidney-function estimation across UK populations?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性腎臓病",
+      "en": "Chronic kidney disease"
+    },
+    "field": {
+      "ja": "臨床検査疫学",
+      "en": "Clinical measurement epidemiology"
+    }
+  },
+  {
+    "id": "MS-Q002",
+    "title": {
+      "ja": "2型糖尿病のサブタイプは連続指標を上回る予後情報を持つか",
+      "en": "Do diabetes subtypes add prognostic information beyond continuous traits?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "2型糖尿病",
+      "en": "Type 2 diabetes"
+    },
+    "field": {
+      "ja": "精密医療・予後研究",
+      "en": "Precision medicine and prognosis"
+    }
+  },
+  {
+    "id": "MS-Q003",
+    "title": {
+      "ja": "駆出率が保たれた心不全を既存スコアでどこまで見逃すか",
+      "en": "Which cases of HFpEF are missed by noninvasive diagnostic scores?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "駆出率の保たれた心不全",
+      "en": "Heart failure with preserved ejection fraction"
+    },
+    "field": {
+      "ja": "診断精度研究",
+      "en": "Diagnostic accuracy"
+    }
+  },
+  {
+    "id": "MS-Q004",
+    "title": {
+      "ja": "関節リウマチの発症遅延は介入終了後も維持されるか",
+      "en": "Does delayed arthritis onset persist after a prevention intervention ends?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "関節リウマチ",
+      "en": "Rheumatoid arthritis"
+    },
+    "field": {
+      "ja": "臨床試験の二次解析",
+      "en": "Secondary trial analysis"
+    }
+  },
+  {
+    "id": "MS-Q005",
+    "title": {
+      "ja": "家族性高コレステロール血症の探索で閾値は発見効率をどう変えるか",
+      "en": "How do lipid thresholds change familial hypercholesterolaemia case-finding yield?"
+    },
+    "type": "B",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "家族性高コレステロール血症",
+      "en": "Familial hypercholesterolaemia"
+    },
+    "field": {
+      "ja": "スクリーニング評価",
+      "en": "Screening evaluation"
+    }
+  },
+  {
+    "id": "MS-Q006",
+    "title": {
+      "ja": "IgA腎症の蛋白尿を作用機序をまたぐ代替指標として使えるか",
+      "en": "Does proteinuria transport as a surrogate across mechanisms in IgA nephropathy?"
+    },
+    "type": "C",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "IgA腎症",
+      "en": "IgA nephropathy"
+    },
+    "field": {
+      "ja": "代替評価項目",
+      "en": "Surrogate endpoints"
+    }
+  },
+  {
+    "id": "MS-R001",
+    "title": {
+      "ja": "検査値がマスクされたときの脊髄損傷分類を正確に列挙できるか",
+      "en": "Can a classifier enumerate all grades compatible with masked examinations?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脊髄損傷",
+      "en": "Spinal cord injury"
+    },
+    "field": {
+      "ja": "分類ルールの検証",
+      "en": "Rule verification"
+    }
+  },
+  {
+    "id": "MS-R002",
+    "title": {
+      "ja": "人工膝関節の合力とモーメントが決める内外側荷重の範囲",
+      "en": "Bounding compartment loads from resultant knee force and moment"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "人工膝関節置換後",
+      "en": "Knee arthroplasty"
+    },
+    "field": {
+      "ja": "接触力学",
+      "en": "Contact mechanics"
+    }
+  },
+  {
+    "id": "MS-R003",
+    "title": {
+      "ja": "車いすタイヤの抵抗は荷重比だけで別試験の結果を予測できるか",
+      "en": "Can proportional loading predict wheelchair tire resistance on another rig?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "disease": {
+      "ja": "車いす移動・運動障害",
+      "en": "Wheelchair mobility impairment"
+    },
+    "field": {
+      "ja": "福祉機器のベンチ試験",
+      "en": "Assistive-device bench testing"
+    }
+  },
+  {
+    "id": "MS-R004",
+    "title": {
+      "ja": "脳卒中後歩行の予測誤差は、症例構成の違いにどこまで耐えるか",
+      "en": "How sensitive is a post-stroke walking calibration gap to case mix?"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脳卒中後の歩行障害",
+      "en": "Post-stroke walking impairment"
+    },
+    "field": {
+      "ja": "予測モデルの外部評価",
+      "en": "Prediction model validation"
+    }
+  },
+  {
+    "id": "MS-R005",
+    "title": {
+      "ja": "義足の疎な荷重曲線から返還エネルギーの範囲を証明する",
+      "en": "Certifying energy-return bounds from sparse prosthetic-foot loading curves"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "下肢切断・義足",
+      "en": "Lower-limb amputation and prosthetics"
+    },
+    "field": {
+      "ja": "数値積分・材料力学",
+      "en": "Numerical integration and mechanics"
+    }
+  },
+  {
+    "id": "MS-R006",
+    "title": {
+      "ja": "脊髄損傷の当事者と専門職で、回復目標の順位差は一項目の除外後も残るか",
+      "en": "Does the patient–clinician priority gap survive removal of any one domain?"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "disease": {
+      "ja": "脊髄損傷",
+      "en": "Spinal cord injury"
+    },
+    "field": {
+      "ja": "患者報告・順位解析",
+      "en": "Patient-reported priorities"
+    }
+  },
+  {
+    "id": "MS-S001",
+    "title": {
+      "ja": "糖尿病GWASの効果量を別コホートで予測する",
+      "en": "Can effect-size shrinkage improve replication of diabetes associations?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "2型糖尿病",
+      "en": "Type 2 diabetes"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-S002",
+    "title": {
+      "ja": "米国の郡別糖尿病有病率を地域をまたいで推定する",
+      "en": "How well does county diabetes burden transfer across states?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "disease": {
+      "ja": "糖尿病",
+      "en": "Diabetes"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    }
+  },
+  {
+    "id": "MS-S003",
+    "title": {
+      "ja": "インスリン作用の減衰率を観測から同定できる条件",
+      "en": "When is insulin-action decay identifiable from a glucose trajectory?"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "糖代謝異常",
+      "en": "Glucose regulation disorders"
+    },
+    "field": {
+      "ja": "数理モデル",
+      "en": "Mathematical modeling"
+    }
+  },
+  {
+    "id": "MS-S004",
+    "title": {
+      "ja": "高血圧コントロールの改善を二要素に分解する",
+      "en": "Which component accounts for improvement in hypertension control?"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "高血圧",
+      "en": "Hypertension"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    }
+  },
+  {
+    "id": "MS-S005",
+    "title": {
+      "ja": "脳血管疾患の死亡年齢分布を部分集計から復元する",
+      "en": "Recovering the age distribution of cerebrovascular deaths"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脳血管疾患",
+      "en": "Cerebrovascular disease"
+    },
+    "field": {
+      "ja": "医療統計",
+      "en": "Medical statistics"
+    }
+  },
+  {
+    "id": "MS-S006",
+    "title": {
+      "ja": "集計ハザードから心不全の累積発症率の鋭い限界を求める",
+      "en": "Sharp competing-risk bounds for incident heart failure"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "心不全",
+      "en": "Heart failure"
+    },
+    "field": {
+      "ja": "数理モデル",
+      "en": "Mathematical modeling"
+    }
+  },
+  {
+    "id": "MS-S007",
+    "title": {
+      "ja": "丸めたクレアチニン値でeGFRの閾値判定はいつ一意か",
+      "en": "Certifying eGFR threshold decisions under rounding"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性腎臓病",
+      "en": "Chronic kidney disease"
+    },
+    "field": {
+      "ja": "数理モデル",
+      "en": "Mathematical modeling"
+    }
+  },
+  {
+    "id": "MS-S008",
+    "title": {
+      "ja": "再検査を欠くと腎機能異常の持続率はどこまで変わるか",
+      "en": "Bounding persistent kidney abnormalities under missing retests"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性腎臓病",
+      "en": "Chronic kidney disease"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    }
+  },
+  {
+    "id": "MS-S009",
+    "title": {
+      "ja": "腎機能関連座位の支持は代替バイオマーカーの選択に依存するか",
+      "en": "How sensitive is kidney-locus support to the filtration marker?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性腎臓病",
+      "en": "Chronic kidney disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-S010",
+    "title": {
+      "ja": "欠測した検査項目の下でループスの研究分類を保証できるか",
+      "en": "Certifying lupus research classification with incomplete attributes"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "全身性エリテマトーデス",
+      "en": "Systemic lupus erythematosus"
+    },
+    "field": {
+      "ja": "計算論理",
+      "en": "Computational logic"
+    }
+  },
+  {
+    "id": "MS-S011",
+    "title": {
+      "ja": "関節痛から炎症性関節炎への移行は施設間で再現するか",
+      "en": "Transporting one-year arthritis progression across arthralgia cohorts"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "SUBMITTED",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "関節リウマチ関連関節痛",
+      "en": "Arthralgia at risk of rheumatoid arthritis"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    }
+  },
+  {
+    "id": "MS-S012",
+    "title": {
+      "ja": "炎症性腸疾患の効果量差は主要2座位の除外後も残るか",
+      "en": "Does cross-population heterogeneity persist after two IBD loci are removed?"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "炎症性腸疾患",
+      "en": "Inflammatory bowel disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-S013",
+    "title": {
+      "ja": "小児の喘鳴指標を国際調査の次期調査へ移せるか",
+      "en": "Can speech-limiting wheeze estimates transfer between international surveys?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "小児喘息",
+      "en": "Childhood asthma"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    }
+  },
+  {
+    "id": "MS-S014",
+    "title": {
+      "ja": "肥満が低体重を上回った年をどこまで特定できるか",
+      "en": "Dating crossovers between national obesity and underweight prevalence"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "肥満・低体重",
+      "en": "Obesity and underweight"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    }
+  },
+  {
+    "id": "MS-S015",
+    "title": {
+      "ja": "セリアック病の二つの血清学的定義で国間順位は変わるか",
+      "en": "Are celiac screening rankings robust to the serologic definition?"
+    },
+    "type": "C",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "intermediate",
+    "disease": {
+      "ja": "セリアック病",
+      "en": "Celiac disease"
+    },
+    "field": {
+      "ja": "集団疫学",
+      "en": "Population epidemiology"
+    }
+  },
+  {
+    "id": "MS-S016",
+    "title": {
+      "ja": "1型糖尿病の三段階進行モデルでどの移行率を識別できるか",
+      "en": "Identifying transition rates in a three-stage type 1 diabetes model"
+    },
+    "type": "A",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "1型糖尿病",
+      "en": "Type 1 diabetes"
+    },
+    "field": {
+      "ja": "数理モデル",
+      "en": "Mathematical modeling"
+    }
+  },
+  {
+    "id": "MS-S017",
+    "title": {
+      "ja": "都市PM₂.₅の推定は測定国が変わっても成り立つか",
+      "en": "Can city-level fine-particle exposure estimates transfer to unseen countries?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心肺疾患の曝露研究",
+      "en": "Cardiopulmonary exposure research"
+    },
+    "field": {
+      "ja": "環境疫学",
+      "en": "Environmental epidemiology"
+    }
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "id": "MS-Q003",
+  "type": "C",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "m_i=\\frac{n_i(\\mathrm{resting\\ score}\\leq1,\\mathrm{HFpEF}_{\\rm invasive})}{n_i(\\mathrm{HFpEF}_{\\rm invasive})}",
+  "history": [],
+  "datasets": [
+    {
+      "name": "Dyspnea cohort — published aggregate diagnostic performance",
+      "url": "https://jamanetwork.com/journals/jamacardiology/fullarticle/2793877"
+    },
+    {
+      "name": "Haemodynamic validation — aggregate tables",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37321596/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NHLBI Research Priorities in HFpEF",
+      "url": "https://www.nhlbi.nih.gov/events/2017/research-priorities-heart-failure-preserved-ejection-fraction-hfpef"
+    },
+    {
+      "title": "2026 ACC Expert Consensus Decision Pathway on HFpEF",
+      "url": "https://doi.org/10.1016/j.jacc.2026.06.018"
+    },
+    {
+      "title": "Diagnosis of Heart Failure With Preserved Ejection Fraction Among Patients With Unexplained Dyspnea",
+      "url": "https://jamanetwork.com/journals/jamacardiology/fullarticle/2793877"
+    }
+  ],
+  "title": {
+    "ja": "駆出率が保たれた心不全を既存スコアでどこまで見逃すか",
+    "en": "Which cases of HFpEF are missed by noninvasive diagnostic scores?"
+  },
+  "disease": {
+    "ja": "駆出率の保たれた心不全",
+    "en": "Heart failure with preserved ejection fraction"
+  },
+  "field": {
+    "ja": "診断精度研究",
+    "en": "Diagnostic accuracy"
+  },
+  "background": {
+    "ja": "NHLBI作業部会はHFpEFの診断・同定精度の向上を優先課題とした。2026年ACC文書は複数のスコアと追加検査が必要な状況を扱う。",
+    "en": "An NHLBI working group prioritized better HFpEF identification. The 2026 ACC pathway discusses multiple scores and circumstances requiring further evaluation."
+  },
+  "definition": {
+    "ja": "労作時呼吸困難の研究集団で、安静時の非侵襲的HFA-PEFFスコア0–1点を低確率とした場合、侵襲的運動時血行動態でHFpEFと判定された例のうち何割が低確率に入るかを研究別に求める。Reddyらと3段階法の別検証研究を起点とする。",
+    "en": "Estimate per study the fraction of invasively exercise-adjudicated HFpEF cases assigned a low resting noninvasive HFA-PEFF score (0–1) in exertional dyspnea cohorts. Start with Reddy et al. and the separate three-step algorithm validation."
+  },
+  "assumptions": {
+    "ja": "運動時基準・安静時基準を区別し、スコア中間群を除外しない。低スコア群での疾患割合は別指標。欠測で全症例分母が得られない研究は保留。",
+    "en": "Distinguish exercise and resting criteria; retain the intermediate score group in the denominator. Disease prevalence within the low-score group is a different quantity. Defer if the full case denominator is unavailable."
+  },
+  "known": {
+    "ja": "既存研究はスコア間の識別性能と判定閾値の限界を報告する。受診者の構成が異なると見逃し割合も変わり得る。",
+    "en": "Existing studies report discrimination and threshold limitations; the miss fraction can vary with the referral spectrum."
+  },
+  "gap": {
+    "ja": "現行診断法の可搬性と、運動時に顕在化する病態を安静時に識別できる条件が残る。",
+    "en": "Transport across referral populations and identification of exercise-only disease from resting measures remain open."
+  },
+  "criteria": {
+    "ja": "研究間で重複していない2集団以上で二項Clopper–Pearson 95%区間を報告。「見逃し割合10%未満」が各研究で上限<0.10なら両群で支持、1群でも下限>0.10なら一律仮説を反証。混在時は統合しない。",
+    "en": "Report exact 95% binomial intervals in ≥2 nonoverlapping cohorts. The narrowly stated <10% miss claim is supported across cohorts if every upper bound is <.10 and contradicted as a uniform claim if any lower bound exceeds .10. Keep discrepant results separate."
+  },
+  "metrics": {
+    "ja": "確定症例当たりの低スコア割合・区間、異なる参照基準の感度分析。",
+    "en": "Low-score fraction among reference cases, exact intervals and alternative reference-definition sensitivity."
+  },
+  "importance": {
+    "ja": "診断基準と対象集団の違いを定量化する研究で、個人の心不全の除外には用いない。",
+    "en": "Quantifies sensitivity to reference definitions and referral setting."
+  },
+  "verification": {
+    "ja": "先行研究の低スコア群中の症例率と、全症例中の低スコア率の分母を照合する。施設・期間の重複を除き、独立検算し、非代表的な紹介集団であることを記録する。",
+    "en": "Check both conditional denominators directly, remove overlapping centres/periods, recompute independently and document the referral spectrum."
+  },
+  "resolutionScope": {
+    "en": "Only the specified aggregate analysis can receive computational verification. Closing the broader medical priority requires a new evidence assessment.",
+    "ja": "計算検証の対象は記載した集計解析に限る。医学的な優先課題全体の解決には別途エビデンス評価を要する。"
+  },
+  "verificationCode": "api/verification.md"
+}

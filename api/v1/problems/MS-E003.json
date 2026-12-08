@@ -1,0 +1,72 @@
+{
+  "id": "MS-E003",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "別試験の途中経過から変形性関節症の最終疼痛スコアを予測できるか",
+    "en": "Forecasting final osteoarthritis pain scores in held-out trials"
+  },
+  "disease": {
+    "ja": "変形性関節症",
+    "en": "Osteoarthritis"
+  },
+  "field": {
+    "ja": "縦断データ解析",
+    "en": "Longitudinal analysis"
+  },
+  "background": {
+    "ja": "公表された試験群の平均痛スコアは測定時点が異なり、モデルの当てはまりと、別試験の最終時点を予測できることは区別される。",
+    "en": "Published study arms measure mean pain at different visits. Fitting trajectories and forecasting an endpoint in a held-out trial are separate tasks."
+  },
+  "definition": {
+    "ja": "MBNMAtime 0.2.6のosteopainで、異なる有限時点と平均 y が3つ以上ある群を対象にする。試験を一つずつ全体として学習から除き、テスト群では最初から最後の一つ手前までの値と記録時点を与え、最後の y を予測する。",
+    "en": "Use osteopain in MBNMAtime 0.2.6. Include arms with at least three distinct finite time/mean pairs. Leave each entire study out of training. At test time reveal times and earlier values in its eligible arms and predict the last observed mean y of each arm."
+  },
+  "formula": "E=\\frac1J\\sum_{j=1}^{J}\\frac1{m_j}\\sum_{a=1}^{m_j}|\\widehat y_{ja,T}-y_{ja,T}|",
+  "assumptions": {
+    "ja": "同じ群・時点の重複値は同値なら一つ、異なれば群ごと除外。ベースラインは最後に観測した値。欠測・測定間隔を記録し、同一試験の最終値を一切学習しない。",
+    "en": "Collapse identical arm–time duplicates and exclude the arm on disagreement. Use last observation carried forward as baseline. Document missing visits and time gaps. No endpoint from the held-out trial may enter training."
+  },
+  "known": {
+    "ja": "Pedderらは時間経過のネットワークメタ解析を示した。公開データ文書は29治療、417観測行と標準偏差の一部補完を報告している。",
+    "en": "Pedder et al. modeled summary time courses. Package documentation reports 29 treatments, 417 rows and imputation of some standard deviations."
+  },
+  "gap": {
+    "ja": "この特定の盲検化ルールで最終時点の平均絶対誤差が改善するかは未評価。",
+    "en": "Whether the endpoint error improves under these exact masking rules is unassessed here."
+  },
+  "criteria": {
+    "ja": "事前固定した一手法で基準よりMAEを5%以上減らし、試験を単位に10,000回再標本化した対応差の95%パーセンタイル区間の上端が0未満。独立者が再現し、公開済みラベルの利用歴を申告する。",
+    "en": "One frozen model must reduce MAE by at least 5% relative to baseline. The upper 95% percentile bound on paired error differences from 10,000 study-level resamples must be below zero. Independent reproduction and disclosure of prior label access are required."
+  },
+  "metrics": {
+    "ja": "試験を等重みとするMAE、相対改善、対応差の95%区間、適格試験数。",
+    "en": "Study-macro MAE, relative improvement, paired 95% interval and eligible trial count."
+  },
+  "verification": {
+    "ja": "学習用の特徴量作成・ハイパーパラメータ調整は各外側分割の内側で行う。原表のSHA-256、予測一覧、試験単位の誤差を別の実行者が照合。外部データへの一般化は別の追試を要する。",
+    "en": "Nest feature construction and tuning within each training fold. An independent runner checks the table hash, predictions and study-level errors. External generalization requires another cohort."
+  },
+  "importance": {
+    "ja": "群平均の追跡期間の違いに対して予測手法がどう振る舞うかを調べられる。",
+    "en": "Evaluates how forecasting handles unequal follow-up across trial arms."
+  },
+  "sources": [
+    {
+      "title": "Pedder et al. Modelling time-course relationships with multiple treatments",
+      "url": "https://doi.org/10.1002/jrsm.1351",
+      "doi": "10.1002/jrsm.1351"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "MBNMAtime 0.2.6 / osteopain (Pfizer Ltd.; package supplied by Hugo Pedder, aggregate observations)",
+      "url": "https://hugaped.github.io/MBNMAtime/reference/osteopain.html"
+    }
+  ],
+  "verificationCode": "api/verification.md"
+}

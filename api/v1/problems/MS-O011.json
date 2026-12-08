@@ -1,0 +1,81 @@
+{
+  "id": "MS-O011",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "formula": "\\Delta=\\rho(U_{\\mathrm{map}},U_{\\mathrm{image}})-\\rho(A_{\\mathrm{map}},U_{\\mathrm{image}})",
+  "datasets": [
+    {
+      "name": "LDLR functional map · supplementary CSV files",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12726852/"
+    },
+    {
+      "name": "Islam et al. · variant-level supplementary material",
+      "url": "https://www.jacc.org/doi/10.1016/j.jacbts.2024.10.006"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The functional landscape of coding variation in the familial hypercholesterolemia gene LDLR",
+      "url": "https://doi.org/10.1126/science.ady7186",
+      "doi": "10.1126/science.ady7186"
+    },
+    {
+      "title": "Large-Scale Functional Characterization of Low-Density Lipoprotein Receptor Gene Variants Improves Risk Assessment in Cardiovascular Disease",
+      "url": "https://doi.org/10.1016/j.jacbts.2024.10.006",
+      "doi": "10.1016/j.jacbts.2024.10.006"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "LDLR機能の順位は独立した測定法で再現するか",
+    "en": "Replication of LDLR functional ranks across assays"
+  },
+  "disease": {
+    "ja": "家族性高コレステロール血症",
+    "en": "Familial hypercholesterolemia"
+  },
+  "field": {
+    "ja": "機能ゲノミクス",
+    "en": "Functional genomics"
+  },
+  "background": {
+    "ja": "LDL受容体の表面量とLDL取り込みは異なる機能情報を含む。",
+    "en": "Cell-surface abundance and LDL uptake can capture different facets of receptor function."
+  },
+  "definition": {
+    "ja": "Scienceの公開機能表とIslamらの独立した画像測定で共通するLDLR単一ミスセンス置換を照合する。画像測定での正規化LDL取り込みを目的変数とし、Science表のLDL取り込み順位と、比較基準である同表の表面量順位を比較する。",
+    "en": "Map single LDLR missense substitutions shared by the Science functional map and the independent imaging study by Islam et al. Predict normalized LDL uptake in the imaging study using published uptake ranks versus the surface-abundance ranks in the Science map."
+  },
+  "assumptions": {
+    "ja": "同一転写産物・アミノ酸変化のみ。実測スコア・両特徴が揃った変異を使用。欠測や補完値を除く。方向を両原著の辞書で合わせる。",
+    "en": "Match transcript and amino-acid change. Require measured values for all three variables and exclude imputation. Orient scales from the papers’ dictionaries."
+  },
+  "known": {
+    "ja": "両研究は多数のLDLR変異に対する取り込み活性を測定し、片方は細胞表面量も大規模に測定した。",
+    "en": "Both studies measured uptake for many LDLR variants; one also produced a large-scale cell-surface abundance map."
+  },
+  "gap": {
+    "ja": "独立測定への順位再現性において、取り込み測定を追加する利得を比較する。",
+    "en": "The benchmark quantifies the gain from an uptake-specific readout on an independent measurement system."
+  },
+  "criteria": {
+    "ja": "共通する30置換以上でΔ≥0.05、コドン単位の対応ブートストラップ95%区間下限>0。閾値未達も報告。",
+    "en": "Require ≥30 common substitutions, Δ≥0.05 and a paired codon-bootstrap 95% lower bound above zero. Report outcomes below threshold as well."
+  },
+  "metrics": {
+    "ja": "2個のSpearman相関と対応差、置換数とコドン数。",
+    "en": "Two Spearman correlations, paired difference and counts of substitutions and codons."
+  },
+  "importance": {
+    "ja": "同じ遺伝子の機能を測る異なる手法の再現性を評価できる。",
+    "en": "Measures agreement of two functional assays without extrapolating to individual disease risk."
+  },
+  "verification": {
+    "ja": "論文付録のバージョンと照合キーを固定。同じ検査法の重複測定は平均してから採点し、個人単位の臨床アウトカムは使用しない。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Freeze supplementary-file versions and mapping keys. Average technical repetitions within assay before scoring. Use only variant-level functional measurements. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

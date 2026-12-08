@@ -1,0 +1,72 @@
+{
+  "id": "MS-S010",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "S(x)=\\sum_d\\max\\big(\\{0\\}\\cup\\{w_j:x_j=1,\\ j\\in d\\}\\big)",
+  "history": [],
+  "datasets": [
+    {
+      "name": "2019 EULAR/ACR criteria, Figure 2",
+      "url": "https://ard.bmj.com/content/78/9/1151"
+    }
+  ],
+  "sources": [
+    {
+      "title": "2019 European League Against Rheumatism/American College of Rheumatology Classification Criteria for Systemic Lupus Erythematosus",
+      "url": "https://doi.org/10.1002/art.40930",
+      "doi": "10.1002/art.40930"
+    }
+  ],
+  "title": {
+    "ja": "欠測した検査項目の下でループスの研究分類を保証できるか",
+    "en": "Certifying lupus research classification with incomplete attributes"
+  },
+  "disease": {
+    "ja": "全身性エリテマトーデス",
+    "en": "Systemic lupus erythematosus"
+  },
+  "field": {
+    "ja": "計算論理",
+    "en": "Computational logic"
+  },
+  "background": {
+    "ja": "2019 EULAR/ACR分類は領域内で最も重い項目を採用し、入口条件と臨床所見を併用する。",
+    "en": "The 2019 EULAR/ACR criteria combine an entry condition, a clinical criterion and maximum item weights within each domain."
+  },
+  "definition": {
+    "ja": "肯定・否定・不明の三値データについて、原著図2の規則を満たす補完が「全て・一部・無し」のいずれか判定するアルゴリズムを証明する。さらに肯定判定を保証する最小個数の観測済み肯定項目を返す。",
+    "en": "For true/false/unknown attributes, prove an algorithm to decide whether all, some or no completions satisfy the published Figure 2 classification rule. Also return a minimum-cardinality subset of observed positive attributes sufficient to certify a positive result."
+  },
+  "assumptions": {
+    "ja": "各Boolean変数は所見の定義と帰属規則を満たした項目。ANA入口・臨床条件も含める。不明の真偽を独立に補完する論理モデル。臨床的実現可能性には踏み込まない。",
+    "en": "Each Boolean describes an already defined and attributed finding. Include ANA entry and the clinical criterion. Unknowns complete independently in this logical model; physiologic feasibility is beyond its scope."
+  },
+  "known": {
+    "ja": "原著の閾値は10点であり、領域内加算はしない。",
+    "en": "The published scoring threshold is 10 and items within a domain do not stack."
+  },
+  "gap": {
+    "ja": "欠測下の充足性と、最小証拠集合の返却を組み合わせた研究用課題。",
+    "en": "This project asks for completion classification together with minimal positive certificates."
+  },
+  "criteria": {
+    "ja": "完全性・健全性・最小性の一般証明と、入口不明、免疫領域のみ、閾値等号、領域内重複の反例テストを独立に検証する。",
+    "en": "Independent checking requires proofs of soundness, completeness and minimality plus tests for unknown entry, immunologic-only cases, equality and same-domain duplicates."
+  },
+  "metrics": {
+    "ja": "三値判定の正しさ、証拠集合の最小要素数。",
+    "en": "Correct three-way status and minimum certificate cardinality."
+  },
+  "importance": {
+    "ja": "研究コホート選択ルールの実装監査に役立つ。個人の診断には使わない。",
+    "en": "Supports audits of classification software used for research cohorts."
+  },
+  "verification": {
+    "ja": "原著の表とロジックの対応を査読し、小規模の全列挙を独立実装と比較。実患者のレコードを収集しない。",
+    "en": "Review the mapping from the source rule and check exhaustive small examples with a second implementation; no patient records are needed."
+  },
+  "verificationCode": "api/verification.md"
+}

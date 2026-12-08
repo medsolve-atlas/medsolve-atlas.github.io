@@ -1,0 +1,76 @@
+{
+  "id": "MS-O012",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "formula": "\\mathrm{MRR}=N^{-1}\\sum_i1/\\mathrm{rank}_i",
+  "datasets": [
+    {
+      "name": "HPO and HPOA · archived releases",
+      "url": "https://github.com/obophenotype/human-phenotype-ontology/releases"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Human Phenotype Ontology in 2024: phenotypes around the world",
+      "url": "https://doi.org/10.1093/nar/gkad1005",
+      "doi": "10.1093/nar/gkad1005"
+    },
+    {
+      "title": "HPO annotation file format",
+      "url": "https://obophenotype.github.io/human-phenotype-ontology/annotations/introduction/"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "新たに登録された表現型から希少疾患を検索する",
+    "en": "Retrieving rare disorders from newly annotated phenotypes"
+  },
+  "disease": {
+    "ja": "希少疾患",
+    "en": "Rare disease"
+  },
+  "field": {
+    "ja": "表現型情報学",
+    "en": "Phenotype informatics"
+  },
+  "background": {
+    "ja": "疾患の表現型注釈は継続的に拡充され、登録済み特徴だけのテストでは汎化性能が見えにくい。",
+    "en": "Disease annotations evolve; testing on already indexed features can overstate retrieval quality."
+  },
+  "definition": {
+    "ja": "2024-07-01 HPO/HPOAでORPHA疾患を索引化し、2025-01-16で追加された肯定的な直接注釈のみをクエリにする。両版の共通疾患につき、旧版になく旧版注釈の祖先でもない、新規のHP用語IDを昇順に最大3個採用。旧版に索引がありクエリ2個以上の疾患を評価。",
+    "en": "Index ORPHA disorders using the 2024-07-01 HPO/HPOA release. Query with direct positive annotations added by 2025-01-16. Per common disorder, take up to three new HP terms in sorted ID order absent from its earlier annotations and their ancestry. Require an old profile and ≥2 eligible query terms."
+  },
+  "assumptions": {
+    "ja": "旧版に存在したHP用語のみ。頻度修飾、否定注釈、廃止IDを除外。順位同率はORPHA番号順。開発に新版を使わない。",
+    "en": "Use terms present in the earlier ontology. Exclude modifiers, negated annotations and obsolete IDs. Break ties by numeric ORPHA ID. No tuning on the new release."
+  },
+  "known": {
+    "ja": "HPOは疾患表現型の標準化と意味的な類似性の計算に用いられている。",
+    "en": "HPO supports standardized phenotypes and ontology-based similarity calculations."
+  },
+  "gap": {
+    "ja": "将来追加された注釈で検索する時点分割で、既存の疾患をどの程度回収できるかを採点する。",
+    "en": "The task measures retrieval of known disorders from later additions to their profiles."
+  },
+  "criteria": {
+    "ja": "基準は旧版のis_a祖先閉包のJaccard係数（HP:0000001を除外）。MRRを0.03以上改善、疾患単位の対応95%区間下限>0。適格30疾患未満は保留。",
+    "en": "Improve MRR by ≥0.03 over Jaccard of earlier is_a ancestor closures excluding HP:0000001, with a positive paired disease-bootstrap lower 95% bound. Require ≥30 eligible disorders."
+  },
+  "metrics": {
+    "ja": "MRR、Recall@10、適格疾患数、新規用語数。",
+    "en": "MRR, recall@10, eligible disorder count and query-term count."
+  },
+  "importance": {
+    "ja": "患者記録を扱わず、表現型検索の時間的な汎化を点検できる。",
+    "en": "Audits temporal generalization without individual medical records."
+  },
+  "verification": {
+    "ja": "2つのリリースに含まれるアノテーション自体の日付とSHA-256を記録。旧版の疾患プロフィール・用語階層を凍結して再計算し、HPOと原注釈の条件を守る。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Record dates and hashes of annotation files inside both releases. Recompute from frozen old profiles and ontology under HPO and source annotation terms. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

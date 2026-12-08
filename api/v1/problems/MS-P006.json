@@ -1,0 +1,86 @@
+{
+  "id": "MS-P006",
+  "type": "B",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "\\frac{t}{d+u}\\leq S_{\\rm automatic}\\leq\\frac{t}{d},\\quad d>0",
+  "sources": [
+    {
+      "title": "Artificial intelligence for retinopathy of prematurity",
+      "url": "https://doi.org/10.1097/ICU.0000000000000680",
+      "doi": "10.1097/ICU.0000000000000680"
+    },
+    {
+      "title": "Multinational External Validation of Autonomous Retinopathy of Prematurity Screening",
+      "url": "https://doi.org/10.1001/jamaophthalmol.2024.0045",
+      "doi": "10.1001/jamaophthalmol.2024.0045"
+    },
+    {
+      "title": "External validation using Phoenix ICON retinal images",
+      "url": "https://doi.org/10.1016/j.jaapos.2025.104696",
+      "doi": "10.1016/j.jaapos.2025.104696"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Multinational validation · external cohort results and flow",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10921347/"
+    },
+    {
+      "name": "Phoenix ICON validation · public article and cohort flow",
+      "url": "https://doi.org/10.1016/j.jaapos.2025.104696"
+    }
+  ],
+  "verificationCode": "verification/clinical_priorities.py",
+  "disease": {
+    "ja": "未熟児網膜症",
+    "en": "Retinopathy of prematurity"
+  },
+  "field": {
+    "ja": "検査対象の欠測と一般化",
+    "en": "Diagnostic missingness and transportability"
+  },
+  "title": {
+    "ja": "判定不能例を含む未熟児網膜症AIの検出率はどこまで特定できるか",
+    "en": "How well is autonomous ROP detection identified when examinations are ungradable?"
+  },
+  "background": {
+    "ja": "機器と撮影条件をまたぐ実装は未熟児網膜症AIの課題である。外部検証には画質で除外した研究もある。",
+    "en": "Robustness across acquisition conditions remains a concern for ROP AI. Some external validations exclude images on quality grounds."
+  },
+  "definition": {
+    "ja": "MedSolveでは検査単位のtype 1 ROPを固定する。真陽性t、参照陽性の判定可能例d、参照結果不明の判定不能検査uから、自動陽性出力を得た参照陽性の割合を部分識別する。カメラ・施設別に集計し手動紹介経路とは分離する。",
+    "en": "Fix the endpoint to examination-level type 1 ROP. Given autonomous true positives t, gradable reference positives d and u ungradable examinations of unknown reference status, bound the proportion of all reference positives receiving an autonomous positive output. Separate site and camera strata from manual referral pathways."
+  },
+  "assumptions": {
+    "ja": "判定不能検査では自動陽性出力がないと定義。画像単位の除外を検査単位に変換しない。既知の参照診断は固定する。",
+    "en": "Define an ungradable examination as one with no autonomous positive output. Never substitute excluded image counts for exam counts. Fix any known reference diagnoses."
+  },
+  "known": {
+    "ja": "米国・インドの外部プログラムと、別カメラを用いたオランダの検証が報告されている。",
+    "en": "External programmes in the US and India and an evaluation on a different camera in the Netherlands have been reported."
+  },
+  "gap": {
+    "ja": "判定可能例の成績だけで、すべての検査における自動検出率を復元できるとは限らない。",
+    "en": "Performance conditional on passing quality control may not determine autonomous detection over all examinations."
+  },
+  "criteria": {
+    "ja": "2つの外部施設・機器設定以上で分母を監査し、完全な層では上下限と達成例を提示、情報不足の層では欠けた検査単位の情報を明示する。",
+    "en": "Audit denominators in at least two independent external settings, derive sharp bounds and attaining cases for complete strata, and report missing examination-level quantities elsewhere."
+  },
+  "metrics": {
+    "ja": "自動陽性検出率の区間幅と検査カバレッジ。",
+    "en": "Width of the autonomous detection interval and examination coverage."
+  },
+  "importance": {
+    "ja": "画質による選択が外部評価に及ぼす不確実性を数量化する。",
+    "en": "Quantifies uncertainty introduced by quality-based selection."
+  },
+  "verification": {
+    "ja": "独立した抽出者が検査・眼・画像・児の単位を照合する。既知の参照陽性の判定不能例は分母へ先に加える。丸めた百分率から唯一の整数を推定しない。",
+    "en": "Independently audit examination, eye, image and infant units. Include known ungradable reference positives in the denominator first. Do not infer unique counts from rounded percentages."
+  }
+}

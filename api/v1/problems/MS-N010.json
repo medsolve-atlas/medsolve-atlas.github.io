@@ -1,0 +1,77 @@
+{
+  "title": {
+    "ja": "うつ病の再発群で皮質厚と表面積の地域差は連動するか",
+    "en": "Do thickness and surface-area contrasts track one another in recurrent depression?"
+  },
+  "disease": {
+    "ja": "大うつ病性障害",
+    "en": "Major depressive disorder"
+  },
+  "field": {
+    "ja": "精神疾患の画像表現型",
+    "en": "Psychiatric imaging phenotypes"
+  },
+  "definition": {
+    "ja": "ENIGMA成人の再発例対対照について、皮質厚と表面積のdの領域順位相関を求める。初回エピソード対対照を事前指定した別の病歴層とし、同じ計算を繰り返す。",
+    "en": "Compute the parcel-wise rank correlation between case–control effects on thickness and surface area in ENIGMA adults with recurrent MDD. Repeat for the prespecified first-episode stratum."
+  },
+  "assumptions": {
+    "ja": "同一のアトラス名・半球だけで照合し、全体平均は外す。共通の対照がありうる。年齢層は原研究の定義に従う。",
+    "en": "Join matching hemisphere and parcel names and exclude global summaries. Strata may share controls. Respect the source age definition."
+  },
+  "known": {
+    "ja": "ENIGMAは成人の初回例と再発例の皮質厚・面積の別々の効果表を提供する。",
+    "en": "ENIGMA provides separate thickness and area effect tables for adult first-episode and recurrent groups."
+  },
+  "gap": {
+    "ja": "一方の形態指標の局所順位が他方を代表するかを、病歴層ごとに調べる。",
+    "en": "Test whether one morphometric ranking represents the other within each illness-history stratum."
+  },
+  "criteria": {
+    "ja": "両層でρ≥0.40かつ半球対応の9,999球面回転による両側pのHolm補正値<0.05なら支持。片方のみなら層別に報告。",
+    "en": "Support requires ρ≥0.40 in both strata and Holm-adjusted two-sided p<0.05 across the two 9,999-spin tests. Otherwise report each stratum separately."
+  },
+  "metrics": {
+    "ja": "層別ρ、補正p、共通領域数。",
+    "en": "Stratum-specific correlation, adjusted p and number of parcels."
+  },
+  "importance": {
+    "ja": "集団レベルのうつ病画像指標の交換可能性を評価できる。",
+    "en": "Assesses interchangeability of group-level MDD imaging summaries."
+  },
+  "verification": {
+    "ja": "乱数seed=20261208、固定アトラスで再現し、共有対照と表面積の補正共変量を記録。独立研究で同じ対比を試すまで外部再現は保留。",
+    "en": "Reproduce with seed 20261208 and the frozen atlas. Record shared controls and covariate adjustments. External replication requires matched contrasts from an independent study."
+  },
+  "id": "MS-N010",
+  "type": "C",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "intermediate",
+  "background": {
+    "ja": "同じ皮質でも厚さと表面積は異なる指標である。",
+    "en": "Cortical thickness and surface area measure different properties of the same cortex."
+  },
+  "formula": "r_g=\\rho_{\\rm Spearman}(d_{\\rm thickness,g},d_{\\rm area,g})",
+  "datasets": [
+    {
+      "name": "ENIGMA Toolbox · group effect-size tables",
+      "url": "https://enigma-toolbox.readthedocs.io/en/stable/pages/04.loadsumstats/index.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cortical abnormalities in adults and adolescents with major depression based on brain scans from 20 cohorts worldwide",
+      "url": "https://doi.org/10.1038/mp.2016.60",
+      "doi": "10.1038/mp.2016.60"
+    },
+    {
+      "title": "On testing for spatial correspondence between maps of human brain structure and function",
+      "url": "https://doi.org/10.1016/j.neuroimage.2018.05.070",
+      "doi": "10.1016/j.neuroimage.2018.05.070"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

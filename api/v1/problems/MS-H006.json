@@ -1,0 +1,90 @@
+{
+  "id": "MS-H006",
+  "type": "C",
+  "difficulty": "expert",
+  "origin": "literature",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "D_{jk}(24)=S_j(24)-S_k(24)",
+  "datasets": [
+    {
+      "name": "MRD2STOP · aggregate survival estimates",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458825/"
+    },
+    {
+      "name": "ASCO–Ontario Health · trials and sources",
+      "url": "https://doi.org/10.1200/JCO-25-02587"
+    },
+    {
+      "name": "DRAMMATIC · NCT04071457",
+      "url": "https://clinicaltrials.gov/study/NCT04071457"
+    }
+  ],
+  "sources": [
+    {
+      "title": "How should multiple myeloma research change in a patient-oriented world? Findings and lessons from the pan-Canadian myeloma priority setting partnership",
+      "url": "https://doi.org/10.1186/s40900-023-00476-9",
+      "doi": "10.1186/s40900-023-00476-9"
+    },
+    {
+      "title": "Discontinuation of maintenance therapy in multiple myeloma guided by multimodal measurable residual disease negativity (MRD2STOP)",
+      "url": "https://doi.org/10.1038/s41408-024-01156-x",
+      "doi": "10.1038/s41408-024-01156-x"
+    },
+    {
+      "title": "Treatment of Multiple Myeloma: ASCO–Ontario Health Living Guideline",
+      "url": "https://doi.org/10.1200/JCO-25-02587",
+      "doi": "10.1200/JCO-25-02587"
+    }
+  ],
+  "history": [],
+  "verificationCode": "verification/hematology_priorities.py",
+  "title": {
+    "ja": "多発性骨髄腫の維持療法をどうすれば安全に終了できるか",
+    "en": "When can maintenance therapy safely end in multiple myeloma?"
+  },
+  "disease": {
+    "ja": "多発性骨髄腫",
+    "en": "Multiple myeloma"
+  },
+  "field": {
+    "ja": "血液腫瘍学",
+    "en": "Hematologic oncology"
+  },
+  "background": {
+    "ja": "患者・医療者による優先課題に、病勢制御を保ちながら維持薬を減量・終了する問いがある。MRD陰性を使う中止戦略を扱う研究が進んでいる。",
+    "en": "Patient and clinician research priorities include reducing or stopping medications while preserving disease control. MRD-guided cessation is under study."
+  },
+  "definition": {
+    "ja": "2026年12月8日までのMRD2STOP、GEM2014MAIN及びその後の独立した前向き終了コホートの集計から、中止時点を原点とする無増悪生存（PFS）を抽出する。中止後24カ月の同一エンドポイントを比較。図から読む場合は独立に2回読取り、時点が観測範囲内の場合だけ採用。",
+    "en": "Extract PFS measured from maintenance cessation in MRD2STOP, GEM2014MAIN and subsequent independent prospective stopping cohorts published through 2026-12-08. Compare PFS at 24 months after cessation. Double-digitize published curves only when the horizon is within observed follow-up."
+  },
+  "assumptions": {
+    "ja": "対象は中止前の維持期間が1年以上で、その時点の骨髄MRD陰性を条件としたコホート。診断・移植・無作為化からのPFSは混ぜない。PET・MRD検出限界、継続対照の有無を記録。",
+    "en": "Require ≥1 year of maintenance and negative marrow MRD at cessation. Exclude survival from diagnosis, transplant or initial randomization. Record PET requirements, assay sensitivity and concurrent control design."
+  },
+  "known": {
+    "ja": "MRD2STOPなどのコホートが中止後経過を報告し、ASCO–Ontario Healthは継続対中止の無作為比較を含む研究を議論している。",
+    "en": "Cessation cohorts such as MRD2STOP reported follow-up. The ASCO–Ontario Health guideline discusses ongoing randomized comparisons of continuing versus stopping."
+  },
+  "gap": {
+    "ja": "選択された中止群の経過から同じ患者が継続した場合の転帰は同定できない。基準の違う研究間で中止後リスクの範囲を確かめる。",
+    "en": "Selected stopping cohorts do not identify counterfactual outcomes under continued therapy. This partial contribution measures between-cohort variability."
+  },
+  "criteria": {
+    "ja": "同じ24カ月時点を持つ独立コホート2件以上について、生存率、報告区間、群間の記述的な差を再現する。時点の異なる3年・4年の率は比較しない。維持療法中止の安全性の認定には割付比較など別の証拠が必要。",
+    "en": "Reproduce 24-month estimates, reported intervals and descriptive differences in ≥2 independent cohorts. Do not compare three- versus four-year rates directly. A safety judgment about stopping requires separate comparative evidence."
+  },
+  "metrics": {
+    "ja": "24カ月のPFS範囲、各群のリスク集合、証拠不足の群数。",
+    "en": "Range of 24-month PFS, numbers at risk and cohorts with inadequate data."
+  },
+  "importance": {
+    "ja": "観察された良好な経過と、治療を終了すること自体の因果効果とを分けて評価する。",
+    "en": "Separates observed outcomes after cessation from the causal effect of stopping."
+  },
+  "verification": {
+    "ja": "中止日を起点に、PFSのイベント定義（進行又は死亡）とリスク集合を確認。曲線読取の2者差が1ポイントを超えれば再抽出し、観測外時点を外挿しない。",
+    "en": "Confirm cessation origin, progression/death endpoint and risk sets. Re-extract discrepancies above one percentage point; do not extrapolate beyond follow-up."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "MS-E005",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "超音波による血栓検出感度は症状別に推定した方が別研究へ移せるか",
+    "en": "Does symptom stratification transport ultrasound sensitivity across DVT studies?"
+  },
+  "disease": {
+    "ja": "深部静脈血栓症",
+    "en": "Deep vein thrombosis"
+  },
+  "field": {
+    "ja": "診断精度の外部検証",
+    "en": "External validation of diagnostic accuracy"
+  },
+  "background": {
+    "ja": "超音波の診断精度は検査対象や血栓の部位で変わりうる。導入時の集団差を無視した感度の移植がどの程度ずれるかを調べる。",
+    "en": "The accuracy of ultrasound may vary with case spectrum and clot location. This study tests transporting estimates across diagnostic settings."
+  },
+  "definition": {
+    "ja": "1998年レビューを収録したdat.kearon1998の公開症状分類とtp,npを用い、完全な分母のある各層の感度を推定。外部テストはZhang 2019、Bhatt 2020の採用報告のうち1998年後に発表され、既往コホートと重ならず、近位下肢DVT・造影静脈撮影基準・同一患者単位に適合する研究。旧研究も原報で同基準に限定する。",
+    "en": "Estimate sensitivity by symptom group from dat.kearon1998 using complete tp,np. External studies come from Zhang 2019 and Bhatt 2020, published after 1998 with no cohort overlap, proximal lower-limb DVT, contrast venography and one unit per patient. Apply the same eligibility criteria to the training reports."
+  },
+  "formula": "\\hat s_g=\\frac{\\sum_{i:g_i=g}TP_i+1/2}{\\sum_{i:g_i=g}P_i+1},\\qquad E_g=\\frac1{n_g}\\sum_{j:g_j=g}|\\hat s_g-TP_j/P_j|",
+  "assumptions": {
+    "ja": "症状あり・なしの混合集団で層別表を復元できない研究、四分表を確認できない報告、四肢単位や再発例を除外。各患者集団は一度だけ集計。",
+    "en": "Exclude mixed groups lacking separate tables, reports with unrecoverable counts, limb-level series and recurrent cases. Count each patient cohort once."
+  },
+  "known": {
+    "ja": "Kearonらが集団別の精度を報告し、後続レビューには無症状またはDVTが疑われる集団での評価がある。",
+    "en": "Kearon et al. reviewed diagnostic accuracy by population. Later syntheses cover asymptomatic or suspected DVT populations."
+  },
+  "gap": {
+    "ja": "元の論文を重複除去し基準検査を揃えた外部集団で、症状層別化がプール推定より誤差を減らすかを問う。",
+    "en": "Does stratifying on symptoms improve upon pooled estimates on nonoverlapping external cohorts with a harmonized reference standard?"
+  },
+  "criteria": {
+    "ja": "新旧各層に3コホート以上、外部全体10以上を確保し、プール基準に比べ2層等重みMAEが0.02以上減り、各層内で10,000回再標本化した対応差の95%上端<0。件数不足なら判定保留。",
+    "en": "Require ≥3 cohorts per group in each era and ≥10 external cohorts overall. Against pooled training sensitivity, reduce equal-stratum MAE by ≥0.02 and obtain a negative upper 95% bound on the paired difference using 10,000 within-stratum cohort bootstrap samples. Otherwise record insufficiency or failure."
+  },
+  "metrics": {
+    "ja": "症状層別コホートMAE、層を等重みにした差、95%区間、独立コホート数。",
+    "en": "Stratum-specific cohort MAE, equal-stratum difference, 95% interval and number of independent cohorts."
+  },
+  "verification": {
+    "ja": "査読者が重複する施設・期間、対象血管、参照検査、2×2表を独立転記。帰属、版、除外表を保存し、外部の結果を使ってモデルを調整しない。",
+    "en": "Independently verify site/period overlap, anatomical scope, reference tests and 2×2 tables. Archive provenance, versions and exclusions. Freeze predictions before scoring the external counts."
+  },
+  "importance": {
+    "ja": "標本を選ぶ基準が診断研究の推定値の移し替えに及ぼす誤差を定量化する。",
+    "en": "Quantifies how case-spectrum differences affect transport of estimates in diagnostic research."
+  },
+  "sources": [
+    {
+      "title": "Kearon et al. Noninvasive diagnosis of deep venous thrombosis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9537941/",
+      "doi": "10.7326/0003-4819-128-8-199804150-00011"
+    },
+    {
+      "title": "Zhang et al. A meta-analysis of ultrasound diagnosis in asymptomatic lower-limb DVT",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31517841/",
+      "doi": "10.1097/MD.0000000000017103"
+    },
+    {
+      "title": "Bhatt et al. Diagnosis of deep vein thrombosis of the lower extremity: a systematic review and meta-analysis of test accuracy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32227213/",
+      "doi": "10.1182/bloodadvances.2019000960"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "metadat 1.7-2 / dat.kearon1998; original study aggregate counts",
+      "url": "https://wviechtb.github.io/metadat/reference/dat.kearon1998.html"
+    },
+    {
+      "name": "Zhang et al. 2019, diagnostic-study counts and source reports",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6750306/"
+    },
+    {
+      "name": "Bhatt et al. 2020, diagnostic-study summaries and source reports",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7160276/"
+    }
+  ],
+  "verificationCode": "api/verification.md"
+}

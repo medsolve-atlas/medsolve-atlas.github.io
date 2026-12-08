@@ -1,0 +1,86 @@
+{
+  "id": "MS-P004",
+  "type": "B",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "X\\beta=y,\\quad e_f\\in\\operatorname{row}(X)",
+  "sources": [
+    {
+      "title": "ATS guideline: Pulmonary Rehabilitation for Adults with Chronic Respiratory Disease",
+      "url": "https://doi.org/10.1164/rccm.202306-1066ST",
+      "doi": "10.1164/rccm.202306-1066ST"
+    },
+    {
+      "title": "Supervised maintenance programmes following pulmonary rehabilitation",
+      "url": "https://doi.org/10.1002/14651858.CD013569.pub2",
+      "doi": "10.1002/14651858.CD013569.pub2"
+    },
+    {
+      "title": "SPACE for COPD maintenance randomized trial",
+      "url": "https://doi.org/10.1136/thorax-2025-223734",
+      "doi": "10.1136/thorax-2025-223734"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Cochrane · study characteristics and pooled aggregate outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8407510/"
+    },
+    {
+      "name": "SPACE for COPD · published study design and aggregate outcomes",
+      "url": "https://doi.org/10.1136/thorax-2025-223734"
+    }
+  ],
+  "verificationCode": "verification/clinical_priorities.py",
+  "disease": {
+    "ja": "慢性閉塞性肺疾患",
+    "en": "Chronic obstructive pulmonary disease"
+  },
+  "field": {
+    "ja": "介入成分の識別",
+    "en": "Intervention component identification"
+  },
+  "title": {
+    "ja": "呼吸リハビリ維持期の監督頻度を他の介入成分から分離できるか",
+    "en": "Can supervision frequency be disentangled from other maintenance rehabilitation components?"
+  },
+  "background": {
+    "ja": "ATSは、COPDの呼吸リハビリ終了後に適した監督頻度と内容を研究課題に挙げている。",
+    "en": "The ATS identifies optimal supervision frequency and content after pulmonary rehabilitation as research needs."
+  },
+  "definition": {
+    "ja": "公開RCTの6～12カ月6分間歩行距離について、比較群間の月当たり監督回数差、遠隔提供の有無差、行動支援の有無差を設計行列Xにする。加法モデルの頻度係数が識別可能かを判定する。",
+    "en": "For post-rehabilitation COPD trials reporting 6-minute walk distance at 6–12 months, form an arm-contrast matrix X from monthly supervised contacts, remote delivery and behavioural support. Test estimability of the frequency coefficient in an additive model."
+  },
+  "assumptions": {
+    "ja": "監督は実施予定の接触回数。時点は12カ月に最も近い1件。未報告の支援成分は無としない。",
+    "en": "Count scheduled supervision. Choose the single visit nearest 12 months. An unreported component is unknown."
+  },
+  "known": {
+    "ja": "複数の維持プログラムRCTとその集計があるが、内容・頻度・対照は一定でない。",
+    "en": "Trials and aggregate reviews exist, with heterogeneous programme content, frequency and controls."
+  },
+  "gap": {
+    "ja": "頻度の寄与と一緒に提供されるサービスの寄与を既存の比較が識別するか不明。",
+    "en": "Available contrasts may confound supervision frequency with co-delivered components."
+  },
+  "criteria": {
+    "ja": "適格試験・除外理由と符号化表を公開する。識別可能ならaX=e_fを満たす係数a、不能ならXv=0かつv_f≠0の証拠を提示する。未報告成分は確認可能な代替符号化でも評価する。",
+    "en": "Disclose all eligible and excluded studies and codings. Provide a row-space witness aX=e_f, or a null vector with nonzero frequency component. Test plausible alternative encodings of unknown components."
+  },
+  "metrics": {
+    "ja": "行列階数と証拠の残差、試験を1件ずつ外した場合の識別性。",
+    "en": "Matrix rank, witness residual and leave-one-trial-out estimability."
+  },
+  "importance": {
+    "ja": "追加の要因比較が必要な箇所を特定する。",
+    "en": "Locates missing design contrasts in existing evidence."
+  },
+  "verification": {
+    "ja": "別の査読者が介入定義を二重抽出し、有理数演算で証拠を検算する。因果解釈には追加の試験間交換可能性が必要。",
+    "en": "Independently code interventions and check the witness using rational arithmetic. Causal interpretation requires additional cross-trial exchangeability assumptions."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "title": {
+    "ja": "脊髄損傷の当事者と専門職で、回復目標の順位差は一項目の除外後も残るか",
+    "en": "Does the patient–clinician priority gap survive removal of any one domain?"
+  },
+  "disease": {
+    "ja": "脊髄損傷",
+    "en": "Spinal cord injury"
+  },
+  "field": {
+    "ja": "患者報告・順位解析",
+    "en": "Patient-reported priorities"
+  },
+  "definition": {
+    "ja": "日本調査が当事者群・専門職群の両方について公表した回復目標を原文の名称で照合し、公表された選択割合の高い順に並べる。同率は同順位とする。全項目と各1項目を除いた二群の順位にKendall τ-bを計算し、最大の一致度を特定する。",
+    "en": "Match the Japanese survey’s published recovery domains present for both SCI respondents and health professionals by exact item definition. Rank each group by its published selection frequency, retaining ties. Compute Kendall τ-b for the full set and after deleting each single item, and identify the highest attainable concordance."
+  },
+  "assumptions": {
+    "ja": "研究内の同一質問・同一の選択集計規則のみ。群の人数を揃えるための擬似個票は作成しない。異なる質問票間で膀胱・腸の回答を合成しない。",
+    "en": "Use only matching questions and selection conventions within the study. Do not create pseudo-individuals to balance group sizes or combine bladder and bowel across instruments."
+  },
+  "known": {
+    "ja": "日本の研究は当事者と専門職の回復優先度の違いを、以前の調査はSCI当事者の機能別優先度を報告した。",
+    "en": "The Japanese study reports group differences; earlier SCI work describes patient priorities across functional domains."
+  },
+  "gap": {
+    "ja": "一致度の低さが特定の一項目に依存するか、集計情報だけで反証可能な条件で評価する。",
+    "en": "Test whether low rank agreement depends on a single domain under a falsifiable summary-data protocol."
+  },
+  "criteria": {
+    "ja": "原表の丸めと記載精度に整合するすべての順位で、全項目のτ-bおよび全1項目除外結果が0.60未満のとき「低い一致が一項目に依存しない」を支持。最大値が0.60以上に達する順位・除外項目を反例として記録する。",
+    "en": "Support robust low concordance only if the overall and every leave-one-out τ-b are <0.60 across rankings consistent with reported precision. Record any attaining ranking and item deletion giving τ-b ≥0.60 as a counterexample."
+  },
+  "metrics": {
+    "ja": "全項目τ-b、削除別τ-bの範囲、最大値を与える項目、丸めで順序不定の組。",
+    "en": "Full-set τ-b, leave-one-out range, maximizing item and ranking ambiguities due to rounding."
+  },
+  "importance": {
+    "ja": "集団レベルの順位差が、どの目標の扱いに依存するかを検討できる。",
+    "en": "Identifies which rehabilitation domains drive aggregate differences in priorities."
+  },
+  "verification": {
+    "ja": "原論文の群別グラフ・表を独立に2回抽出し、読取幅を順位の半順序に反映。比較可能な項目が4未満なら判定保留。集団の順位差は個人の優先度や治療選択を決めない。",
+    "en": "Independently extract group-level figures/tables twice and propagate reading precision into the partial ranking. With fewer than four comparable items report inconclusive. Group rankings cannot establish individual patient preferences."
+  },
+  "id": "MS-R006",
+  "type": "C",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "intermediate",
+  "background": {
+    "ja": "リハビリテーションの回復目標について、日本の横断調査で当事者と専門職の回答に違いが報告された。項目が限られると、一つの極端な順位差が全体の印象を左右しうる。",
+    "en": "A Japanese survey reported differences in rehabilitation priorities between people living with SCI and health professionals. A single strongly discordant item could drive an overall impression."
+  },
+  "formula": "\\tau^*=\\max_{d\\in D}\\tau_b(R_{\\rm SCI}^{(-d)},R_{\\rm HCP}^{(-d)})",
+  "datasets": [
+    {
+      "name": "Japanese SCI–professional comparison · aggregate domain responses",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945684/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gaps in recovery priorities between individuals with spinal cord injury and healthcare professionals",
+      "url": "https://doi.org/10.1038/s44401-026-00073-4",
+      "doi": "10.1038/s44401-026-00073-4"
+    },
+    {
+      "title": "Targeting Recovery: Priorities of the Spinal Cord-Injured Population",
+      "url": "https://doi.org/10.1089/neu.2004.21.1371",
+      "doi": "10.1089/neu.2004.21.1371"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "referenceCode": "references/rehab_metrics.py",
+  "verificationCode": "references/rehab_metrics.py"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "MS-S006",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "expert",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "F_H(T)=\\int_0^T h(t)\\exp\\!\\left(-\\int_0^t[h(s)+d(s)]\\,ds\\right)dt",
+  "history": [],
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Competing risks analyses: objectives and approaches",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4223609/"
+    }
+  ],
+  "title": {
+    "ja": "集計ハザードから心不全の累積発症率の鋭い限界を求める",
+    "en": "Sharp competing-risk bounds for incident heart failure"
+  },
+  "disease": {
+    "ja": "心不全",
+    "en": "Heart failure"
+  },
+  "field": {
+    "ja": "数理モデル",
+    "en": "Mathematical modeling"
+  },
+  "background": {
+    "ja": "心不全初発前の死亡は競合イベントになる。一定期間のハザード合計だけでは期間内の順序が欠落する。",
+    "en": "Death before a first heart-failure event competes with incidence. Interval hazard totals hide ordering inside each interval."
+  },
+  "definition": {
+    "ja": "有限個の区間ごとに心不全と競合死の非負積分ハザードaⱼ,bⱼを知る。非負可積分の区分的連続ハザード全体で、最終時点の心不全累積発症率の最小・最大を閉形式で決定し、全中間値が実現可能か判定する。",
+    "en": "Given finite nonnegative cause-specific hazard integrals aⱼ,bⱼ per interval, derive sharp closed-form extrema for the terminal heart-failure cumulative incidence over nonnegative piecewise-continuous hazards and decide whether all intervening values are attainable."
+  },
+  "assumptions": {
+    "ja": "初期生存確率1、吸収イベント2種類、各区間長は正、aⱼ,bⱼは有限。原子的ジャンプは許さない。",
+    "en": "Initial survival one, two absorbing events, positive interval widths and finite totals; exclude atomic jumps."
+  },
+  "known": {
+    "ja": "競合イベントを打切りと扱うKaplan–Meier法と累積発症関数の違いは確立している。",
+    "en": "The distinction between cause-specific Kaplan–Meier estimates and cumulative incidence is established."
+  },
+  "gap": {
+    "ja": "本課題の区間合計のみを与える設定で、同時に鋭さ・到達性を証明する。",
+    "en": "The task asks for sharpness and attainability under interval-total information."
+  },
+  "criteria": {
+    "ja": "全区間数に通じる上下界、達成するハザード、aⱼbⱼ=0の場合、任意中間値の証明または反例を提出。既知定理の場合は条件対応を明示し、第三者が検証する。",
+    "en": "Supply universal bounds, attaining hazards, zero-total cases and a proof or counterexample for intermediate values. Existing theorems qualify with an explicit assumption mapping and independent checking."
+  },
+  "metrics": {
+    "ja": "上下界、鋭さ、到達性の証明義務。",
+    "en": "Bound, sharpness and attainability obligations."
+  },
+  "importance": {
+    "ja": "粗い時系列集計から何が推定可能かを明確にする。",
+    "en": "Clarifies information lost when clinical event histories are grouped."
+  },
+  "verification": {
+    "ja": "証明を区間1個と複数区間の両方で査読し、積分が設定を満たす構成例を独立に確認する。",
+    "en": "Independently review one- and multi-interval proofs and integrate the proposed extremizers."
+  },
+  "verificationCode": "api/verification.md"
+}

@@ -1,0 +1,90 @@
+{
+  "id": "MS-O001",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "expert",
+  "status": "SUBMITTED",
+  "formula": "\\widehat\\rho=\\limsup_{n\\to\\infty}\\max_{s_1,\\ldots,s_n}\\|M_{s_1}\\cdots M_{s_n}\\|^{1/n}",
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Evolution of resistance to targeted anti-cancer therapies during continuous and pulsed administration strategies",
+      "url": "https://doi.org/10.1371/journal.pcbi.1000557",
+      "doi": "10.1371/journal.pcbi.1000557"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [
+    {
+      "event_id": "sub-289b14ebed6b531ca46214e36aafddd4",
+      "date": "2026-12-08",
+      "kind": "submission",
+      "title": {
+        "ja": "二型がん細胞モデルの厳密な増幅率と絶滅証明 / Exact growth rate and almost-sure extinction",
+        "en": "二型がん細胞モデルの厳密な増幅率と絶滅証明 / Exact growth rate and almost-sure extinction"
+      }
+    },
+    {
+      "event_id": "sub-2bb01ebd94fc4df985304ea9eb88a3b6",
+      "date": "2026-12-08",
+      "kind": "submission",
+      "title": {
+        "ja": "二型分枝モデルの一様絶滅上界 / Uniform extinction bound in the two-type model",
+        "en": "二型分枝モデルの一様絶滅上界 / Uniform extinction bound in the two-type model"
+      }
+    }
+  ],
+  "title": {
+    "ja": "変異を伴う二型がん細胞集団の一様絶滅率",
+    "en": "Uniform extinction bounds for a switching two-type tumor"
+  },
+  "disease": {
+    "ja": "がん",
+    "en": "Cancer"
+  },
+  "field": {
+    "ja": "数理腫瘍学",
+    "en": "Mathematical oncology"
+  },
+  "background": {
+    "ja": "細胞型が変わり得る腫瘍では、環境の切り替わりが集団の減少速度を変える。",
+    "en": "Switching environments can alter how fast a tumor with heritable type changes declines."
+  },
+  "definition": {
+    "ja": "初期集団は有限非零。各世代に全個体が同じ環境0か1にあり、親iの型jの子の数は独立な平均 Mₛ[i,j] のポアソン変数とする。M₀=((1/2,1/5),(3/5,1/2))、M₁=((1/4,1/4),(1,2/5))。任意の決定論的な環境列について絶滅を証明し、平均行列族の同時スペクトル半径を上下から挟む。",
+    "en": "Start from any finite nonzero population. A common deterministic environment s=0 or 1 is selected each generation. A type-i parent has independent Poisson counts of type-j offspring with means Mₛ[i,j]. M₀=((1/2,1/5),(3/5,1/2)), M₁=((1/4,1/4),(1,2/5)). Prove extinction for every schedule and enclose the joint spectral radius of the mean matrices."
+  },
+  "assumptions": {
+    "ja": "世代非重複、個体間独立、外部からの流入なし。零集団は吸収状態。行は親型で、係数は無次元の課題設定値。",
+    "en": "Nonoverlapping generations, independent parents, no immigration, absorbing zero population. Rows index parents. Entries are dimensionless project parameters."
+  },
+  "known": {
+    "ja": "がんの分枝モデルでは変異と環境変動を明示的に記述できる。一次モーメントとマルコフ不等式は生存確率の上界を与える。",
+    "en": "Cancer branching models describe mutation and varying conditions. A first moment and Markov’s inequality bound survival probability."
+  },
+  "gap": {
+    "ja": "指定行列に対する最悪の環境列の増幅率を所定精度で求め、その上界を絶滅と結ぶ独自課題。",
+    "en": "The registry asks for a certified worst-case rate for this particular matrix pair and its implication for extinction."
+  },
+  "criteria": {
+    "ja": "全ての切替列に共通する証明と、同時スペクトル半径の幅10⁻⁶以下の保証区間を提出する。区間上端は1未満。単一の収縮証明は部分成果。",
+    "en": "Provide a proof uniform over schedules and a certified interval of width ≤10⁻⁶ for the joint spectral radius, with upper endpoint <1. A coarse contraction certificate is a partial result."
+  },
+  "metrics": {
+    "ja": "上下界の差、区間演算誤差、全切替列への適用範囲。",
+    "en": "Certified enclosure width, rounding error and coverage across all schedules."
+  },
+  "importance": {
+    "ja": "期待集団サイズの減少と生存確率を区別しつつ、モデル内の絶滅保証を定量化できる。",
+    "en": "Quantifies an extinction guarantee while distinguishing mean growth from survival probability."
+  },
+  "verification": {
+    "ja": "正の重みwで全行について Mₛw≤qw, q<1 を有理数で再検算。任意の周期積は下界候補。最終区間の導出と確率論の議論は独立査読する。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Recompute Mₛw≤qw for positive w and q<1 exactly for every row. Periodic products yield lower-bound candidates. Independently review the final enclosure and probabilistic implication. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py",
+  "protocolUrl": "api/v1/protocols/MS-O001.json",
+  "additionalProtocolUrls": [
+    "api/v1/protocols/MS-O001.exact.json"
+  ]
+}

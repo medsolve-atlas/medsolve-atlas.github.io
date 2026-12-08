@@ -1,0 +1,76 @@
+{
+  "title": {
+    "ja": "超音波の点像を狭めても嚢胞コントラストを保てるか",
+    "en": "Can a beamformer sharpen point targets while preserving cyst contrast?"
+  },
+  "disease": {
+    "ja": "疾患横断・超音波画像",
+    "en": "Cross-disease ultrasound"
+  },
+  "field": {
+    "ja": "ビームフォーミング",
+    "en": "Ultrasound beamforming"
+  },
+  "definition": {
+    "ja": "PICMUSのシミュレーションの点・嚢胞データだけで開発。中央の単一平面波を使い、固定した推定法と同じ角度のdelay-and-sum（DAS）を、実測ファントムのresolution-distortionとcontrast-speckleデータ上で比較する。",
+    "en": "Develop using only PICMUS simulation point-target and cyst acquisitions. Use the single central plane wave and compare the locked method with same-angle delay-and-sum (DAS) on measured phantom resolution-distortion and contrast-speckle data."
+  },
+  "assumptions": {
+    "ja": "同じ受信素子、サンプリンググリッド、音速、遅延則。公式の点・嚢胞ROIを事前固定し、RFまたはIQの一方を選ぶ。実人体データは対象外。",
+    "en": "Use the same receive elements, sampling grid, sound speed and delay convention. Freeze the official point/cyst regions and choose either RF or IQ before testing. Exclude the separate in-vivo archive."
+  },
+  "known": {
+    "ja": "PICMUSは対応するシミュレーションと実測ファントムを公開し、使用には元論文の引用を求めている。",
+    "en": "PICMUS provides both simulated and experimental phantom acquisitions and requests citation of its proceedings paper."
+  },
+  "gap": {
+    "ja": "一角度からの横方向分解能と嚢胞CNRの共同条件を、独立測定方式で検証する。",
+    "en": "Test a joint single-angle resolution/CNR target on the separate physical acquisition."
+  },
+  "criteria": {
+    "ja": "実測点ターゲットの横方向−6 dB幅の比の中央値≤0.90、各嚢胞で線形包絡CNRがDASの95%以上。未分解の点は成績から除外せず失敗扱い。",
+    "en": "Require a median lateral −6 dB width ratio ≤0.90 and linear-envelope CNR ≥95% of DAS in every cyst. Unresolved point targets count as failures."
+  },
+  "metrics": {
+    "ja": "半値包絡幅(mm)、CNR=平均差の絶対値/両ROIの分散和の平方根。",
+    "en": "Envelope width at −6 dB in mm; CNR is absolute mean difference divided by the square root of summed ROI variances."
+  },
+  "importance": {
+    "ja": "撮像法を被験者データなしで比較する際の分解能とコントラストの交換関係を評価する。",
+    "en": "Measures resolution–contrast tradeoffs without participant data."
+  },
+  "verification": {
+    "ja": "公式アーカイブのハッシュ、画像グリッド、各ROIの値、DASの設定を公開。独立者は同じ線形包絡で計算する。",
+    "en": "Publish archive hashes, image grid, per-ROI values and DAS configuration. Have a second analyst reproduce the measurements on linear envelopes."
+  },
+  "id": "MS-I001",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "合成データでの分解能向上が、実ファントム上でコントラストを損なう可能性がある。",
+    "en": "Improved resolution in simulation may reduce contrast when applied to measurements from a physical phantom."
+  },
+  "formula": "R=\\operatorname{median}_j(w_j/w_{j,\\rm DAS})",
+  "datasets": [
+    {
+      "name": "PICMUS · simulation and experimental phantom archive",
+      "url": "https://www.creatis.insa-lyon.fr/Challenge/IEEE_IUS_2016/download"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Plane-Wave Imaging Challenge in Medical Ultrasound",
+      "url": "https://doi.org/10.1109/ULTSYM.2016.7728908",
+      "doi": "10.1109/ULTSYM.2016.7728908"
+    },
+    {
+      "title": "PICMUS use and attribution",
+      "url": "https://www.creatis.insa-lyon.fr/Challenge/IEEE_IUS_2016/node/48"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

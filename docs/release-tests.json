@@ -1,0 +1,258 @@
+{
+  "release_date": "2026-12-09",
+  "python": "3.12.16",
+  "platform": "Linux",
+  "counts": {
+    "passed": 62
+  },
+  "checks": [
+    {
+      "test": "test_catalog.CatalogRelease.test_discovery_links",
+      "status": "passed"
+    },
+    {
+      "test": "test_catalog.CatalogRelease.test_formulas",
+      "status": "passed"
+    },
+    {
+      "test": "test_catalog.CatalogRelease.test_origin_and_translations",
+      "status": "passed"
+    },
+    {
+      "test": "test_catalog.CatalogRelease.test_totals_and_history",
+      "status": "passed"
+    },
+    {
+      "test": "test_catalog.CatalogRelease.test_wilson_bounds",
+      "status": "passed"
+    },
+    {
+      "test": "test_clinical_metrics.ClinicalMetrics.test_ct_mask",
+      "status": "passed"
+    },
+    {
+      "test": "test_clinical_metrics.ClinicalMetrics.test_fractional_sample_tolerance",
+      "status": "passed"
+    },
+    {
+      "test": "test_clinical_metrics.ClinicalMetrics.test_ftd_pin",
+      "status": "passed"
+    },
+    {
+      "test": "test_clinical_metrics.ClinicalMetrics.test_ftd_ties",
+      "status": "passed"
+    },
+    {
+      "test": "test_clinical_metrics.ClinicalMetrics.test_glcm_pairs_and_entropy",
+      "status": "passed"
+    },
+    {
+      "test": "test_clinical_metrics.ClinicalMetrics.test_many_to_one",
+      "status": "passed"
+    },
+    {
+      "test": "test_clinical_metrics.ClinicalMetrics.test_texture_orientation",
+      "status": "passed"
+    },
+    {
+      "test": "test_hematology_priorities.PriorityChecks.test_controlled_aggregate_inputs",
+      "status": "passed"
+    },
+    {
+      "test": "test_hematology_priorities.PriorityChecks.test_perfect_trial_effect_construction",
+      "status": "passed"
+    },
+    {
+      "test": "test_hematology_priorities.PriorityChecks.test_seer_synthetic_identity_and_missing_controls",
+      "status": "passed"
+    },
+    {
+      "test": "test_hematology_priorities.PriorityChecks.test_signature_limits_and_clonal_tie_bounds",
+      "status": "passed"
+    },
+    {
+      "test": "test_intake.ModeratedIntake.test_changed_immutable_issue",
+      "status": "passed"
+    },
+    {
+      "test": "test_intake.ModeratedIntake.test_idempotent_receipt",
+      "status": "passed"
+    },
+    {
+      "test": "test_intake.ModeratedIntake.test_mismatched_identity",
+      "status": "passed"
+    },
+    {
+      "test": "test_jsr_interval.JointRadiusInterval.test_interval_residuals_and_review_gate",
+      "status": "passed"
+    },
+    {
+      "test": "test_jsr_interval.JointRadiusInterval.test_model_binding_and_positive_weight",
+      "status": "passed"
+    },
+    {
+      "test": "test_jsr_interval.JointRadiusInterval.test_old_receipt_and_review_binding_stay_valid",
+      "status": "passed"
+    },
+    {
+      "test": "test_jsr_interval.JointRadiusInterval.test_rejected_enclosures_earn_no_credit",
+      "status": "passed"
+    },
+    {
+      "test": "test_local_replay.LocalReplayTest.test_acknowledgement_and_image_id_required",
+      "status": "passed"
+    },
+    {
+      "test": "test_local_replay.LocalReplayTest.test_attested_fixed_defaults",
+      "status": "passed"
+    },
+    {
+      "test": "test_local_replay.LocalReplayTest.test_regular_local_source_and_pin",
+      "status": "passed"
+    },
+    {
+      "test": "test_local_replay.LocalReplayTest.test_reject_overrides",
+      "status": "passed"
+    },
+    {
+      "test": "test_local_replay.LocalReplayTest.test_requires_delegated_rootless_engine",
+      "status": "passed"
+    },
+    {
+      "test": "test_local_replay.LocalReplayTest.test_wall_time_and_output_caps",
+      "status": "passed"
+    },
+    {
+      "test": "test_oncology.OncologyVerification.test_all_prepared_score_endpoints",
+      "status": "passed"
+    },
+    {
+      "test": "test_oncology.OncologyVerification.test_detection_and_bilateral_identifiability",
+      "status": "passed"
+    },
+    {
+      "test": "test_oncology.OncologyVerification.test_extinction_bound_and_boundary",
+      "status": "passed"
+    },
+    {
+      "test": "test_oncology.OncologyVerification.test_multiplicity_and_undefined_sensitivity",
+      "status": "passed"
+    },
+    {
+      "test": "test_oncology.OncologyVerification.test_schedule_exact_using_integer_arithmetic",
+      "status": "passed"
+    },
+    {
+      "test": "test_oncology.OncologyVerification.test_tree_checker_with_independent_prufer_enumeration",
+      "status": "passed"
+    },
+    {
+      "test": "test_systems_metrics.AggregateMetricsTests.test_count_scores",
+      "status": "passed"
+    },
+    {
+      "test": "test_systems_metrics.AggregateMetricsTests.test_equal_state_weights",
+      "status": "passed"
+    },
+    {
+      "test": "test_systems_metrics.AggregateMetricsTests.test_fisher_conditional_order",
+      "status": "passed"
+    },
+    {
+      "test": "test_systems_metrics.AggregateMetricsTests.test_fisher_holm_monotonic",
+      "status": "passed"
+    },
+    {
+      "test": "test_systems_metrics.AggregateMetricsTests.test_paired_missingness_bounds",
+      "status": "passed"
+    },
+    {
+      "test": "test_systems_metrics.AggregateMetricsTests.test_repeated_centres_are_not_extra_votes",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_end_to_end_real_detached_signatures",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_exact_proof_and_failure",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_full_registered_benchmark_requires_prespecified_criterion_and_external_attestations",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_hypothesis_can_never_be_solved_and_partial_cap",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_hypothesis_requires_experiment_and_refutation_halts_promotion",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_immutable_revision_and_date",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_invalid_json_and_bounds",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_leakage_and_incomplete_predictions",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_locus_grid_missingness_and_status_ceiling",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_pinned_artifact_digest",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_prior_art_candidates_and_unavailable",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_production_finite_solver_gate",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_protocol_bound_and_checked_without_promoting",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_published_ckd_reference_margins",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_registration_and_reproducible_projection",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_review_hash_identity_and_groups",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_sample_agent_and_duplicate_detection",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_self_asserted_status_and_validation",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_statistical_computation",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_unsigned_review_cannot_enter_release",
+      "status": "passed"
+    },
+    {
+      "test": "test_verification.Registry.test_worker_has_no_network_or_file_opens",
+      "status": "passed"
+    }
+  ]
+}

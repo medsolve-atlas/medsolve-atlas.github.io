@@ -1,0 +1,83 @@
+{
+  "id": "MS-H008",
+  "type": "C",
+  "difficulty": "advanced",
+  "origin": "literature",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "B=\\sum_k\\sqrt{p_kq_k},\\qquad P_e^*(n)=(1-\\mathrm{TV}(p^{\\otimes n},q^{\\otimes n}))/2",
+  "datasets": [
+    {
+      "name": "COSMIC v3.6 · SBS40a · numerical profile",
+      "url": "https://cancer.sanger.ac.uk/signatures/sbs/sbs40a/"
+    },
+    {
+      "name": "COSMIC v3.6 · SBS5 · numerical profile",
+      "url": "https://cancer.sanger.ac.uk/signatures/sbs/sbs5/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cancer Grand Challenges · mechanisms driving mutational signatures",
+      "url": "https://www.cancergrandchallenges.org/mechanisms-driving-mutational-signatures"
+    },
+    {
+      "title": "COSMIC · SBS40a proposed aetiology and provenance",
+      "url": "https://cancer.sanger.ac.uk/signatures/sbs/sbs40a/"
+    },
+    {
+      "title": "COSMIC · SBS5 proposed aetiology and provenance",
+      "url": "https://cancer.sanger.ac.uk/signatures/sbs/sbs5/"
+    }
+  ],
+  "history": [],
+  "verificationCode": "verification/hematology_priorities.py",
+  "title": {
+    "ja": "原因不明の体細胞変異シグネチャーをどこまで識別できるか",
+    "en": "Can unexplained somatic mutation signatures be distinguished reliably?"
+  },
+  "disease": {
+    "ja": "がん",
+    "en": "Cancer"
+  },
+  "field": {
+    "ja": "がんゲノム統計",
+    "en": "Cancer genome statistics"
+  },
+  "background": {
+    "ja": "Cancer Grand Challengesは起源が説明されていない変異シグネチャーを研究課題とする。COSMIC v3.6はSBS40aとSBS5の提案病因を不明としている。",
+    "en": "Cancer Grand Challenges identifies unexplained mutational signatures as an open challenge. COSMIC v3.6 lists the proposed etiologies of SBS40a and SBS5 as unknown."
+  },
+  "definition": {
+    "ja": "ヒト腫瘍由来の集計プロファイルのみでSBS40aの混在が識別できる理論的限界を調べる。COSMIC v3.6 GRCh37の96区分SBS5をp、SBS40aをs、q=0.9p+0.1sとする。固定変異数n=100,1000,10000で、pかqかを等確率で選んだ場合の最適二値判別誤り率に保証上下界を与える。",
+    "en": "Using only aggregate human tumor profiles, ask how detectable a small SBS40a contribution is. Set p to the 96-channel COSMIC v3.6 GRCh37 SBS5 profile, s to SBS40a and q=0.9p+0.1s. Bound optimal equal-prior classification error between p and q at n=100,1000,10000 mutations."
+  },
+  "assumptions": {
+    "ja": "96区分を同じラベル順で正規化し、条件付き独立・同分布と仮定。これは理想化した二仮説比較。実在組織の背景変動や誤読はモデル外。",
+    "en": "Match and normalize the 96 channels by label. Assume independent identically distributed events conditional on the hypothesis. Other biological sources and measurement noise lie outside this two-hypothesis model."
+  },
+  "known": {
+    "ja": "SBS5は年齢との関連があるものの、その起源はCOSMICでも未確定。集計シグネチャーの数値データが公開されている。",
+    "en": "SBS5 shows age association while its underlying cause remains unresolved in COSMIC. Both numerical aggregate profiles are available."
+  },
+  "gap": {
+    "ja": "シグネチャーの原因解明は学術課題。ここで採点するのは、与えた混合比が理想データから統計的に判別可能かという必要条件。",
+    "en": "The literature question concerns etiology. The scoped computation asks how well even ideal observations could separate two specified mixtures."
+  },
+  "criteria": {
+    "ja": "Bの積分解と全変動距離との関係から各nで誤り率を上下から挟み、保証区間を独立計算で再現する。既存シグネチャーの原因、曝露、疾患機序はこの結果から認定しない。",
+    "en": "Derive and reproduce two-sided affinity/total-variation error bounds at each n. This partial result establishes no etiology, exposure or disease mechanism."
+  },
+  "metrics": {
+    "ja": "Bhattacharyya係数、各nでの下限と上限、数値丸め誤差。",
+    "en": "Bhattacharyya affinity, certified analytical lower/upper expressions and numerical rounding error for each n."
+  },
+  "importance": {
+    "ja": "原因を推定する前に、集計データだけで識別できる信号の限界が分かる。",
+    "en": "Quantifies statistical resolution before biological attribution."
+  },
+  "verification": {
+    "ja": "同じゲノムと版の2列を参加者が公式サイトから取得。チャネルの欠損・順序・和を監査し、利用条件に従い参照表は再配布しない。高精度でBのべきと区間を再計算。",
+    "en": "Participants obtain the two official columns for the identical genome/release, respecting access terms. Check labels, missing cells and normalization. Recompute powers and bounds with high precision; reference matrices are not redistributed."
+  }
+}

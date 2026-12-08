@@ -1,0 +1,82 @@
+{
+  "title": {
+    "ja": "母体・胎児由来の成分が混ざる合成信号で胎児の拍を検出する",
+    "en": "Detecting fetal beats in synthetic maternal–fetal mixtures"
+  },
+  "disease": {
+    "ja": "胎児心拍モニタリング",
+    "en": "Fetal cardiac monitoring"
+  },
+  "field": {
+    "ja": "心電信号処理",
+    "en": "ECG signal processing"
+  },
+  "definition": {
+    "ja": "ECGSYNで別々に生成した母体・胎児波形の加算で開発する。外部評価はFECGSYNDB v1.0.0の仮想妊娠01～10、c0～c4、全5 SNR、反復1。配布手順に従い、同じ条件の胎児・母体・雑音系列を足して32腹部チャネルを作る。推定器には混合信号とサンプリング周波数のみを渡す。",
+    "en": "Develop on sums of separately generated maternal and fetal ECGSYN waveforms. For external evaluation use FECGSYNDB v1.0.0, virtual pregnancies 01–10, c0–c4, all five SNRs and repetition 1. Construct all 32 abdominal mixture channels by summing the aligned fetal, maternal and noise components per release conventions. Pass only the mixtures and sampling frequency to the detector."
+  },
+  "assumptions": {
+    "ja": "1胎児の条件だけを使う。純粋成分、.qrs、仮想被験者名、ヘッダー内モデル情報は採点者側で分離。信号長・単位とゲインを合わせる。",
+    "en": "Single-fetus cases only. Isolate clean components, .qrs labels, subject IDs and model parameters from inference. Align signal lengths and convert channel gains to consistent units."
+  },
+  "known": {
+    "ja": "PhysioNet配布物は仮想的な母体・胎児・雑音とQRS正解を収録し、ODC-By 1.0で公開されている。",
+    "en": "The ODC-By 1.0 PhysioNet release contains simulated maternal, fetal and noise components with QRS references."
+  },
+  "gap": {
+    "ja": "別配布の模擬データで開発した検出器が、胎動・心拍変動・異所性拍を含む既知の摂動に耐えるかを測る。",
+    "en": "Test transfer to known perturbations such as movement, rate variation and ectopy in a separately distributed simulator benchmark."
+  },
+  "criteria": {
+    "ja": "許容50 ms内の1対1対応数を最大にして採点。全10仮想妊娠を等重みとした平均F1≥0.90、かつ各c0～c4でF1≥0.80。仮想妊娠ごとに誤差を公開。",
+    "en": "Score by maximum-cardinality one-to-one matching within 50 ms. Require mean F1 ≥0.90 over ten equally weighted virtual pregnancies and F1 ≥0.80 in every condition c0–c4. Release per-subject errors."
+  },
+  "metrics": {
+    "ja": "記録F1を仮想妊娠内で平均してから全体平均。条件別の感度・陽性的中率。",
+    "en": "Average record F1 within virtual pregnancy, then across pregnancies. Report sensitivity and precision by condition."
+  },
+  "importance": {
+    "ja": "波形分離法を再現可能に比較し、シミュレーターに特有の限界を把握する。",
+    "en": "Benchmarks source separation under explicit simulator assumptions."
+  },
+  "verification": {
+    "ja": "固定条件・ハッシュと全検出時刻を別実装で採点する。両シミュレーターには方法上の共通性があり、独立した患者集団での評価として扱わない。",
+    "en": "Independently score all detected times under a pinned manifest. The simulators share methodological ancestry; this is not clinical validation."
+  },
+  "id": "MS-I005",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "腹部心電図では母体心拍や動きが胎児の成分を覆いうる。合成データには各拍の既知時刻がある。",
+    "en": "Maternal beats and movement can obscure fetal electrical signals. In synthetic recordings the underlying beat times are known."
+  },
+  "formula": "F_1=2TP/(2TP+FP+FN)",
+  "datasets": [
+    {
+      "name": "ECGSYN 1.0.0 · development generator",
+      "url": "https://physionet.org/content/ecgsyn/1.0.0/"
+    },
+    {
+      "name": "FECGSYNDB 1.0.0 · external synthetic data",
+      "url": "https://physionet.org/content/fecgsyndb/1.0.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "An open-source framework for stress-testing non-invasive foetal ECG extraction algorithms",
+      "url": "https://doi.org/10.1088/0967-3334/37/5/627",
+      "doi": "10.1088/0967-3334/37/5/627"
+    },
+    {
+      "title": "Fetal ECG Synthetic Database",
+      "url": "https://doi.org/10.13026/C21P4T",
+      "doi": "10.13026/C21P4T"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "referenceCode": "references/phantom_metrics.py",
+  "verificationCode": "references/phantom_metrics.py"
+}

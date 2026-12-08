@@ -1,0 +1,76 @@
+{
+  "id": "MS-O004",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "formula": "E=\\operatorname{median}_i|\\log \\widehat V_{i4}-\\log V_{i4}|",
+  "datasets": [
+    {
+      "name": "Lewis lung carcinoma · Zenodo 3572401",
+      "url": "https://zenodo.org/records/3572401"
+    },
+    {
+      "name": "Breast xenograft · Zenodo 3593919",
+      "url": "https://zenodo.org/records/3593919"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Classical mathematical models for description and prediction of experimental tumor growth",
+      "url": "https://doi.org/10.1371/journal.pcbi.1003800",
+      "doi": "10.1371/journal.pcbi.1003800"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "別の腫瘍モデルで増殖の短期予測を再現する",
+    "en": "Transfer of short-horizon tumor growth forecasts"
+  },
+  "disease": {
+    "ja": "がん",
+    "en": "Cancer"
+  },
+  "field": {
+    "ja": "数理腫瘍学",
+    "en": "Mathematical oncology"
+  },
+  "background": {
+    "ja": "少数点からの体積予測は実験系によって精度が異なる。",
+    "en": "Forecasts from a few tumor-volume observations can vary between experimental systems."
+  },
+  "definition": {
+    "ja": "肺がんマウス系列でモデルを選択。固定後、独立した乳がん異種移植マウス系列で最初の3個の正の実測値から4個目の体積を予測する。各個体の時刻は既知。基準は初期3点の対数体積の時間回帰。",
+    "en": "Select the model on the lung cohort. Lock it, then predict each separate breast-xenograft mouse’s fourth positive observed volume from its first three positive volumes and known observation times. Baseline is log-linear regression on the first three points."
+  },
+  "assumptions": {
+    "ja": "移植時の仮定値、欠測補間、同一個体の重複を除く。時刻順に4点以上ある系列のみ。患者への外挿はしない。",
+    "en": "Exclude imputed implantation volumes, interpolations and duplicate animals. Require four distinct measurement times per animal. Scope is preclinical."
+  },
+  "known": {
+    "ja": "Benzekryらは二つの系で古典モデルの予測力に違いを報告した。",
+    "en": "Benzekry et al. found different predictive behavior for classical growth models in two systems."
+  },
+  "gap": {
+    "ja": "固定3点入力で別実験に移す際の優位性は、この採点規則で評価する。",
+    "en": "This protocol measures transfer to a separate cohort under a fixed three-observation input rule."
+  },
+  "criteria": {
+    "ja": "外部コホートで基準に対し誤差中央値を10%以上低減し、個体単位の対応ブートストラップによる差の95%区間が0をまたがない。",
+    "en": "Reduce median absolute log error by ≥10% on the external cohort with a paired mouse-bootstrap 95% interval for improvement entirely above zero."
+  },
+  "metrics": {
+    "ja": "外部コホートの対数絶対誤差中央値と差の区間。",
+    "en": "External median absolute log error and paired interval for the difference."
+  },
+  "importance": {
+    "ja": "初期観測のみからの予測がどこまで異なる腫瘍系に転用できるかを定量化する。",
+    "en": "Quantifies transfer across growth systems using limited early observations."
+  },
+  "verification": {
+    "ja": "2件のZenodo固定レコードから個体単位で再現。入力に4点目以降の値がないか確認し、適格個体数、脱落数を報告。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Replay from both versioned Zenodo records. Check that later volumes never enter features and report eligible and excluded counts. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

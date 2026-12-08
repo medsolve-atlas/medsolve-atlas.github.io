@@ -1,0 +1,79 @@
+{
+  "title": {
+    "ja": "造影MRIの遅延があるときも透過パラメーターを推定できるか",
+    "en": "Can a DCE-MRI fit recover transfer parameters under timing delay?"
+  },
+  "disease": {
+    "ja": "がん・血管画像",
+    "en": "Oncology and vascular imaging"
+  },
+  "field": {
+    "ja": "薬物動態モデリング",
+    "en": "Tracer kinetics"
+  },
+  "definition": {
+    "ja": "開発用には独自の無雑音Tofts順解を使い、Cp(t)=t exp(−t)（tは分）、K∈{0.1,0.3,0.5}/分、ve∈{0.2,0.4}とする。外部試験はOSIPIのQIBA_v11_Tofts由来のT1～T5の非遅延・5点遅延濃度曲線、SNR 20・30・50・100。",
+    "en": "Develop on independent noiseless Tofts curves with Cp(t)=t exp(−t) in minutes, K∈{0.1,0.3,0.5}/min and ve∈{0.2,0.4}. Test on OSIPI’s QIBA_v11_Tofts T1–T5 non-delayed and five-sample delayed concentration curves, at SNR 20,30,50,100."
+  },
+  "assumptions": {
+    "ja": "負時刻の入力濃度は0。時刻と濃度単位、固定入力曲線を共有。ファイル名、SNR、パラメーターラベルを推定器に渡さない。",
+    "en": "Set negative-time input concentration to zero. Share units and supplied input-function data. Hide filenames, SNR and parameter-case labels from the fitter."
+  },
+  "known": {
+    "ja": "OSIPIは異なるSNR・遅延と、K、ve、遅延の許容誤差を公開している。",
+    "en": "OSIPI publishes multiple SNRs and delays as well as reference tolerances for K, ve and delay."
+  },
+  "gap": {
+    "ja": "パラメーターをゼロ遅延に固定した場合と、未知の遅延を同時に推定した場合の差を同じ曲線で評価する。",
+    "en": "Compare delayed versus forced-zero-delay fitting on the same external curves."
+  },
+  "criteria": {
+    "ja": "遅延あり群の80%以上で3項目すべてがOSIPI許容誤差内、かつゼロ遅延の制約付き最小二乗よりKの中央値絶対誤差が20%以上小さい。非遅延群のK誤差中央値は0.005/分を超えて悪化しないこと。",
+    "en": "Require all three OSIPI tolerances in ≥80% of delayed cases, median absolute K error ≥20% below bounded zero-delay least squares and no increase greater than 0.005/min in median K error on non-delayed cases."
+  },
+  "metrics": {
+    "ja": "Kの誤差≤0.005+0.1×K真値/分、ve誤差≤0.05、遅延誤差≤0.5秒を個別評価。",
+    "en": "Assess K error against 0.005+0.1 times absolute reference K in inverse minutes, ve error against 0.05 and delay error against 0.5 seconds."
+  },
+  "importance": {
+    "ja": "患者情報なしに造影MRI解析の単位・時刻・モデル実装の誤差を比較できる。",
+    "en": "Tests timing, units and fit accuracy in contrast MRI without any patient data."
+  },
+  "verification": {
+    "ja": "参加者は元配布物から合成曲線だけを取得し、表と許容値を独立再現。同じノイズなし原曲線から派生したケースは独立した患者・実験として数えない。",
+    "en": "Get only synthetic curves from the source release. Independently reproduce the tolerance table and report shared base curves across noise realizations."
+  },
+  "id": "MS-I003",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "造影剤の流入時刻のずれは、時間曲線から推定した組織パラメーターと混同されうる。",
+    "en": "A shift in contrast arrival can be confounded with parameters inferred from a tissue signal curve."
+  },
+  "formula": "C_t(t)=K\\int_0^t C_p(u-\\delta)e^{-K(t-u)/v_e}\\,du",
+  "datasets": [
+    {
+      "name": "OSIPI · Tofts model protocol and test fixtures",
+      "url": "https://osipi.github.io/DCE-DSC-MRI_CodeCollection/notebooks/ToftsModel/"
+    },
+    {
+      "name": "QIBA · synthetic DCE-MRI data",
+      "url": "https://qibawiki.rsna.org/index.php/Synthetic_DCE-MRI_Data"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OSIPI Tofts model test data and tolerances",
+      "url": "https://osipi.github.io/DCE-DSC-MRI_CodeCollection/notebooks/ToftsModel/"
+    },
+    {
+      "title": "QIBA DCE-MRI DRO documentation",
+      "url": "https://qibawiki.rsna.org/images/1/14/QIBA_DRO_2015_v1.42.pdf"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

@@ -1,0 +1,82 @@
+{
+  "title": {
+    "ja": "二時点の細胞数から系譜の移行量をどこまで同定できるか",
+    "en": "How tightly do two cell snapshots constrain lineage flow?"
+  },
+  "disease": {
+    "ja": "組織再生",
+    "en": "Tissue regeneration"
+  },
+  "field": {
+    "ja": "離散最適輸送",
+    "en": "Discrete optimal transport"
+  },
+  "definition": {
+    "ja": "同数の細胞を含む2時点でクラス別個数と許容遷移の二部グラフEが既知。指定された辺eの流量の最小・最大を求め、両値の一致をグラフまたは流量の条件で特徴づけよ。",
+    "en": "For two equal-size snapshots, suppose state counts and an admissible bipartite transition graph E are known. Derive minimum and maximum feasible flow on a specified edge e and a graph- or flow-based condition for the bounds to coincide."
+  },
+  "assumptions": {
+    "ja": "閉鎖系、増殖・死亡なし、整数周辺度数。現実の細胞集団でこの仮定を検証したとは扱わない。",
+    "en": "Ideal closed system, no proliferation or death and integer counts. These assumptions need separate validation for real tissues."
+  },
+  "known": {
+    "ja": "最適輸送による運命推定や、状態を系譜追跡と結びつけた研究がある。",
+    "en": "Optimal transport has been used for fate inference, and lineage studies have linked cell state to fate."
+  },
+  "gap": {
+    "ja": "費用関数を事後に選ばず、観測周辺度数と許容辺だけから何が決まるかを判定する。",
+    "en": "Characterize what is identified from margins and support alone, without post hoc transport costs."
+  },
+  "criteria": {
+    "ja": "空集合を検出し、両端の整数解を構成する正しさの証明と多項式時間アルゴリズム、0流量・非連結例の扱いを独立査読。",
+    "en": "Supply a polynomial-time algorithm with a proof of feasibility detection and attaining integer endpoints; independently review zero flows and disconnected components."
+  },
+  "metrics": {
+    "ja": "小規模整数表の全列挙との一致、頂点・辺数に対する計算量。",
+    "en": "Exact agreement with enumerated small contingency tables and complexity in graph size."
+  },
+  "importance": {
+    "ja": "系譜測定が実際に追加しうる情報を、数理モデル内で定量化できる。",
+    "en": "Quantifies what lineage measurements could add to the idealized model."
+  },
+  "verification": {
+    "ja": "各側3クラス以下、合計6以下を列挙して独立実装と照合。実際の動物データは証明に不要。",
+    "en": "Compare an independent implementation to exhaustive tables with at most three classes per side and total count six. The proof requires no animal data."
+  },
+  "id": "MS-N015",
+  "type": "A",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "expert",
+  "background": {
+    "ja": "再生過程の単一細胞データでは、二時点の細胞状態を測れても同じ細胞の運命を追えない場合がある。",
+    "en": "A regenerative time course can provide two cell-state distributions without tracking the fate of individual cells."
+  },
+  "formula": "\\sum_j f_{ij}=a_i,\\quad\\sum_i f_{ij}=b_j,\\quad f_{ij}\\in\\mathbb{Z}_{\\ge0},\\quad f_{ij}=0\\ ((i,j)\\notin E)",
+  "datasets": [
+    {
+      "name": "GSE106269",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106269"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Single-cell analysis uncovers convergence of cell identities during axolotl limb regeneration",
+      "url": "https://doi.org/10.1126/science.aaq0681",
+      "doi": "10.1126/science.aaq0681"
+    },
+    {
+      "title": "Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming",
+      "url": "https://doi.org/10.1016/j.cell.2019.01.006",
+      "doi": "10.1016/j.cell.2019.01.006"
+    },
+    {
+      "title": "Lineage tracing on transcriptional landscapes links state to fate during differentiation",
+      "url": "https://doi.org/10.1126/science.aaw3381",
+      "doi": "10.1126/science.aaw3381"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

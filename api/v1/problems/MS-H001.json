@@ -1,0 +1,80 @@
+{
+  "id": "MS-H001",
+  "type": "C",
+  "difficulty": "advanced",
+  "origin": "literature",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "Q=\\frac{r_{35-39,2015-19}/r_{60-64,2015-19}}{r_{35-39,2000-04}/r_{60-64,2000-04}}",
+  "datasets": [
+    {
+      "name": "NORDCAN 2.0 · aggregate incidence and population by age, country, sex and period",
+      "url": "https://nordcan.iarc.who.int/en/dataviz"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cancer Grand Challenges · Early-onset cancers",
+      "url": "https://www.cancergrandchallenges.org/challenges/active-challenges/early-onset-cancers"
+    },
+    {
+      "title": "Colorectal cancer incidence trends in younger versus older adults: an analysis of population-based cancer registry data",
+      "url": "https://doi.org/10.1016/S1470-2045(24)00600-4",
+      "doi": "10.1016/S1470-2045(24)00600-4"
+    },
+    {
+      "title": "IARC · Increase of early-onset colorectal cancer: a cohort effect",
+      "url": "https://www.iarc.who.int/news-events/increase-of-early-onset-colorectal-cancer-a-cohort-effect/"
+    }
+  ],
+  "history": [],
+  "verificationCode": "verification/hematology_priorities.py",
+  "title": {
+    "ja": "若年発症大腸がんの増加を何が説明するか",
+    "en": "What explains increasing early-onset colorectal cancer?"
+  },
+  "disease": {
+    "ja": "若年発症大腸がん",
+    "en": "Early-onset colorectal cancer"
+  },
+  "field": {
+    "ja": "がん疫学",
+    "en": "Cancer epidemiology"
+  },
+  "background": {
+    "ja": "Cancer Grand ChallengesのPROSPECTは若年発症がんの増加理由を研究している。ここでは原因候補が説明すべき年齢別の地域パターンを定量化する。",
+    "en": "PROSPECT is investigating why early-onset cancers are increasing. This contribution quantifies age-specific patterns that causal explanations must accommodate."
+  },
+  "definition": {
+    "ja": "NORDCANでデンマークの大腸（結腸＋直腸）がん、男性・女性別に、35–39歳と60–64歳の罹患率の比を2000–2004年と2015–2019年で比較する。同じコードを修正せずノルウェーで反復。分子は症例数合計、分母は同じ期間の延べ人口。",
+    "en": "For colorectal cancer (colon plus rectum), compute age-specific incidence rate ratios for 35–39 versus 60–64 in Denmark by recorded sex, comparing 2000–2004 to 2015–2019. Repeat unchanged in Norway. Sum incident cases and corresponding person-years within each period."
+  },
+  "assumptions": {
+    "ja": "年齢・国・性別・部位の定義を2期間で揃える。抑制値を推定しない。登録・検診・診断行動の変化を別記する。",
+    "en": "Harmonize age, country, sex and tumor definitions across periods. Preserve suppressed cells. Document screening, diagnosis and registration changes."
+  },
+  "known": {
+    "ja": "50カ国の調査や年齢・時代・出生コホート解析で、国や年齢により異なる増加が観察されている。",
+    "en": "A 50-country analysis and age-period-cohort work have found trends differing across countries and ages."
+  },
+  "gap": {
+    "ja": "増加の原因は現行の共同研究課題。2国の年齢対比は、この原因仮説を制約する独自の部分検証。",
+    "en": "The causes remain an active consortium question. The two-country age contrast is a project-defined partial test."
+  },
+  "criteria": {
+    "ja": "国・性別4通りの比と対数ポアソン区間を二重抽出で再現し、Q>1が両国で同方向か報告する。因果説明の解決には曝露・検診を識別する別の証拠が必要。",
+    "en": "Independently reproduce all four ratios and log-Poisson intervals; report whether both countries agree on Q>1 for each sex. Causal resolution requires evidence separating exposure, screening and ascertainment."
+  },
+  "metrics": {
+    "ja": "各セルの件数・延べ人口、比の比、95%区間（層別探索）、国間の方向一致。",
+    "en": "Case counts, person-years, ratio of ratios, descriptive 95% intervals and direction across countries."
+  },
+  "importance": {
+    "ja": "既知の罹患率増加から、どの集団で増えているのかを厳密に切り分けられる。",
+    "en": "Defines demographic patterns that any proposed explanation must fit."
+  },
+  "verification": {
+    "ja": "NORDCANの版、検索条件、両国のエクスポートのハッシュを記録。低頻度セルは保留。配布条件に従い入力表を転載せず派生統計を示す。",
+    "en": "Log the NORDCAN version, query and hashes. Mark suppressed/zero cells as non-estimable. Cite the source under its terms and share derived statistics."
+  }
+}

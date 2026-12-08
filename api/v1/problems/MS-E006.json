@@ -1,0 +1,77 @@
+{
+  "id": "MS-E006",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "intermediate",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "多発性硬化症の複合指標を構成要素だけからどこまで予測できるか",
+    "en": "Transporting a composite MS endpoint from its component rates"
+  },
+  "disease": {
+    "ja": "多発性硬化症",
+    "en": "Multiple sclerosis"
+  },
+  "field": {
+    "ja": "複合エンドポイント",
+    "en": "Composite endpoints"
+  },
+  "background": {
+    "ja": "複数の疾患活動所見がすべて生じない確率は、個々の所見が生じない割合だけでは通常決まらない。",
+    "en": "The probability of being free of all activity indicators usually cannot be determined from the marginal proportions alone."
+  },
+  "definition": {
+    "ja": "CHIMES 2年報告の24–96週に限定し、再発・24週確認障害進行・T1 Gd増強病変・新規/拡大T2病変が各々ない割合p_1…p_4とNEDA-3割合qを利用する。同じ報告内のプールOPERAの(L,U,q)からλ=(q−L)/(U−L)を固定し、別試験CHIMES全体のqをL+λ(U−L)で予測する。基準は4つのpの積。",
+    "en": "Use weeks 24–96 only in the two-year CHIMES report. For each trial population use the four marginal proportions free of relapses, 24-week confirmed disability progression, T1 Gd-enhancing lesions and new/enlarging T2 lesions, and the composite NEDA-3 proportion q. Learn λ=(q−L)/(U−L) from pooled OPERA as reported there. Predict q=L+λ(U−L) in the separate overall CHIMES group. Compare with the product of the marginals."
+  },
+  "formula": "L=\\max(0,\\sum_{k=1}^4p_k-3),\\qquad U=\\min_{k}p_k",
+  "assumptions": {
+    "ja": "同じ観察窓・障害確認期間・対象分母を資料で照合。分母や打切りの扱いが不一致なら評価不能。学習側のU=Lも評価不能。CHIMES内の部分集団は独立サンプルと数えない。",
+    "en": "Check observation windows, disability confirmation periods, denominators and censoring definitions against the reports. Declare unevaluable if incompatible or if training U=L. Subgroups within CHIMES do not count as independent samples."
+  },
+  "known": {
+    "ja": "CHIMES 2年報告は独立のCHIMES集団の複合・構成要素を記載し、同じ期間のOPERA参照集計を掲載している。",
+    "en": "The two-year CHIMES publication presents composite and component outcomes in CHIMES and cites pooled OPERA summaries for the same epoch."
+  },
+  "gap": {
+    "ja": "依存関係を一つの係数で別試験へ移す手法が、独立仮定による積より観測値に近いかを、指定集計で検証する。",
+    "en": "This one-cohort transport check asks whether a single dependence parameter improves on the independence product in the specified summary data."
+  },
+  "criteria": {
+    "ja": "すべての入力割合を最終表示桁の半分だけ動かした丸め区間で計算し、最大可能な誤差差（提案予測−基準の絶対誤差）が−0.005以下。独立査読者が分母と転記を一致させる。結果はこの比較に限定する。",
+    "en": "Propagate rounding intervals of half the final reported digit for every input proportion. Require the largest feasible proposed-minus-baseline absolute error difference to be ≤−0.005. An independent reviewer verifies definitions and transcription. Conclude only for this comparison."
+  },
+  "metrics": {
+    "ja": "外部集団の絶対誤差とその差の丸め感度上限、分母の一致、外部試験数1。",
+    "en": "Absolute error on the held-out cohort, rounding-aware upper bound on the difference, denominator agreement and one external study."
+  },
+  "verification": {
+    "ja": "学習に使うOPERA集計行とCHIMES行を明示し、確率制約を含む保証付き区間法で境界を検査。公表済みの検定対象を利用する後ろ向きベンチマークとして扱う。",
+    "en": "Identify the exact OPERA training and CHIMES test rows and certify the boundary with interval methods including probability constraints. Flag the published endpoint as a retrospective, visible test label."
+  },
+  "importance": {
+    "ja": "集計された複合エンドポイントを他の試験に移す仮定の誤差を可視化できる。",
+    "en": "Makes the dependence assumption behind a transported composite endpoint directly testable on reported summaries."
+  },
+  "sources": [
+    {
+      "title": "Two Years of Ocrelizumab Treatment in Black and Hispanic People with Multiple Sclerosis in CHIMES: A Single-Arm Clinical Trial",
+      "url": "https://doi.org/10.1002/ana.78290",
+      "doi": "10.1002/ana.78290"
+    },
+    {
+      "title": "Hauser et al. Ocrelizumab versus Interferon Beta-1a in Relapsing Multiple Sclerosis",
+      "url": "https://doi.org/10.1056/NEJMoa1601277",
+      "doi": "10.1056/NEJMoa1601277"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Two-year CHIMES report (overall CHIMES and cited pooled OPERA, weeks 24–96 only)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587117/"
+    }
+  ],
+  "verificationCode": "api/verification.md"
+}

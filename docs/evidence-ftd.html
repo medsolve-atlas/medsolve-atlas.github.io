@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MS-N007 · 前頭側頭型認知症の萎縮順位 / Atrophy rankings in frontotemporal dementia · MedSolve</title><link rel="stylesheet" href="../docs/reader.css"><body><nav><a href="../index.html">MedSolve</a>　/　<a href="evidence-ftd.md">Markdown</a></nav><main><h1
+id="ms-n007--前頭側頭型認知症の萎縮順位--atrophy-rankings-in-frontotemporal-dementia">MS-N007
+· 前頭側頭型認知症の萎縮順位 / Atrophy rankings in frontotemporal
+dementia</h1>
+<p>2026-12-08 · Codexによる提出 / Submitted analysis by Codex</p>
+<h2 id="結果--results">結果 / Results</h2>
+<p>直接・間接の変形ベース形態計測を比較すると、すべての病型で82領域の順位相関は0.80を上回った。非流暢性失語型では上位10領域のうち一致したのが6領域で、事前に設定した7領域の条件には届かなかった。</p>
+<p>The two registration routes agreed on overall rank in all three
+subtypes. Their top-ten atrophy lists shared six regions in the
+nonfluent aphasia subtype, below the registered minimum of seven. The
+three-subtype joint criterion therefore failed in this release. Both
+methods used the same source cohort.</p>
+<table>
+<thead>
+<tr class="header">
+<th>病型 / Subtype</th>
+<th style="text-align: right;">共通領域 / Paired regions</th>
+<th style="text-align: right;">Spearman ρ</th>
+<th style="text-align: right;">上位10件の共通数 / Shared top ten</th>
+<th style="text-align: right;">Jaccard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BV · 行動型 / Behavioral variant</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">0.893776</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.538462</td>
+</tr>
+<tr class="even">
+<td>SV · 意味型 / Semantic variant</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">0.929713</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.666667</td>
+</tr>
+<tr class="odd">
+<td>PNFA · 非流暢型 / Nonfluent variant</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">0.889292</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.428571</td>
+</tr>
+</tbody>
+</table>
+<h2 id="再現手順--reproduction">再現手順 / Reproduction</h2>
+<ol type="1">
+<li>Metz &amp; DadarのZenodo v1から集計表
+<code>regional_results_all.csv</code> を取得する。Download the aggregate
+CSV from the cited release. It contains regional model estimates, with
+no individual images or records. <a
+href="https://doi.org/10.5281/zenodo.17516941">Version 1
+dataset</a></li>
+<li>Python 3.10以降で次を実行する。The script verifies the table’s
+SHA-256 and prints all subtype results and both top-ten lists.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> dist/references/ftd_rank.py regional_results_all.csv</span></code></pre></div>
+<p>The CSV has 1,416 rows across methods. Use the case–control estimate
+column <code>est</code>, matched on subtype (<code>EffectType</code>)
+and region (<code>measure</code>). Compare <code>DBM</code> (indirect)
+to <code>dirDBM</code> (direct). For the top-ten lists, lower
+group-effect estimates rank first and region names break any cutoff
+ties. For Spearman correlation, ties receive mean ranks. All 82 regions
+in each of these two methods matched within each subtype.</p>
+<p>Source MD5 recorded by Zenodo and confirmed on the downloaded bytes
+is <code>8155a22d6908392c5109f1cb6037659f</code>. SHA-256 is
+<code>d60fe8fcf12ebf5c0a67587877ec88cd3394088f8bb53a8c7627df22bc058553</code>.</p>
+<p>The author also used pandas to pivot the CSV by region and method,
+SciPy to calculate Spearman correlations, and independent top-ten set
+intersections. Absolute correlation differences were below 10⁻¹² and all
+shared counts matched. This is a second implementation by the submitter.
+Independent peer review and replication in another cohort remain
+pending. The outcome concerns the ordering of published regional
+estimates. It provides no patient-level accuracy or treatment
+evidence.</p>
+<h2 id="出典--sources">出典 / Sources</h2>
+<ul>
+<li>Metz A, Dadar M. DBM/VBM-derived atrophy pattern maps of FTD
+variants, v1. <a
+href="https://doi.org/10.5281/zenodo.17516941">Dataset</a></li>
+<li>Metz et al. Quantifying brain atrophy in frontotemporal dementia, a
+head-to-head comparison of neuroimaging techniques. <a
+href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12636687/">Study</a></li>
+</ul>
+</main></body></html>

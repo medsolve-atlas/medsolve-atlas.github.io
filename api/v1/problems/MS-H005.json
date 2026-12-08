@@ -1,0 +1,80 @@
+{
+  "id": "MS-H005",
+  "type": "B",
+  "difficulty": "advanced",
+  "origin": "literature",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "p\\in\\left[\\frac{F}{N},\\frac{F+U}{N}\\right]",
+  "datasets": [
+    {
+      "name": "ClinicalTrials.gov · study-level protocol and aggregate results",
+      "url": "https://clinicaltrials.gov/data-api/api"
+    }
+  ],
+  "sources": [
+    {
+      "title": "More Than Half the Population, Less Than Half the Evidence: Findings and Recommendations From the National Bleeding Disorders Foundation Research Roundtable",
+      "url": "https://doi.org/10.1111/hae.70432",
+      "doi": "10.1111/hae.70432"
+    },
+    {
+      "title": "The XX Factor in Hemophilia: Diagnostic, Therapeutic, and Research Gaps for Women and Girls",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42533850/"
+    },
+    {
+      "title": "ClinicalTrials.gov · how to read study results",
+      "url": "https://clinicaltrials.gov/study-basics/how-to-read-study-results"
+    }
+  ],
+  "history": [],
+  "verificationCode": "verification/hematology_priorities.py",
+  "title": {
+    "ja": "女性・女児の血友病について試験結果の証拠不足をどう埋めるか",
+    "en": "Where are trial evidence gaps for women and girls with hemophilia?"
+  },
+  "disease": {
+    "ja": "血友病A・B",
+    "en": "Hemophilia A and B"
+  },
+  "field": {
+    "ja": "研究デザイン・公平性",
+    "en": "Study design and equity"
+  },
+  "background": {
+    "ja": "National Bleeding Disorders Foundationの専門家会議は、試験への参加条件と結果指標が女性の臨床的特徴を扱いきれていないと報告した。",
+    "en": "The National Bleeding Disorders Foundation roundtable identified shortcomings in eligibility and outcome coverage for female participants."
+  },
+  "definition": {
+    "ja": "ClinicalTrials.govで血友病A/Bの先天性患者を対象に、2015–2024年に試験開始、2026年12月8日までに完了・集計結果公表となった介入試験を収集。全性別を登録可能とした試験に限定し、参加者数と性別集計から女性として報告された割合、その割合が判定不能な人数を研究単位で記録する。",
+    "en": "Identify interventional trials in congenital hemophilia A/B started in 2015–2024, completed, with aggregate results available by 2026-12-08. Among trials open to all recorded sexes, extract total enrollment, baseline counts labeled female and numbers with unresolved sex counts."
+  },
+  "assumptions": {
+    "ja": "試験単位で重複を排除。母数はベースラインの1回だけ計上した全参加者数。登録上のsexを使い性自認を推測しない。クロスオーバーは実人数のみ。男女別不明分はU。",
+    "en": "Deduplicate trials. Denominator counts each baseline participant once. Use the registry’s reported sex categories, with no gender inference. For crossover trials count unique participants and assign unresolved counts to U."
+  },
+  "known": {
+    "ja": "2026年のラウンドテーブルは出血性疾患研究での女性の低い参加と、評価指標を見直す必要性を報告した。",
+    "en": "The 2026 roundtable documented low female participation in bleeding-disorder research and called for changes to outcome selection."
+  },
+  "gap": {
+    "ja": "参加可能としても実際の登録や性別別アウトカムがどこまで報告されるかを、血友病の固定期間で更新可能にする。",
+    "en": "The local audit asks whether inclusive eligibility translates into reported enrollment and sex-disaggregated outcomes in a fixed hemophilia cohort."
+  },
+  "criteria": {
+    "ja": "2015–2019年と2020–2024年開始の2群で下限・上限、適格試験数、臨床主要評価項目を性別に報告した試験数を二重抽出で一致させる。これだけで女性の治療効果は推定できない。",
+    "en": "Independently reproduce lower/upper fractions, eligible trial counts and counts with sex-stratified primary clinical outcomes for the two start periods. This contribution measures reporting; treatment-effect evidence requires appropriate outcome data."
+  },
+  "metrics": {
+    "ja": "女性参加割合の識別範囲、登録可能でも人数不明の試験数、性別別主要転帰の報告率。",
+    "en": "Bounds on female representation, missing-enrollment breakdowns and fraction reporting the primary outcome by sex."
+  },
+  "importance": {
+    "ja": "どの不足が参加条件、実際の登録、結果の報告に生じているかを見分けられる。",
+    "en": "Distinguishes gaps in eligibility, enrollment and outcome reporting."
+  },
+  "verification": {
+    "ja": "検索式、照会日、NCT番号、バージョンと集計結果欄を保存。適格性を独立判定し、結果未公表試験は別件数にする。患者レコードは使用しない。",
+    "en": "Save the query, date, NCT IDs, result versions and aggregate field pointers. Adjudicate eligibility independently; count studies without results separately."
+  }
+}

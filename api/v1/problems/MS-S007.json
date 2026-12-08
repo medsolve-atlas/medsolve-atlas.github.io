@@ -1,0 +1,71 @@
+{
+  "id": "MS-S007",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "G=142\\min(s/\\kappa,1)^{\\alpha}\\max(s/\\kappa,1)^{-1.2}(0.9938)^a f",
+  "history": [],
+  "datasets": [],
+  "sources": [
+    {
+      "title": "New Creatinine- and Cystatin C–Based Equations to Estimate GFR without Race",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34554658/",
+      "doi": "10.1056/NEJMoa2102953"
+    },
+    {
+      "title": "CKD-EPI Creatinine Equation (2021)",
+      "url": "https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021"
+    }
+  ],
+  "title": {
+    "ja": "丸めたクレアチニン値でeGFRの閾値判定はいつ一意か",
+    "en": "Certifying eGFR threshold decisions under rounding"
+  },
+  "disease": {
+    "ja": "慢性腎臓病",
+    "en": "Chronic kidney disease"
+  },
+  "field": {
+    "ja": "数理モデル",
+    "en": "Mathematical modeling"
+  },
+  "background": {
+    "ja": "クレアチニン値には報告桁数がある。eGFR式にはべき指数が切り替わる点がある。",
+    "en": "Serum creatinine is reported at finite precision, and the eGFR equation changes exponent at a breakpoint."
+  },
+  "definition": {
+    "ja": "2021 CKD-EPI式で、表示クレアチニンsが0.1 mg/dL単位の四捨五入、表示年齢aが満年齢のとき、eGFR<60となるかが表示値だけで一意に判定できる領域を両性で厳密に求める。",
+    "en": "For the 2021 CKD-EPI equation determine exactly when the predicate eGFR<60 is invariant given serum creatinine rounded half up to 0.1 mg/dL and age in completed years, for each published sex coefficient."
+  },
+  "assumptions": {
+    "ja": "真の値s*>0は[s−0.05,s+0.05)内、a*∈[a,a+1)、a=18,…,99。式中のs,aを真値に置換。女性(κ,α,f)=(0.7,−0.241,1.012)、男性(0.9,−0.302,1)。校正誤差は扱わない。",
+    "en": "True s*>0 lies in [s−0.05,s+0.05), and a* in [a,a+1), a=18,…,99. Evaluate the equation at true values. Use (κ,α,f)=(0.7,−0.241,1.012) for women and (0.9,−0.302,1) for men. Exclude calibration uncertainty."
+  },
+  "known": {
+    "ja": "原著とNKFは式および係数を公開する。これはeGFRという推定量の計算である。",
+    "en": "The paper and NKF provide the equation and constants for the eGFR estimate."
+  },
+  "gap": {
+    "ja": "丸めセルごとの厳密な全称条件、半開区間の端点、折れ点を含むケースまで証明する。",
+    "en": "The task requires exact rounding-cell criteria including half-open endpoints and breakpoint crossings."
+  },
+  "criteria": {
+    "ja": "全成人年齢・両係数について偽陽性・偽陰性のない三値規則を証明。不定セルでは両判定を与える許容真値を構成し、境界等号を扱う。",
+    "en": "Prove a sound and complete three-way rule across the domain. For every ambiguous cell, construct admissible values on both sides and handle threshold equality."
+  },
+  "metrics": {
+    "ja": "全称条件、端点到達性と反例構成。",
+    "en": "Universality, endpoint attainment and ambiguous-cell witnesses."
+  },
+  "importance": {
+    "ja": "検査精度と数値丸めの区別を保ち、集計ソフトの閾値処理を監査できる。",
+    "en": "Enables auditing numerical threshold handling in aggregation software."
+  },
+  "verification": {
+    "ja": "独立に式の枝・単調性と半開区間を検証し、閾値近傍を高精度演算で検算。数値テストは証明の補助。",
+    "en": "Independently check equation branches, monotonicity and half-open endpoints, then spot-check near threshold with high-precision arithmetic."
+  },
+  "verificationCode": "api/verification.md"
+}

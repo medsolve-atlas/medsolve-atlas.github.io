@@ -1,0 +1,86 @@
+{
+  "id": "MS-H004",
+  "type": "C",
+  "difficulty": "advanced",
+  "origin": "literature",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "F_a(10)=f_a+(1-f_a)h_a,\\quad D=F_{\\mathrm{monitor}}(10)-F_{\\mathrm{usual}}(10)",
+  "datasets": [
+    {
+      "name": "COMET randomized trial · published aggregate event outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11920841/"
+    },
+    {
+      "name": "COMET · NCT02926911",
+      "url": "https://clinicaltrials.gov/study/NCT02926911"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Active Monitoring With or Without Endocrine Therapy for Low-Risk Ductal Carcinoma In Situ: The COMET Randomized Clinical Trial",
+      "url": "https://doi.org/10.1001/jama.2024.26698",
+      "doi": "10.1001/jama.2024.26698"
+    },
+    {
+      "title": "The COMET trial: a phase III randomised controlled clinical trial for low-risk ductal carcinoma in situ",
+      "url": "https://doi.org/10.1136/bmjopen-2018-026797",
+      "doi": "10.1136/bmjopen-2018-026797"
+    },
+    {
+      "title": "Editorial: focus on the COMET trial",
+      "url": "https://doi.org/10.1038/s44276-026-00223-z",
+      "doi": "10.1038/s44276-026-00223-z"
+    }
+  ],
+  "history": [],
+  "verificationCode": "verification/hematology_priorities.py",
+  "title": {
+    "ja": "低リスク非浸潤性乳管がんの経過観察で長期の浸潤リスクはどう変わるか",
+    "en": "What is the long-term invasive risk under monitoring for low-risk DCIS?"
+  },
+  "disease": {
+    "ja": "非浸潤性乳管がん",
+    "en": "Ductal carcinoma in situ"
+  },
+  "field": {
+    "ja": "長期リスク推定",
+    "en": "Long-term risk estimation"
+  },
+  "background": {
+    "ja": "COMETの無作為化比較は2年の結果を報告した。より長い期間の浸潤リスクは別の評価項目。",
+    "en": "COMET reported randomized two-year outcomes. Invasive risk at longer horizons is a distinct endpoint."
+  },
+  "definition": {
+    "ja": "COMET論文の割付群別2年同側浸潤がん累積リスクfₐを固定する。2年に浸潤がん未診断の人が10年までに新規診断される条件付き確率hₐについて、各群で0≤hₐ≤cを仮定し、c=0,0.05,0.10,0.20,1の全てで10年の群間リスク差の鋭い区間を算出する。",
+    "en": "Use randomized-arm two-year ipsilateral invasive diagnosis risks fₐ from COMET. Bound ten-year risk differences given 0≤hₐ≤c, where hₐ is the conditional probability of a new diagnosis by year ten among people without this diagnosis at year two. Evaluate c=0,0.05,0.10,0.20,1."
+  },
+  "assumptions": {
+    "ja": "同側診断を扱い、観測されずに存在する病変は含めない。cはデータによる推定値ではなく仮定。公表された2年推定値を固定した識別幅と標本誤差を区別。",
+    "en": "Use diagnosed ipsilateral events. c is a sensitivity assumption. Separate the identification interval conditional on the published two-year estimates from their sampling uncertainty."
+  },
+  "known": {
+    "ja": "2年の限定的な非劣性評価が公表され、試験計画は長期追跡も定めている。",
+    "en": "The published noninferiority result concerns two years; the protocol also specifies longer follow-up."
+  },
+  "gap": {
+    "ja": "10年における群間差を短期情報だけでは同定できない。ここでは追加仮定の強さとリスク差の幅の関係を調べる。",
+    "en": "Two-year data alone do not identify the ten-year contrast. This contribution measures how the bounds depend on extrapolation assumptions."
+  },
+  "criteria": {
+    "ja": "各cで上下界と達成例を示し、2年推定値を原著に照合する。長期比較の臨床的な答えには適切な追跡とイベント判定が必要。",
+    "en": "For every c, return attainable bounds and verify two-year inputs against the original report. Clinical resolution needs suitable follow-up and event ascertainment."
+  },
+  "metrics": {
+    "ja": "群間リスク差の識別区間、幅、差の符号が決まるか。",
+    "en": "Risk-difference identification interval, width and whether its sign is identified."
+  },
+  "importance": {
+    "ja": "短い追跡を長期の治療判断に読み替えた場合の不確実性を可視化する。",
+    "en": "Quantifies uncertainty involved in extending short follow-up to long-term conclusions."
+  },
+  "verification": {
+    "ja": "2群のhの4隅を独立計算。追跡期間・解析対象・クロスオーバーを原著から記録し、実測の10年リスクと表記しない。",
+    "en": "Independently enumerate the four corners for h across arms and audit follow-up, analysis population and crossover. Label extrapolations as bounds."
+  }
+}

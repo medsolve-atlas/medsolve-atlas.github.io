@@ -1,0 +1,81 @@
+{
+  "id": "MS-O007",
+  "type": "C",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "formula": "H:\\ \\#\\{g:r_{g,\\mathrm{within}}<0,\\ q_g<0.05\\}\\geq10",
+  "datasets": [
+    {
+      "name": "Dempster et al. 2019 · separate institute matrices · v1",
+      "url": "https://doi.org/10.6084/m9.figshare.7970993.v1"
+    },
+    {
+      "name": "DepMap Public 24Q2 · expression and Model metadata",
+      "url": "https://forum.depmap.org/t/announcing-the-24q2-release/3312"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Agreement between two large pan-cancer CRISPR-Cas9 gene dependency data sets",
+      "url": "https://doi.org/10.1038/s41467-019-13805-y",
+      "doi": "10.1038/s41467-019-13805-y"
+    },
+    {
+      "title": "Integrated cross-study datasets of genetic dependencies in cancer",
+      "url": "https://doi.org/10.1038/s41467-021-21898-7",
+      "doi": "10.1038/s41467-021-21898-7"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "遺伝子発現と細胞依存性の相関は系統内でも残るか",
+    "en": "Do expression–dependency associations persist within lineages?"
+  },
+  "disease": {
+    "ja": "がん",
+    "en": "Cancer"
+  },
+  "field": {
+    "ja": "機序仮説",
+    "en": "Mechanistic hypotheses"
+  },
+  "background": {
+    "ja": "系統を混ぜた相関は、各系統内の関係とは異なる場合がある。",
+    "en": "Pooled correlations can differ from associations within individual lineages."
+  },
+  "definition": {
+    "ja": "Dempster v1の共通株をID昇順で奇数順位と偶数順位に二分（0始まり）。Broad奇数群で同一遺伝子の発現と依存性スコアのSpearman相関が最も負の20遺伝子を固定し、Sanger偶数群で系統内順位を平均中心化してから相関を再計算する。仮説は「20件のうち半数以上に系統内の負の関係が残る」。",
+    "en": "Split shared Dempster v1 cells by odd/even zero-based rank of sorted ID. Freeze the 20 genes with strongest negative same-gene expression/dependency rank correlation in odd Broad cells. In even Sanger cells, rank and center each variable within lineage and correlate the residual ranks. Hypothesis: at least half retain a negative within-lineage association."
+  },
+  "assumptions": {
+    "ja": "各検証系統に5株以上。遺伝子は両施設で完全、各変数が非定数。発現はDepMap 24Q2、系統はそのModel表。適格な検証系統3未満は保留。",
+    "en": "Require ≥5 validation lines per lineage, complete data in both institutes and nonconstant variables. Use 24Q2 expression and Model lineage. Fewer than three eligible validation lineages is inconclusive."
+  },
+  "known": {
+    "ja": "施設をまたぐ依存性シグナルや、遺伝子発現と依存度の相関を利用する解析が報告されている。",
+    "en": "Cross-lab dependencies and analyses of relationships between expression and dependency have been reported."
+  },
+  "gap": {
+    "ja": "プールした相関のうち系統調整後も残る割合を独立測定で評価するプロジェクト仮説。",
+    "en": "The project asks how many pooled associations persist after lineage adjustment in independent measurements."
+  },
+  "criteria": {
+    "ja": "系統内置換1万回の片側検定を20件一括でBH補正し、10件以上で負かつq<0.05なら計算上の支持。因果機序の確定には独立の実験的裏付けが必要。",
+    "en": "Computational support requires ≥10 negative associations with q<0.05 after 10,000 within-lineage permutations and BH across all 20 genes. Establishing a causal mechanism requires independent experimental evidence."
+  },
+  "metrics": {
+    "ja": "検証相関、補正q値、帰無分布、除外系統、符号の再現率。",
+    "en": "Validation correlations, adjusted q-values, null distributions, excluded lineages and sign concordance."
+  },
+  "importance": {
+    "ja": "依存性を機序として解釈する前に、系統による交絡を評価できる。",
+    "en": "Quantifies lineage confounding before mechanistic interpretation."
+  },
+  "verification": {
+    "ja": "株・施設の分離を検査。遺伝子の候補選定に検証スコアを使わず、置換は系統を保存し、固定乱数種42で再現する。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "Audit disjoint cells and laboratories. Select genes without validation scores. Reproduce permutations within lineage with seed 42. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

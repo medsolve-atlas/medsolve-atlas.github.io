@@ -1,0 +1,83 @@
+{
+  "id": "MS-E001",
+  "verificationCode": "docs/check-audiograms.py",
+  "type": "A",
+  "origin": "project",
+  "difficulty": "intermediate",
+  "status": "SUBMITTED",
+  "checked": "2026-12-08",
+  "history": [
+    {
+      "event_id": "sub-8445b2215f455e4db291b16e1070f6a1",
+      "date": "2026-12-08",
+      "kind": "submission",
+      "title": {
+        "ja": "欠測を許す10標準聴力図の識別には最少5周波数 / Five frequencies distinguish the ten reference templates",
+        "en": "欠測を許す10標準聴力図の識別には最少5周波数 / Five frequencies distinguish the ten reference templates"
+      }
+    }
+  ],
+  "title": {
+    "ja": "標準聴力図を識別できる最少の測定周波数",
+    "en": "Fewest frequencies that distinguish ten reference audiograms"
+  },
+  "disease": {
+    "ja": "難聴",
+    "en": "Hearing loss"
+  },
+  "field": {
+    "ja": "組合せ最適化",
+    "en": "Combinatorial optimization"
+  },
+  "background": {
+    "ja": "装置評価に使う10種類の基準曲線が公開されている。どの周波数の組を残せば、測定誤差下でも曲線どうしを区別できるか。",
+    "en": "Ten reference curves characterize hearing-aid tests. Which sampled frequencies distinguish them under bounded error?"
+  },
+  "definition": {
+    "ja": "原著表2・4の10曲線と10周波数を固定する。各観測に±5 dBの独立な有界誤差を許し、選んだ1周波数の欠測位置が既知でも全曲線対を識別できる最小の集合Sを求める。不可能ならそれを証明する。",
+    "en": "Fix the ten curves and ten frequencies in Tables 2 and 4. Each retained threshold has bounded error ±5 dB. Find a minimum subset S guaranteeing separation after any one selected frequency is erased at a known position, or certify infeasibility."
+  },
+  "formula": "\\min_{S\\subseteq F}|S|\\quad \\text{s.t.}\\quad \\sum_{f\\in S}{\\bf1}\\{|a_{if}-a_{jf}|>10\\}\\ge2\\quad(i<j)",
+  "assumptions": {
+    "ja": "誤差の両端を含む。表の小数を正確に半整数として扱い、欠測は一つまで。患者由来の曲線を分類する課題ではない。",
+    "en": "Include both error endpoints. Treat table entries as exact half-integers. Allow at most one erasure. The universe is the tabulated templates."
+  },
+  "known": {
+    "ja": "BisgaardらがN1–N7とS1–S3およびその選定法を公表した。",
+    "en": "Bisgaard and colleagues published templates N1–N7 and S1–S3 and described their selection."
+  },
+  "gap": {
+    "ja": "指定した欠測と誤差モデルについて、このサイトで最適性の証明書はまだ採択されていない。",
+    "en": "No certificate for this specific erasure-and-noise design has been accepted here."
+  },
+  "criteria": {
+    "ja": "全45対に対する十分性と必要性を証明し、最小性を小さい集合の全列挙か同等の下界証明で示す。不可能時は全周波数でも破れる曲線対を示す。",
+    "en": "Prove the separation criterion for all 45 pairs and rule out every smaller set by exhaustive certificates or a lower bound. For infeasibility identify a pair that fails with all frequencies."
+  },
+  "metrics": {
+    "ja": "集合の要素数、45対中で制約を満たす対数、棄却した小集合数。",
+    "en": "Cardinality, number of passing pairs out of 45, number of rejected smaller subsets."
+  },
+  "verification": {
+    "ja": "第三者が2表の転記を突き合わせ、2倍した整数閾値で全1024部分集合を再走査する。論理条件の証明を別途査読する。",
+    "en": "Have an independent reader check both source tables and rescan all 1,024 subsets with doubled integer thresholds. Review the equivalence proof separately."
+  },
+  "importance": {
+    "ja": "測定の冗長性が欠測にどう影響するかを、有限の装置試験モデルで検証できる。",
+    "en": "Quantifies redundancy against missing measurements in a finite device-test model."
+  },
+  "sources": [
+    {
+      "title": "Bisgaard et al. Standard Audiograms for the IEC 60118-15 Measurement Procedure",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20724358/",
+      "doi": "10.1177/1084713810379609"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Bisgaard et al. (2010), Tables 2 and 4, published reference curves",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4111352/"
+    }
+  ],
+  "protocolUrl": "api/v1/protocols/MS-E001.json"
+}

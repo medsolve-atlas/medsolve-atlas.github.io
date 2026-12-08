@@ -1,0 +1,84 @@
+{
+  "id": "MS-P002",
+  "type": "B",
+  "origin": "literature",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "history": [],
+  "formula": "I=(\\Delta AL_{S,y}-\\Delta AL_{C,y})-(\\Delta AL_{S,o}-\\Delta AL_{C,o})",
+  "sources": [
+    {
+      "title": "Rebound Effects After Cessation of Myopia-Control Interventions: A Systematic Review",
+      "url": "https://doi.org/10.3390/vision10050105",
+      "doi": "10.3390/vision10050105"
+    },
+    {
+      "title": "Three-Year LAMP Study: Continued Versus Washout",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34627809/"
+    },
+    {
+      "title": "Year-4 results from the CHAMP phase 3 clinical trial",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13369339/"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "LAMP · continued versus washout study results",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34627809/"
+    },
+    {
+      "name": "CHAMP · year-four summary results",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13369339/"
+    }
+  ],
+  "verificationCode": "verification/clinical_priorities.py",
+  "disease": {
+    "ja": "小児近視",
+    "en": "Childhood myopia"
+  },
+  "field": {
+    "ja": "交互作用の識別",
+    "en": "Effect modification"
+  },
+  "title": {
+    "ja": "近視治療中止後の眼軸伸長は年齢によってどう変わるか",
+    "en": "Does age modify axial elongation after stopping myopia control?"
+  },
+  "background": {
+    "ja": "年齢別の反跳は最新の系統的レビューで定量評価されず、比較可能な中止後追跡が課題である。",
+    "en": "A systematic review identifies age-related rebound as unresolved across comparable follow-up periods."
+  },
+  "definition": {
+    "ja": "MedSolveでは低濃度アトロピンの中止群と継続群の12カ月眼軸変化を比較する。LAMPとCHAMPで共通する濃度・年齢層・対照を照合し、若年層と高年齢層の群間差の差を識別できるか調べる。",
+    "en": "Compare 12-month axial elongation after cessation versus continuation. Across LAMP and CHAMP, align concentration, age bands and comparators before testing identifiability of an age-by-cessation interaction."
+  },
+  "assumptions": {
+    "ja": "中止をS、継続をCとする。対象は中止時点以降の変化で、投与開始からの累積変化を混ぜない。",
+    "en": "S denotes cessation and C continuation. Use changes from the time of cessation and separate them from cumulative changes since initial treatment."
+  },
+  "known": {
+    "ja": "LAMPでは年齢との関連が報告され、CHAMPにも独立した中止後の集計がある。",
+    "en": "LAMP reports an age association and CHAMP independently reports a cessation period."
+  },
+  "gap": {
+    "ja": "年齢別かつ比較群別のセルが揃うとは限らず、集団平均の違いは年齢交互作用にならない。",
+    "en": "Published marginal averages may not identify the within-trial age interaction."
+  },
+  "criteria": {
+    "ja": "各試験の4セルと分母の所在を提示。完全ならIと不確実性を推定する。不完全なら同じ公開周辺平均に整合し異なるIを持つ二組の数学的例を示す。",
+    "en": "Locate all four cells and denominators per trial. Estimate I and uncertainty if identified, or construct two mathematical completions matching the reported margins with different I."
+  },
+  "metrics": {
+    "ja": "交互作用はmm単位。両試験で同じ定義が再現可能かを区別。",
+    "en": "Interaction in millimetres and cross-trial compatibility of definitions."
+  },
+  "importance": {
+    "ja": "治療終了の個別判断に使う前に、公開集計で年齢差を識別できる範囲を確認する。",
+    "en": "Establishes what the aggregate evidence can resolve about age dependence."
+  },
+  "verification": {
+    "ja": "第三者が年齢区分と起点を照合し、反例ならすべての既知周辺平均との一致を検算する。数値例は患者データと区別する。",
+    "en": "An independent extractor checks age bins and time origins, and verifies every published margin of a counterexample. Mathematical completions are labeled explicitly."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "title": {
+    "ja": "相関する前駆症状から推定できる発症リスクの限界",
+    "en": "Bounds on onset risk from dependent prodromal markers"
+  },
+  "disease": {
+    "ja": "パーキンソン病",
+    "en": "Parkinson’s disease"
+  },
+  "field": {
+    "ja": "確率・予測",
+    "en": "Probability and prediction"
+  },
+  "definition": {
+    "ja": "固定した予測期間内の発症 D と二値マーカー A,B を考える。罹患確率と D 別のマーカー周辺陽性率の5数から、両方が陽性となる人の発症確率の実現可能な全範囲を導け。",
+    "en": "For fixed-horizon onset D and binary markers A and B, derive the full attainable range of onset probability among double positives from prevalence and the four class-conditional marker marginals."
+  },
+  "assumptions": {
+    "ja": "罹患確率は0より大きく1未満。与えた率は正確。分母が0の分布は条件付き確率の定義域外。",
+    "en": "Prevalence strictly between zero and one, exact input rates. Distributions with zero conditioning mass are outside the estimand."
+  },
+  "known": {
+    "ja": "MDS基準は前駆期マーカーの尤度比を統合している。",
+    "en": "MDS research criteria integrate likelihood ratios of prodromal markers."
+  },
+  "gap": {
+    "ja": "周辺度数が同じで依存性だけが異なるモデルの識別限界を導く。",
+    "en": "Determine the identification limits among models with the same marginals and different dependence."
+  },
+  "criteria": {
+    "ja": "非空条件、退化境界、端点の達成可能性を含む証明と、条件付き独立の計算が外れる明示例を独立査読する。",
+    "en": "Independent review of the proof covering existence, degenerate boundaries and attainable endpoints, with an example where conditional independence misestimates risk."
+  },
+  "metrics": {
+    "ja": "実現可能な2×2×2表と境界の完全一致。",
+    "en": "Exact match to feasible 2×2×2 tables."
+  },
+  "importance": {
+    "ja": "複数指標から得られる確実性の過大評価を検討できる。個人診断への適用は対象外。",
+    "en": "Quantifies possible overconfidence from combining markers; intended for methodology."
+  },
+  "verification": {
+    "ja": "両クラスの周辺率について0、1/4、1/2、3/4、1を含む格子の端点を列挙し、ゼロ分母を扱う。",
+    "en": "Enumerate extremal tables over a marginal-rate grid including 0, 1/4, 1/2, 3/4 and 1 in both classes. Handle zero conditioning mass."
+  },
+  "id": "MS-N004",
+  "type": "A",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "前駆期の所見を組み合わせる際、その条件付き依存性が不明な場合がある。",
+    "en": "Dependence between prodromal markers can be unknown when combining evidence."
+  },
+  "formula": "P(D=1\\mid A=B=1)",
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Update of the MDS research criteria for prodromal Parkinson’s disease",
+      "url": "https://doi.org/10.1002/mds.27802",
+      "doi": "10.1002/mds.27802"
+    },
+    {
+      "title": "Risk and predictors of dementia and parkinsonism in idiopathic REM sleep behaviour disorder: a multicentre study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391615/"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

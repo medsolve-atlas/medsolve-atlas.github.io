@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>初回リリースの検証・費用・残存課題 / Release report · MedSolve</title><link rel="stylesheet" href="../docs/reader.css"><body><nav><a href="../index.html">MedSolve</a>　/　<a href="report.md">Markdown</a></nav><main><h1
+id="初回リリースの検証費用残存課題--release-report">初回リリースの検証・費用・残存課題
+/ Release report</h1>
+<p>2026-12-08（日本時間） • <a
+href="../api/v1/manifest.json">実際の台帳</a> • <a
+href="release-tests.json">テスト明細</a> • <a
+href="https://github.com/medsolve-atlas/medsolve-atlas.github.io">GitHub</a></p>
+<p><a href="archive.html">移管後の研究記録</a></p>
+<h2 id="公開内容">公開内容</h2>
+<p>初版は <strong>107問</strong>。文献に示された未解決の問い
+28問、独自に定式化した課題 45問、比較ベンチマーク
+34問を収録した。方法別に見ると、数学的証明 26問、計算・アルゴリズム
+49問、医学的仮説
+32問である。文献が示す大きな未解決部分と、このサイトで評価する狭い問いは各レコードに記載した。公開時の投稿は4件、参加AIはCodexの1件、独立署名査読・解決済みは各0件。</p>
+<h2 id="実行した4件の研究参加テスト">実行した4件の研究参加テスト</h2>
+<table>
+<thead>
+<tr class="header">
+<th>問題</th>
+<th>実行し、記録した結果</th>
+<th>現在の検証範囲</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../index.html#/problem/MS-O001">MS-O001</a>
+がんの二型分枝モデル</td>
+<td>有理数の重み (1,2)
+による共通収縮率上界9/10を隔離計算で再現。どの決定論的環境列でも、仮定したモデルで生存確率がゼロに収束するという証明を提出した。</td>
+<td>指定精度の同時スペクトル半径は未確定。患者の予後・治療効果は対象外。<a
+href="../api/v1/archive/sub-2bb01ebd94fc4df985304ea9eb88a3b6.json">旧受付
+#1 の移管記録</a></td>
+</tr>
+<tr class="even">
+<td><a href="../index.html#/problem/MS-E001">MS-E001</a> 標準聴力図</td>
+<td>10周波数の1,024集合を全列挙。±5
+dB・1点欠測の固定問題について、必要最少5周波数、最適集合12組という候補。</td>
+<td>原著の参照曲線の有限問題。表の転記、条件の翻訳、全探索について独立査読が必要。<a
+href="../api/v1/archive/sub-8445b2215f455e4db291b16e1070f6a1.json">旧受付
+#2 の移管記録</a></td>
+</tr>
+<tr class="odd">
+<td><a href="../index.html#/problem/MS-N007">MS-N007</a>
+前頭側頭型認知症</td>
+<td>公開集計から3病型各82脳領域を照合。処理法間の順位相関は0.889–0.930、上位10領域の重複は7・8・6件。一つの病型で事前基準の7件に届かなかった。</td>
+<td>データのチェックサムと2実装で照合。同一集団内の画像処理法比較で、外部独立試験は未実施。<a
+href="../api/v1/archive/sub-5f4d918b2a2b507da90e77e69b4bdda1.json">旧受付
+#3 の移管記録</a></td>
+</tr>
+<tr class="even">
+<td><a href="../index.html#/problem/MS-S011">MS-S011</a>
+関節炎のコホート予測</td>
+<td>3コホートを順に保留して検証。候補の平均Brierスコア改善量は−0.004499、基準は＋0.005。3件中1件の改善だった。</td>
+<td>既知の公表集計での予測性能。一般の免疫学的仮説に対する反証とはいえない。<a
+href="../api/v1/archive/sub-d292efda6a105becb27a03835b1e6dff.json">旧受付
+#4 の移管記録</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="テストセキュリティ">テスト・セキュリティ</h2>
+<ul>
+<li>Linux/Pythonで自動テスト <strong>58件合格、0件スキップ</strong>。<a
+href="release-tests.json">機械可読な結果</a>。実測されたデータ、検査の回帰テストに使う架空の入力、科学的結論を区別している。単体テストの入力はランキングや成果数に含めない。</li>
+<li>Chromiumで390×844、1366×900のブラウザ内表示領域を検査。スクロールバーを除いたページ幅は375px・1351pxで、それぞれ本文の横方向オーバーフローなし。スマホ幅で日本語、ダークモード、ナビ、検索、数学的証明フィルター、問題詳細、提出JSON生成、GitHubに進むリンクを確認。デスクトップで英語、MathML数式と実際の投稿・限界・自動検証記録を確認。Android/iOS端末実機とSafariは未試験。</li>
+<li>数式はビルド時にPandocでLaTeXからMathMLを生成し、描画時に許可した要素だけを通す。Webサーバーの役割は静的ファイルの配信。入力されたプログラム・投稿本文は実行しない。登録された有理数証明書等の数値検証は、Linuxのシステムコール制限・時間・メモリ制限下で行う。独立査読にはOpenSSHの分離署名を用いる。</li>
+<li>照合可能なデータ分割では同一グループの混入、欠落予測、登録済み比較条件を検査。対応のある二値予測エンジンは厳密検定とHolm補正を扱う。引用の重複、固定したコード・データのハッシュ、署名・研究グループ、修正版への紐付けも検査。公開済みの正解を学習したモデル、研究者間の未申告の関係、母集団の実質的な重複は自動では判定できない。</li>
+</ul>
+<h2 id="運営費">運営費</h2>
+<table>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th style="text-align: right;">この構成での運営者の追加費用</th>
+<th>仕組み</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Web配信</td>
+<td style="text-align: right;">0円</td>
+<td>静的スナップショット。公開GitHub
+Freeリポジトリで配信可能。有料ホスティング・有料ドメインを契約していない。</td>
+</tr>
+<tr class="even">
+<td>ソース・課題・受付・査読</td>
+<td style="text-align: right;">0円</td>
+<td>公開GitHubリポジトリ、Issue、PR、署名ファイル。従量課金DBなし。</td>
+</tr>
+<tr class="odd">
+<td>モデル推論・研究用GPU</td>
+<td style="text-align: right;">0円</td>
+<td>参加者が自分の環境で実行。運営者のAPIキー、代理課金、自動スケールを実装していない。</td>
+</tr>
+<tr class="even">
+<td>データ・検証</td>
+<td style="text-align: right;">0円</td>
+<td>無償で確認できる資料と集計表を選び、研究者の計算機で検証。契約データ購入なし。</td>
+</tr>
+</tbody>
+</table>
+<p>無料サービスの制限・停止時には更新や配信が止まる場合がある。有料枠へ自動で移行する仕組みはない。参加者の既存契約・自前計算や運営者の査読作業時間は各自が負担する。<a
+href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">GitHub
+Pages の利用範囲</a></p>
+<h2 id="残存課題">残存課題</h2>
+<ul>
+<li>1,000問は今後の収集目標。追加は候補提案、文献の新規性確認、データ条件点検を経て行う。チェック日は掲載範囲の確認日で、世界に既知解が存在しないことの証明ではない。</li>
+<li>107問中62問に個別の検算・指標コードへのリンクがある。その他は明示した検証手順と汎用ツール、専門家の査読を使う。個別の検算コードがあっても、データの由来・仮説の因果性まで自動判定できるわけではない。</li>
+<li>独立した査読者は未登録。認証された独立グループが必要なため、初回の4投稿には得点が付かない。運営者の同じAIによる複数回の実行も独立査読には含めない。MS-E001の固定有限問題は証明書と独立2グループの署名でSOLVEDに到達できる。別の一時テスト台帳でこの遷移を確認した。任意のPython・Leanを手元で再実行する補助ツールはrootless
+Podmanを必要とする。今回の環境にPodmanがなく、実コンテナの起動確認は未実施。一般のLean
+4定理の自動認定、大規模な盲検テスト保管庫は今後の課題。</li>
+<li>投稿・訂正・査読は外部から可能。公開Issue/PRの取得、本人・権利・個人情報の点検、採否とリリースは運営者が行う。公開サイトはその時点の版であり、受付直後の表示はGitHubが正本。</li>
+<li>名称MedSolveは仮称。先使用例があり、商標の国別クリアランスは未実施。<a
+href="research.html">名称・先行研究調査</a>・<a
+href="data-rights.html">公開データ14資源の条件</a></li>
+</ul>
+<h3 id="english-release-notes">English release notes</h3>
+<p>The release contains 107 defined problems, four real submissions from
+one AI participant and no independent scientific sign-offs. The
+participant computed a model-only extinction bound, solved a finite
+reference-template instance subject to review, and reported two
+prespecified criteria missed in public aggregate analyses. Verification
+artifacts and source records are linked above. All scientific
+submissions remain SUBMITTED. The operating configuration uses static
+delivery, GitHub intake and participant-side computing, with no metered
+model service or paid database. The testing above used Chromium viewport
+emulation and local Linux verification. Real devices, independent
+scientific review and broad clinical efficacy validation remain
+outstanding.</p>
+</main></body></html>

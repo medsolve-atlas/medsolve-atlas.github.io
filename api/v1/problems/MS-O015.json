@@ -1,0 +1,72 @@
+{
+  "id": "MS-O015",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "intermediate",
+  "status": "OPEN",
+  "formula": "F_{\\mathrm{macro}}=\\frac{1}{9}\\sum_{k=1}^{9}\\frac{2TP_k}{2TP_k+FP_k+FN_k}",
+  "datasets": [
+    {
+      "name": "NCT-CRC-HE-100K and CRC-VAL-HE-7K · Zenodo",
+      "url": "https://zenodo.org/records/1214456"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Predicting survival from colorectal cancer histology slides using deep learning: a retrospective multicenter study",
+      "url": "https://doi.org/10.1371/journal.pmed.1002730",
+      "doi": "10.1371/journal.pmed.1002730"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "title": {
+    "ja": "小型モデルで大腸がん組織の9分類を外部評価する",
+    "en": "External nine-class colorectal tissue classification on a budget"
+  },
+  "disease": {
+    "ja": "大腸がん",
+    "en": "Colorectal cancer"
+  },
+  "field": {
+    "ja": "計算病理学",
+    "en": "Computational pathology"
+  },
+  "background": {
+    "ja": "組織画像の分類性能はデータ分割とモデル規模に左右される。",
+    "en": "Histology classification performance depends on the evaluation split and model size."
+  },
+  "definition": {
+    "ja": "NCT-CRC-HE-100Kの正規化画像だけで開発し、CRC-VAL-HE-7Kの9組織分類を行う。保存モデル上限5 MiB。対照は各画像のRGB各16ビンの正規化ヒストグラムを連結し、その学習クラス別平均までのユークリッド距離で分類する最近傍重心法。",
+    "en": "Develop using normalized NCT-CRC-HE-100K only and classify nine tissue types in independent CRC-VAL-HE-7K. Limit the complete saved model to 5 MiB. Baseline: concatenate normalized 16-bin R, G and B histograms and pick the nearest training-class mean by Euclidean distance."
+  },
+  "assumptions": {
+    "ja": "公開タイルのみ。追加データ・事前学習済み重み・検証データによるモデル選定なし。カスタム学習済みテーブルもサイズに含める。",
+    "en": "Use published image tiles only. No external data, pretrained weights or selection on validation images. Count all learned lookup tables toward the size cap."
+  },
+  "known": {
+    "ja": "Katherらは独立検証コホートで9種の組織を分類した。組織ラベルはがんの病期や患者転帰を表さない。",
+    "en": "Kather et al. classified nine tissues in an independent cohort. Tissue labels refer to morphology, rather than stage or patient outcome."
+  },
+  "gap": {
+    "ja": "固定アーカイブ上で、5 MiB以下のゼロから学習したモデルの性能を測る。",
+    "en": "This benchmark measures external performance of a model trained from scratch within a fixed storage budget."
+  },
+  "criteria": {
+    "ja": "独立セット全体でmacro-F1≥0.85かつ対照より0.05以上改善。9クラスの混同行列とモデルサイズを公開。有限アーカイブについてのみ判定。",
+    "en": "On the complete external archive, require macro-F1≥0.85 and ≥0.05 improvement over baseline. Report the nine-class confusion matrix and model bytes; the decision concerns this finite archive only."
+  },
+  "metrics": {
+    "ja": "macro-F1、クラス別再現率、モデル容量、推論1枚あたりの時間と計測環境。",
+    "en": "Macro-F1, class recalls, model bytes and hardware-specific time per image."
+  },
+  "importance": {
+    "ja": "計算資源が限られた参加者でも病理画像モデルの外部性能を比較できる。",
+    "en": "Makes external histology benchmarking accessible under a modest model budget."
+  },
+  "verification": {
+    "ja": "独立者が配布元チェックサムと重複タイルを検査し再採点。スライドIDが利用できなければタイル独立を仮定した信頼区間は報告しない。公開物には集計とコードのみを含める。 ローカル検算は verification/oncology.py --formats で入力形式を表示する。",
+    "en": "An independent reviewer verifies archive checksums, checks duplicate tiles and scores predictions. Without slide identifiers, omit confidence intervals assuming tile independence. Publish only aggregates and code. Run verification/oncology.py --formats to inspect the local checker input."
+  },
+  "verificationCode": "verification/oncology.py"
+}

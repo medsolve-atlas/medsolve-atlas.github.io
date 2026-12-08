@@ -1,0 +1,81 @@
+{
+  "title": {
+    "ja": "領域別萎縮と細胞分布の相関から効果の符号を特定できる条件",
+    "en": "When can an atrophy–cell correlation identify the sign of an effect?"
+  },
+  "disease": {
+    "ja": "神経変性疾患",
+    "en": "Neurodegenerative disorders"
+  },
+  "field": {
+    "ja": "因果推論",
+    "en": "Causal inference"
+  },
+  "definition": {
+    "ja": "標準化した領域別細胞量Xと障害指標Yの相関rは既知。構造式Y=bX+Eで相関Corr(X,E)の絶対値≤ηを仮定し、bの鋭い識別集合と符号が確定する条件を求めよ。",
+    "en": "Given the observed correlation r between standardized cell abundance X and damage Y across regions, in the structural equation Y=bX+E with |Corr(X,E)|≤η, derive the sharp identified set of b and conditions for its sign to be fixed."
+  },
+  "assumptions": {
+    "ja": "−1<r<1、0≤η<1、分散は有限正。構造式とηは感度分析の仮定。空間標本の独立性は証明の条件に含めない。",
+    "en": "−1<r<1, 0≤η<1 and finite positive variance. The structural equation and η are sensitivity assumptions; the identification proof does not require spatially independent samples."
+  },
+  "known": {
+    "ja": "組織障害地図と細胞量の関連が報告され、交絡への感度分析には一般的な枠組みがある。",
+    "en": "Cell abundance has been linked to tissue damage maps, and general regression sensitivity frameworks exist."
+  },
+  "gap": {
+    "ja": "明示した感度制約のもとで、観測された関連に整合する構造係数の範囲を与える。",
+    "en": "Give the range of structural coefficients compatible with the observed association under the specified sensitivity constraint."
+  },
+  "criteria": {
+    "ja": "全候補値に対する必要十分条件、端点を実現する分布、η=0とr=0を含む証明を独立査読。",
+    "en": "Review necessary and sufficient conditions, endpoint distributions, and a proof covering η=0 and r=0."
+  },
+  "metrics": {
+    "ja": "解析的な境界、数値的な共分散行列による検算。",
+    "en": "Analytic bounds with independent covariance-matrix checks."
+  },
+  "importance": {
+    "ja": "単一の関連から神経細胞死の原因を断定できる範囲を明示する。",
+    "en": "Shows what assumptions would be needed to interpret one association mechanistically."
+  },
+  "verification": {
+    "ja": "経験マップは応用例に限る。査読者は標準化と誤差分散、端点の鋭さを確認し、モデルの証明を生物学的因果検証として扱わない。",
+    "en": "The empirical maps are optional illustrations. Audit standardization, residual variance and endpoint sharpness. The theorem establishes a model property."
+  },
+  "id": "MS-N014",
+  "type": "A",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "脳領域間の共変動には、疾患以外の空間勾配や組成差も寄与しうる。",
+    "en": "Spatial gradients and compositional differences can contribute to regional covariation in neurodegeneration."
+  },
+  "formula": "Y=bX+E,\\quad |\\operatorname{Corr}(X,E)|\\le\\eta",
+  "datasets": [
+    {
+      "name": "neuropm-lab/cellmaps · regional cell abundance estimates",
+      "url": "https://github.com/neuropm-lab/cellmaps"
+    },
+    {
+      "name": "NeuroVault 1818 · group atrophy contrasts",
+      "url": "https://neurovault.org/collections/1818/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Distinctive whole-brain cell types predict tissue damage patterns in thirteen neurodegenerative conditions",
+      "url": "https://doi.org/10.7554/eLife.89368",
+      "doi": "10.7554/eLife.89368"
+    },
+    {
+      "title": "Making Sense of Sensitivity: Extending Omitted Variable Bias",
+      "url": "https://doi.org/10.1111/rssb.12348",
+      "doi": "10.1111/rssb.12348"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

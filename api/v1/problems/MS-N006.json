@@ -1,0 +1,77 @@
+{
+  "title": {
+    "ja": "細胞集団の変化と細胞内発現変化の分解限界",
+    "en": "Limits of separating cellular composition from expression change"
+  },
+  "disease": {
+    "ja": "老化・細胞老化",
+    "en": "Aging and cellular senescence"
+  },
+  "field": {
+    "ja": "混合モデル",
+    "en": "Mixture models"
+  },
+  "definition": {
+    "ja": "2つの年齢群、2細胞型、1遺伝子を考える。群ごとの混合平均と細胞型1の割合の既知の区間から、若齢時の混合比を基準にした細胞内変化成分の最も狭い範囲を導け。",
+    "en": "For two ages, two cell types and one gene, observe bulk means and an interval for the type-1 proportion at each age. Derive sharp bounds on the within-type change component standardized to the younger composition."
+  },
+  "assumptions": {
+    "ja": "細胞型あたりの平均発現 u,v は既知範囲[0,1]。pの閉区間は[0,1]の部分集合。計測の重みは細胞比率に一致する理想化。",
+    "en": "Type-specific means u,v belong to known [0,1]. Closed proportion intervals lie in [0,1]. Measurement weights equal cell proportions in this idealization."
+  },
+  "known": {
+    "ja": "マウスの臓器データでは加齢による細胞組成および細胞型別発現の変化が報告された。",
+    "en": "Mouse tissue atlases report both composition shifts and cell-type-specific changes with age."
+  },
+  "gap": {
+    "ja": "区間しか分からない場合に細胞内変化の符号が決まる条件を明示する。",
+    "en": "Determine when interval information is sufficient to identify the sign of within-type change."
+  },
+  "criteria": {
+    "ja": "境界と端点を達成する構成、p=0,1への対応、符号が同定できる条件を査読する。",
+    "en": "Review sharp bounds with endpoint witnesses, treatment of p=0 and 1, and conditions for sign identification."
+  },
+  "metrics": {
+    "ja": "理論境界と独立の区間最適化の一致。",
+    "en": "Agreement of the analytic bounds with independent interval optimization."
+  },
+  "importance": {
+    "ja": "老化のバルク転写データの解釈限界を示す。",
+    "en": "Clarifies interpretation limits of bulk aging transcriptomics."
+  },
+  "verification": {
+    "ja": "経験データは不要。区間が一点の場合、群平均が0または1の場合を含めて反例探索と一般証明を照合する。",
+    "en": "No empirical records needed. Review the proof against point-valued intervals and bulk means at zero and one."
+  },
+  "id": "MS-N006",
+  "type": "A",
+  "origin": "project",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "組織の発現量は細胞型の構成比と各細胞の発現量の両方で変わる。",
+    "en": "Bulk expression may change through shifts in cell composition or within-cell-type expression."
+  },
+  "formula": "m_a=p_a u_a+(1-p_a)v_a,\\quad W=p_0(u_1-u_0)+(1-p_0)(v_1-v_0)",
+  "datasets": [
+    {
+      "name": "GSE132042",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132042"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ageing hallmarks exhibit organ-specific temporal signatures",
+      "url": "https://doi.org/10.1038/s41586-020-2499-y",
+      "doi": "10.1038/s41586-020-2499-y"
+    },
+    {
+      "title": "A single-cell transcriptomic atlas characterizes ageing tissues in the mouse",
+      "url": "https://doi.org/10.1038/s41586-020-2496-1",
+      "doi": "10.1038/s41586-020-2496-1"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "verificationCode": "api/verification.md"
+}

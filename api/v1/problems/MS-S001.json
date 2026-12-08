@@ -1,0 +1,76 @@
+{
+  "id": "MS-S001",
+  "type": "B",
+  "origin": "benchmark",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-08",
+  "formula": "\\mathrm{RMSE}=\\sqrt{\\frac{1}{n}\\sum_i(\\widehat\\beta_i-\\beta_i^{UKB})^2}",
+  "history": [],
+  "datasets": [
+    {
+      "name": "DIAGRAM 2018b — no-UKB and UKB-only aggregate summary files",
+      "url": "https://www.diagram-consortium.org/downloads.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fine-mapping type 2 diabetes loci to single-variant resolution using high-density imputation and islet-specific epigenome maps",
+      "url": "https://doi.org/10.1038/s41588-018-0241-6",
+      "doi": "10.1038/s41588-018-0241-6"
+    },
+    {
+      "title": "DIAGRAM 2018b readme",
+      "url": "https://www.diagram-consortium.org/downloads/Mahajan.et.al.2018b.European.GWAS.readme.v2.pdf"
+    }
+  ],
+  "title": {
+    "ja": "糖尿病GWASの効果量を別コホートで予測する",
+    "en": "Can effect-size shrinkage improve replication of diabetes associations?"
+  },
+  "disease": {
+    "ja": "2型糖尿病",
+    "en": "Type 2 diabetes"
+  },
+  "field": {
+    "ja": "統計遺伝学",
+    "en": "Statistical genetics"
+  },
+  "background": {
+    "ja": "発見研究の大きな推定効果は、独立標本では小さくなることがある。",
+    "en": "Large effect estimates in discovery studies can shrink in an independent sample."
+  },
+  "definition": {
+    "ja": "DIAGRAM 2018bのBMI未調整・UK Biobank除外ファイルで選んだ変異について、UK Biobank単独の対数オッズ比を予測する。常染色体を物理的位置で1 Mbの固定区間に分け、各区間の最小P値（同点は位置順、P<5×10⁻⁸）を採用。奇数染色体で調整し偶数を一度だけ採点する。",
+    "en": "Predict UK Biobank-only log odds ratios at loci selected in the BMI-unadjusted 2018b DIAGRAM analysis excluding UK Biobank. In each 1 Mb autosomal bin take the lowest P value below 5×10⁻⁸, breaking ties by position. Tune on odd chromosomes; score even chromosomes once."
+  },
+  "assumptions": {
+    "ja": "GRCh37座標を0起点の区間に変換し、二アレルSNVを効果アレルに統一。A/T、C/G、重複、欠損は除外。両標本の重複を研究記録で監査する。",
+    "en": "Bin zero-based GRCh37 positions; align effect alleles of biallelic SNVs. Drop palindromic, duplicate and missing entries. Audit cohort membership for overlap."
+  },
+  "known": {
+    "ja": "原著とREADMEは欧州系の発見データ、UKB単独、UKB除外の各ファイルを区別している。",
+    "en": "The study and release documentation distinguish the UKB-only and non-UKB European-ancestry samples."
+  },
+  "gap": {
+    "ja": "指定した固定区間・独立標本で、縮小推定の誤差改善幅は未採点。",
+    "en": "The gain under this fixed-bin, separate-sample protocol has not been scored here."
+  },
+  "criteria": {
+    "ja": "発見効果そのままの予測と比べRMSEを5%以上減らす。偶数染色体単位の対応付きブートストラップ（10,000回、seed 42）で相対改善の95%下限が0を超える。適格な標的が20個未満なら判定保留。",
+    "en": "Reduce RMSE by at least 5% versus the discovery estimate, with a positive 95% lower bound on relative improvement in 10,000 paired chromosome bootstrap draws (seed 42). Withhold adjudication if fewer than 20 targets qualify."
+  },
+  "metrics": {
+    "ja": "UKB対数オッズ比の非加重RMSEと対象変異数。",
+    "en": "Unweighted log-odds RMSE against UKB and number of eligible variants."
+  },
+  "importance": {
+    "ja": "外部再現性の評価であり、個人の糖尿病リスクを判定しない。",
+    "en": "Quantifies external replication of statistical associations."
+  },
+  "verification": {
+    "ja": "原ファイルは配布元の利用条件に同意して手元で取得。選択・整列・除外ログ、ハッシュ、予測を照合し、査読者が偶数染色体で再計算する。",
+    "en": "Obtain aggregate releases under provider terms. A reviewer checks hashes, filtering and alignment logs and recomputes the frozen even-chromosome predictions."
+  },
+  "verificationCode": "api/systems_metrics.py"
+}

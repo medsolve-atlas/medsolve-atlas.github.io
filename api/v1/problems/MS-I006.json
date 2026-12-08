@@ -1,0 +1,82 @@
+{
+  "title": {
+    "ja": "疎な角度で撮ったCTの微小構造を別の数値ファントムで復元する",
+    "en": "Recovering fine CT structure from sparse views on a separate mathematical phantom"
+  },
+  "disease": {
+    "ja": "疾患横断・CT",
+    "en": "Cross-disease CT"
+  },
+  "field": {
+    "ja": "断層再構成",
+    "en": "Tomographic reconstruction"
+  },
+  "definition": {
+    "ja": "TomoPhantomの公開2D解析モデルで開発し、独立なFORBILD中央断面（耳と分解能パターンを含む）で固定評価。256×256の25.6 cm正方格子、512等間隔検出器で中心36.4 cmを覆い、[0,π)の60等間隔平行ビームの無雑音線積分を使用。",
+    "en": "Develop on TomoPhantom’s analytic 2D models; lock the algorithm before evaluating the FORBILD central slice including ear and resolution pattern. Use a 256×256, 25.6 cm square grid, 512 uniform detector bins spanning 36.4 cm and 60 equispaced noiseless parallel-beam angles on [0,π)."
+  },
+  "assumptions": {
+    "ja": "物体自体は幾何学的定義。投影は連続物体の解析式、画素正解は8×8サブピクセル平均。試験物体の定義を推定器へ渡さない。",
+    "en": "Geometric objects only. Use analytic projections of the continuous object and an 8×8 subpixel average for voxel truth. The test geometry is unavailable to the estimator."
+  },
+  "known": {
+    "ja": "FORBILDには中央断面のシミュレーションツールと細部構造、TomoPhantomには別系統の解析モデルがある。",
+    "en": "FORBILD provides central-slice simulation tools and fine structures; TomoPhantom provides separate analytical models."
+  },
+  "gap": {
+    "ja": "疎投影における再構成誤差を、低密度組織と高周波領域の両方で固定基準と比較する。",
+    "en": "Compare sparse-view reconstruction against a fixed baseline for full-image and fine-detail errors."
+  },
+  "criteria": {
+    "ja": "全FOVおよび耳・分解能パターンの事前固定外接矩形の和集合の双方で、Ram–Lakフィルタ逆投影よりNRMSEを10%以上減らす。評価マスクは参照形状から独立査読者が固定。",
+    "en": "Reduce NRMSE by at least 10% versus Ram–Lak filtered backprojection over both the full FOV and the union of fixed bounding boxes of ear and resolution objects. An independent reviewer locks masks from the reference definitions."
+  },
+  "metrics": {
+    "ja": "二つのマスク別NRMSE、画素サイズ、FOV、投影の規格化。",
+    "en": "NRMSE for both masks, pixel size, FOV and projection normalization."
+  },
+  "importance": {
+    "ja": "限られた投影角数から得た画像の画質を、患者被ばくを伴わずに比較する。",
+    "en": "Compares sparse-view CT image quality without patient exposure."
+  },
+  "verification": {
+    "ja": "正解を生成する実装と再構成側の離散作用素は別にし、直接実装のハッシュ・入力仕様を保存。公開ファントムなので既知正解への過適合を査読で点検。",
+    "en": "Separate the continuous truth generator from the reconstruction operator, and pin implementations and inputs. Review for overfitting because the ground truth is public."
+  },
+  "id": "MS-I006",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "background": {
+    "ja": "投影角度が少ないと、滑らかに見える像でも細かな構造は失われる。数式から構成した物体を使えば正解が既知である。",
+    "en": "Sparse projections can erase fine structures while producing smooth-looking images. Mathematical objects provide known reference geometry."
+  },
+  "formula": "E_M=\\|M(\\hat x-x)\\|_2/\\|Mx\\|_2",
+  "datasets": [
+    {
+      "name": "TomoPhantom · analytic model library",
+      "url": "https://github.com/TomographicImaging/TomoPhantom"
+    },
+    {
+      "name": "FORBILD · model and geometry reference",
+      "url": "https://odl.readthedocs.io/generated/odl.core.phantom.transmission.forbild.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Simulation tools for two-dimensional experiments in x-ray computed tomography using the FORBILD head phantom",
+      "url": "https://doi.org/10.1088/0031-9155/57/13/N237",
+      "doi": "10.1088/0031-9155/57/13/N237"
+    },
+    {
+      "title": "TomoPhantom, a software package to generate 2D–4D analytical phantoms for CT image reconstruction algorithm benchmarks",
+      "url": "https://doi.org/10.1016/j.softx.2018.05.003",
+      "doi": "10.1016/j.softx.2018.05.003"
+    }
+  ],
+  "checked": "2026-12-08",
+  "history": [],
+  "referenceCode": "references/phantom_metrics.py",
+  "verificationCode": "references/phantom_metrics.py"
+}
