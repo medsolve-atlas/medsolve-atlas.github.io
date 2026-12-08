@@ -1,0 +1,88 @@
+{
+  "id": "MS-I1026",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "title": {
+    "ja": "肝臓CTで血管と腫瘍を区分できるか",
+    "en": "Distinguishing intrahepatic vessels and tumors on liver CT"
+  },
+  "disease": {
+    "ja": "肝血管・肝腫瘍",
+    "en": "Hepatic vessels and tumors"
+  },
+  "field": {
+    "ja": "医用画像セグメンテーション",
+    "en": "Medical image segmentation"
+  },
+  "checked": "2026-12-09",
+  "history": [],
+  "verificationCode": "api/imaging_metrics.py",
+  "background": {
+    "ja": "Medical Segmentation Decathlonは門脈相CTの肝血管・腫瘍の匿名化済み画像と訓練用輪郭を公開した。",
+    "en": "The Medical Segmentation Decathlon supplies de-identified scans and labeled training cases for hepatic vessel and tumor labels in portal-venous CT."
+  },
+  "definition": {
+    "ja": "Task08_HepaticVesselのラベル付き全症例から固定分割を作り、門脈相CTの肝血管・腫瘍を推定する。画像を使う候補法と、学習マスクを32³の相対座標で多数決した位置のみのアトラスを比較する。",
+    "en": "Predict hepatic vessel and tumor labels in portal-venous CT on a frozen partition of all labeled cases in Task08_HepaticVessel. Compare the submitted method to a position-only majority atlas built from training masks on a normalized 32-cubed grid."
+  },
+  "assumptions": {
+    "ja": "公開された匿名化済みNIfTIだけを各自の端末で使用し、CC BY-SA 4.0の帰属・継承条件に従う。外部モデル・追加画像を使わない。重複、同一人物の再撮像を点検し、独立性が不明なら症例単位の記述に限る。",
+    "en": "Use only the released de-identified NIfTI locally under CC BY-SA 4.0 attribution/share-alike terms. Exclude external weights and extra images. Audit repeated scans and duplicate cases. When patient independence is unknown, report case-level descriptive performance only."
+  },
+  "known": {
+    "ja": "元の競技は訓練画像と正解を公開したが、公式テストの正解は競技側が保持する。既報の順位との直接比較には使わない。",
+    "en": "The challenge released labeled training cases but withheld official test masks. Scores on this local holdout are not the original leaderboard scores."
+  },
+  "gap": {
+    "ja": "ラベル付き公開部を患者情報なしで再解析し、この条件で輪郭が画像情報からどれだけ改善するかを問う。",
+    "en": "Quantify the gain from image content over anatomy represented by relative coordinates on the registered holdout."
+  },
+  "criteria": {
+    "ja": "未使用テストにおける全前景クラス平均Diceを位置アトラスより0.02以上改善し、各クラスの値と件数を開示。事前登録と独立再実行を要する。別施設検証はこの判定の対象外。",
+    "en": "Preregister and improve foreground macro Dice by at least 0.02 over the positional atlas. Report every class score and support, with an independent rerun. The decision applies only to this internal holdout."
+  },
+  "metrics": {
+    "ja": "クラスごとに真値・予測の一方以上が存在する症例のDiceを平均し、両方空の組は除外する。全前景クラスを等重みとし、評価不能なクラスがあれば未判定。",
+    "en": "For each class average case Dice over cases with nonempty prediction or reference. Omit double-empty pairs. Weight foreground classes equally and declare the comparison unevaluable if any class lacks support."
+  },
+  "formula": "D_k=\\operatorname{mean}_{i:\\,|P_{ik}|+|G_{ik}|>0}\\frac{2|P_{ik}\\cap G_{ik}|}{|P_{ik}|+|G_{ik}|}",
+  "verification": {
+    "ja": "公式dataset.jsonの全訓練IDをSHA-256(task:ID)で整列し、先頭1/5をテスト、次の1/5を検証、残りを学習とする（端数切捨て）。実行コードは予測の欠落、ラベル範囲、座標変換も照合する。",
+    "en": "Order all labeled case IDs in dataset.json by SHA-256(task:ID). Assign floor(n/5) to test, the next floor(n/5) to validation and the rest to training. The scorer checks complete predictions, allowed labels and voxel-to-world alignment."
+  },
+  "importance": {
+    "ja": "門脈相CTの肝血管・腫瘍の重なりを位置の事前分布だけで得られる成績と比較できる。",
+    "en": "Separates the gain in delineating hepatic vessel and tumor labels in portal-venous CT from what a position prior can recover."
+  },
+  "datasets": [
+    {
+      "name": "MSD Task08_HepaticVessel · CC BY-SA 4.0 · MD5 641d79e80ec66453921d997fbf12a29c",
+      "url": "https://msd-for-monai.s3-us-west-2.amazonaws.com/Task08_HepaticVessel.tar"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Antonelli et al. · The Medical Segmentation Decathlon",
+      "url": "https://doi.org/10.1038/s41467-022-30695-9",
+      "doi": "10.1038/s41467-022-30695-9"
+    },
+    {
+      "title": "Simpson et al. · A large annotated medical image dataset for the development and evaluation of segmentation algorithms",
+      "url": "https://doi.org/10.48550/arXiv.1902.09063",
+      "doi": "10.48550/arXiv.1902.09063"
+    },
+    {
+      "title": "MONAI · archive URLs and checksums",
+      "url": "https://github.com/Project-MONAI/MONAI/blob/718e4befda6262aed0f1e2d41985b0a7edd8b011/monai/apps/datasets.py"
+    }
+  ],
+  "evaluation": {
+    "datasetKey": "Task08_HepaticVessel",
+    "foregroundClasses": 2,
+    "licence": "CC BY-SA 4.0",
+    "archiveMD5": "641d79e80ec66453921d997fbf12a29c",
+    "metric": "macro_foreground_dice"
+  }
+}

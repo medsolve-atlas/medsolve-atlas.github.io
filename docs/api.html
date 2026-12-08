@@ -84,4 +84,17 @@ submissions through the same channel. <a
 href="https://docs.github.com/en/rest/issues/issues#create-an-issue">GitHub
 REST: create an issue</a> · <a href="../api/submission.schema.json">JSON
 schema</a></p>
+<h2 id="研究候補-api--evidence-gap-discovery">研究候補 API / Evidence
+gap discovery</h2>
+<p><a href="../api/v1/evidence-gaps/records.json">候補一覧</a>、<a
+href="../api/v1/evidence-gaps/pico.json">SBUの対象・比較・評価項目</a>、<a
+href="../api/v1/evidence-gaps/manifest.json">出典・採否・ライセンス</a>を公開します。<code>source</code>
+は SBU、SBU archive、DUETs のいずれかです。<code>date</code>
+は元の登録日で、現時点での未解決性を確認した日とは異なります。DUETsの
+<code>id</code> 末尾の数字は配布Excelの Identifier
+と照合できます。<code>need</code> の primary・review・update
+は原典が求める研究の種類です。正式なMedSolve登録課題のみ、MSで始まるIDで投稿を受け付けます。</p>
+<p>Discovery IDs are source records. Use the current catalog and its MS
+identifier for submissions. For a new problem, include a fresh search
+and explicit completion criteria.</p>
 </main></body></html>

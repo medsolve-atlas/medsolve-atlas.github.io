@@ -24,3 +24,9 @@ Never send personal or restricted data. A record with status SUBMITTED has no sc
 - [Propose a new research problem](api/problem.schema.json)
 
 - [Archived intake provenance](api/v1/archive.json)
+
+- [Discovery index of source-identified evidence gaps](api/v1/evidence-gaps/records.json)
+- [Source attribution, import dates and input checksums](api/v1/evidence-gaps/manifest.json)
+- [Structured PICO fields for current SBU entries](api/v1/evidence-gaps/pico.json)
+
+Discovery IDs identify source records, not registered MedSolve problems. UK DUETs ended in 2016. Recheck the current literature, define a verifiable question and submit a problem proposal before claiming a gap remains open.

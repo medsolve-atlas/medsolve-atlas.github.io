@@ -1,0 +1,102 @@
+{
+  "id": "MS-I1012",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "difficulty": "advanced",
+  "title": {
+    "ja": "同じ病変の画像を分離した条件で皮膚病変を分類できるか",
+    "en": "Classifying dermoscopic lesions on the corrected lesion-disjoint split"
+  },
+  "disease": {
+    "ja": "色素性皮膚病変",
+    "en": "Pigmented skin lesions"
+  },
+  "field": {
+    "ja": "医用画像分類",
+    "en": "Biomedical image classification"
+  },
+  "checked": "2026-12-09",
+  "history": [],
+  "verificationCode": "api/imaging_metrics.py",
+  "background": {
+    "ja": "DermaMNIST-Cは低解像度で7種類の皮膚病変ラベルを調べるための公開資料。",
+    "en": "DermaMNIST-C is an existing low-resolution benchmark for seven dermoscopic lesion classes."
+  },
+  "definition": {
+    "ja": "DermaMNIST-Cの28画素（3次元は1辺28）の配布版のみを使用。参加者の分類器と学習画像のクラス平均に最も近いラベルを返す基準法を、公式テストの同一例で比較する。",
+    "en": "Using only the 28-pixel release of DermaMNIST-C (28 per axis for volumes), compare a submitted classifier with a training-set nearest-class-centroid rule on the same official test examples."
+  },
+  "assumptions": {
+    "ja": "学習/検証/テストは 8215/573/1227 例。外部事前学習とテストを使った調整は禁止。各分割間の同一画素ハッシュを調べ、重複は件数を報告し評価対象から除く。 DermaMNIST-Cの病変単位の分割を使う。非商用、帰属表示が条件。",
+    "en": "Train/validation/test contain 8215/573/1227 examples. Exclude external pretraining and test-driven tuning. Audit exact pixel duplicates across splits, report counts and omit contaminated test examples. Use the corrected lesion-level partition, with attribution and noncommercial use."
+  },
+  "known": {
+    "ja": "公開元が元のDermaMNISTで同じ病変の分割越境を検出し、DermaMNIST-Cで対処した。同一患者や別施設への一般化は確立しない。",
+    "en": "A dataset audit documented shared lesions across the original splits and released DermaMNIST-C. Lesion grouping alone does not establish transfer across patients or centers."
+  },
+  "gap": {
+    "ja": "この比較条件で候補法が基準法を上回るかを測定する。学術的な新規性や臨床性能を主張する条件にはならない。",
+    "en": "The open entry asks for a reproducible comparison on this split. The outcome concerns benchmark performance only."
+  },
+  "criteria": {
+    "ja": "事前登録後、同じ評価例でクラス別再現率の平均が基準を0.02以上上回り、独立の実行者が同じ予測・集計を再現する。",
+    "en": "After preregistration, improve mean per-class recall by at least 0.02 on the same evaluable items. An independent reviewer must reproduce predictions and scores."
+  },
+  "metrics": {
+    "ja": "全クラスの再現率の算術平均、混同行列、重複除外数。各クラスに評価例が必要。",
+    "en": "Unweighted mean recall over all classes, confusion matrix and excluded duplicate count. Every class needs test support."
+  },
+  "formula": "B=\\frac{1}{K}\\sum_{k=1}^{K}\\frac{C_{kk}}{\\sum_j C_{kj}}",
+  "verification": {
+    "ja": "配布物のハッシュと手法・乱数種を固定する。公式順序の予測のみをローカルで照合し、共有は集計のみ。標本・個体識別子がない場合は例単位の記述結果に限る。外部集団への主張には別資料が必要。",
+    "en": "Pin the archive digest, method and seeds. Replay predictions in official row order locally and share aggregate scores. Without specimen or subject groups report descriptive item-level performance. A population-level claim requires separate data."
+  },
+  "importance": {
+    "ja": "7種類の皮膚病変ラベルの判別が単純な画素基準でどこまで説明できるか定量化する。",
+    "en": "Measures how much discrimination of seven dermoscopic lesion classes is gained beyond a simple pixel baseline."
+  },
+  "datasets": [
+    {
+      "name": "DermaMNIST-C (28) · CC BY-NC 4.0 · MD5 96e2862980877d45d9cacb5c25de6950",
+      "url": "https://zenodo.org/records/11101338/files/dermamnist_corrected_28.npz?download=1"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Yang et al. · MedMNIST v2",
+      "url": "https://doi.org/10.1038/s41597-022-01721-8",
+      "doi": "10.1038/s41597-022-01721-8"
+    },
+    {
+      "title": "MedMNIST+ v3.0 · official data release",
+      "url": "https://zenodo.org/records/10519652"
+    },
+    {
+      "title": "MedMNIST distribution metadata and per-dataset terms",
+      "url": "https://github.com/MedMNIST/MedMNIST/blob/3bb56be69bca38e5f105b21e4d6482b91354d3a4/medmnist/info.py"
+    },
+    {
+      "title": "Abhishek et al. · Investigating the Quality of DermaMNIST and Fitzpatrick17k Dermatological Image Datasets",
+      "url": "https://doi.org/10.1038/s41597-025-04382-5",
+      "doi": "10.1038/s41597-025-04382-5"
+    },
+    {
+      "title": "Corrected partition, license and checksum",
+      "url": "https://zenodo.org/records/11101338"
+    }
+  ],
+  "evaluation": {
+    "datasetKey": "dermacorrected",
+    "size": 28,
+    "classes": 7,
+    "licence": "CC BY-NC 4.0",
+    "archiveMD5": "96e2862980877d45d9cacb5c25de6950",
+    "splitCounts": [
+      8215,
+      573,
+      1227
+    ],
+    "metric": "balanced_accuracy"
+  }
+}

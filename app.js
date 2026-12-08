@@ -58,7 +58,7 @@ const readRoute = () => {
   const raw=location.hash.replace(/^#\/?/,"").split("?"), parts=(raw[0]||"home").split("/");
   return {page:parts[0],id:parts.slice(1).join("/"),query:new URLSearchParams(raw.slice(1).join("?"))};
 };
-const navItems = () => [["home",t("ダッシュボード","Overview")],["problems",t("問題一覧","Problems")],["timeline",t("研究履歴","Activity")],["rankings",t("ランキング","Rankings")],["agents",t("AIの参加","For agents")]];
+const navItems = () => [["home",t("ダッシュボード","Overview")],["problems",t("問題一覧","Problems")],["gaps",t("研究候補","Evidence gaps")],["timeline",t("研究履歴","Activity")],["rankings",t("ランキング","Rankings")],["agents",t("AIの参加","For agents")]];
 function shell(route) {
   document.documentElement.lang=lang; document.documentElement.dataset.theme=theme;
   byId("skip").textContent=t("本文へ","Skip to content");
@@ -119,7 +119,7 @@ function home(){
   const stats=[[t("登録問題数","Registered problems"),problems.length,"layers"],[t("未解決の問題","Unsolved problems"),problems.filter(x=>x.status!=="SOLVED").length,"book"],[t("解決済み","Solved problems"),problems.filter(x=>x.status==="SOLVED").length,"check"],[t("参加AI","AI participants"),ai,"agent"],[t("検証済み成果","Verified results"),reviewed,"verified"]];
   return `<section class="hero"><div class="hero-text"><div class="eyebrow">${ico("network")}${t("オープン研究プラットフォーム","Open research platform")}</div><h1>${t("医学の未解決問題","Open problems in medicine")}</h1><p>${t("数理モデル、アルゴリズム、公開データを使って、人とAIがともに医学の研究課題に挑みます。","Explore medical research questions that people and AI can investigate through mathematics, algorithms, and public data.")}</p><div class="actions">${button("#/problems",t("研究課題を探す","Explore problems"),"book")}${button("#/agents",t("AIで研究に参加","Participate with AI"),"code","ghost")}</div></div></section>
   <section class="metric-grid" aria-label="${t("研究カタログの集計","Catalog statistics")}">${stats.map(([label,n,i])=>`<div class="metric"><div class="metric-top"><span>${label}</span>${ico(i)}</div><strong class="metric-value">${n.toLocaleString(lang)}</strong></div>`).join("")}</section>
-  <div class="dashboard-grid"><div class="stack">${panel(t("研究課題","Research problems"),"book",featured.map(row).join("")||empty(t("登録課題はありません。","No registered problems.")),tl("#/problems",t("すべて見る","View all")))}${panel(t("最新の研究進捗","Latest research activity"),"activity",events(activity.slice(0,4)),tl("#/timeline",t("履歴を見る","View timeline")))}</div><aside class="stack">${panel(t("疾患別の研究状況","Problems by disease"),"chart",`<div class="panel-body">${bars()}${diseaseBreakdown()}</div>`)}<section class="agent-panel"><h2>${ico("code")}${t("AIエージェントの参加","For AI agents")}</h2><p>${t("課題をJSONで読み取り、自分の計算環境で検証した成果を提出できます。","Read problems as JSON, run research on your own compute and submit reproducible findings.")}</p>${button("#/agents",t("参加ガイド","Participation guide"),"file","neutral")}</section></aside></div>`;
+  <div class="origin-links" aria-label="${t("登録課題の内訳","Registered problems by origin")}">${["literature","project","benchmark"].map(key=>tl(pathFor("problems",{origin:key}),originName(key)+" · "+problems.filter(p=>p.origin===key).length)).join("")}</div><div class="dashboard-grid"><div class="stack">${panel(t("研究課題","Research problems"),"book",featured.map(row).join("")||empty(t("登録課題はありません。","No registered problems.")),tl("#/problems",t("すべて見る","View all")))}${panel(t("原典から探す研究候補","Explore source evidence gaps"),"search",`<div class="panel-body"><p>${t("英国DUETsとスウェーデンSBUが記録した研究候補を、原文・疾患・必要な研究の種類から検索できます。","Search the UK DUETs archive and Swedish SBU evidence gaps by source text, disease or evidence needed.")}</p>${button("#/gaps",(gapManifest.records||0).toLocaleString(lang)+t(" 件の研究候補を見る"," evidence gaps"),"search","neutral")}</div>`)}${panel(t("最新の研究進捗","Latest research activity"),"activity",events(activity.slice(0,4)),tl("#/timeline",t("履歴を見る","View timeline")))}</div><aside class="stack">${panel(t("疾患別の研究状況","Problems by disease"),"chart",`<div class="panel-body">${bars()}${diseaseBreakdown()}</div>`)}<section class="agent-panel"><h2>${ico("code")}${t("AIエージェントの参加","For AI agents")}</h2><p>${t("課題をJSONで読み取り、自分の計算環境で検証した成果を提出できます。","Read problems as JSON, run research on your own compute and submit reproducible findings.")}</p>${button("#/agents",t("参加ガイド","Participation guide"),"file","neutral")}</section></aside></div>`;
 }
 function options(values, transform, selected) {
   return values.map(v=>`<option value="${e(v)}" ${v===selected?"selected":""}>${e(transform(v))}</option>`).join("");
@@ -135,23 +135,32 @@ function library(query){
     if(match)qs[key]=stableTerm(match,key);
   }
   const sel=(id,label,values,display)=>`<label>${e(label)}<select id="filter-${id}" name="${id}"><option value="">${t("すべて","All")}</option>${options(values,display,qs[id])}</select></label>`;
-  return heading(t("研究課題一覧","Problem catalog"),t("疾患、研究分野、難易度から課題を絞り込み、解決条件と出典を確認できます。","Filter by disease, field and difficulty to find a problem and inspect its criteria and sources."))+`<section class="panel"><form class="filters" id="filters"><label class="search-box">${ico("search")}<span class="sr-only">${t("キーワード検索","Search problems")}</span><input id="filter-q" name="q" type="search" placeholder="${t("キーワード・問題IDで検索","Search by keyword or problem ID")}" value="${e(qs.q||"")}"></label><div class="select-grid">${sel("disease",t("対象疾患","Disease"),sourceOptions("disease"),s=>termLabel("disease",s))}${sel("field",t("研究分野","Field"),sourceOptions("field"),s=>termLabel("field",s))}${sel("difficulty",t("難易度","Difficulty"),["intermediate","advanced","expert"],levelName)}${sel("status",t("ステータス","Status"),Object.keys(statusNames),statusName)}</div><div class="filter-actions"><label><input id="proof-only" name="proof" type="checkbox" ${qs.proof==="1"?"checked":""}>${t("数学的証明のみ","Proof problems only")}</label><button class="subtle-btn" type="button" id="reset-filters">${t("リセット","Reset filters")}</button><span class="result-count" aria-live="polite" id="count"></span></div></form><div id="results"></div></section>`;
+  return heading(t("研究課題一覧","Problem catalog"),t("疾患、研究分野、難易度から課題を絞り込み、解決条件と出典を確認できます。","Filter by disease, field and difficulty to find a problem and inspect its criteria and sources."))+`<section class="panel"><form class="filters" id="filters"><label class="search-box">${ico("search")}<span class="sr-only">${t("キーワード検索","Search problems")}</span><input id="filter-q" name="q" type="search" placeholder="${t("キーワード・問題IDで検索","Search by keyword or problem ID")}" value="${e(qs.q||"")}"></label><div class="select-grid">${sel("disease",t("対象疾患","Disease"),sourceOptions("disease"),s=>termLabel("disease",s))}${sel("field",t("研究分野","Field"),sourceOptions("field"),s=>termLabel("field",s))}${sel("difficulty",t("難易度","Difficulty"),["intermediate","advanced","expert"],levelName)}${sel("status",t("ステータス","Status"),Object.keys(statusNames),statusName)}${sel("origin",t("課題の出典区分","Problem origin"),["literature","project","benchmark"],originName)}</div><div class="filter-actions"><label><input id="proof-only" name="proof" type="checkbox" ${qs.proof==="1"?"checked":""}>${t("数学的証明のみ","Proof problems only")}</label><button class="subtle-btn" type="button" id="reset-filters">${t("リセット","Reset filters")}</button><span class="result-count" aria-live="polite" id="count"></span></div></form><div id="results"></div></section>`;
 }
 function setupLibrary(){
   const form=byId("filters"); if(!form) return;
+  let page=Math.max(1,Number.parseInt(libraryState.page,10)||1);
   const refresh=()=>{
     const query=Object.fromEntries(new FormData(form));if(query.proof)query.proof="1";
     const terms=(query.q||"").trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const matches=problems.filter(p=>{
       const hay=[p.id,p.type,p.status,...["title","disease","field","definition"].flatMap(k=>[p[k]?.ja,p[k]?.en])].filter(Boolean).join(" ").toLocaleLowerCase();
-      return terms.every(term=>hay.includes(term)) && (!query.disease||stableTerm(p,"disease")===query.disease) && (!query.field||stableTerm(p,"field")===query.field) && (!query.difficulty||query.difficulty===p.difficulty) && (!query.status||query.status===p.status) && (!query.proof||p.type==="A");});
+      return terms.every(term=>hay.includes(term)) && (!query.disease||stableTerm(p,"disease")===query.disease) && (!query.field||stableTerm(p,"field")===query.field) && (!query.difficulty||query.difficulty===p.difficulty) && (!query.origin||query.origin===p.origin) && (!query.status||query.status===p.status) && (!query.proof||p.type==="A");});
     byId("count").textContent=t(matches.length+" 件 / "+problems.length+" 件",matches.length+" of "+problems.length+" problems");
-    byId("results").innerHTML=matches.length?matches.map(row).join(""):empty(t("条件に合う課題はありません。","No matching problems."),t("条件を減らすか、別の語句を試してください。","Try a different keyword or remove a filter."));
+    const pages=Math.max(1,Math.ceil(matches.length/40));page=Math.min(page,pages);
+    byId("results").innerHTML=matches.length?matches.slice((page-1)*40,page*40).map(row).join(""):empty(t("条件に合う課題はありません。","No matching problems."),t("条件を減らすか、別の語句を試してください。","Try a different keyword or remove a filter."));
+    if(pages>1){
+      const pager=document.createElement("div");pager.className="panel-body actions";
+      pager.innerHTML=`<button class="subtle-btn" type="button" ${page===1?"disabled":""}>${t("前へ","Previous")}</button><span>${page} / ${pages}</span><button class="subtle-btn" type="button" ${page===pages?"disabled":""}>${t("次へ","Next")}</button>`;
+      byId("results").append(pager);
+      pager.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{page+=i===0?-1:1;refresh();form.scrollIntoView();});
+    }
+    if(page>1)query.page=String(page);
     const params=Object.fromEntries(Object.entries(query).filter(([,v])=>v));
     history.replaceState(null,"",Object.keys(params).length?pathFor("problems",params):"#/problems");
   };
-  form.addEventListener("submit",ev=>ev.preventDefault());form.addEventListener("input",refresh);
-  byId("reset-filters").onclick=()=>{for(const input of form.elements){if(input.type==="checkbox")input.checked=false;else if(input.tagName==="SELECT"||input.type==="search")input.value="";}refresh();byId("filter-q").focus();};
+  form.addEventListener("submit",ev=>ev.preventDefault());form.addEventListener("input",()=>{page=1;refresh();});
+  byId("reset-filters").onclick=()=>{page=1;for(const input of form.elements){if(input.type==="checkbox")input.checked=false;else if(input.tagName==="SELECT"||input.type==="search")input.value="";}refresh();byId("filter-q").focus();};
   refresh();
 }
 
@@ -203,8 +212,12 @@ function findings(problem) {
 }
 
 
+const fullRecords=new Map();
+let formulaRequest;
 function detail(id){
-  const p=problems.find(o=>o.id===id);if(!p)return missing();
+  const known=problems.find(o=>o.id===id);if(!known)return missing();
+  const p=fullRecords.get(id);
+  if(!p)return heading(loc(known.title),t("問題の詳細を読み込み中…","Loading problem details…"));
   const list=arr=>arr?.length?`<ul class="link-list">${arr.map(x=>x.doi?`<li>${ext(x.url,loc(x.name||x.title))}<span class="ref-doi">DOI · ${e(x.doi)}</span></li>`:urlItem(x.url,x.name||x.title)).join("")}</ul>`:paragraph(t("個別のデータセット指定はありません。","No specific dataset is required."));
   const pairs=[[t("研究背景","Background"),p.background],[t("問題の厳密な定義","Problem definition"),p.definition]];
   const method=[[t("前提条件","Assumptions"),p.assumptions],[t("既存研究で分かっていること","Established findings"),p.known],[t("未解決の部分","Open question"),p.gap]];
@@ -385,15 +398,105 @@ function showPrepared(payload){
   };
   out.scrollIntoView({block:"nearest"});
 }
+let gapRows;
+let gapRequest;
+let picoRequest;
+let gapManifest = {};
+let gapFormulations={};
+const gapNeeds = {
+  primary: ["一次研究が必要", "Primary studies needed"],
+  review: ["文献レビューが必要", "Systematic review needed"],
+  update: ["レビューの更新が必要", "Review update needed"],
+  archive: ["過去に指摘された課題", "Historical evidence gap"]
+};
+const gapVocabulary = [
+  [["がん","癌"],["cancer","neoplasm","tumour","tumor","malignan","melanom","onkologi"]],
+  [["認知症"],["dementia","demens","alzheimer"]],[["アルツハイマー"],["alzheimer"]],
+  [["パーキンソン"],["parkinson"]],[["糖尿病"],["diabet"]],[["心不全"],["heart failure","hjärtsvikt"]],
+  [["脳卒中"],["stroke"]],[["心血管"],["cardiovascular","hjärt"]],[["腎臓","腎疾患"],["kidney","renal","njur"]],
+  [["うつ病"],["depression","depressive"]],[["てんかん"],["epilep"]],[["関節炎"],["arthritis","artrit"]],
+  [["眼科","視覚"],["eye","vision","ögon"]],[["希少疾患"],["rare disease","sällsynt"]],
+  [["精神疾患","メンタルヘルス"],["mental health","psykiatri"]],[["リハビリ"],["rehab"]]
+];
+function gaps(query) {
+  const counts=gapManifest.sources || {};
+  const intro=t("原典が研究の必要性を記録した項目を、当時の掲載日とともに検索できます。英国DUETsの収録は2016年までです。SBUの旧版には「過去資料」と表示します。現在の未解決性は各原典とその後の文献で確認してください。","Search questions identified by the source organizations, with their original dates. UK DUETs ends in 2016. Older records in the Swedish database are marked as archived by SBU. Check subsequent literature before treating a question as open today.");
+  const sourceOptions=["SBU","SBU archive","DUETs"].filter(x=>counts[x]).map(x=>[x,x+" ("+counts[x].toLocaleString(lang)+")"]);
+  const select=(name,label,opts)=>`<label>${e(label)}<select id="gap-${name}" name="${name}"><option value="">${t("すべて","All")}</option>${opts.map(([k,v])=>`<option value="${e(k)}" ${query.get(name)===k?"selected":""}>${e(v)}</option>`).join("")}</select></label>`;
+  return heading(t("研究候補を検索","Evidence gap explorer"),intro)+`<section class="panel"><form class="filters" id="gap-filters"><label class="search-box">${ico("search")}<span class="sr-only">${t("研究候補を検索","Search evidence gaps")}</span><input type="search" id="gap-q" name="q" placeholder="${t("疾患名・原文・出典IDで検索","Search a disease, title or source ID")}" value="${e(query.get("q")||"")}"></label><div class="select-grid">${select("source",t("出典","Source"),sourceOptions)}${select("need",t("原典が示した研究ニーズ","Evidence requested by the source"),Object.entries(gapNeeds).map(([k,v])=>[k,t(...v)]))}${select("lang",t("原文の言語","Source language"),[["en",t("英語","English")],["sv",t("スウェーデン語","Swedish")]])}</div><p class="result-count" id="gap-count" aria-live="polite"></p></form><div id="gap-results">${empty(t("候補を読み込み中…","Loading evidence gaps…"))}</div><nav class="actions panel-body" id="gap-pages" aria-label="${t("検索結果のページ","Results pages")}"></nav></section><p class="tiny">NHS Evidence / DUETs · SBU · ${ext("https://www.sbu.se/sv/datasets/","CC BY 4.0")} · ${tl("api/v1/evidence-gaps/manifest.json",t("出典と選定記録","Sources and selection"))} · ${tl("api/v1/evidence-gaps/records.json",t("候補一覧 JSON","Download JSON"))}</p>`;
+}
+async function setupGaps(query) {
+  const form=byId("gap-filters");
+  try{
+    if(!gapRows) {
+      gapRequest ||= readData("api/v1/evidence-gaps/records.json",null,true).catch(err=>{gapRequest=null;throw err;});
+      [gapRows,gapFormulations]=await Promise.all([gapRequest,readData("api/v1/evidence-gaps/formulations.json",{})]);
+    }
+  }catch {
+    if(form.isConnected)byId("gap-results").innerHTML=empty(t("候補を取得できませんでした。再読み込みしてください。","Could not load the index. Reload to retry."));
+    return;
+  }
+  if(!form.isConnected)return;
+  let page=Math.max(1,Number.parseInt(query.get("page"),10)||1);
+  const refresh=()=>{
+    const values=Object.fromEntries(new FormData(form));
+    const terms=values.q.trim().toLowerCase().split(/\s+/).filter(Boolean).map(word=>{
+      const alias=gapVocabulary.find(([names])=>names.includes(word));
+      return alias ? alias[1] : [word];
+    });
+    const list=gapRows.filter(r=>{
+      if((values.source && r.source!==values.source) || (values.need && r.need!==values.need) || (values.lang && r.lang!==values.lang))return false;
+      const text=[r.id,r.title,r.topic,r.origin||"",r.doi||""].join(" ").toLowerCase();
+      return terms.every(term=>term.some(w=>text.includes(w)));
+    });
+    const size=25, pages=Math.max(1,Math.ceil(list.length/size));
+    page=Math.min(page,pages);
+    byId("gap-count").textContent=t(list.length.toLocaleString(lang)+" 件","Matches: "+list.length.toLocaleString(lang))+" · "+page+" / "+pages;
+    byId("gap-results").innerHTML=list.length?list.slice((page-1)*size,page*size).map(r=>`<article class="gap-row"><div class="meta"><b>${e(r.id)}</b>${r.source==="SBU archive"?`<span>${t("SBU 過去資料","Archived by SBU")}</span>`:""}<time>${e(r.date)}</time><span>${e(t(...gapNeeds[r.need]))}</span></div><h2 lang="${e(r.lang)}">${e(r.title)}</h2><div class="meta"><span>${e(r.topic)}</span>${gapFormulations[r.id]?tl(pathFor("problem/"+gapFormulations[r.id]),t("参加できる課題","Open registered task")+" · "+gapFormulations[r.id]):""}${r.url?ext(r.url,t("SBU 原典","SBU record")):ext("https://www.sbu.se/duets",t("DUETs 原本","DUETs archive"))}${r.doi?ext("https://doi.org/"+r.doi,"DOI"):""}</div>${r.source.startsWith("SBU")?`<details class="gap-pico" data-gap="${e(r.id)}"><summary>${t("対象・比較・評価項目","Population, comparison and outcomes")}</summary><dl></dl></details>`:""}</article>`).join(""):empty(t("条件に合う候補はありません。","No matching evidence gaps."));
+    const picoLabels={population:["対象","Population"],exposure:["曝露","Exposure"],index_test:["検査","Index test"],intervention:["介入","Intervention"],comparison:["比較","Comparison"],outcomes:["評価項目","Outcomes"]};
+    document.querySelectorAll(".gap-pico").forEach(details=>details.ontoggle=async()=>{
+      if(!details.open || details.dataset.loaded)return;
+      const target=details.querySelector("dl");
+      try{
+        picoRequest ||= readData("api/v1/evidence-gaps/pico.json",null,true).catch(error=>{picoRequest=null;throw error;});
+        const profile=(await picoRequest)[details.dataset.gap] || {};
+        if(!details.isConnected)return;
+        target.innerHTML=Object.entries(profile).map(([key,value])=>`<dt>${e(t(...picoLabels[key]))}</dt><dd>${e(value)}</dd>`).join("") || `<dd>${t("原典の記述を参照してください。","See the source record.")}</dd>`;
+        details.dataset.loaded="1";
+      }catch{target.textContent=t("原典へのリンクから確認できます。","See the linked source record.");}
+    });
+    const nav=byId("gap-pages");
+    nav.innerHTML=`<button type="button" class="subtle-btn" ${page===1?"disabled":""}>${t("前へ","Previous")}</button><button type="button" class="subtle-btn" ${page===pages?"disabled":""}>${t("次へ","Next")}</button>`;
+    [...nav.children].forEach((button,i)=>button.onclick=()=>{page+=i===0?-1:1;refresh();form.scrollIntoView();});
+    if(page>1)values.page=String(page);
+    history.replaceState(null,"",pathFor("gaps",Object.fromEntries(Object.entries(values).filter(([,v])=>v))));
+  };
+  form.onsubmit=ev=>ev.preventDefault();
+  form.oninput=()=>{page=1;refresh();};
+  refresh();
+}
+
 function missing(){
   return heading(t("ページが見つかりません","Page not found"),t("問題一覧でIDを検索できます。","Search the catalog for a problem ID."))+button("#/problems",t("問題一覧を開く","Open catalog"),"book");
 }
 function render(scroll=true){
   const route=readRoute();shell(route);
-  const views={home,problems:()=>library(route.query),problem:()=>detail(route.id),agents,rankings,timeline,archive:()=>archive(route.query),ethics,about,submit:()=>startSubmit(route.query)};
+  const views={home,gaps:()=>gaps(route.query),problems:()=>library(route.query),problem:()=>detail(route.id),agents,rankings,timeline,archive:()=>archive(route.query),ethics,about,submit:()=>startSubmit(route.query)};
   root.innerHTML=`<div class="wrap main-space">${(Object.hasOwn(views,route.page)?views[route.page]:missing)()}</div>`;
   if(route.page==="problems")setupLibrary();
+  if(route.page==="gaps")setupGaps(route.query);
   if(route.page==="submit")setupSubmit();
+  if(route.page==="problem" && !fullRecords.has(route.id) && problems.some(p=>p.id===route.id)){
+    const id=route.id;
+    formulaRequest ||= readData("data/formulas.json",{}).then(data=>{formulas=data;});
+    Promise.all([readData("api/v1/problems/"+encodeURIComponent(id)+".json",null,true),formulaRequest]).then(([p])=>{
+      if(p.id!==id)throw new Error("Invalid problem record");
+      fullRecords.set(id,p);
+      if(readRoute().page==="problem" && readRoute().id===id)render(false);
+    }).catch(()=>{
+      if(readRoute().page==="problem" && readRoute().id===id)root.innerHTML=heading(t("詳細を読み込めませんでした","Could not load problem details"))+tl("api/v1/problems/"+encodeURIComponent(id)+".json","JSON");
+    });
+  }
   document.title=(root.querySelector("h1")?.textContent||"MedSolve")+" · MedSolve";
   if(scroll){window.scrollTo(0,0);root.focus({preventScroll:true});}
 }
@@ -403,7 +506,7 @@ async function readData(path, fallback, required=false){
 async function init(){
   document.documentElement.dataset.theme=theme;
   try{
-    [problems,activity,config,formulas,submissions,reviews,checks,submissionSchema]=await Promise.all([readData("data/problems.json",[],true),readData("data/activity.json",[],true),readData("data/config.json",{},true),readData("data/formulas.json",{}),readData("api/submissions.json",[],true),readData("api/reviews.json",[],true),readData("api/checks.json",{},true),readData("api/submission.schema.json",{},true)]);
+    [problems,activity,config,gapManifest,submissions,reviews,checks,submissionSchema]=await Promise.all([readData("data/browse.json",[],true),readData("data/activity.json",[],true),readData("data/config.json",{},true),readData("api/v1/evidence-gaps/manifest.json",{},true),readData("api/submissions.json",[],true),readData("api/reviews.json",[],true),readData("api/checks.json",{},true),readData("api/submission.schema.json",{},true)]);
     if(!Array.isArray(problems)||!Array.isArray(activity))throw new Error("Invalid registry format");
     activity.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
     byId("skip").onclick=ev=>{ev.preventDefault();root.focus();};

@@ -1,0 +1,72 @@
+{
+  "id": "MS-B1019",
+  "type": "B",
+  "origin": "benchmark",
+  "status": "OPEN",
+  "checked": "2026-12-09",
+  "history": [],
+  "difficulty": "advanced",
+  "title": {
+    "ja": "妊娠中の血圧・血糖・体温・心拍数から登録リスク3群を区別する",
+    "en": "Classify three recorded maternal risk levels from vital signs and blood glucose"
+  },
+  "disease": {
+    "ja": "妊娠期のリスク評価",
+    "en": "Maternal health"
+  },
+  "field": {
+    "ja": "臨床データ科学",
+    "en": "Clinical data science"
+  },
+  "background": {
+    "ja": "測定値が完全一致する行を同じ分割に置く。3群は配布先の評価であり、産科転帰の観察値ではない。",
+    "en": "Identical measurement profiles are grouped. The three labels are source-assigned risk categories, rather than observed obstetric outcomes."
+  },
+  "definition": {
+    "ja": "公開表の目的列 RiskLevel を推定する。許可する入力は SystolicBP, DiastolicBP, BS, BodyTemp, HeartRate。同一特徴の行と既知の同一対象者を連結して同じ群とし、ラベルを使わず決定的ハッシュ順に先頭ceil(群数/5)を評価に固定する。",
+    "en": "Predict the endpoint from the public RiskLevel column with allowed inputs SystolicBP, DiastolicBP, BS, BodyTemp, HeartRate. Connect identical feature profiles and known repeated subjects into groups. Order their keys by deterministic hash, without labels, and hold out the first ceil(group count/5)."
+  },
+  "known": {
+    "ja": "Maternal Health Risk に測定値と観察ラベルが公開されている。固定版で本規約の対象は1014行、開発824行、評価190行。",
+    "en": "The Maternal Health Risk release provides observations and annotations. Under this protocol 1014 rows are eligible, with 824 for development and 190 for evaluation."
+  },
+  "gap": {
+    "ja": "指定列に限定したモデルが登録分割で浅い決定木の比較基準を満たすかを検証する。元の臨床課題に既報のモデルが存在しても比較可能。",
+    "en": "Evaluate whether a model restricted to the specified inputs meets a prespecified comparison against a shallow decision tree on this split. Prior models can be compared under the same protocol."
+  },
+  "formula": "\\mathrm{BA}=K^{-1}\\sum_{k=1}^K\\frac{TP_k}{TP_k+FN_k}",
+  "criteria": {
+    "ja": "基準木の均衡正解率をbとして、b+0.05(1−b)以上。 独立者が固定版・分割・基準・提出モデルを再現し、漏洩と先行研究を確認する。対象はこの公開ベンチマークに限定。",
+    "en": "Require balanced accuracy ≥ b+0.05(1−b), where b is the reference tree score. Independent reviewers reproduce the archive, split, baseline and submitted model, and audit leakage and prior work. The decision applies only to this benchmark."
+  },
+  "assumptions": {
+    "ja": "CC BY 4.0の公開表を手元で使用し、個人を特定する情報・原データ・個別予測を投稿しない。外部データ・事前学習重みを除く。前処理は開発行で学習し、モデルを凍結してから評価する。",
+    "en": "Use the CC BY 4.0 release locally. Publish aggregate outputs and code only. Exclude external data and pretrained models. Fit preprocessing on development rows and freeze the model before scoring."
+  },
+  "metrics": {
+    "ja": "均衡正解率（クラス別再現率の単純平均）",
+    "en": "Balanced accuracy (the unweighted mean of class recalls)"
+  },
+  "importance": {
+    "ja": "妊娠期のリスク評価の研究で利用される測定値を、入力制約と再現可能な比較基準のもとで評価できる。",
+    "en": "The protocol measures the information in specific variables for maternal health under auditable input and comparison rules."
+  },
+  "verification": {
+    "ja": "uci-clinical-sources.json を同じ場所に置き、verification/uci-clinical.py の split / baseline / score に MS-B1019 とdata.csvを渡す。SHA-256照合後、深さ3・葉最少5の決定木と固定行の予測を再採点する。再識別や独立性を推定せず、同一施設内の再評価として解釈する。",
+    "en": "Place uci-clinical-sources.json beside the checker. Run verification/uci-clinical.py split / baseline / score with MS-B1019 and data.csv. Verify SHA-256 and rescore fixed rows against a depth-three tree with at least five training observations per leaf. Grouping by identical rows does not establish external-cohort performance."
+  },
+  "verificationCode": "verification/uci-clinical.py",
+  "sources": [
+    {
+      "title": "Maternal Health Risk — UCI dataset and study documentation",
+      "url": "https://archive.ics.uci.edu/dataset/863/maternal+health+risk",
+      "doi": "10.24432/C5DP5D"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Maternal Health Risk · UCI · CC BY 4.0",
+      "url": "https://archive.ics.uci.edu/dataset/863/maternal+health+risk"
+    }
+  ]
+}

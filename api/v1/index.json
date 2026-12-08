@@ -1,5 +1,423 @@
 [
   {
+    "id": "MS-B1000",
+    "title": {
+      "ja": "原発乳がんの病理区分から観察期間中の再発ラベルを推定する",
+      "en": "Predict recorded breast cancer recurrence from tumor categories"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "乳がん",
+      "en": "Breast cancer"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1001",
+    "title": {
+      "ja": "穿刺吸引細胞診の核形態で乳房腫瘤の良悪性を識別する",
+      "en": "Distinguish benign and malignant breast masses from cytology measurements"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "乳房腫瘤",
+      "en": "Breast masses"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1002",
+    "title": {
+      "ja": "皮膚生検を使わず紅斑鱗屑性疾患6群の記録分類を再現する",
+      "en": "Recover six erythemato-squamous disease labels from clinical signs alone"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "紅斑鱗屑性疾患",
+      "en": "Erythemato-squamous disorders"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1003",
+    "title": {
+      "ja": "症状・安静時検査・運動負荷所見で冠動脈疾患の収載区分を予測する",
+      "en": "Predict the recorded coronary disease category from symptoms and noninvasive measurements"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "冠動脈疾患",
+      "en": "Coronary artery disease"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1004",
+    "title": {
+      "ja": "BI-RADS判定を伏せて乳房腫瘤の形状・辺縁・濃度から病理区分を推定する",
+      "en": "Predict mammographic mass severity from shape, margin and density without BI-RADS"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "乳房腫瘤",
+      "en": "Breast masses"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1005",
+    "title": {
+      "ja": "発声のゆらぎから未知話者のパーキンソン病研究群を識別する",
+      "en": "Classify Parkinson study-group membership in held-out speakers from phonation features"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "パーキンソン病",
+      "en": "Parkinson disease"
+    },
+    "field": {
+      "ja": "生体信号解析",
+      "en": "Biomedical signal analysis"
+    }
+  },
+  {
+    "id": "MS-B1006",
+    "title": {
+      "ja": "発声の音響特徴だけで未知話者のパーキンソン病運動スコアを推定する",
+      "en": "Estimate motor UPDRS in previously unseen speakers using voice-derived measures"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "パーキンソン病",
+      "en": "Parkinson disease"
+    },
+    "field": {
+      "ja": "生体信号解析",
+      "en": "Biomedical signal analysis"
+    }
+  },
+  {
+    "id": "MS-B1007",
+    "title": {
+      "ja": "胎児心拍陣痛図の計測特徴から3段階の胎児状態判定を再現する",
+      "en": "Predict three fetal-state annotations from cardiotocogram measurements"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "胎児状態評価",
+      "en": "Fetal monitoring"
+    },
+    "field": {
+      "ja": "生体信号解析",
+      "en": "Biomedical signal analysis"
+    }
+  },
+  {
+    "id": "MS-B1008",
+    "title": {
+      "ja": "骨盤・脊柱の6計測値から椎間板ヘルニアとすべり症を識別する",
+      "en": "Distinguish hernia, spondylolisthesis and normal labels from six biomechanical measurements"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脊椎疾患",
+      "en": "Spinal disorders"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1009",
+    "title": {
+      "ja": "血清生化学の8項目から肝疾患群と対照群の登録ラベルを識別する",
+      "en": "Distinguish the recorded liver-disease group from controls using eight serum tests"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "肝疾患",
+      "en": "Liver disease"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1010",
+    "title": {
+      "ja": "連続脳波の先行区間で学習し後半の開眼・閉眼を判定する",
+      "en": "Predict eye-open versus eye-closed state on a later segment of a continuous EEG"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脳波計測",
+      "en": "EEG methods"
+    },
+    "field": {
+      "ja": "生体信号解析",
+      "en": "Biomedical signal analysis"
+    }
+  },
+  {
+    "id": "MS-B1011",
+    "title": {
+      "ja": "肺がん手術前の機能・症状で術後1年の生存区分を推定する",
+      "en": "Predict the one-year mortality label after lung cancer surgery from preoperative findings"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "肺がん",
+      "en": "Lung cancer"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1012",
+    "title": {
+      "ja": "腎機能と血算の計測値で慢性腎臓病データセットの登録区分を識別する",
+      "en": "Identify the recorded CKD label from kidney function and hematology measures"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性腎臓病",
+      "en": "Chronic kidney disease"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1013",
+    "title": {
+      "ja": "血中代謝・脂肪組織マーカーは乳がん症例対照ラベルを識別できるか",
+      "en": "Discriminate breast cancer case-control labels using circulating metabolic markers"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "乳がん",
+      "en": "Breast cancer"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1014",
+    "title": {
+      "ja": "左室駆出率と基礎検査で心不全の観測可能な90日死亡を予測する",
+      "en": "Predict observable 90-day mortality in heart failure from baseline clinical tests"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心不全",
+      "en": "Heart failure"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1015",
+    "title": {
+      "ja": "自覚症状から糖尿病調査の陽性・陰性ラベルを推定する",
+      "en": "Predict the recorded diabetes survey label from reported symptoms"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "糖尿病",
+      "en": "Diabetes"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1016",
+    "title": {
+      "ja": "移植前の情報で小児造血幹細胞移植後の観測可能な1年死亡を予測する",
+      "en": "Predict observable one-year mortality after pediatric stem-cell transplant from pretransplant features"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "小児造血器疾患",
+      "en": "Pediatric hematology"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1017",
+    "title": {
+      "ja": "筆記課題の速度・所要時間でアルツハイマー病研究群を識別する",
+      "en": "Distinguish Alzheimer study-group membership using handwriting times and speeds"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "アルツハイマー病",
+      "en": "Alzheimer disease"
+    },
+    "field": {
+      "ja": "生体信号解析",
+      "en": "Biomedical signal analysis"
+    }
+  },
+  {
+    "id": "MS-B1018",
+    "title": {
+      "ja": "ヒト神経膠腫の既報体細胞変異の有無から登録グレード群を識別する",
+      "en": "Distinguish recorded glioma grade groups using published tumor mutation indicators"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "神経膠腫",
+      "en": "Glioma"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1019",
+    "title": {
+      "ja": "妊娠中の血圧・血糖・体温・心拍数から登録リスク3群を区別する",
+      "en": "Classify three recorded maternal risk levels from vital signs and blood glucose"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "妊娠期のリスク評価",
+      "en": "Maternal health"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1020",
+    "title": {
+      "ja": "初回評価の病理・TNMから分化型甲状腺がんの記録再発を予測する",
+      "en": "Predict recorded differentiated thyroid cancer recurrence using pathology and TNM findings"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "分化型甲状腺がん",
+      "en": "Differentiated thyroid cancer"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
+    "id": "MS-B1021",
+    "title": {
+      "ja": "健康状態・睡眠負担から高齢者が回答した受診医師数の区分を予測する",
+      "en": "Predict survey categories of number of doctors seen from older adults’ health and sleep burdens"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "高齢者保健",
+      "en": "Geriatric health services"
+    },
+    "field": {
+      "ja": "臨床データ科学",
+      "en": "Clinical data science"
+    }
+  },
+  {
     "id": "MS-D001",
     "title": {
       "ja": "関節痛を伴う乾癬の発症リスク曲線は別コホートへ移せるか",
@@ -282,6 +700,1792 @@
     "field": {
       "ja": "画像バイオマーカー",
       "en": "Imaging biomarkers"
+    }
+  },
+  {
+    "id": "MS-G1000",
+    "title": {
+      "ja": "乳がんの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For breast cancer, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "乳がん",
+      "en": "Breast cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1001",
+    "title": {
+      "ja": "脳腫瘍の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For brain tumor, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脳腫瘍",
+      "en": "Brain tumor"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1002",
+    "title": {
+      "ja": "大腸がんの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For colorectal cancer, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "大腸がん",
+      "en": "Colorectal cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1003",
+    "title": {
+      "ja": "子宮頸がんの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For cervical cancer, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "子宮頸がん",
+      "en": "Cervical cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1004",
+    "title": {
+      "ja": "子宮内膜がんの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For endometrial cancer, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "子宮内膜がん",
+      "en": "Endometrial cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1005",
+    "title": {
+      "ja": "食道がんの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For esophageal cancer, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "食道がん",
+      "en": "Esophageal cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1006",
+    "title": {
+      "ja": "胃がんの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For gastric cancer, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "胃がん",
+      "en": "Gastric cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1007",
+    "title": {
+      "ja": "肺がんの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For lung cancer, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "肺がん",
+      "en": "Lung cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1008",
+    "title": {
+      "ja": "卵巣がんの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For ovarian cancer, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "卵巣がん",
+      "en": "Ovarian cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1009",
+    "title": {
+      "ja": "膵がんの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For pancreatic cancer, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "膵がん",
+      "en": "Pancreatic cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1010",
+    "title": {
+      "ja": "前立腺がんの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For prostate cancer, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "前立腺がん",
+      "en": "Prostate cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1011",
+    "title": {
+      "ja": "甲状腺がんの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For thyroid cancer, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "甲状腺がん",
+      "en": "Thyroid cancer"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1012",
+    "title": {
+      "ja": "免疫性血小板減少症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For idiopathic thrombocytopenic purpura, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "免疫性血小板減少症",
+      "en": "Idiopathic thrombocytopenic purpura"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1013",
+    "title": {
+      "ja": "鉄欠乏性貧血の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For iron deficiency anemia, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "鉄欠乏性貧血",
+      "en": "Iron deficiency anemia"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1014",
+    "title": {
+      "ja": "サルコイドーシスの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For sarcoidosis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "サルコイドーシス",
+      "en": "Sarcoidosis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1015",
+    "title": {
+      "ja": "子宮筋腫の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For uterine fibroid, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "子宮筋腫",
+      "en": "Uterine fibroid"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1016",
+    "title": {
+      "ja": "糖尿病性腎症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For diabetic nephropathy, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "糖尿病性腎症",
+      "en": "Diabetic nephropathy"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1017",
+    "title": {
+      "ja": "バセドウ病の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For graves’ disease, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "バセドウ病",
+      "en": "Graves’ disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1018",
+    "title": {
+      "ja": "甲状腺機能亢進症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For hyperthyroidism, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "甲状腺機能亢進症",
+      "en": "Hyperthyroidism"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1019",
+    "title": {
+      "ja": "甲状腺機能低下症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For hypothyroidism, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "甲状腺機能低下症",
+      "en": "Hypothyroidism"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1020",
+    "title": {
+      "ja": "1型糖尿病の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For type 1 diabetes, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "1型糖尿病",
+      "en": "Type 1 diabetes"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1021",
+    "title": {
+      "ja": "うつ病の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For depression, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "うつ病",
+      "en": "Depression"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1022",
+    "title": {
+      "ja": "手根管症候群の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For carpal tunnel syndrome, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "手根管症候群",
+      "en": "Carpal tunnel syndrome"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1023",
+    "title": {
+      "ja": "てんかんの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For epilepsy, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "てんかん",
+      "en": "Epilepsy"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1024",
+    "title": {
+      "ja": "顔面神経麻痺（ベル麻痺）の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For facial nerve palsy (bell's palsy), how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "顔面神経麻痺（ベル麻痺）",
+      "en": "Facial nerve palsy (Bell's palsy)"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1025",
+    "title": {
+      "ja": "パーキンソン病の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For parkinson's disease, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "パーキンソン病",
+      "en": "Parkinson's disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1026",
+    "title": {
+      "ja": "睡眠時無呼吸症候群の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For sleep apnea syndrome, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "睡眠時無呼吸症候群",
+      "en": "Sleep apnea syndrome"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1027",
+    "title": {
+      "ja": "アレルギー性結膜炎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For allergic conjunctivitis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "アレルギー性結膜炎",
+      "en": "Allergic conjunctivitis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1028",
+    "title": {
+      "ja": "白内障の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For cataract, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "白内障",
+      "en": "Cataract"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1029",
+    "title": {
+      "ja": "緑内障の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For glaucoma, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "緑内障",
+      "en": "Glaucoma"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1030",
+    "title": {
+      "ja": "難聴の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For hearing loss, difficulty in hearing, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "難聴",
+      "en": "Hearing loss, difficulty in hearing"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1031",
+    "title": {
+      "ja": "虹彩炎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For iritis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "虹彩炎",
+      "en": "Iritis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1032",
+    "title": {
+      "ja": "メニエール病の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For ménière’s disease, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "メニエール病",
+      "en": "Ménière’s disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1033",
+    "title": {
+      "ja": "網膜剝離の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For retinal detachment, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "網膜剝離",
+      "en": "Retinal detachment"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1034",
+    "title": {
+      "ja": "大動脈瘤の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For aortic aneurysm, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "大動脈瘤",
+      "en": "Aortic aneurysm"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1035",
+    "title": {
+      "ja": "狭心症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For angina pectoris, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "狭心症",
+      "en": "Angina pectoris"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1036",
+    "title": {
+      "ja": "慢性心不全の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For chronic heart failure, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性心不全",
+      "en": "Chronic heart failure"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1037",
+    "title": {
+      "ja": "心臓弁膜症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For cardiac valvular disease, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心臓弁膜症",
+      "en": "Cardiac valvular disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1038",
+    "title": {
+      "ja": "心拡大の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For cardiomegaly, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心拡大",
+      "en": "Cardiomegaly"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1039",
+    "title": {
+      "ja": "脳動脈瘤の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For cerebral aneurysm, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脳動脈瘤",
+      "en": "Cerebral aneurysm"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1040",
+    "title": {
+      "ja": "拡張型心筋症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For dilated cardiomyopathy, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "拡張型心筋症",
+      "en": "Dilated cardiomyopathy"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1041",
+    "title": {
+      "ja": "食道静脈瘤の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For esophageal varix, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "食道静脈瘤",
+      "en": "Esophageal varix"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1042",
+    "title": {
+      "ja": "肥大型心筋症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For hypertrophic cardiomyopathy, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "肥大型心筋症",
+      "en": "Hypertrophic cardiomyopathy"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1043",
+    "title": {
+      "ja": "虚血性脳卒中の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For ischemic stroke, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "虚血性脳卒中",
+      "en": "Ischemic stroke"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1044",
+    "title": {
+      "ja": "脳内出血の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For intracerebral hemorrhage, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脳内出血",
+      "en": "Intracerebral hemorrhage"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1045",
+    "title": {
+      "ja": "心筋梗塞の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For myocardial infarction, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心筋梗塞",
+      "en": "Myocardial infarction"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1046",
+    "title": {
+      "ja": "末梢動脈疾患の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For peripheral arterial disease, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "末梢動脈疾患",
+      "en": "Peripheral arterial disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1047",
+    "title": {
+      "ja": "くも膜下出血の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For subarachnoid hemorrhage, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "くも膜下出血",
+      "en": "Subarachnoid hemorrhage"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1048",
+    "title": {
+      "ja": "不安定狭心症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For unstable angina pectoris, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "不安定狭心症",
+      "en": "Unstable angina pectoris"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1049",
+    "title": {
+      "ja": "静脈瘤の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For varicose veins, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "静脈瘤",
+      "en": "Varicose veins"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1050",
+    "title": {
+      "ja": "心室性不整脈の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For ventricular arrhythmia, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心室性不整脈",
+      "en": "Ventricular arrhythmia"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1051",
+    "title": {
+      "ja": "アレルギー性鼻炎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For allergic rhinitis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "アレルギー性鼻炎",
+      "en": "Allergic rhinitis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1052",
+    "title": {
+      "ja": "喘息の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For asthma, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "喘息",
+      "en": "Asthma"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1053",
+    "title": {
+      "ja": "気管支拡張症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For bronchiectasis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "気管支拡張症",
+      "en": "Bronchiectasis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1054",
+    "title": {
+      "ja": "慢性閉塞性肺疾患の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For chronic obstructive pulmonary disease, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性閉塞性肺疾患",
+      "en": "Chronic obstructive pulmonary disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1055",
+    "title": {
+      "ja": "慢性気管支炎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For chronic bronchitis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性気管支炎",
+      "en": "Chronic bronchitis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1056",
+    "title": {
+      "ja": "間質性肺疾患の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For interstitial lung disease, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "間質性肺疾患",
+      "en": "Interstitial lung disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1057",
+    "title": {
+      "ja": "鼻ポリープの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For nasal polyp, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "鼻ポリープ",
+      "en": "Nasal polyp"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1058",
+    "title": {
+      "ja": "気胸の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For pneumothorax, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "気胸",
+      "en": "Pneumothorax"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1059",
+    "title": {
+      "ja": "急性膵炎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For acute pancreatitis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "急性膵炎",
+      "en": "Acute pancreatitis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1060",
+    "title": {
+      "ja": "胆嚢炎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For cholecystitis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "胆嚢炎",
+      "en": "Cholecystitis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1061",
+    "title": {
+      "ja": "胆石症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For cholelithiasis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "胆石症",
+      "en": "Cholelithiasis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1062",
+    "title": {
+      "ja": "慢性膵炎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For chronic pancreatitis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性膵炎",
+      "en": "Chronic pancreatitis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1063",
+    "title": {
+      "ja": "肝硬変の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For cirrhosis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "肝硬変",
+      "en": "Cirrhosis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1064",
+    "title": {
+      "ja": "胆嚢ポリープの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For gall bladder polyp, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "胆嚢ポリープ",
+      "en": "Gall bladder polyp"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1065",
+    "title": {
+      "ja": "胃食道逆流症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For gastroesophageal reflux disease, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "胃食道逆流症",
+      "en": "Gastroesophageal reflux disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1066",
+    "title": {
+      "ja": "イレウスの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For ileus, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "イレウス",
+      "en": "Ileus"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1067",
+    "title": {
+      "ja": "潰瘍性大腸炎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For ulcerative colitis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "潰瘍性大腸炎",
+      "en": "Ulcerative colitis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1068",
+    "title": {
+      "ja": "アトピー性皮膚炎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For atopic dermatitis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "アトピー性皮膚炎",
+      "en": "Atopic dermatitis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1069",
+    "title": {
+      "ja": "接触皮膚炎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For contact dermatitis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "接触皮膚炎",
+      "en": "Contact dermatitis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1070",
+    "title": {
+      "ja": "尋常性乾癬の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For psoriasis vulgaris, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "尋常性乾癬",
+      "en": "Psoriasis vulgaris"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1071",
+    "title": {
+      "ja": "蕁麻疹の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For urticaria, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "蕁麻疹",
+      "en": "Urticaria"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1072",
+    "title": {
+      "ja": "腰背部痛の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For back pain, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "腰背部痛",
+      "en": "Back pain"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1073",
+    "title": {
+      "ja": "若年性関節リウマチの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For juvenile rheumatoid arthritis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年性関節リウマチ",
+      "en": "Juvenile rheumatoid arthritis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1074",
+    "title": {
+      "ja": "関節リウマチの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For rheumatoid arthritis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "関節リウマチ",
+      "en": "Rheumatoid arthritis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1075",
+    "title": {
+      "ja": "全身性エリテマトーデスの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For systemic lupus erythematosus, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "全身性エリテマトーデス",
+      "en": "Systemic lupus erythematosus"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1076",
+    "title": {
+      "ja": "シェーグレン症候群の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For sjögren’s syndrome, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "シェーグレン症候群",
+      "en": "Sjögren’s syndrome"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1077",
+    "title": {
+      "ja": "脊柱管狭窄症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For spinal canal stenosis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脊柱管狭窄症",
+      "en": "Spinal canal stenosis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1078",
+    "title": {
+      "ja": "急性糸球体腎炎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For acute glomerulonephritis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "急性糸球体腎炎",
+      "en": "Acute glomerulonephritis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1079",
+    "title": {
+      "ja": "急性腎不全の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For acute renal failure, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "急性腎不全",
+      "en": "Acute renal failure"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1080",
+    "title": {
+      "ja": "慢性糸球体腎炎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For chronic glomerulonephritis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性糸球体腎炎",
+      "en": "Chronic glomerulonephritis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1081",
+    "title": {
+      "ja": "慢性腎不全の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For chronic renal failure, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性腎不全",
+      "en": "Chronic renal failure"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1082",
+    "title": {
+      "ja": "子宮内膜症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For endometriosis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "子宮内膜症",
+      "en": "Endometriosis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1083",
+    "title": {
+      "ja": "乳腺症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For mastopathy, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "乳腺症",
+      "en": "Mastopathy"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1084",
+    "title": {
+      "ja": "ネフローゼ症候群の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For nephrotic syndrome, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "ネフローゼ症候群",
+      "en": "Nephrotic syndrome"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1085",
+    "title": {
+      "ja": "神経因性膀胱の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For neuropathic bladder, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "神経因性膀胱",
+      "en": "Neuropathic bladder"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1086",
+    "title": {
+      "ja": "卵巣嚢胞の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For ovarian cyst, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "卵巣嚢胞",
+      "en": "Ovarian cyst"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1087",
+    "title": {
+      "ja": "尿路結石症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For urolithiasis, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "尿路結石症",
+      "en": "Urolithiasis"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1088",
+    "title": {
+      "ja": "子宮脱の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For uterine prolapse, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "子宮脱",
+      "en": "Uterine prolapse"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1089",
+    "title": {
+      "ja": "異所性妊娠の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For ectopic pregnancy, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "異所性妊娠",
+      "en": "Ectopic pregnancy"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1090",
+    "title": {
+      "ja": "子癇前症の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For pre-eclampsia, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "子癇前症",
+      "en": "Pre-eclampsia"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1091",
+    "title": {
+      "ja": "多発性囊胞腎の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For polycystic kidney disease, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "多発性囊胞腎",
+      "en": "Polycystic kidney disease"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1092",
+    "title": {
+      "ja": "圧迫骨折の遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For compression fracture, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "圧迫骨折",
+      "en": "Compression fracture"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
+    }
+  },
+  {
+    "id": "MS-G1093",
+    "title": {
+      "ja": "食物アレルギーの遺伝的関連は日本と欧州で何本の染色体に再現するか",
+      "en": "For food allergy, how many chromosome-level lead associations replicate from Japan to Europe?"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "食物アレルギー",
+      "en": "Food allergy"
+    },
+    "field": {
+      "ja": "統計遺伝学",
+      "en": "Statistical genetics"
     }
   },
   {
@@ -586,6 +2790,1716 @@
     "field": {
       "ja": "ラジオミクス",
       "en": "Radiomics"
+    }
+  },
+  {
+    "id": "MS-I1001",
+    "title": {
+      "ja": "低解像度の網膜OCTで浮腫・新生血管・ドルーゼンを識別できるか",
+      "en": "Distinguishing edema, neovascularization and drusen on low-resolution retinal OCT"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "黄斑疾患",
+      "en": "Macular disease"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    }
+  },
+  {
+    "id": "MS-I1002",
+    "title": {
+      "ja": "糖尿病網膜症の重症度を何段階の誤差で推定できるか",
+      "en": "Estimating ordinal diabetic retinopathy grade from fundus thumbnails"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "糖尿病網膜症",
+      "en": "Diabetic retinopathy"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    }
+  },
+  {
+    "id": "MS-I1003",
+    "title": {
+      "ja": "乳房超音波の縮小画像から悪性ラベルをどこまで区別できるか",
+      "en": "Separating malignant-labeled breast ultrasound images from the pooled comparison group"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "乳がん",
+      "en": "Breast cancer"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    }
+  },
+  {
+    "id": "MS-I1004",
+    "title": {
+      "ja": "血液塗抹像で出現頻度の低い細胞形態も識別できるか",
+      "en": "Recognizing peripheral blood cell morphologies across imbalanced classes"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "血液形態学",
+      "en": "Hematology"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    }
+  },
+  {
+    "id": "MS-I1005",
+    "title": {
+      "ja": "腎皮質の細胞像は8つの細胞区分をどこまで保つか",
+      "en": "Recognizing eight kidney cortex cell categories in projected microscopy crops"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "腎組織学",
+      "en": "Renal histology"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    }
+  },
+  {
+    "id": "MS-I1006",
+    "title": {
+      "ja": "腹部CTの3次元切り出しから11器官を同定できるか",
+      "en": "Identifying eleven anatomical structures in volumetric CT crops"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "画像解剖学",
+      "en": "Imaging anatomy"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    }
+  },
+  {
+    "id": "MS-I1007",
+    "title": {
+      "ja": "肺結節CTで読影者の高・低悪性度評価を識別できるか",
+      "en": "Distinguishing high versus low radiologist suspicion on lung nodule CT crops"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "肺結節",
+      "en": "Pulmonary nodules"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    }
+  },
+  {
+    "id": "MS-I1008",
+    "title": {
+      "ja": "副腎の3次元形状のみから過形成ラベルを識別できるか",
+      "en": "Recognizing the adrenal hyperplasia label using shape masks alone"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "副腎過形成",
+      "en": "Adrenal hyperplasia"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    }
+  },
+  {
+    "id": "MS-I1009",
+    "title": {
+      "ja": "肋骨CTで隆起・非転位・転位骨折を識別できるか",
+      "en": "Distinguishing buckle, nondisplaced and displaced rib fractures in CT crops"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "肋骨骨折",
+      "en": "Rib fractures"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    }
+  },
+  {
+    "id": "MS-I1010",
+    "title": {
+      "ja": "局所血管の3次元形状から脳動脈瘤を識別できるか",
+      "en": "Recognizing aneurysm segments in localized vascular shape masks"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脳動脈瘤",
+      "en": "Intracranial aneurysm"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    }
+  },
+  {
+    "id": "MS-I1011",
+    "title": {
+      "ja": "ラットの電子顕微鏡像で興奮性・抑制性シナプスを区別できるか",
+      "en": "Distinguishing excitatory and inhibitory synapses in rat electron microscopy"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "基礎神経科学",
+      "en": "Basic neuroscience"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    }
+  },
+  {
+    "id": "MS-I1012",
+    "title": {
+      "ja": "同じ病変の画像を分離した条件で皮膚病変を分類できるか",
+      "en": "Classifying dermoscopic lesions on the corrected lesion-disjoint split"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "色素性皮膚病変",
+      "en": "Pigmented skin lesions"
+    },
+    "field": {
+      "ja": "医用画像分類",
+      "en": "Biomedical image classification"
+    }
+  },
+  {
+    "id": "MS-I1020",
+    "title": {
+      "ja": "脳腫瘍MRIで浮腫・造影部・非造影部を区分できるか",
+      "en": "Delineating edema, enhancing and nonenhancing brain tumor subregions"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "神経膠腫",
+      "en": "Glioma"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    }
+  },
+  {
+    "id": "MS-I1021",
+    "title": {
+      "ja": "心臓MRIにおける左房の輪郭を推定できるか",
+      "en": "Delineating the left atrium on cardiac MRI"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心臓画像",
+      "en": "Cardiac anatomy"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    }
+  },
+  {
+    "id": "MS-I1022",
+    "title": {
+      "ja": "造影CTで肝実質と肝腫瘍を別々に描出できるか",
+      "en": "Separating liver parenchyma and hepatic tumors on contrast CT"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "肝腫瘍",
+      "en": "Liver tumors"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    }
+  },
+  {
+    "id": "MS-I1023",
+    "title": {
+      "ja": "多系列MRIで前立腺の領域境界を推定できるか",
+      "en": "Distinguishing prostate zones on multiparametric MRI"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "前立腺画像",
+      "en": "Prostate imaging"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    }
+  },
+  {
+    "id": "MS-I1024",
+    "title": {
+      "ja": "胸部CTの注釈範囲で肺原発腫瘍を描出できるか",
+      "en": "Delineating annotated primary lung tumor tissue on thoracic CT"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "非小細胞肺がん",
+      "en": "Non-small-cell lung cancer"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    }
+  },
+  {
+    "id": "MS-I1025",
+    "title": {
+      "ja": "CTで膵臓と膵腫瘤の境界を区別できるか",
+      "en": "Distinguishing pancreatic parenchyma from masses on CT"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "膵腫瘤",
+      "en": "Pancreatic masses"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    }
+  },
+  {
+    "id": "MS-I1026",
+    "title": {
+      "ja": "肝臓CTで血管と腫瘍を区分できるか",
+      "en": "Distinguishing intrahepatic vessels and tumors on liver CT"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "肝血管・肝腫瘍",
+      "en": "Hepatic vessels and tumors"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    }
+  },
+  {
+    "id": "MS-I1027",
+    "title": {
+      "ja": "腹部CTで脾臓の輪郭を再現できるか",
+      "en": "Recovering splenic contours on abdominal CT"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脾臓画像",
+      "en": "Splenic anatomy"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    }
+  },
+  {
+    "id": "MS-I1028",
+    "title": {
+      "ja": "腹部CTで結腸がん原発巣の輪郭を推定できるか",
+      "en": "Delineating primary colon tumors on abdominal CT"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "結腸がん",
+      "en": "Colon cancer"
+    },
+    "field": {
+      "ja": "医用画像セグメンテーション",
+      "en": "Medical image segmentation"
+    }
+  },
+  {
+    "id": "MS-I1040",
+    "title": {
+      "ja": "別の病院のリンパ節標本でも乳がん転移巣のパッチを識別できるか",
+      "en": "Recognizing metastatic tissue in lymph-node patches from a held-out hospital"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "乳がんリンパ節転移",
+      "en": "Breast cancer nodal metastasis"
+    },
+    "field": {
+      "ja": "デジタル病理",
+      "en": "Digital pathology"
+    }
+  },
+  {
+    "id": "MS-J1001",
+    "title": {
+      "en": "Correlation between time in range and HbA1c measured over the same 90 days in adults",
+      "ja": "成人の同じ90日間における目標血糖範囲内時間とHbA1cの相関"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Type 1 diabetes",
+      "ja": "1型糖尿病"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1002",
+    "title": {
+      "en": "Within-person difference in time in glucose range between luteal and follicular phases",
+      "ja": "黄体期と卵胞期の目標血糖範囲内時間の個人内差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Type 1 diabetes",
+      "ja": "1型糖尿病"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1003",
+    "title": {
+      "en": "Diabetes Distress Scale score after structured psychosocial support versus usual care at six months",
+      "ja": "体系的な心理社会的支援と通常ケアを比較した6か月時の糖尿病負担感尺度の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Type 1 diabetes",
+      "ja": "1型糖尿病"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1008",
+    "title": {
+      "en": "Proportion of adults who change Rome-defined bowel habit subtype within one year",
+      "ja": "Rome基準の便通サブタイプが1年以内に変化した成人の割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Irritable bowel syndrome",
+      "ja": "過敏性腸症候群"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1009",
+    "title": {
+      "en": "Difference in weekly urgency days with ondansetron versus placebo in diarrhoea-predominant IBS",
+      "ja": "下痢型でオンダンセトロン群とプラセボ群を比較した1週間の便意切迫日数の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Irritable bowel syndrome",
+      "ja": "過敏性腸症候群"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1010",
+    "title": {
+      "en": "Rectal pain threshold on balloon distension in adults with IBS versus healthy controls",
+      "ja": "患者群と健康対照群で比較した直腸バルーン拡張時の疼痛閾値"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Irritable bowel syndrome",
+      "ja": "過敏性腸症候群"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1011",
+    "title": {
+      "en": "Difference in adequate symptom relief at the end of gut-directed hypnotherapy versus a control intervention",
+      "ja": "腸に焦点を当てた催眠療法と対照介入で比較した終了時の十分な症状軽減の割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Irritable bowel syndrome",
+      "ja": "過敏性腸症候群"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1012",
+    "title": {
+      "en": "Difference in daily abdominal pain between menstrual and non-menstrual days within the same participants",
+      "ja": "同一参加者の月経日と非月経日で比較した腹痛日誌得点の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Irritable bowel syndrome",
+      "ja": "過敏性腸症候群"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1013",
+    "title": {
+      "en": "Correlation between baseline anxiety and IBS symptom severity in adults",
+      "ja": "成人のベースライン不安得点とIBS症状重症度の相関"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Irritable bowel syndrome",
+      "ja": "過敏性腸症候群"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1015",
+    "title": {
+      "en": "Sensitivity and specificity of Rome IV criteria against an independently adjudicated clinical diagnosis",
+      "ja": "独立判定された臨床診断を参照基準とするRome IV基準の感度と特異度"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Irritable bowel syndrome",
+      "ja": "過敏性腸症候群"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1016",
+    "title": {
+      "en": "Proportion reporting sustained symptom relief at 12 months after a low-FODMAP dietary programme",
+      "ja": "低FODMAP食プログラム開始から12か月時に症状軽減が持続した人の割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Irritable bowel syndrome",
+      "ja": "過敏性腸症候群"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1018",
+    "title": {
+      "en": "Correlation of pain intensity with skeletal burden score in adults with fibrous dysplasia",
+      "ja": "成人線維性骨異形成症での疼痛強度と骨病変負荷スコアの相関"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Rare metabolic bone disorders",
+      "ja": "希少代謝性骨疾患"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1019",
+    "title": {
+      "en": "Mental health component score in adults with X-linked hypophosphataemia versus population norms",
+      "ja": "成人X連鎖性低リン血症の精神的健康サマリースコアと一般集団基準値の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Rare metabolic bone disorders",
+      "ja": "希少代謝性骨疾患"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1020",
+    "title": {
+      "en": "Brief Fatigue Inventory score after burosumab versus placebo at 24 weeks in adults with X-linked hypophosphataemia",
+      "ja": "成人X連鎖性低リン血症でブロスマブ群とプラセボ群を比較した24週の疲労尺度得点の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Rare metabolic bone disorders",
+      "ja": "希少代謝性骨疾患"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1022",
+    "title": {
+      "en": "Difference in incident fracture by 24 months for bisphosphonate versus placebo in adults with osteogenesis imperfecta",
+      "ja": "成人骨形成不全症でビスホスホネート群とプラセボ群を比較した24か月以内の新規骨折割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Rare metabolic bone disorders",
+      "ja": "希少代謝性骨疾患"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1023",
+    "title": {
+      "en": "Correlation between age and six-minute walking distance among adults with X-linked hypophosphataemia",
+      "ja": "成人X連鎖性低リン血症での年齢と6分間歩行距離の相関"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Rare metabolic bone disorders",
+      "ja": "希少代謝性骨疾患"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1024",
+    "title": {
+      "en": "Prevalence of audiometry-confirmed hearing impairment in adults with osteogenesis imperfecta",
+      "ja": "成人骨形成不全症において聴力検査で確認された難聴の割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Rare metabolic bone disorders",
+      "ja": "希少代謝性骨疾患"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1027",
+    "title": {
+      "en": "Sensitivity and specificity of the FAST prehospital screen in unselected suspected stroke presentations",
+      "ja": "脳卒中を疑った連続受診例における病院前FAST評価の感度と特異度"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1028",
+    "title": {
+      "en": "Ninety-day functional independence after minimally invasive evacuation versus medical care for spontaneous intracerebral haemorrhage",
+      "ja": "自発性脳内出血で低侵襲血腫除去と内科的治療を比較した90日後の機能的自立割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1030",
+    "title": {
+      "en": "One-year recurrent ischaemic stroke proportion after a first ischaemic stroke",
+      "ja": "初回虚血性脳卒中後1年以内の虚血性脳卒中再発割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1032",
+    "title": {
+      "en": "Incidence of imaging-confirmed delayed cerebral infarction following aneurysmal subarachnoid haemorrhage",
+      "ja": "動脈瘤性くも膜下出血後の画像で確認された遅発性脳梗塞の割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1033",
+    "title": {
+      "en": "Ninety-day recurrent stroke in dual versus single antiplatelet trial arms after minor stroke or high-risk TIA",
+      "ja": "軽症脳卒中または高リスクTIA後の抗血小板薬2剤群と単剤群における90日再発割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1034",
+    "title": {
+      "en": "Ninety-day disability in people with versus without pre-stroke frailty after ischaemic stroke",
+      "ja": "虚血性脳卒中前のフレイルの有無で比較した90日時点の障害割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1035",
+    "title": {
+      "en": "Six-month prevalence of depression defined by a structured interview after stroke",
+      "ja": "脳卒中後6か月時に構造化面接で確認したうつ病の割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1037",
+    "title": {
+      "en": "Functional communication score after speech-language therapy versus no therapy for post-stroke aphasia",
+      "ja": "脳卒中後失語症で言語療法群と無介入群を比較した実用コミュニケーション得点の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1038",
+    "title": {
+      "en": "Six-month post-stroke fatigue prevalence using a stated Fatigue Severity Scale threshold",
+      "ja": "脳卒中後6か月時に明記された疲労重症度尺度カットオフを満たす割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1039",
+    "title": {
+      "en": "Living at home six months after early supported discharge versus standard stroke services",
+      "ja": "脳卒中後の早期退院支援と通常ケアで比較した6か月時点の在宅生活割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1040",
+    "title": {
+      "en": "Return to paid work within a year among people in paid employment before stroke",
+      "ja": "脳卒中発症前に就業していた人の1年以内の有給就労復帰割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1042",
+    "title": {
+      "en": "Caregiver burden after structured family-carer training versus standard stroke discharge preparation",
+      "ja": "脳卒中の退院時に家族介護者向け訓練と通常の退院準備を比較した介護負担得点の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1043",
+    "title": {
+      "en": "Six-minute walk distance after aerobic training versus usual rehabilitation in stroke survivors",
+      "ja": "脳卒中後の有酸素運動群と通常リハビリ群で比較した6分間歩行距離の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Stroke",
+      "ja": "脳卒中"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1046",
+    "title": {
+      "en": "One-year peak oxygen uptake after supervised exercise versus usual care in kidney transplant recipients",
+      "ja": "腎移植後の監督下運動と通常ケアで比較した1年時の最高酸素摂取量の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Chronic kidney disease and kidney replacement therapy",
+      "ja": "慢性腎臓病・腎代替療法"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1047",
+    "title": {
+      "en": "Family authorisation proportion among approached families of potential deceased kidney donors",
+      "ja": "死後腎提供を打診された家族のうち同意した家族の割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Chronic kidney disease and kidney replacement therapy",
+      "ja": "慢性腎臓病・腎代替療法"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1048",
+    "title": {
+      "en": "Twelve-month retention of paid employment among people working when maintenance haemodialysis began",
+      "ja": "維持血液透析開始時に就業していた患者での12か月後の有給就労継続割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Chronic kidney disease and kidney replacement therapy",
+      "ja": "慢性腎臓病・腎代替療法"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1049",
+    "title": {
+      "en": "Post-dialysis recovery time in minutes following cooled versus standard-temperature haemodialysis",
+      "ja": "低温透析液と通常温度の透析液を比較した透析後回復時間の分単位の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Chronic kidney disease and kidney replacement therapy",
+      "ja": "慢性腎臓病・腎代替療法"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1051",
+    "title": {
+      "en": "Decisional Conflict Scale after a dialysis modality decision aid versus standard education",
+      "ja": "透析方式の意思決定支援と通常教育で比較した意思決定葛藤尺度得点の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Chronic kidney disease and kidney replacement therapy",
+      "ja": "慢性腎臓病・腎代替療法"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1054",
+    "title": {
+      "en": "Interdialytic weight gain in kilograms after fluid-management education versus standard advice",
+      "ja": "透析患者向け水分管理教育と通常指導で比較した透析間体重増加量の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Chronic kidney disease and kidney replacement therapy",
+      "ja": "慢性腎臓病・腎代替療法"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1055",
+    "title": {
+      "en": "Six-minute walk distance after a structured exercise programme versus usual care during peritoneal dialysis",
+      "ja": "腹膜透析中の運動プログラム群と通常ケア群における6分間歩行距離の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Chronic kidney disease and kidney replacement therapy",
+      "ja": "慢性腎臓病・腎代替療法"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1056",
+    "title": {
+      "en": "Unplanned hospital admission within one year under remote versus conventional monitoring of peritoneal dialysis",
+      "ja": "腹膜透析の遠隔管理と通常管理で比較した1年以内の予定外入院割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Chronic kidney disease and kidney replacement therapy",
+      "ja": "慢性腎臓病・腎代替療法"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1057",
+    "title": {
+      "en": "Instrumental activities of daily living after home occupational therapy versus usual dementia care",
+      "ja": "認知症の訪問作業療法群と通常ケア群で比較した手段的日常生活動作得点の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Dementia",
+      "ja": "認知症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1058",
+    "title": {
+      "en": "Proportion of care homes continuing a named person-centred dementia-care practice at their longest reported follow-up after training",
+      "ja": "認知症ケア職員研修後、報告された最長追跡時に所定の本人中心ケアを続けていた施設の割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Dementia",
+      "ja": "認知症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1060",
+    "title": {
+      "en": "Cohen-Mansfield agitation scores after person-centred care versus usual care in residential dementia services",
+      "ja": "認知症の居住施設で本人中心ケアと通常ケアを比較したCohen-Mansfield焦燥尺度得点差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Dementia",
+      "ja": "認知症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1061",
+    "title": {
+      "en": "Acute hospital length of stay on specialist dementia units versus general hospital wards",
+      "ja": "認知症患者の急性期入院について専門病棟と一般病棟で比較した在院日数の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Dementia",
+      "ja": "認知症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1062",
+    "title": {
+      "en": "Change in body weight after assisted mealtimes versus usual feeding support in dementia care",
+      "ja": "認知症ケアで食事介助プログラムと通常支援を比較した体重変化量の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Dementia",
+      "ja": "認知症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1063",
+    "title": {
+      "en": "Zarit burden scores after structured education versus usual information for home-based dementia carers",
+      "ja": "在宅認知症介護者で体系的な教育と通常の情報提供を比較したZarit介護負担得点差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Dementia",
+      "ja": "認知症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1064",
+    "title": {
+      "en": "Hospital transfer in the final month of life after advance-care planning versus usual care in advanced dementia",
+      "ja": "進行認知症に対する事前ケア計画と通常ケアで比較した死亡前1か月の病院搬送割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Dementia",
+      "ja": "認知症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1065",
+    "title": {
+      "en": "Quality of life immediately before and within three months after a move into residential dementia care",
+      "ja": "認知症の居住型ケア施設への入所直前と入所後3か月以内の生活の質の個人内差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Dementia",
+      "ja": "認知症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1066",
+    "title": {
+      "en": "Successful unaided route completion with environmental wayfinding cues in dementia care settings",
+      "ja": "認知症ケア環境で案内表示を使い介助なしで目的地に到着できた人の割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Dementia",
+      "ja": "認知症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1069",
+    "title": {
+      "en": "School-age verbal IQ after prenatal exposure to valproate versus lamotrigine monotherapy in maternal epilepsy",
+      "ja": "母体のてんかんに対するバルプロ酸とラモトリギンの単剤胎内曝露で比較した学齢期言語性IQの差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Epilepsy",
+      "ja": "てんかん"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1070",
+    "title": {
+      "en": "Event-level sensitivity and false alarms per recording day for wearable detection of convulsive seizures",
+      "ja": "けいれん発作の装着型検出器における発作単位の感度と記録日当たりの誤報数"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Epilepsy",
+      "ja": "てんかん"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1071",
+    "title": {
+      "en": "Proportion of pregnant people with epilepsy experiencing increased seizure frequency versus their own pre-pregnancy baseline",
+      "ja": "妊娠前の本人の基準期間と比べ発作頻度が増加したてんかん合併妊婦の割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Epilepsy",
+      "ja": "てんかん"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1072",
+    "title": {
+      "en": "Quality-of-life scores after epilepsy self-management education versus usual care in adults",
+      "ja": "成人でてんかんの自己管理教育と通常ケアを比較した生活の質の得点差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Epilepsy",
+      "ja": "てんかん"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1074",
+    "title": {
+      "en": "Patient-level sensitivity and specificity of EEG-based epilepsy classification on a separately recruited test cohort",
+      "ja": "別途募集した検証集団での脳波によるてんかん分類の患者単位の感度と特異度"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Epilepsy",
+      "ja": "てんかん"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1075",
+    "title": {
+      "en": "Minimal disease activity at 48 weeks under tight control versus standard care in psoriatic arthritis",
+      "ja": "乾癬性関節炎で厳密管理と標準ケアを比較した48週時の最小疾患活動性達成割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Psoriatic arthritis",
+      "ja": "乾癬性関節炎"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1076",
+    "title": {
+      "en": "Correlation of baseline C-reactive protein with later radiographic damage progression in psoriatic arthritis",
+      "ja": "乾癬性関節炎のベースラインCRPとその後の画像上の関節破壊進行の相関"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Psoriatic arthritis",
+      "ja": "乾癬性関節炎"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1077",
+    "title": {
+      "en": "Sensitivity and specificity of the PEST questionnaire against rheumatologist assessment in adults with psoriasis",
+      "ja": "乾癬成人でリウマチ専門医の診断を参照基準とするPEST質問票の感度と特異度"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Psoriatic arthritis",
+      "ja": "乾癬性関節炎"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1078",
+    "title": {
+      "en": "Five-year incidence of type 2 diabetes following psoriatic arthritis diagnosis among initially diabetes-free adults",
+      "ja": "開始時に糖尿病のない成人における乾癬性関節炎診断後5年の2型糖尿病発症割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Psoriatic arthritis",
+      "ja": "乾癬性関節炎"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1079",
+    "title": {
+      "en": "One-year remission in patients starting disease-modifying treatment within versus after six months of symptom onset",
+      "ja": "症状出現後6か月以内とそれ以降の抗リウマチ薬開始群で比較した1年寛解割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Psoriatic arthritis",
+      "ja": "乾癬性関節炎"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1080",
+    "title": {
+      "en": "Flares within six months among patients with psoriatic arthritis after disease-modifying drug withdrawal",
+      "ja": "乾癬性関節炎で抗リウマチ薬中止後6か月以内に再燃した割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Psoriatic arthritis",
+      "ja": "乾癬性関節炎"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1081",
+    "title": {
+      "en": "Correlation of DAPSA scores with PsAID impact scores at the same visit",
+      "ja": "同一診察時点でのDAPSA疾患活動性得点とPsAID患者報告影響得点の相関"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Psoriatic arthritis",
+      "ja": "乾癬性関節炎"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1082",
+    "title": {
+      "en": "Two-year persistence of a first TNF inhibitor among adults with psoriatic arthritis",
+      "ja": "成人乾癬性関節炎で初回TNF阻害薬を2年間継続した割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Psoriatic arthritis",
+      "ja": "乾癬性関節炎"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1083",
+    "title": {
+      "en": "Minimal disease activity by six months after switching a first TNF inhibitor for loss of response",
+      "ja": "効果減弱のため初回TNF阻害薬を切り替えた後6か月以内の最小疾患活動性達成割合"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Psoriatic arthritis",
+      "ja": "乾癬性関節炎"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1084",
+    "title": {
+      "en": "Complete enthesitis resolution at 24 weeks under an IL-17 inhibitor versus placebo",
+      "ja": "乾癬性関節炎でIL-17阻害薬群とプラセボ群を比較した24週の付着部炎完全消失割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Psoriatic arthritis",
+      "ja": "乾癬性関節炎"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1086",
+    "title": {
+      "en": "Sensitivity and specificity of transvaginal ultrasound for deep rectosigmoid endometriosis against surgical findings",
+      "ja": "直腸S状結腸の深部子宮内膜症について手術所見を参照基準とする経腟超音波の感度と特異度"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Endometriosis",
+      "ja": "子宮内膜症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1087",
+    "title": {
+      "en": "Live birth per woman after ovarian endometrioma surgery versus expectant management before IVF",
+      "ja": "体外受精前の卵巣子宮内膜症性嚢胞手術と待機管理を比較した女性1人当たりの生児獲得割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Endometriosis",
+      "ja": "子宮内膜症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1088",
+    "title": {
+      "en": "Sensitivity and specificity of MRI for bladder endometriosis using surgery as the reference test",
+      "ja": "膀胱子宮内膜症について手術所見を参照基準とするMRIの感度と特異度"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Endometriosis",
+      "ja": "子宮内膜症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1090",
+    "title": {
+      "en": "Two-year repeat surgery after excision versus ablation of ovarian endometrioma",
+      "ja": "卵巣子宮内膜症性嚢胞の切除と焼灼で比較した2年以内の再手術割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Endometriosis",
+      "ja": "子宮内膜症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1091",
+    "title": {
+      "en": "Recurrence of ultrasound-confirmed endometrioma at two years after postoperative suppression versus observation",
+      "ja": "術後ホルモン抑制と経過観察で比較した2年以内の超音波で確認した子宮内膜症性嚢胞再発割合差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Endometriosis",
+      "ja": "子宮内膜症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
+    }
+  },
+  {
+    "id": "MS-J1092",
+    "title": {
+      "en": "Pelvic pain scale score after pelvic floor physiotherapy versus a control intervention in endometriosis",
+      "ja": "子宮内膜症で骨盤底理学療法と対照介入を比較した骨盤痛尺度得点の差"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "en": "Endometriosis",
+      "ja": "子宮内膜症"
+    },
+    "field": {
+      "en": "Clinical evidence synthesis",
+      "ja": "臨床エビデンス統合"
     }
   },
   {
@@ -1596,6 +5510,2780 @@
     }
   },
   {
+    "id": "MS-Q1000",
+    "title": {
+      "ja": "冠動脈疾患の一次予防で複数の危険因子に介入する研究の文献を順位付け",
+      "en": "Rank eligible publications — Multiple risk factor interventions for primary prevention of coronary heart disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "冠動脈疾患",
+      "en": "Coronary heart disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1001",
+    "title": {
+      "ja": "冠動脈疾患に対する運動中心の心臓リハビリテーションの文献を順位付け",
+      "en": "Rank eligible publications — Exercise‐based cardiac rehabilitation for coronary heart disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "冠動脈疾患",
+      "en": "Coronary heart disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1002",
+    "title": {
+      "ja": "心血管リスクを下げる食事指導の文献を順位付け",
+      "en": "Rank eligible publications — Dietary advice for reducing cardiovascular risk"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1003",
+    "title": {
+      "ja": "冠動脈インターベンションと非ST上昇型急性冠症候群の初期治療における血小板糖蛋白IIb/IIIa阻害薬の文献を順位付け",
+      "en": "Rank eligible publications — Platelet glycoprotein IIb/IIIa blockers during percutaneous coronary intervention and as the initial medical treatment of non‐ST segment elevation acute coronary syndromes"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "急性冠症候群・冠動脈疾患",
+      "en": "Acute coronary syndromes and coronary disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1004",
+    "title": {
+      "ja": "心血管疾患予防のための脂質摂取の削減・組成変更の文献を順位付け",
+      "en": "Rank eligible publications — Reduced or modified dietary fat for preventing cardiovascular disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1005",
+    "title": {
+      "ja": "心不全に対する疾病管理プログラムの文献を順位付け",
+      "en": "Rank eligible publications — Disease management interventions for heart failure"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心不全",
+      "en": "Heart failure"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1006",
+    "title": {
+      "ja": "冠動脈疾患に対する心理的介入の文献を順位付け",
+      "en": "Rank eligible publications — Psychological interventions for coronary heart disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "冠動脈疾患",
+      "en": "Coronary heart disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1007",
+    "title": {
+      "ja": "心血管疾患の一次・二次予防とオメガ3脂肪酸の文献を順位付け",
+      "en": "Rank eligible publications — Omega‐3 fatty acids for the primary and secondary prevention of cardiovascular disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1008",
+    "title": {
+      "ja": "心停止に対するアドレナリンとバソプレシンの文献を順位付け",
+      "en": "Rank eligible publications — Adrenaline and vasopressin for cardiac arrest"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心停止",
+      "en": "Cardiac arrest"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1009",
+    "title": {
+      "ja": "身体活動を促す介入の文献を順位付け",
+      "en": "Rank eligible publications — Interventions for promoting physical activity"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "身体活動・健康増進",
+      "en": "Physical activity and health promotion"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1010",
+    "title": {
+      "ja": "成人心不全の運動中心の心臓リハビリテーションの文献を順位付け",
+      "en": "Rank eligible publications — Exercise‐based cardiac rehabilitation for adults with heart failure"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心不全",
+      "en": "Heart failure"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1011",
+    "title": {
+      "ja": "合併症のない急性心筋梗塞に対する床上安静の文献を順位付け",
+      "en": "Rank eligible publications — Bed rest for acute uncomplicated myocardial infarction"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "急性心筋梗塞",
+      "en": "Acute myocardial infarction"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1012",
+    "title": {
+      "ja": "経口抗凝固療法の自己測定と自己管理の文献を順位付け",
+      "en": "Rank eligible publications — Self‐monitoring and self‐management of oral anticoagulation"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "血栓塞栓症の予防",
+      "en": "Thromboembolism prevention"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1013",
+    "title": {
+      "ja": "冠動脈に解剖学的異常のない非特異的胸痛に対する心理的介入の文献を順位付け",
+      "en": "Rank eligible publications — Psychological interventions for symptomatic management of non‐specific chest pain in patients with normal coronary anatomy"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "非特異的胸痛",
+      "en": "Non-specific chest pain"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1014",
+    "title": {
+      "ja": "脂質低下薬の服薬継続を改善する介入の文献を順位付け",
+      "en": "Rank eligible publications — Interventions to improve adherence to lipid‐lowering medication"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脂質異常症",
+      "en": "Dyslipidaemia"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1015",
+    "title": {
+      "ja": "心血管疾患予防を目的とした低グリセミック指数食の文献を順位付け",
+      "en": "Rank eligible publications — Low glycaemic index diets for the prevention of cardiovascular disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1016",
+    "title": {
+      "ja": "心房細動の除細動後の洞調律維持に用いる抗不整脈薬の文献を順位付け",
+      "en": "Rank eligible publications — Antiarrhythmics for maintaining sinus rhythm after cardioversion of atrial fibrillation"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心房細動",
+      "en": "Atrial fibrillation"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1017",
+    "title": {
+      "ja": "心原性肺水腫に対する非侵襲的陽圧換気の文献を順位付け",
+      "en": "Rank eligible publications — Non‐invasive positive pressure ventilation (CPAP or bilevel NPPV) for cardiogenic pulmonary oedema"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心原性肺水腫",
+      "en": "Cardiogenic pulmonary oedema"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1018",
+    "title": {
+      "ja": "成人の人工心肺使用時の予防的副腎皮質ステロイドの文献を順位付け",
+      "en": "Rank eligible publications — Prophylactic corticosteroids for cardiopulmonary bypass in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心臓手術周術期",
+      "en": "Cardiac surgery"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1019",
+    "title": {
+      "ja": "急性心筋梗塞に対する幹細胞治療の研究の文献を順位付け",
+      "en": "Rank eligible publications — Stem cell treatment for acute myocardial infarction"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "急性心筋梗塞",
+      "en": "Acute myocardial infarction"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1020",
+    "title": {
+      "ja": "冠動脈疾患のストレス・不安と音楽介入の文献を順位付け",
+      "en": "Rank eligible publications — Music for stress and anxiety reduction in coronary heart disease patients"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "冠動脈疾患",
+      "en": "Coronary heart disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1021",
+    "title": {
+      "ja": "冠動脈疾患患者の禁煙を支援する心理社会的介入の文献を順位付け",
+      "en": "Rank eligible publications — Psychosocial interventions for smoking cessation in patients with coronary heart disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "冠動脈疾患",
+      "en": "Coronary heart disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1022",
+    "title": {
+      "ja": "心血管疾患の一次予防で用いるリスクスコアの文献を順位付け",
+      "en": "Rank eligible publications — Risk scoring for the primary prevention of cardiovascular disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1023",
+    "title": {
+      "ja": "在宅型と施設型の心臓リハビリテーションの文献を順位付け",
+      "en": "Rank eligible publications — Home‐based versus centre‐based cardiac rehabilitation"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心疾患・心臓リハビリテーション",
+      "en": "Cardiac disease and rehabilitation"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1024",
+    "title": {
+      "ja": "心臓リハビリテーションの利用を促す介入の文献を順位付け",
+      "en": "Rank eligible publications — Interventions to promote patient utilisation of cardiac rehabilitation"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心疾患・心臓リハビリテーション",
+      "en": "Cardiac disease and rehabilitation"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1025",
+    "title": {
+      "ja": "虚血性心疾患に対する人工心肺を用いる冠動脈バイパス術と用いない術式の文献を順位付け",
+      "en": "Rank eligible publications — Off‐pump versus on‐pump coronary artery bypass grafting for ischaemic heart disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "冠動脈疾患",
+      "en": "Coronary heart disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1026",
+    "title": {
+      "ja": "心不全患者への計画的な電話支援と非侵襲的遠隔モニタリングの文献を順位付け",
+      "en": "Rank eligible publications — Structured telephone support or non‐invasive telemonitoring for patients with heart failure"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心不全",
+      "en": "Heart failure"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1027",
+    "title": {
+      "ja": "慢性虚血性心疾患・うっ血性心不全に対する幹細胞治療の研究の文献を順位付け",
+      "en": "Rank eligible publications — Stem cell therapy for chronic ischaemic heart disease and congestive heart failure"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "冠動脈疾患",
+      "en": "Coronary heart disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1028",
+    "title": {
+      "ja": "冠動脈疾患患者の抑うつに対する心理療法と薬物療法の文献を順位付け",
+      "en": "Rank eligible publications — Psychological and pharmacological interventions for depression in patients with coronary artery disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "冠動脈疾患",
+      "en": "Coronary heart disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1029",
+    "title": {
+      "ja": "心臓突然死予防におけるアミオダロンと他の薬物治療の文献を順位付け",
+      "en": "Rank eligible publications — Amiodarone versus other pharmacological interventions for prevention of sudden cardiac death"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心臓突然死",
+      "en": "Sudden cardiac death"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1030",
+    "title": {
+      "ja": "5歳以下の子どもの果物・野菜摂取を増やす介入の文献を順位付け",
+      "en": "Rank eligible publications — Interventions for increasing fruit and vegetable consumption in children aged five years and under"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "栄養と健康",
+      "en": "Nutrition and health"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1031",
+    "title": {
+      "ja": "心筋梗塞に対するリドカインの予防投与の文献を順位付け",
+      "en": "Rank eligible publications — Prophylactic lidocaine for myocardial infarction"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "急性心筋梗塞",
+      "en": "Acute myocardial infarction"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1032",
+    "title": {
+      "ja": "心房細動患者の抗凝固療法を支える教育・行動介入の文献を順位付け",
+      "en": "Rank eligible publications — Educational and behavioural interventions for anticoagulant therapy in patients with atrial fibrillation"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心房細動",
+      "en": "Atrial fibrillation"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1033",
+    "title": {
+      "ja": "心不全に対するコエンザイムQ10の研究の文献を順位付け",
+      "en": "Rank eligible publications — Coenzyme Q10 for heart failure"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心不全",
+      "en": "Heart failure"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1034",
+    "title": {
+      "ja": "心臓移植患者における抗T細胞抗体による導入免疫抑制の文献を順位付け",
+      "en": "Rank eligible publications — Immunosuppressive T‐cell antibody induction for heart transplant recipients"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "移植医療",
+      "en": "Transplant medicine"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1035",
+    "title": {
+      "ja": "冠動脈疾患の管理における患者教育の文献を順位付け",
+      "en": "Rank eligible publications — Patient education in the management of coronary heart disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "冠動脈疾患",
+      "en": "Coronary heart disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1036",
+    "title": {
+      "ja": "心不全に対するB型ナトリウム利尿ペプチド値を用いた治療管理の文献を順位付け",
+      "en": "Rank eligible publications — B‐type natriuretic peptide‐guided treatment for heart failure"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心不全",
+      "en": "Heart failure"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1037",
+    "title": {
+      "ja": "冠動脈疾患の二次予防を目的としたインターネット介入の文献を順位付け",
+      "en": "Rank eligible publications — Internet‐based interventions for the secondary prevention of coronary heart disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "冠動脈疾患",
+      "en": "Coronary heart disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1038",
+    "title": {
+      "ja": "心血管疾患の一次・二次予防と地中海食の文献を順位付け",
+      "en": "Rank eligible publications — Mediterranean‐style diet for the primary and secondary prevention of cardiovascular disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1039",
+    "title": {
+      "ja": "心血管疾患の一次・二次予防とオメガ6脂肪酸の文献を順位付け",
+      "en": "Rank eligible publications — Omega‐6 fats for the primary and secondary prevention of cardiovascular disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1040",
+    "title": {
+      "ja": "低・中所得国における心血管疾患一次予防のための多危険因子介入の文献を順位付け",
+      "en": "Rank eligible publications — Multiple risk factor interventions for primary prevention of cardiovascular disease in low‐ and middle‐income countries"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1041",
+    "title": {
+      "ja": "冠動脈バイパス手術での遠隔虚血プレコンディショニングの文献を順位付け",
+      "en": "Rank eligible publications — Remote ischaemic preconditioning for coronary artery bypass grafting (with or without valve surgery)"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心臓手術周術期",
+      "en": "Cardiac surgery"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1042",
+    "title": {
+      "ja": "心臓手術と同時に行う心房細動手術の文献を順位付け",
+      "en": "Rank eligible publications — Concomitant atrial fibrillation surgery for people undergoing cardiac surgery"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心房細動",
+      "en": "Atrial fibrillation"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1043",
+    "title": {
+      "ja": "心血管疾患の一次・二次予防と多価不飽和脂肪酸の文献を順位付け",
+      "en": "Rank eligible publications — Polyunsaturated fatty acids for the primary and secondary prevention of cardiovascular disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1044",
+    "title": {
+      "ja": "急性心筋梗塞の疑い例・確定例に対するβ遮断薬の文献を順位付け",
+      "en": "Rank eligible publications — Beta‐blockers for suspected or diagnosed acute myocardial infarction"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "急性心筋梗塞",
+      "en": "Acute myocardial infarction"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1045",
+    "title": {
+      "ja": "エゼチミブと心血管疾患・全死亡の予防の文献を順位付け",
+      "en": "Rank eligible publications — Ezetimibe for the prevention of cardiovascular disease and all‐cause mortality events"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1046",
+    "title": {
+      "ja": "成人の心血管疾患一次予防薬の服用を支援する携帯電話介入の文献を順位付け",
+      "en": "Rank eligible publications — Mobile phone‐based interventions for improving adherence to medication prescribed for the primary prevention of cardiovascular disease in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1047",
+    "title": {
+      "ja": "左室駆出率が保たれた慢性心不全に対するβ遮断薬とレニン・アンジオテンシン・アルドステロン系阻害薬の文献を順位付け",
+      "en": "Rank eligible publications — Beta‐blockers and inhibitors of the renin‐angiotensin aldosterone system for chronic heart failure with preserved ejection fraction"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心不全",
+      "en": "Heart failure"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1048",
+    "title": {
+      "ja": "心不全に伴う中枢性睡眠時無呼吸に対する気道陽圧療法の文献を順位付け",
+      "en": "Rank eligible publications — Positive airway pressure therapy for the treatment of central sleep apnoea associated with heart failure"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心不全",
+      "en": "Heart failure"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1049",
+    "title": {
+      "ja": "子どもの総脂質摂取と体重の文献を順位付け",
+      "en": "Rank eligible publications — Effects of total fat intake on bodyweight in children"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "体重・体脂肪",
+      "en": "Body weight and adiposity"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1050",
+    "title": {
+      "ja": "慢性心不全の追加治療としてのイバブラジンの文献を順位付け",
+      "en": "Rank eligible publications — Ivabradine as adjuvant treatment for chronic heart failure"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心不全",
+      "en": "Heart failure"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1051",
+    "title": {
+      "ja": "小児の人工心肺下心臓手術における予防的副腎皮質ステロイドの文献を順位付け",
+      "en": "Rank eligible publications — Prophylactic corticosteroids for paediatric heart surgery with cardiopulmonary bypass"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心臓手術周術期",
+      "en": "Cardiac surgery"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1052",
+    "title": {
+      "ja": "非心臓手術後の心血管イベント・死亡予測における改訂心臓リスク指数へのバイオマーカー追加の文献を順位付け",
+      "en": "Rank eligible publications — The comparative and added prognostic value of biomarkers to the Revised Cardiac Risk Index for preoperative prediction of major adverse cardiac events and all‐cause mortality in patients who undergo noncardiac surgery"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "周術期合併症",
+      "en": "Perioperative complications"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1053",
+    "title": {
+      "ja": "心血管疾患の一次予防と添加糖摂取量の文献を順位付け",
+      "en": "Rank eligible publications — High versus low‐added sugar consumption for the primary prevention of cardiovascular disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1054",
+    "title": {
+      "ja": "先天性心疾患患者への身体活動介入の文献を順位付け",
+      "en": "Rank eligible publications — Physical activity interventions for people with congenital heart disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "先天性心疾患",
+      "en": "Congenital heart disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1055",
+    "title": {
+      "ja": "拡張型心筋症に対する幹細胞治療の研究の文献を順位付け",
+      "en": "Rank eligible publications — Stem cell therapy for dilated cardiomyopathy"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "拡張型心筋症",
+      "en": "Dilated cardiomyopathy"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1056",
+    "title": {
+      "ja": "心血管疾患予防を目的とした間欠的断食の文献を順位付け",
+      "en": "Rank eligible publications — Intermittent fasting for the prevention of cardiovascular disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1057",
+    "title": {
+      "ja": "不整脈のカテーテルアブレーションに伴う抗凝固療法の中断と継続の文献を順位付け",
+      "en": "Rank eligible publications — Interrupted versus uninterrupted anticoagulation therapy for catheter ablation in adults with arrhythmias"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "不整脈",
+      "en": "Cardiac arrhythmias"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1058",
+    "title": {
+      "ja": "心臓手術に伴う凝固障害性出血とプロトロンビン複合体製剤の文献を順位付け",
+      "en": "Rank eligible publications — Prothrombin complex concentrate in cardiac surgery for the treatment of coagulopathic bleeding"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心臓手術周術期",
+      "en": "Cardiac surgery"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1059",
+    "title": {
+      "ja": "成人心臓手術に伴う全身性炎症反応を標的とした介入の文献を順位付け",
+      "en": "Rank eligible publications — Effects of interventions targeting the systemic inflammatory response to cardiac surgery on clinical outcomes in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心臓手術周術期",
+      "en": "Cardiac surgery"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1060",
+    "title": {
+      "ja": "成人の総脂質摂取と体脂肪の文献を順位付け",
+      "en": "Rank eligible publications — Effects of total fat intake on body fatness in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "体重・体脂肪",
+      "en": "Body weight and adiposity"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1061",
+    "title": {
+      "ja": "心血管疾患患者におけるDPP-4阻害薬・GLP-1受容体作動薬・SGLT2阻害薬のネットワークメタ解析の文献を順位付け",
+      "en": "Rank eligible publications — Dipeptidyl peptidase‐4 inhibitors, glucagon‐like peptide 1 receptor agonists and sodium‐glucose co‐transporter‐2 inhibitors for people with cardiovascular disease: a network meta‐analysis"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心血管疾患",
+      "en": "Cardiovascular disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1062",
+    "title": {
+      "ja": "心臓リハビリテーションと二次予防を支える社会的ネットワークへの介入の文献を順位付け",
+      "en": "Rank eligible publications — Social network interventions to support cardiac rehabilitation and secondary prevention in the management of people with heart disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心疾患・心臓リハビリテーション",
+      "en": "Cardiac disease and rehabilitation"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1063",
+    "title": {
+      "ja": "閉経後女性と高齢男性の骨折予防におけるビタミンDとその誘導体の文献を順位付け",
+      "en": "Rank eligible publications — Vitamin D and vitamin D analogues for preventing fractures in post‐menopausal women and older men"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "高齢者の骨折",
+      "en": "Fractures in older adults"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1064",
+    "title": {
+      "ja": "医療の実践と転帰に対する監査・フィードバックの文献を順位付け",
+      "en": "Rank eligible publications — Audit and feedback: effects on professional practice and healthcare outcomes"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "医療提供・医療研究",
+      "en": "Health services and clinical research"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1065",
+    "title": {
+      "ja": "関連医療職での診療指針の活用の文献を順位付け",
+      "en": "Rank eligible publications — Guidelines in professions allied to medicine"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "医療提供・医療研究",
+      "en": "Health services and clinical research"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1066",
+    "title": {
+      "ja": "早産児への長鎖多価不飽和脂肪酸補充の文献を順位付け",
+      "en": "Rank eligible publications — Longchain polyunsaturated fatty acid supplementation in preterm infants"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "早産",
+      "en": "Preterm birth"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1067",
+    "title": {
+      "ja": "分娩誘発に用いる機械的方法の文献を順位付け",
+      "en": "Rank eligible publications — Mechanical methods for induction of labour"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "妊娠・出産",
+      "en": "Pregnancy and childbirth"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1068",
+    "title": {
+      "ja": "成人喘息の救急治療での吸入β刺激薬と抗コリン薬の併用の文献を順位付け",
+      "en": "Rank eligible publications — Combined inhaled beta‐agonist and anticholinergic agents for emergency management in adults with asthma"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "喘息",
+      "en": "Asthma"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1069",
+    "title": {
+      "ja": "喘息により救急受診するリスクがある小児への教育の文献を順位付け",
+      "en": "Rank eligible publications — Interventions for educating children who are at risk of asthma‐related emergency department attendance"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "喘息",
+      "en": "Asthma"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1070",
+    "title": {
+      "ja": "学校で行う喫煙予防プログラムの文献を順位付け",
+      "en": "Rank eligible publications — School‐based programmes for preventing smoking"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "喫煙予防",
+      "en": "Smoking prevention"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1071",
+    "title": {
+      "ja": "母乳育児の開始を促す介入の文献を順位付け",
+      "en": "Rank eligible publications — Interventions for promoting the initiation of breastfeeding"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "授乳・母乳育児",
+      "en": "Lactation and breastfeeding"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1072",
+    "title": {
+      "ja": "非急性期喘息でのβ2刺激薬送達に用いる加圧式定量噴霧吸入器と他の携帯型吸入器の文献を順位付け",
+      "en": "Rank eligible publications — Pressurised metered dose inhalers versus all other hand‐held inhaler devices to deliver beta‐2 agonist bronchodilators for non‐acute asthma"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "喘息",
+      "en": "Asthma"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1073",
+    "title": {
+      "ja": "小児・思春期のう蝕予防におけるフッ化物洗口の文献を順位付け",
+      "en": "Rank eligible publications — Fluoride mouthrinses for preventing dental caries in children and adolescents"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "う蝕",
+      "en": "Dental caries"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1074",
+    "title": {
+      "ja": "小児の夜尿症に対するアラーム療法の文献を順位付け",
+      "en": "Rank eligible publications — Alarm interventions for nocturnal enuresis in children"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "夜尿症",
+      "en": "Nocturnal enuresis"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1075",
+    "title": {
+      "ja": "手根管症候群に対するステロイド注射を除く非手術治療の文献を順位付け",
+      "en": "Rank eligible publications — Non‐surgical treatment (other than steroid injection) for carpal tunnel syndrome"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "手根管症候群",
+      "en": "Carpal tunnel syndrome"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1076",
+    "title": {
+      "ja": "化学療法を受ける小児・若年がん患者の栄養支援の文献を順位付け",
+      "en": "Rank eligible publications — Nutritional support in children and young people with cancer undergoing chemotherapy"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "小児・若年がん",
+      "en": "Childhood and adolescent cancer"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1077",
+    "title": {
+      "ja": "凍結融解胚移植で用いる周期調整法の文献を順位付け",
+      "en": "Rank eligible publications — Cycle regimens for frozen‐thawed embryo transfer"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "妊孕性低下",
+      "en": "Subfertility"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1078",
+    "title": {
+      "ja": "統合失調症に対するペルフェナジンの研究の文献を順位付け",
+      "en": "Rank eligible publications — Perphenazine for schizophrenia"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "統合失調症",
+      "en": "Schizophrenia"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1079",
+    "title": {
+      "ja": "成人・小児喘息に対するオマリズマブの研究の文献を順位付け",
+      "en": "Rank eligible publications — Omalizumab for asthma in adults and children"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "喘息",
+      "en": "Asthma"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1080",
+    "title": {
+      "ja": "乳児期の加水分解たんぱく質含有調製乳とアレルギー疾患の予防の文献を順位付け",
+      "en": "Rank eligible publications — Infant formulas containing hydrolysed protein for prevention of allergic disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "アレルギー疾患",
+      "en": "Allergic disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1081",
+    "title": {
+      "ja": "認知症患者の認知機能・生活活動・睡眠・行動・精神症状と光療法の文献を順位付け",
+      "en": "Rank eligible publications — Light therapy for improving cognition, activities of daily living, sleep, challenging behaviour, and psychiatric disturbances in dementia"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "認知症",
+      "en": "Dementia"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1082",
+    "title": {
+      "ja": "月経困難症に対する運動の研究の文献を順位付け",
+      "en": "Rank eligible publications — Exercise for dysmenorrhoea"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "月経困難症",
+      "en": "Dysmenorrhoea"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1083",
+    "title": {
+      "ja": "うつ病に対するアミトリプチリンの研究の文献を順位付け",
+      "en": "Rank eligible publications — Amitriptyline for depression"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "うつ病",
+      "en": "Depression"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1084",
+    "title": {
+      "ja": "成人の脳卒中後尿失禁に対する介入の文献を順位付け",
+      "en": "Rank eligible publications — Interventions for treating urinary incontinence after stroke in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脳卒中",
+      "en": "Stroke"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1085",
+    "title": {
+      "ja": "下顎智歯抜歯後の鎮痛に用いるアセトアミノフェンの文献を順位付け",
+      "en": "Rank eligible publications — Paracetamol for pain relief after surgical removal of lower wisdom teeth"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "歯科術後痛",
+      "en": "Postoperative dental pain"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1086",
+    "title": {
+      "ja": "良性卵巣腫瘍に対する腹腔鏡手術と開腹手術の文献を順位付け",
+      "en": "Rank eligible publications — Laparoscopy versus laparotomy for benign ovarian tumour"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "良性卵巣腫瘍",
+      "en": "Benign ovarian tumours"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1087",
+    "title": {
+      "ja": "帝王切開時の誤嚥性肺臓炎リスクを減らす介入の文献を順位付け",
+      "en": "Rank eligible publications — Interventions at caesarean section for reducing the risk of aspiration pneumonitis"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "妊娠・出産",
+      "en": "Pregnancy and childbirth"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1088",
+    "title": {
+      "ja": "妊娠37週以降の分娩誘発の文献を順位付け",
+      "en": "Rank eligible publications — Induction of labour at or beyond 37 weeks' gestation"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "妊娠・出産",
+      "en": "Pregnancy and childbirth"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1089",
+    "title": {
+      "ja": "創傷に対する蜂蜜の局所使用に関する研究の文献を順位付け",
+      "en": "Rank eligible publications — Honey as a topical treatment for wounds"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "創傷",
+      "en": "Wounds"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1090",
+    "title": {
+      "ja": "間欠性跛行に対する監督下運動・在宅運動・歩行指導の文献を順位付け",
+      "en": "Rank eligible publications — Supervised exercise therapy versus home‐based exercise therapy versus walking advice for intermittent claudication"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "末梢動脈疾患",
+      "en": "Peripheral arterial disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1091",
+    "title": {
+      "ja": "安定期慢性閉塞性肺疾患に対する経口副腎皮質ステロイドの文献を順位付け",
+      "en": "Rank eligible publications — Oral corticosteroids for stable chronic obstructive pulmonary disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性閉塞性肺疾患",
+      "en": "Chronic obstructive pulmonary disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1092",
+    "title": {
+      "ja": "高齢者施設と病院での転倒予防の文献を順位付け",
+      "en": "Rank eligible publications — Interventions for preventing falls in older people in care facilities and hospitals"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "高齢者の転倒",
+      "en": "Falls in older adults"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1093",
+    "title": {
+      "ja": "女性の尿失禁に対する骨盤底筋訓練と無治療・非活動性対照の文献を順位付け",
+      "en": "Rank eligible publications — Pelvic floor muscle training versus no treatment, or inactive control treatments, for urinary incontinence in women"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "尿失禁",
+      "en": "Urinary incontinence"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1094",
+    "title": {
+      "ja": "オピオイド依存症に対する徐放性ナルトレキソンの文献を順位付け",
+      "en": "Rank eligible publications — Sustained‐Release Naltrexone For Opioid Dependence"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "オピオイド依存症",
+      "en": "Opioid dependence"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1095",
+    "title": {
+      "ja": "症候性胆嚢結石に対する腹腔鏡下と開腹による胆嚢摘出術の文献を順位付け",
+      "en": "Rank eligible publications — Laparoscopic versus open cholecystectomy for patients with symptomatic cholecystolithiasis"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "症候性胆嚢結石",
+      "en": "Symptomatic gallstones"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1096",
+    "title": {
+      "ja": "アルツハイマー病に対するアスピリン・ステロイド・非ステロイド性抗炎症薬の研究の文献を順位付け",
+      "en": "Rank eligible publications — Aspirin, steroidal and non‐steroidal anti‐inflammatory drugs for the treatment of Alzheimer's disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "アルツハイマー病",
+      "en": "Alzheimer's disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1097",
+    "title": {
+      "ja": "関節リウマチに対する食事介入の文献を順位付け",
+      "en": "Rank eligible publications — Dietary interventions for rheumatoid arthritis"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "関節リウマチ",
+      "en": "Rheumatoid arthritis"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1098",
+    "title": {
+      "ja": "母乳育児の期間延長を目的とした出生前の教育の文献を順位付け",
+      "en": "Rank eligible publications — Antenatal breastfeeding education for increasing breastfeeding duration"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "授乳・母乳育児",
+      "en": "Lactation and breastfeeding"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1099",
+    "title": {
+      "ja": "在宅酸素療法の適応外である慢性閉塞性肺疾患患者の呼吸困難と酸素投与の文献を順位付け",
+      "en": "Rank eligible publications — Oxygen for breathlessness in patients with chronic obstructive pulmonary disease who do not qualify for home oxygen therapy"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性閉塞性肺疾患",
+      "en": "Chronic obstructive pulmonary disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1100",
+    "title": {
+      "ja": "統合失調症に対するアリピプラゾールと他の非定型抗精神病薬の文献を順位付け",
+      "en": "Rank eligible publications — Aripiprazole versus other atypical antipsychotics for schizophrenia"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "統合失調症",
+      "en": "Schizophrenia"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1101",
+    "title": {
+      "ja": "慢性腎臓病の進行予防におけるレニン・アンジオテンシン系阻害薬へのアルドステロン拮抗薬追加の文献を順位付け",
+      "en": "Rank eligible publications — Aldosterone antagonists in addition to renin angiotensin system antagonists for preventing the progression of chronic kidney disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性腎臓病",
+      "en": "Chronic kidney disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1102",
+    "title": {
+      "ja": "医療機関での女性に対する親密なパートナーからの暴力のスクリーニングの文献を順位付け",
+      "en": "Rank eligible publications — Screening women for intimate partner violence in healthcare settings"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "親密なパートナーからの暴力",
+      "en": "Intimate partner violence"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1103",
+    "title": {
+      "ja": "嚢胞性線維症の肺病変と抗酸化物質補充の文献を順位付け",
+      "en": "Rank eligible publications — Antioxidant supplementation for lung disease in cystic fibrosis"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "嚢胞性線維症",
+      "en": "Cystic fibrosis"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1104",
+    "title": {
+      "ja": "成人の急性術後痛に対するジフルニサル単回経口投与の文献を順位付け",
+      "en": "Rank eligible publications — Single dose oral diflunisal for acute postoperative pain in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "疼痛・術後痛",
+      "en": "Pain and postoperative pain"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1105",
+    "title": {
+      "ja": "関節拘縮の治療・予防におけるストレッチングの文献を順位付け",
+      "en": "Rank eligible publications — Stretch for the treatment and prevention of contractures"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "関節拘縮",
+      "en": "Contractures"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1106",
+    "title": {
+      "ja": "成人の死亡予防を目的としたビタミンD補充に関する研究の文献を順位付け",
+      "en": "Rank eligible publications — Vitamin D supplementation for prevention of mortality in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "予防医学",
+      "en": "Preventive medicine"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1107",
+    "title": {
+      "ja": "妊娠可能年齢の女性の急性下腹部痛と腹腔鏡の文献を順位付け",
+      "en": "Rank eligible publications — Laparoscopy for the management of acute lower abdominal pain in women of childbearing age"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "急性下腹部痛",
+      "en": "Acute lower abdominal pain"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1108",
+    "title": {
+      "ja": "女性の妊孕性低下に対する抗酸化物質の研究の文献を順位付け",
+      "en": "Rank eligible publications — Antioxidants for female subfertility"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "妊孕性低下",
+      "en": "Subfertility"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1109",
+    "title": {
+      "ja": "原発先天緑内障に対する手術の文献を順位付け",
+      "en": "Rank eligible publications — Surgical interventions for primary congenital glaucoma"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "原発先天緑内障",
+      "en": "Primary congenital glaucoma"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1110",
+    "title": {
+      "ja": "成人の術後慢性痛予防を目的とした薬物療法の文献を順位付け",
+      "en": "Rank eligible publications — Pharmacotherapy for the prevention of chronic pain after surgery in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "疼痛・術後痛",
+      "en": "Pain and postoperative pain"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1111",
+    "title": {
+      "ja": "脳卒中リハビリテーションにおける仮想現実の文献を順位付け",
+      "en": "Rank eligible publications — Virtual reality for stroke rehabilitation"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脳卒中",
+      "en": "Stroke"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1112",
+    "title": {
+      "ja": "住宅改善と健康・社会経済的転帰の文献を順位付け",
+      "en": "Rank eligible publications — Housing improvements for health and associated socio‐economic outcomes"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "住環境と健康",
+      "en": "Housing and health"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1113",
+    "title": {
+      "ja": "成人慢性疾患の予防・管理における食事指導の実践を支える介入の文献を順位付け",
+      "en": "Rank eligible publications — Interventions to enhance adherence to dietary advice for preventing and managing chronic diseases in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "栄養と健康",
+      "en": "Nutrition and health"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1114",
+    "title": {
+      "ja": "成人の偶発的な周術期低体温の合併症を予防する体表加温の文献を順位付け",
+      "en": "Rank eligible publications — Active body surface warming systems for preventing complications caused by inadvertent perioperative hypothermia in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "周術期合併症",
+      "en": "Perioperative complications"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1115",
+    "title": {
+      "ja": "手術検討中の肩痛患者の腱板断裂評価におけるMRI・MR関節造影・超音波の文献を順位付け",
+      "en": "Rank eligible publications — Magnetic resonance imaging, magnetic resonance arthrography and ultrasonography for assessing rotator cuff tears in people with shoulder pain for whom surgery is being considered"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "肩腱板断裂",
+      "en": "Rotator cuff tears"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1116",
+    "title": {
+      "ja": "分娩第2期におけるいきみ方の比較の文献を順位付け",
+      "en": "Rank eligible publications — Pushing/bearing down methods for the second stage of labour"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "妊娠・出産",
+      "en": "Pregnancy and childbirth"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1117",
+    "title": {
+      "ja": "慢性閉塞性肺疾患に対するチオトロピウムとプラセボの文献を順位付け",
+      "en": "Rank eligible publications — Tiotropium versus placebo for chronic obstructive pulmonary disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性閉塞性肺疾患",
+      "en": "Chronic obstructive pulmonary disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1118",
+    "title": {
+      "ja": "慢性腎臓病の症状に対する鍼治療と関連介入の文献を順位付け",
+      "en": "Rank eligible publications — Acupuncture and related interventions for symptoms of chronic kidney disease"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性腎臓病",
+      "en": "Chronic kidney disease"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1119",
+    "title": {
+      "ja": "成人の術後痛・回復と周術期リドカイン持続静注の文献を順位付け",
+      "en": "Rank eligible publications — Continuous intravenous perioperative lidocaine infusion for postoperative pain and recovery in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "疼痛・術後痛",
+      "en": "Pain and postoperative pain"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1120",
+    "title": {
+      "ja": "後天性障害のある成人のリハビリにおける目標設定と達成支援の文献を順位付け",
+      "en": "Rank eligible publications — Goal setting and strategies to enhance goal pursuit for adults with acquired disability participating in rehabilitation"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "後天性障害",
+      "en": "Acquired disability"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1121",
+    "title": {
+      "ja": "生殖補助医療を受ける女性へのDHEA・テストステロン投与に関する研究の文献を順位付け",
+      "en": "Rank eligible publications — Androgens (dehydroepiandrosterone or testosterone) for women undergoing assisted reproduction"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "妊孕性低下",
+      "en": "Subfertility"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1122",
+    "title": {
+      "ja": "自閉スペクトラム症の幼児に対する親が仲介する早期介入の文献を順位付け",
+      "en": "Rank eligible publications — Parent‐mediated early intervention for young children with autism spectrum disorders (ASD)"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "自閉スペクトラム症",
+      "en": "Autism spectrum disorder"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1123",
+    "title": {
+      "ja": "重症成人患者へのグルタミン補充の文献を順位付け",
+      "en": "Rank eligible publications — Glutamine supplementation for critically ill adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "重症疾患",
+      "en": "Critical illness"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1124",
+    "title": {
+      "ja": "成人の慢性痛に対するインターネット心理療法の文献を順位付け",
+      "en": "Rank eligible publications — Psychological therapies (Internet‐delivered) for the management of chronic pain in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "疼痛・術後痛",
+      "en": "Pain and postoperative pain"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1125",
+    "title": {
+      "ja": "肝移植患者の抗体導入療法とプラセボ・無導入・他の抗体導入法の文献を順位付け",
+      "en": "Rank eligible publications — Antibody induction versus placebo, no induction, or another type of antibody induction for liver transplant recipients"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "移植医療",
+      "en": "Transplant medicine"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1126",
+    "title": {
+      "ja": "職場での座位時間を減らす介入の文献を順位付け",
+      "en": "Rank eligible publications — Workplace interventions for reducing sitting at work"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "身体活動・健康増進",
+      "en": "Physical activity and health promotion"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1127",
+    "title": {
+      "ja": "専門施設の認知症患者におけるアルツハイマー型認知症の鑑別と血漿・髄液Aβ42の文献を順位付け",
+      "en": "Rank eligible publications — Plasma and cerebrospinal fluid ABeta42 for the differential diagnosis of Alzheimer's disease dementia in participants diagnosed with any dementia subtype in a specialist care setting"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "認知症",
+      "en": "Dementia"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1128",
+    "title": {
+      "ja": "大腸がん再発の検出における血中CEAの文献を順位付け",
+      "en": "Rank eligible publications — Blood CEA levels for detecting recurrent colorectal cancer"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "大腸がん",
+      "en": "Colorectal cancer"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1129",
+    "title": {
+      "ja": "尋常性ざ瘡に対する過酸化ベンゾイル外用の文献を順位付け",
+      "en": "Rank eligible publications — Topical benzoyl peroxide for acne"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "尋常性ざ瘡",
+      "en": "Acne vulgaris"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1130",
+    "title": {
+      "ja": "乳がんの女性に対するマインドフルネスに基づくストレス低減の文献を順位付け",
+      "en": "Rank eligible publications — Mindfulness‐based stress reduction for women diagnosed with breast cancer"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "乳がん",
+      "en": "Breast cancer"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1131",
+    "title": {
+      "ja": "成人の不安症に対する治療者支援付きインターネット認知行動療法の文献を順位付け",
+      "en": "Rank eligible publications — Therapist‐supported Internet cognitive behavioural therapy for anxiety disorders in adults"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "不安症",
+      "en": "Anxiety disorders"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1132",
+    "title": {
+      "ja": "喘息通院の合間の在宅遠隔モニタリングとフィードバックの文献を順位付け",
+      "en": "Rank eligible publications — Home telemonitoring and remote feedback between clinic visits for asthma"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "喘息",
+      "en": "Asthma"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1133",
+    "title": {
+      "ja": "自閉スペクトラム症での易刺激性・攻撃性・自傷に対する薬物介入の研究の文献を順位付け",
+      "en": "Rank eligible publications — Pharmacological intervention for irritability, aggression, and self‐injury in autism spectrum disorder (ASD)"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "自閉スペクトラム症",
+      "en": "Autism spectrum disorder"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1134",
+    "title": {
+      "ja": "産科以外の手術における皮膚閉鎖のための真皮縫合の文献を順位付け",
+      "en": "Rank eligible publications — Subcuticular sutures for skin closure in non‐obstetric surgery"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "手術創の管理",
+      "en": "Surgical wound management"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1135",
+    "title": {
+      "ja": "妊娠性肝内胆汁うっ滞症の診断と血清総胆汁酸値・胆汁酸組成の文献を順位付け",
+      "en": "Rank eligible publications — Total serum bile acids or serum bile acid profile, or both, for the diagnosis of intrahepatic cholestasis of pregnancy"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "妊娠・出産",
+      "en": "Pregnancy and childbirth"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1136",
+    "title": {
+      "ja": "脳卒中後の歩行リハビリテーションと運動イメージの文献を順位付け",
+      "en": "Rank eligible publications — Motor imagery for gait rehabilitation after stroke"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脳卒中",
+      "en": "Stroke"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1137",
+    "title": {
+      "ja": "腹圧性尿失禁の有無を考慮した女性骨盤臓器脱の手術の文献を順位付け",
+      "en": "Rank eligible publications — Surgery for women with pelvic organ prolapse with or without stress urinary incontinence"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "骨盤臓器脱",
+      "en": "Pelvic organ prolapse"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1138",
+    "title": {
+      "ja": "薬剤による人工妊娠中絶の自己管理と医療者による管理の文献を順位付け",
+      "en": "Rank eligible publications — Self‐administered versus provider‐administered medical abortion"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "妊娠・出産",
+      "en": "Pregnancy and childbirth"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1139",
+    "title": {
+      "ja": "医療に関する意思決定を行う人への意思決定コーチングの文献を順位付け",
+      "en": "Rank eligible publications — Decision coaching for people making healthcare decisions"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "医療提供・医療研究",
+      "en": "Health services and clinical research"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1140",
+    "title": {
+      "ja": "無症候性頸動脈狭窄に対する薬物介入の文献を順位付け",
+      "en": "Rank eligible publications — Pharmacological interventions for asymptomatic carotid stenosis"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "無症候性頸動脈狭窄",
+      "en": "Asymptomatic carotid stenosis"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1141",
+    "title": {
+      "ja": "褥瘡予防におけるフォーム素材・空気充填式以外の反応型体圧分散用具の文献を順位付け",
+      "en": "Rank eligible publications — Alternative reactive support surfaces (non‐foam and non‐air‐filled) for preventing pressure ulcers"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "褥瘡",
+      "en": "Pressure ulcers"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1142",
+    "title": {
+      "ja": "健康・医療利用を目的とする条件付き・無条件現金給付の経験に関する質的研究の文献を順位付け",
+      "en": "Rank eligible publications — Experiences of conditional and unconditional cash transfers intended for improving health outcomes and health service use: a qualitative evidence synthesis"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "医療提供・医療研究",
+      "en": "Health services and clinical research"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1143",
+    "title": {
+      "ja": "脳卒中後の体幹訓練の文献を順位付け",
+      "en": "Rank eligible publications — Trunk training following stroke"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "脳卒中",
+      "en": "Stroke"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1144",
+    "title": {
+      "ja": "糖尿病網膜症の患者における増殖糖尿病網膜症の発症・進行予測因子の文献を順位付け",
+      "en": "Rank eligible publications — Prognostic factors for the development and progression of proliferative diabetic retinopathy in people with diabetic retinopathy"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "糖尿病網膜症",
+      "en": "Diabetic retinopathy"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
+    "id": "MS-Q1145",
+    "title": {
+      "ja": "医療分野のランダム化試験の参加者募集に影響する因子に関する質的研究の文献を順位付け",
+      "en": "Rank eligible publications — Factors that impact on recruitment to randomised trials in health care: a qualitative evidence synthesis"
+    },
+    "type": "B",
+    "origin": "benchmark",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "医療提供・医療研究",
+      "en": "Health services and clinical research"
+    },
+    "field": {
+      "ja": "系統的レビュー・文献検索",
+      "en": "Systematic review and information retrieval"
+    }
+  },
+  {
     "id": "MS-R001",
     "title": {
       "ja": "検査値がマスクされたときの脊髄損傷分類を正確に列挙できるか",
@@ -2030,6 +8718,614 @@
     "field": {
       "ja": "環境疫学",
       "en": "Environmental epidemiology"
+    }
+  },
+  {
+    "id": "MS-S2000",
+    "title": {
+      "ja": "動機づけ面接後の身体活動量を報告する独立標本はいくつあるか",
+      "en": "Physical activity after motivational interviewing: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "自閉スペクトラム症・知的発達症",
+      "en": "Autism and intellectual disability"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2001",
+    "title": {
+      "ja": "ヒアルロン酸点眼後のドライアイ自覚症状を報告する独立標本はいくつあるか",
+      "en": "Dry-eye symptoms after hyaluronate drops: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "ドライアイ",
+      "en": "Dry eye disease"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2002",
+    "title": {
+      "ja": "サイリウム摂取と完全自発排便回数を報告する独立標本はいくつあるか",
+      "en": "Complete spontaneous bowel movements after psyllium: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性便秘",
+      "en": "Chronic constipation"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2003",
+    "title": {
+      "ja": "成人の疼痛に対する催眠療法後の痛みの強さを報告する独立標本はいくつあるか",
+      "en": "Pain intensity following hypnotherapy in adults: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "慢性疼痛",
+      "en": "Chronic pain"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2004",
+    "title": {
+      "ja": "書記曝露療法後のPTSD症状を報告する独立標本はいくつあるか",
+      "en": "PTSD symptoms after written exposure therapy: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心的外傷後ストレス症",
+      "en": "Post-traumatic stress disorder"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2005",
+    "title": {
+      "ja": "外傷性脳損傷後の薬物予防と遅発性発作を報告する独立標本はいくつあるか",
+      "en": "Late seizures after pharmacological prophylaxis for traumatic brain injury: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "外傷後てんかん",
+      "en": "Post-traumatic epilepsy"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2006",
+    "title": {
+      "ja": "短期ACTと認知行動療法後の不安症状を報告する独立標本はいくつあるか",
+      "en": "Anxiety scores after brief ACT versus CBT: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "不安症",
+      "en": "Anxiety disorders"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2007",
+    "title": {
+      "ja": "短期ACTと対照心理療法後の抑うつ症状を報告する独立標本はいくつあるか",
+      "en": "Depressive symptoms after brief ACT versus active psychotherapy: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "うつ病",
+      "en": "Depression"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2008",
+    "title": {
+      "ja": "精神科病棟でのSix Core Strategiesと隔離件数を報告する独立標本はいくつあるか",
+      "en": "Seclusion rates in psychiatric wards using Six Core Strategies: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "精神科入院患者の隔離・拘束",
+      "en": "Seclusion and restraint in psychiatric inpatient care"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2009",
+    "title": {
+      "ja": "摂食障害の仮想現実治療後の症状を報告する独立標本はいくつあるか",
+      "en": "Eating-disorder symptoms after virtual reality treatment: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "摂食障害",
+      "en": "Eating disorders"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2010",
+    "title": {
+      "ja": "学校での自死後支援と外傷後ストレス症状を報告する独立標本はいくつあるか",
+      "en": "Trauma symptoms after school-based postvention: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "子ども・若者のトラウマ症状",
+      "en": "Trauma symptoms in children and young people"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2011",
+    "title": {
+      "ja": "若年者のCTQ情緒的ネグレクト下位尺度の再検査信頼性を報告する独立標本はいくつあるか",
+      "en": "Test–retest reliability of the CTQ emotional neglect scale in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "児童期トラウマ",
+      "en": "Childhood trauma"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2012",
+    "title": {
+      "ja": "若年者CRAFFTの構造化診断面接に対する識別精度を報告する独立標本はいくつあるか",
+      "en": "Accuracy of CRAFFT against structured interviews in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者の物質使用障害",
+      "en": "Youth substance use disorders"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2013",
+    "title": {
+      "ja": "CBCL総問題得点の保護者による再検査信頼性を報告する独立標本はいくつあるか",
+      "en": "Repeatability of parent-reported CBCL total problems: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "子どもの心理・行動問題",
+      "en": "Child behavioural and emotional problems"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2014",
+    "title": {
+      "ja": "ASSIST-Yによる有害な物質使用の基準関連妥当性を報告する独立標本はいくつあるか",
+      "en": "Criterion validity of ASSIST-Y for harmful use: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者の有害な物質使用",
+      "en": "Harmful substance use in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2015",
+    "title": {
+      "ja": "若年者に対するAUDITの診断面接基準での識別精度を報告する独立標本はいくつあるか",
+      "en": "Diagnostic accuracy of AUDIT in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者の飲酒問題",
+      "en": "Alcohol problems in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2016",
+    "title": {
+      "ja": "若年者のTLFB面接による飲酒日数の再現性を報告する独立標本はいくつあるか",
+      "en": "Repeatability of alcohol-use days from youth Timeline Follow-Back interviews: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者の飲酒",
+      "en": "Alcohol use in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2017",
+    "title": {
+      "ja": "若年者が報告するSession Rating Scaleの内的一貫性を報告する独立標本はいくつあるか",
+      "en": "Internal consistency of youth Session Rating Scale scores: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者の心理療法",
+      "en": "Youth psychotherapy"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2018",
+    "title": {
+      "ja": "若年者のSCL-90全般重症度指数の再検査信頼性を報告する独立標本はいくつあるか",
+      "en": "Repeatability of the SCL-90 global severity index in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者の心理的苦痛",
+      "en": "Psychological distress in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2019",
+    "title": {
+      "ja": "PPGMの若年成人における過去1年の問題ギャンブル判定を報告する独立標本はいくつあるか",
+      "en": "One-year PPGM classification in young adults: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者のギャンブル問題",
+      "en": "Youth gambling problems"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2020",
+    "title": {
+      "ja": "若年者のPGSIによる問題ギャンブルの識別精度を報告する独立標本はいくつあるか",
+      "en": "Accuracy of PGSI for problem gambling in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者のギャンブル問題",
+      "en": "Youth gambling problems"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2021",
+    "title": {
+      "ja": "若年者のOutcome Rating Scaleの変化量と臨床家評価を報告する独立標本はいくつあるか",
+      "en": "Change in youth Outcome Rating Scale scores and clinician-rated change: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者の心理療法",
+      "en": "Youth psychotherapy"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2022",
+    "title": {
+      "ja": "若年者のNODSギャンブル問題判定と診断面接を報告する独立標本はいくつあるか",
+      "en": "NODS gambling classifications versus diagnostic interviews in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者のギャンブル問題",
+      "en": "Youth gambling problems"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2023",
+    "title": {
+      "ja": "若年者のMm-MASTとアルコール問題の診断面接を報告する独立標本はいくつあるか",
+      "en": "Malmö-modified MAST versus diagnostic interview in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者の飲酒問題",
+      "en": "Alcohol problems in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2024",
+    "title": {
+      "ja": "若年者DUDITによる薬物使用障害の識別精度を報告する独立標本はいくつあるか",
+      "en": "Accuracy of youth DUDIT for drug use disorders: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者の薬物使用問題",
+      "en": "Drug-related problems in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2025",
+    "title": {
+      "ja": "若年者のCAGE飲酒スクリーニングの識別精度を報告する独立標本はいくつあるか",
+      "en": "Accuracy of CAGE alcohol screening in youth: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者の飲酒問題",
+      "en": "Alcohol problems in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2026",
+    "title": {
+      "ja": "ADDIS-Yによる若年者のアルコール・薬物関連障害分類を報告する独立標本はいくつあるか",
+      "en": "Diagnostic agreement of youth ADDIS-Y classifications: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者の物質使用障害",
+      "en": "Youth substance use disorders"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2027",
+    "title": {
+      "ja": "5–15質問票の運動領域における保護者間一致度を報告する独立標本はいくつあるか",
+      "en": "Agreement between caregiver ratings of the Five-to-Fifteen motor domain: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "子どもの発達・行動",
+      "en": "Child development and behaviour"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2028",
+    "title": {
+      "ja": "ADAD薬物領域の面接者間一致度を報告する独立標本はいくつあるか",
+      "en": "Interviewer agreement on the ADAD drug domain: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "若年者の薬物使用問題",
+      "en": "Drug-related problems in youth"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2029",
+    "title": {
+      "ja": "家庭内虐待の再通告を予測するリスク評価の識別能を報告する独立標本はいくつあるか",
+      "en": "Discrimination of risk tools predicting re-referral after child maltreatment: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "子どもの虐待・ネグレクト",
+      "en": "Child maltreatment"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2030",
+    "title": {
+      "ja": "親権紛争の調停後に成立した養育合意を報告する独立標本はいくつあるか",
+      "en": "Custody agreements after divorce mediation: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "離婚・親権紛争",
+      "en": "Divorce and child custody disputes"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
+    }
+  },
+  {
+    "id": "MS-S2031",
+    "title": {
+      "ja": "心理療法後の機能性発作の頻度を報告する独立標本はいくつあるか",
+      "en": "Functional seizure frequency after psychological therapy: how many independent samples report the specified aggregate endpoint?"
+    },
+    "type": "B",
+    "origin": "project",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "心因性非てんかん発作",
+      "en": "Functional seizures"
+    },
+    "field": {
+      "ja": "臨床疫学・エビデンス統合",
+      "en": "Clinical epidemiology and evidence synthesis"
     }
   }
 ]

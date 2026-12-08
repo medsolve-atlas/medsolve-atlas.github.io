@@ -3,9 +3,21 @@
   "python": "3.12.16",
   "platform": "Linux",
   "counts": {
-    "passed": 62
+    "passed": 77
   },
   "checks": [
+    {
+      "test": "test_biobank_replication.Replication.test_ambiguous_duplicate",
+      "status": "passed"
+    },
+    {
+      "test": "test_biobank_replication.Replication.test_coding_cutoffs_and_holm",
+      "status": "passed"
+    },
+    {
+      "test": "test_biobank_replication.Replication.test_real_entry_point",
+      "status": "passed"
+    },
     {
       "test": "test_catalog.CatalogRelease.test_discovery_links",
       "status": "passed"
@@ -55,6 +67,14 @@
       "status": "passed"
     },
     {
+      "test": "test_gap_discovery.Discovery.test_index_and_provenance",
+      "status": "passed"
+    },
+    {
+      "test": "test_gap_discovery.Discovery.test_social_metadata",
+      "status": "passed"
+    },
+    {
       "test": "test_hematology_priorities.PriorityChecks.test_controlled_aggregate_inputs",
       "status": "passed"
     },
@@ -68,6 +88,26 @@
     },
     {
       "test": "test_hematology_priorities.PriorityChecks.test_signature_limits_and_clonal_tie_bounds",
+      "status": "passed"
+    },
+    {
+      "test": "test_imaging_protocols.ImagingProtocolTest.test_double_empty_masks_and_false_positive",
+      "status": "passed"
+    },
+    {
+      "test": "test_imaging_protocols.ImagingProtocolTest.test_duplicates_and_archive_integrity",
+      "status": "passed"
+    },
+    {
+      "test": "test_imaging_protocols.ImagingProtocolTest.test_grid_alignment_and_case_split",
+      "status": "passed"
+    },
+    {
+      "test": "test_imaging_protocols.ImagingProtocolTest.test_hospital_holdout",
+      "status": "passed"
+    },
+    {
+      "test": "test_imaging_protocols.ImagingProtocolTest.test_ordinal_and_missing_class",
       "status": "passed"
     },
     {
@@ -168,6 +208,26 @@
     },
     {
       "test": "test_systems_metrics.AggregateMetricsTests.test_repeated_centres_are_not_extra_votes",
+      "status": "passed"
+    },
+    {
+      "test": "test_uci_clinical.ClinicalScoring.test_chain_grouping",
+      "status": "passed"
+    },
+    {
+      "test": "test_uci_clinical.ClinicalScoring.test_manifest_catalog_and_replay_sizes",
+      "status": "passed"
+    },
+    {
+      "test": "test_uci_clinical.ClinicalScoring.test_one_year_censoring_and_checksum",
+      "status": "passed"
+    },
+    {
+      "test": "test_uci_clinical.ClinicalScoring.test_scores",
+      "status": "passed"
+    },
+    {
+      "test": "test_uci_clinical.ClinicalScoring.test_time_gap_and_duplicate_checks",
       "status": "passed"
     },
     {

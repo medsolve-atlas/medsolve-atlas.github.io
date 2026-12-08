@@ -1,0 +1,101 @@
+{
+  "id": "MS-J1019",
+  "type": "B",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-09",
+  "history": [],
+  "title": {
+    "en": "Mental health component score in adults with X-linked hypophosphataemia versus population norms",
+    "ja": "成人X連鎖性低リン血症の精神的健康サマリースコアと一般集団基準値の差"
+  },
+  "disease": {
+    "en": "Rare metabolic bone disorders",
+    "ja": "希少代謝性骨疾患"
+  },
+  "field": {
+    "en": "Clinical evidence synthesis",
+    "ja": "臨床エビデンス統合"
+  },
+  "background": {
+    "en": "JLA · rare musculoskeletal diseases in adulthood placed the parent topic at rank 3 in 2018. The measurement and comparison here are defined by MedSolve.",
+    "ja": "2018年に「JLA · rare musculoskeletal diseases in adulthood」が親課題を第3位に選んだ。ここで対象とする集計値と比較方法はMedSolveが定めた。"
+  },
+  "definition": {
+    "en": "Reconstruct this endpoint from public aggregate reports: Mental health component score in adults with X-linked hypophosphataemia versus population norms. Use the linked source pool and PubMed search through 8 December 2026. Screen study populations, extract comparable estimates and quantify the observed spread across separately recruited cohorts.",
+    "ja": "公開集計から「成人X連鎖性低リン血症の精神的健康サマリースコアと一般集団基準値の差」を再構成する。指定文献と2026年12月8日までのPubMed検索で対象集団を照合し、独立に募集された研究間の推定値の幅を求める。"
+  },
+  "formula": "D_s=\\bar y_{1s}-\\bar y_{0s},\\quad R_j=\\max_s x_{sj}-\\min_s x_{sj}",
+  "assumptions": {
+    "en": "Use the first group minus the comparator in identical units. Separate endpoint means from changes, unadjusted from adjusted contrasts, and parallel from crossover designs. Do not combine distinct scales, horizons or overlapping samples.",
+    "ja": "同一単位で第1群から対照群を引く。最終値と変化量、未調整値と調整値、並行群とクロスオーバー試験を分ける。 尺度、追跡時点が異なる場合や標本が重なる場合は統合しない。"
+  },
+  "known": {
+    "en": "The priority list documents the historical ranking. The linked studies or reviews provide a starting pool of public reports for checking the specified endpoint. Trace review data back to the original study.",
+    "ja": "優先課題の原表で当時の順位を確認できる。関連研究・レビューを抽出候補とし、レビューの数値は元研究までたどる。"
+  },
+  "gap": {
+    "en": "The cross-cohort reconstruction under the stated rules awaits an independently reviewed submission. The original clinical priority has not been reclassified on the basis of its historical rank.",
+    "ja": "この条件での研究間比較は独立査読待ちの公募課題である。親課題について現在の医学的な未解決性は未判定。"
+  },
+  "criteria": {
+    "en": "Prespecify the exact matching rule, study unit, time and scale before extraction. Archive the search date, PMID list, inclusion decisions and recruitment links. Reconstruct each value from public aggregate inputs for at least two independent eligible cohorts and report within-stratum ranges. Otherwise file a partial result listing the missing fields or independent cohorts.",
+    "ja": "抽出前に照合規則・解析単位・時点・尺度を固定する。検索日、PMID一覧、採否、募集集団の対応を記録する。適合する独立2集団以上で公開集計から個別の値を再構成し、条件別の幅を示す。満たせない場合は不足項目または独立集団を記した部分成果とする。"
+  },
+  "metrics": {
+    "en": "Report the number of independent cohorts, each reconstructed endpoint and the componentwise maximum minus minimum across matched cohorts. Preserve published precision and uncertainty; the range measures descriptive variation.",
+    "ja": "独立集団数、各集団の再構成値、条件がそろう集団間での各成分の最大値と最小値の差を示す。原報の精度と不確実性を記録する。幅は記述的なばらつきである。"
+  },
+  "importance": {
+    "en": "Shows how consistently published evidence measures this patient- or clinician-prioritised outcome and identifies which comparisons can actually be reproduced.",
+    "ja": "当事者や臨床家が重視した問いについて、既存の集計値でどの比較を再現できるか明らかにする。"
+  },
+  "verification": {
+    "en": "An independent reader checks denominators, scale, time, recruitment, losses, table or figure locators and stated uncertainty against the reports. Replay the arithmetic with verification/priority_aggregate.py. The result pertains to evidence consistency; it cannot determine treatment effectiveness.",
+    "ja": "独立者が原表・図の位置、分母、尺度、時点、募集元、欠測、不確実性を突合し、verification/priority_aggregate.pyで再計算する。判定対象は集計の再現性であり、個人に対する治療効果は判定しない。"
+  },
+  "sources": [
+    {
+      "title": "Rare musculoskeletal diseases in adulthood, final priorities (report p. 4)",
+      "url": "https://www.jla.nihr.ac.uk/priority-setting-partnerships/rare-musculoskeletal-diseases-in-adulthood/Downloads/MSK-PSP-Report-FINAL.pdf#page=5"
+    },
+    {
+      "title": "Peer-reviewed priority-setting report",
+      "url": "https://doi.org/10.1186/s13023-020-01398-5",
+      "doi": "10.1186/s13023-020-01398-5"
+    },
+    {
+      "title": "The Lifelong Impact of X-Linked Hypophosphatemia: Results From a Burden of Disease Survey",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6595532/"
+    },
+    {
+      "title": "Health-related quality of life in French adults with X-linked hypophosphatemia: real-world data from the International XLH Registry",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13108448/"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "The Lifelong Impact of X-Linked Hypophosphatemia: Results From a Burden of Disease Survey",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6595532/"
+    },
+    {
+      "name": "Health-related quality of life in French adults with X-linked hypophosphatemia: real-world data from the International XLH Registry",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13108448/"
+    },
+    {
+      "name": "PubMed · dated, topic-specific search",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28osteogenesis+imperfecta%29+OR+%28fibrous+dysplasia%29+OR+%28X-linked+hypophosphatemia%29+OR+%28X-linked+hypophosphataemia%29%29+AND+%28%28mental+health%29+OR+%28quality+of+life%29%29+AND+%28%221900%2F01%2F01%22%5Bdp%5D+%3A+%222026%2F12%2F08%22%5Bdp%5D%29"
+    }
+  ],
+  "verificationCode": "verification/priority_aggregate.py",
+  "prioritySource": {
+    "panel": "JLA · rare musculoskeletal diseases in adulthood",
+    "rank": 3,
+    "year": 2018,
+    "rankScope": "panel-specific",
+    "clinicalOpenStatus": "not reassessed",
+    "sourceChecked": "2026-12-09",
+    "measure": "md"
+  }
+}

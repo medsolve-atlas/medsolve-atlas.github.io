@@ -1,0 +1,80 @@
+{
+  "id": "MS-S2022",
+  "type": "B",
+  "origin": "project",
+  "difficulty": "advanced",
+  "status": "OPEN",
+  "checked": "2026-12-09",
+  "history": [],
+  "title": {
+    "ja": "若年者のNODSギャンブル問題判定と診断面接を報告する独立標本はいくつあるか",
+    "en": "NODS gambling classifications versus diagnostic interviews in youth: how many independent samples report the specified aggregate endpoint?"
+  },
+  "disease": {
+    "ja": "若年者のギャンブル問題",
+    "en": "Youth gambling problems"
+  },
+  "field": {
+    "ja": "臨床疫学・エビデンス統合",
+    "en": "Clinical epidemiology and evidence synthesis"
+  },
+  "background": {
+    "ja": "スウェーデン保健医療技術評価・社会サービス評価庁（SBU）は2022-10-17の登録で系統的レビューの実施を求めた。この課題は、登録内容のうち指定した転帰に絞った公開文献の調査である。",
+    "en": "Sweden’s SBU registry listed the parent question as needing a review on 2022-10-17. This protocol audits availability of published aggregate evidence for one prespecified endpoint."
+  },
+  "definition": {
+    "ja": "21歳以下でNODSによる過去1年の判定を別実施した診断面接と比較。同じDSM版・閾値ごとの2×2表を抽出。 2026年12月9日までに公表された研究で、規定の転帰を数値として抽出できる独立標本数を求める。",
+    "en": "Compare past-year NODS classifications with separately administered diagnostic interviews in participants ≤21. Extract 2×2 tables by DSM edition and threshold. In research published through 9 December 2026, count independent study samples that provide extractable aggregate values for this endpoint."
+  },
+  "formula": "K=\\left|\\{g:\\exists r\\in g,\\;E_r=1\\}\\right|,\\qquad A=\\frac{1}{N}\\sum_{r=1}^{N}\\mathbf{1}[a_r=b_r]",
+  "assumptions": {
+    "ja": "原著・補遺の公開集計値のみを使用。年齢・比較・尺度・期間が異なる場合は対象外として根拠を記録する。同じ施設・期間・登録番号から重なる標本を1単位にまとめる。標本の独立性が不明な報告は別に感度分析する。",
+    "en": "Use public aggregate results in primary reports and supplements. Match the specified population, reference or comparator, scale and window. Link reports by trial registration, site and dates. Show sensitivity to uncertain cohort overlap."
+  },
+  "known": {
+    "ja": "SBUの英語登録 SBU-2022-713 と出典ページで、対象集団と登録転帰を確認できる。登録時点では、この課題独自の文献採否一覧と標本数は未検証。",
+    "en": "The source entry SBU-2022-713 records its population and outcome domain. At registration the project-specific screening ledger and sample count remained unverified."
+  },
+  "gap": {
+    "ja": "元のレビュー要請について、上記の評価時点・測定方法を満たす公開集計値が何件あるか。条件はMedSolveが定めたもので、現時点の臨床的有効性を判定するものではない。",
+    "en": "How many independent sources supply this specific endpoint under the MedSolve window and measurement rule? The registry's request dates and the narrower protocol have distinct roles."
+  },
+  "criteria": {
+    "ja": "PubMedとEurope PMCの検索式・実施日・エクスポートを固定。下記は開始用検索式で、同義語・表記揺れと引用追跡の手順を検索前に明記する。2人が独立に採否と数値を採取し、不一致を解決する。全文の表・図・ページ、分母または不確実性、標本対応表を含む台帳を第三者が再現。K=0なら「特定できず」、K=1なら「単一」、K≥2なら「複数」とし、アクセス不能と報告不足を明示する。",
+    "en": "Freeze and archive PubMed and Europe PMC searches and execution dates. The links are starting queries; prespecify synonym expansion and citation tracing. Two reviewers independently screen and extract values and adjudicate discrepancies. A third reviewer reproduces a source-located ledger, denominators or uncertainty, and cohort linkage. Classify K=0 as none located, K=1 as single and K≥2 as multiple. Account for inaccessible reports and missing values."
+  },
+  "metrics": {
+    "ja": "検索結果の重複除去後件数N、査読者の採否一致率A、評価可能な独立標本数K、不足理由ごとの件数。Kだけでエビデンス確実性を認定しない。",
+    "en": "Deduplicated reports N, raw screener agreement A, independently extractable samples K, and counts by reason for missing evidence. K measures availability and does not grade certainty."
+  },
+  "verification": {
+    "ja": "公開検証コードに検索結果ID一覧と抽出台帳を渡し、採否網羅性・数値・標本数を再計算。査読者は2人の独立抽出原票、全文位置、診療施設と標本の重複、検索漏れを点検。値が得られない場合も記録する。",
+    "en": "Run the published verifier on the deduplicated search IDs and extraction ledger. Review the original independent worksheets, public table locations, cohort overlap and completeness of retrieval. Record unextractable evidence explicitly."
+  },
+  "importance": {
+    "ja": "若年者のギャンブル問題に関して、既存研究のどの集計値が比較に使え、どこに報告の不足があるかを確認できる。",
+    "en": "Documents which aggregate measurements can support a review in Youth gambling problems and which reporting gaps remain."
+  },
+  "sources": [
+    {
+      "title": "SBU-2022-713 — NODS (National Opinion Research Center DSM-IV Screen for Gambling) to measure gambling problems",
+      "url": "https://www.sbu.se/en/publications/e-vidence-gaps/nods-national-opinion-research-center-dsm-iv-screen-for-gambling-to-measure-gambling-problems/"
+    },
+    {
+      "title": "SBU open datasets and reuse terms (CC BY 4.0)",
+      "url": "https://www.sbu.se/sv/datasets/"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "PubMed — protocol starting search through 2026-12-09",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28%28%22DSM%20screen%20for%20gambling%22%20OR%20NODS%29%20AND%20gambling%20AND%20%28young%20OR%20adolescents%20OR%20youth%29%29%20AND%20%28%221900%2F01%2F01%22%5Bdp%5D%20%3A%20%222026%2F12%2F09%22%5Bdp%5D%29"
+    },
+    {
+      "name": "Europe PMC — protocol starting search through 2026-12-09",
+      "url": "https://europepmc.org/search?query=%28%28%22DSM%20screen%20for%20gambling%22%20OR%20NODS%29%20AND%20gambling%20AND%20%28young%20OR%20adolescents%20OR%20youth%29%29%20AND%20FIRST_PDATE%3A%5B1900-01-01%20TO%202026-12-09%5D"
+    }
+  ],
+  "verificationCode": "verification/sbu_evidence_accounting.py",
+  "intakeSourceId": "SBU-2022-713"
+}

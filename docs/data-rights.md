@@ -35,3 +35,9 @@
 Reading access, permission to analyze and permission to redistribute are distinct. Cite the release-specific terms along with its accession, date and checksum. PubMed abstracts and PMC figures can have different rights from bibliographic records. GEO and ClinVar may contain third-party material. GDC and GTEx have controlled tiers. Patient-identifiable material and restricted files fall outside this site's public intake.
 
 UniProt and the cited AlphaFold DB distribution use CC BY 4.0. The wwPDB archive uses CC0, while external RCSB API sources retain their terms. ChEMBL uses CC BY-SA 3.0. The Open Targets licence page and its upstream-source terms should be read together. GWAS summary-statistics licences differ across studies. Broad's newer DepMap terms include limits on commercial use. PRISM 24Q2 v1 is one specifically verified CC BY 4.0 deposit. A licence for one release does not transfer to a newer release by assumption.
+
+## SBU / NHS Evidence · DUETs
+
+SBUの現行カタログと同機関が保管する英国DUETsのメタデータはCC BY 4.0。MedSolveは原文の書誌情報と構造化された研究対象・比較・評価項目を選択し、言語版を統合、重複を除いた。英国の記録は2016年3月までで、元の報告日を保持した。原典中の引用論文には各出版社の権利が適用される。
+
+[提供元と利用条件](https://www.sbu.se/sv/datasets/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [配布物の取得元・ハッシュ・採否記録](../api/v1/evidence-gaps/manifest.json)
