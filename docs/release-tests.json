@@ -3,9 +3,25 @@
   "python": "3.12.16",
   "platform": "Linux",
   "counts": {
-    "passed": 77
+    "passed": 100
   },
   "checks": [
+    {
+      "test": "test_agent_feed.AgentFeed.test_dossiers_bind_all_versions_and_reviews",
+      "status": "passed"
+    },
+    {
+      "test": "test_agent_feed.AgentFeed.test_manifest_and_discovery",
+      "status": "passed"
+    },
+    {
+      "test": "test_agent_feed.AgentFeed.test_pages_bound_and_complete",
+      "status": "passed"
+    },
+    {
+      "test": "test_agent_feed.AgentFeed.test_rebuild_is_reproducible_and_rejects_stale_bindings",
+      "status": "passed"
+    },
     {
       "test": "test_biobank_replication.Replication.test_ambiguous_duplicate",
       "status": "passed"
@@ -187,6 +203,58 @@
       "status": "passed"
     },
     {
+      "test": "test_phylo_triples.RootedTriples.test_invalid",
+      "status": "passed"
+    },
+    {
+      "test": "test_phylo_triples.RootedTriples.test_near_stack_is_allowed",
+      "status": "passed"
+    },
+    {
+      "test": "test_phylo_triples.RootedTriples.test_source_contract",
+      "status": "passed"
+    },
+    {
+      "test": "test_phylo_triples.RootedTriples.test_tree_label_change",
+      "status": "passed"
+    },
+    {
+      "test": "test_phylo_triples.RootedTriples.test_two_parent_choices",
+      "status": "passed"
+    },
+    {
+      "test": "test_screen_problem.ProblemScreen.test_cli_is_read_only_and_rejects_duplicate_keys",
+      "status": "passed"
+    },
+    {
+      "test": "test_screen_problem.ProblemScreen.test_hold",
+      "status": "passed"
+    },
+    {
+      "test": "test_screen_problem.ProblemScreen.test_literature_audit_binding",
+      "status": "passed"
+    },
+    {
+      "test": "test_screen_problem.ProblemScreen.test_old_id_or_invalid_fields",
+      "status": "passed"
+    },
+    {
+      "test": "test_screen_problem.ProblemScreen.test_success_never_admits",
+      "status": "passed"
+    },
+    {
+      "test": "test_star_submission.StarSubmission.test_artifact_and_protocol_bindings",
+      "status": "passed"
+    },
+    {
+      "test": "test_star_submission.StarSubmission.test_finite_check_summary",
+      "status": "passed"
+    },
+    {
+      "test": "test_star_submission.StarSubmission.test_research_bundle_matches_public_files",
+      "status": "passed"
+    },
+    {
       "test": "test_systems_metrics.AggregateMetricsTests.test_count_scores",
       "status": "passed"
     },
@@ -312,6 +380,30 @@
     },
     {
       "test": "test_verification.Registry.test_worker_has_no_network_or_file_opens",
+      "status": "passed"
+    },
+    {
+      "test": "test_web_agent.AgentReader.test_bounded_discovery_and_pins",
+      "status": "passed"
+    },
+    {
+      "test": "test_web_agent.AgentReader.test_evidence_and_no_overwrites",
+      "status": "passed"
+    },
+    {
+      "test": "test_web_agent.AgentReader.test_new_problem_and_id_conflict",
+      "status": "passed"
+    },
+    {
+      "test": "test_web_agent.AgentReader.test_path_redirect_and_json_rejections",
+      "status": "passed"
+    },
+    {
+      "test": "test_web_agent.AgentReader.test_review_is_unattested_and_bound_to_prior_work",
+      "status": "passed"
+    },
+    {
+      "test": "test_web_agent.AgentReader.test_submission_handoff_and_private_credentials",
       "status": "passed"
     }
   ]

@@ -1,0 +1,152 @@
+{
+  "source_doi": "10.1093/pnasnexus/pgaf252",
+  "process": "Neutral birth-death updating, all vertices initially distinct",
+  "method": "Exact forward occupation balance, including self-loops",
+  "number_format": "Reduced rational strings",
+  "results": [
+    {
+      "N": 2,
+      "leaves": 1,
+      "transient_states": 1,
+      "expected_updates": "1",
+      "equation_9": "1",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 3,
+      "leaves": 2,
+      "transient_states": 2,
+      "expected_updates": "7",
+      "equation_9": "7",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 4,
+      "leaves": 3,
+      "transient_states": 4,
+      "expected_updates": "47/2",
+      "equation_9": "47/2",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 5,
+      "leaves": 4,
+      "transient_states": 7,
+      "expected_updates": "169/3",
+      "equation_9": "169/3",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 6,
+      "leaves": 5,
+      "transient_states": 12,
+      "expected_updates": "1337/12",
+      "equation_9": "1337/12",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 7,
+      "leaves": 6,
+      "transient_states": 19,
+      "expected_updates": "1947/10",
+      "equation_9": "1947/10",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 8,
+      "leaves": 7,
+      "transient_states": 30,
+      "expected_updates": "6243/20",
+      "equation_9": "6243/20",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 9,
+      "leaves": 8,
+      "transient_states": 45,
+      "expected_updates": "16441/35",
+      "equation_9": "16441/35",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 10,
+      "leaves": 9,
+      "transient_states": 67,
+      "expected_updates": "188569/280",
+      "equation_9": "188569/280",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 11,
+      "leaves": 10,
+      "transient_states": 97,
+      "expected_updates": "234181/252",
+      "equation_9": "234181/252",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 12,
+      "leaves": 11,
+      "transient_states": 139,
+      "expected_updates": "3132911/2520",
+      "equation_9": "3132911/2520",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 13,
+      "leaves": 12,
+      "transient_states": 195,
+      "expected_updates": "3745061/2310",
+      "equation_9": "3745061/2310",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 14,
+      "leaves": 13,
+      "transient_states": 272,
+      "expected_updates": "57362153/27720",
+      "equation_9": "57362153/27720",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 15,
+      "leaves": 14,
+      "transient_states": 373,
+      "expected_updates": "66757253/25740",
+      "equation_9": "66757253/25740",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 16,
+      "leaves": 15,
+      "transient_states": 508,
+      "expected_updates": "76871357/24024",
+      "equation_9": "76871357/24024",
+      "difference": "0",
+      "absorbed_flux": "1"
+    },
+    {
+      "N": 17,
+      "leaves": 16,
+      "transient_states": 684,
+      "expected_updates": "175409359/45045",
+      "equation_9": "175409359/45045",
+      "difference": "0",
+      "absorbed_flux": "1"
+    }
+  ]
+}

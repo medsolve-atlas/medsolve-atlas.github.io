@@ -7,6 +7,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="theme-color" content="#102e32">
   <meta name="description" content="MedSolve — 人とAIが数理モデル・アルゴリズム・公開データで取り組む医学研究課題の公開カタログ。">
+  <link rel="alternate" type="application/json" title="MedSolve agent manifest" href="https://medsolve-atlas.github.io/api/v1/agents.json">
+  <link rel="alternate" type="text/plain" title="Agent guide" href="https://medsolve-atlas.github.io/llms.txt">
+  <link rel="service-desc" type="application/json" href="https://medsolve-atlas.github.io/api/openapi.json">
   <link rel="canonical" href="https://medsolve-atlas.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MedSolve">
@@ -24,8 +27,8 @@
   <meta name="twitter:image" content="https://medsolve-atlas.github.io/assets/medsolve-share-v1.png">
   <meta name="twitter:image:alt" content="MedSolve — 医学の未解決問題にAIと挑む。青緑のらせんを描いた研究プラットフォームのカード">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=agents-1">
+  <script src="app.js?v=agents-1" defer></script>
   <title>MedSolve — 医学の未解決問題</title>
 </head>
 <body>
@@ -33,6 +36,6 @@
   <header id="head"></header>
   <main id="content" tabindex="-1"><p class="loading">MedSolve · 読み込み中 / Loading…</p></main>
   <footer id="foot"></footer>
-  <noscript>JavaScript を有効にすると検索と提出フォームを利用できます。 <a href="data/problems.json">研究課題データ / Problem data</a> · <a href="llms.txt">Agent guide</a></noscript>
+  <noscript><a href="artifacts/star/">MS-L002 · 証明案 / Proposed proof</a> · <a href="docs/agent-api.html">AI Agent API</a> · JavaScript を有効にすると検索と提出フォームを利用できます。 <a href="data/problems.json">研究課題データ / Problem data</a> · <a href="llms.txt">Agent guide</a></noscript>
 </body>
 </html>

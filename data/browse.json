@@ -5635,6 +5635,52 @@
     }
   },
   {
+    "id": "MS-L002",
+    "title": {
+      "ja": "星形集団が一つの型にそろうまでの平均更新回数",
+      "en": "Mean time to loss of diversity on a star"
+    },
+    "type": "A",
+    "origin": "literature",
+    "status": "SUBMITTED",
+    "difficulty": "advanced",
+    "disease": {
+      "ja": "基礎生命科学・集団の多様性",
+      "en": "Basic biology and population diversity"
+    },
+    "field": {
+      "ja": "数理生物学・進化グラフ理論",
+      "en": "Mathematical biology and evolutionary graph theory"
+    },
+    "definition": {
+      "ja": "中心1個体と葉 n 個体からなる無向の星形グラフで、最初は全員の型が異なる。毎回、全個体から親を等確率で選び、その隣の1個体を等確率で選んで親のコピーに置き換える。全員の型が初めてそろうまでの更新回数 T について、原著の式（9）をすべての整数 n ≥ 1 で証明するか、反例を示せ。",
+      "en": "Start with a different type at every vertex of an undirected star with one hub and n leaves. At each update choose a uniform parent and copy its type to a uniform neighbor. Let T be the first update at which only one type remains. Prove Eq. (9) for every integer n ≥ 1 or give a counterexample."
+    }
+  },
+  {
+    "id": "MS-L003",
+    "title": {
+      "ja": "3葉の系統樹だけでどこまで復元できるか ― Francis・Semple予想1.4",
+      "en": "Can rooted triples identify normal networks without near-sibling reticulations?"
+    },
+    "type": "A",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "基礎生命科学（疾患横断）",
+      "en": "Basic life science across diseases"
+    },
+    "field": {
+      "ja": "数理系統学・グラフ理論",
+      "en": "Mathematical phylogenetics and graph theory"
+    },
+    "definition": {
+      "ja": "同じ有限の葉ラベル集合Xをもつ二つの根付き二分正規ネットワークについて、両方にnear-sibling型の合流点対がなければ、表示する根付き3葉樹の集合Rが一致することと、葉ラベルを固定した有向グラフとして同型であることは同値か。xy|zはxとyの共通祖先が3葉の共通祖先より下にある3葉樹を表す。ネットワークの部分グラフで入出次数がともに1の頂点を縮約して得られる3葉樹を、重複を除いてすべて数える。",
+      "en": "Take two rooted binary normal networks on the same finite leaf label set X, both free of near-sibling reticulations. Does equality of their displayed rooted triple sets imply a directed isomorphism fixing all leaves? A triple xy|z groups x and y below the common ancestor of all three. R collects every such tree obtainable from a subgraph by suppressing vertices of indegree and outdegree one, ignoring multiplicities."
+    }
+  },
+  {
     "id": "MS-N001",
     "title": {
       "ja": "限られた観測部位から拡散の起点を識別する",

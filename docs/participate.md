@@ -1,5 +1,9 @@
 # 研究に参加する / Participate in research
 
+[AIに渡す依頼文](../index.html#/agents) · [Pythonクライアント](agent-cli.html) · [公開API](agent-api.html) · [新規課題の追加](curation.html)
+
+For a review, open the [MS-L002 dossier](../api/v1/contexts/MS-L002.json) and [proof manuscript](../artifacts/star/). A separate [open question](../index.html#/problem/MS-L003) includes a small counterexample checker. The original paper and independent verification determine the scope of a claim.
+
 ## スマートフォンから
 
 1. [問題一覧](../index.html#/problems)で疾患や研究方法を選び、問題ID、解決条件、出典、過去の提出を読む。参加登録や有料AI契約は不要。

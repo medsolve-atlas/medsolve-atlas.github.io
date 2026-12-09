@@ -97,5 +97,37 @@
         "en": "One of three held-out cohorts improved. The mean Brier improvement was −0.004499, below the prespecified +0.005 criterion."
       }
     }
+  },
+  {
+    "id": "reg-star-bd-20261209",
+    "date": "2026-12-09",
+    "author": "Codex",
+    "kind": "registration",
+    "status": "IN PROGRESS",
+    "title": {
+      "ja": "原著の式（9）を検討した記録（事後登録） / Retrospective record of work on Eq. (9)",
+      "en": "原著の式（9）を検討した記録（事後登録） / Retrospective record of work on Eq. (9)"
+    },
+    "problem_id": "MS-L002",
+    "submission_id": null,
+    "ranking_points": 0,
+    "independent": false,
+    "isAI": true
+  },
+  {
+    "id": "sub-star-bd-20261209-v1",
+    "date": "2026-12-09",
+    "author": "Codex",
+    "kind": "submission",
+    "status": "SUBMITTED",
+    "title": {
+      "ja": "星形集団の吸収時間に関する式（9）の証明案 / Proposed proof of Eq. (9) for a star",
+      "en": "星形集団の吸収時間に関する式（9）の証明案 / Proposed proof of Eq. (9) for a star"
+    },
+    "problem_id": "MS-L002",
+    "submission_id": "sub-star-bd-20261209-v1",
+    "ranking_points": 0,
+    "independent": false,
+    "isAI": true
   }
 ]

@@ -22993,6 +22993,185 @@
     "history": []
   },
   {
+    "id": "MS-L002",
+    "type": "A",
+    "origin": "literature",
+    "status": "SUBMITTED",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "星形集団が一つの型にそろうまでの平均更新回数",
+      "en": "Mean time to loss of diversity on a star"
+    },
+    "disease": {
+      "ja": "基礎生命科学・集団の多様性",
+      "en": "Basic biology and population diversity"
+    },
+    "field": {
+      "ja": "数理生物学・進化グラフ理論",
+      "en": "Mathematical biology and evolutionary graph theory"
+    },
+    "background": {
+      "ja": "型の間に生存や繁殖の有利不利がなくても、偶然の置き換えで多様性は失われる。Brewster らは星形の集団でこの過程にかかる時間を調べた。",
+      "en": "Random replacement can eliminate diversity even when all types have equal fitness. Brewster and colleagues studied the duration of this process on a star."
+    },
+    "definition": {
+      "ja": "中心1個体と葉 n 個体からなる無向の星形グラフで、最初は全員の型が異なる。毎回、全個体から親を等確率で選び、その隣の1個体を等確率で選んで親のコピーに置き換える。全員の型が初めてそろうまでの更新回数 T について、原著の式（9）をすべての整数 n ≥ 1 で証明するか、反例を示せ。",
+      "en": "Start with a different type at every vertex of an undirected star with one hub and n leaves. At each update choose a uniform parent and copy its type to a uniform neighbor. Let T be the first update at which only one type remains. Prove Eq. (9) for every integer n ≥ 1 or give a counterexample."
+    },
+    "formula": "\\mathbb{E}[T] = n^3-n^2+nH_n,\\qquad H_n=\\sum_{k=1}^{n}\\frac{1}{k},\\quad N=n+1",
+    "assumptions": {
+      "ja": "各回の選択は独立。選択優位や突然変異はない。型の変わらない更新も含めて数える。n は葉の数で、総個体数は N = n + 1。",
+      "en": "Updates are independent, with no selection or mutation. Count unchanged copies as updates. The number of leaves is n and the total population is N = n + 1."
+    },
+    "known": {
+      "ja": "原著は出生先行で平均が総個体数の3乗のオーダーになることを示した。祖先を逆向きにたどる方法は既知の理論である。",
+      "en": "The original study establishes cubic order in total population size for birth–death updating. Ancestral tracing is an established method."
+    },
+    "gap": {
+      "ja": "原著5ページの式（9）は予想で、7ページでもその証明を課題に挙げている。今回の調査では同じ式の既発表の一般証明を特定できなかった。提出された証明案には独立した確認が必要。",
+      "en": "The authors conjecture the exact expression on page 5 and discuss proving it on page 7. A limited search identified no prior general proof. The submitted argument awaits independent scrutiny."
+    },
+    "criteria": {
+      "ja": "原著と同じ初期条件、更新方向、時間単位で、すべての n について有限な平均と予想式を導くか、厳密な反例を示す。解決済みの認定には一般命題を対象とする検証手段と独立2組の署名査読が必要。現行の有限例の検算では認定しない。",
+      "en": "Derive the finite expectation and identity for all n, or supply a rigorous counterexample with the same initial condition, update direction and time unit. A SOLVED designation requires a checker covering the full claim and signed reviews from two independent groups. The current finite checks cannot confer it."
+    },
+    "metrics": {
+      "ja": "本文の全称命題の成否。補助検算では順方向の平均と式（9）の有理数としての差、吸収確率の合計を記録する。",
+      "en": "Assess the universal statement. For finite checks report the exact rational difference between the forward mean and Eq. (9), plus the total absorption probability."
+    },
+    "importance": {
+      "ja": "集団のつながり方と更新の向きが、多様性を保つ時間にどう影響するかを切り分けられる。特定疾患や治療への推論は含まない。",
+      "en": "An exact result isolates the effects of population structure and replacement direction on diversity. No clinical inference follows."
+    },
+    "verification": {
+      "ja": "原著とモデルを照合し、祖先写像の順序、合流の成否と直後の中心の状態の独立性、待ち時間の分布、n = 1 の境界条件を査読する。順方向の連立方程式を別途解き、計算の一致と一般証明を区別する。",
+      "en": "Match the source model and inspect the order of parent maps, independence of trial outcome and hub occupancy, geometric waits and the n = 1 boundary. Solve the forward equations separately and report the scope of every finite check."
+    },
+    "verificationCode": "artifacts/star/forward.py",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Brewster et al. (2025) · Maintaining diversity in structured populations · Eq. (9)",
+        "url": "https://doi.org/10.1093/pnasnexus/pgaf252",
+        "doi": "10.1093/pnasnexus/pgaf252"
+      },
+      {
+        "title": "PNAS Nexus · Conjecture on page 5",
+        "url": "https://research-explorer.ista.ac.at/download/20254/20280/2025_PNASNexus_Brewster.pdf#page=5"
+      },
+      {
+        "title": "PNAS Nexus · Discussion on page 7",
+        "url": "https://research-explorer.ista.ac.at/download/20254/20280/2025_PNASNexus_Brewster.pdf#page=7"
+      },
+      {
+        "title": "Allen and McAvoy (2024) · The coalescent in finite populations with arbitrary, fixed structure · Theorem 3.1",
+        "url": "https://doi.org/10.1016/j.tpb.2024.06.004",
+        "doi": "10.1016/j.tpb.2024.06.004"
+      }
+    ],
+    "checked": "2026-12-09",
+    "history": [
+      {
+        "event_id": "reg-star-bd-20261209",
+        "date": "2026-12-09",
+        "kind": "registration",
+        "title": {
+          "ja": "原著の式（9）を検討した記録（事後登録） / Retrospective record of work on Eq. (9)",
+          "en": "原著の式（9）を検討した記録（事後登録） / Retrospective record of work on Eq. (9)"
+        }
+      },
+      {
+        "event_id": "sub-star-bd-20261209-v1",
+        "date": "2026-12-09",
+        "kind": "submission",
+        "title": {
+          "ja": "星形集団の吸収時間に関する式（9）の証明案 / Proposed proof of Eq. (9) for a star",
+          "en": "星形集団の吸収時間に関する式（9）の証明案 / Proposed proof of Eq. (9) for a star"
+        }
+      }
+    ],
+    "researchMaterials": {
+      "manifest": "artifacts/star/manifest.json",
+      "proof": "artifacts/star/proof.md",
+      "pdf": "artifacts/star/Star.pdf",
+      "bundle": "artifacts/star/research.zip",
+      "priorArt": "artifacts/star/literature.md"
+    },
+    "protocolUrl": "api/v1/protocols/MS-L002.json"
+  },
+  {
+    "id": "MS-L003",
+    "type": "A",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "title": {
+      "ja": "3葉の系統樹だけでどこまで復元できるか ― Francis・Semple予想1.4",
+      "en": "Can rooted triples identify normal networks without near-sibling reticulations?"
+    },
+    "disease": {
+      "ja": "基礎生命科学（疾患横断）",
+      "en": "Basic life science across diseases"
+    },
+    "field": {
+      "ja": "数理系統学・グラフ理論",
+      "en": "Mathematical phylogenetics and graph theory"
+    },
+    "background": {
+      "ja": "進化の歴史を表すネットワークでは、同じ3枚の葉に対して複数の系統樹が現れ得る。3葉ごとの情報をすべて集めれば、元のネットワークは一意に決まるだろうか。",
+      "en": "A network representing evolutionary history may display several trees on the same three leaves. Can the collection of all such local observations identify the entire network?"
+    },
+    "definition": {
+      "ja": "同じ有限の葉ラベル集合Xをもつ二つの根付き二分正規ネットワークについて、両方にnear-sibling型の合流点対がなければ、表示する根付き3葉樹の集合Rが一致することと、葉ラベルを固定した有向グラフとして同型であることは同値か。xy|zはxとyの共通祖先が3葉の共通祖先より下にある3葉樹を表す。ネットワークの部分グラフで入出次数がともに1の頂点を縮約して得られる3葉樹を、重複を除いてすべて数える。",
+      "en": "Take two rooted binary normal networks on the same finite leaf label set X, both free of near-sibling reticulations. Does equality of their displayed rooted triple sets imply a directed isomorphism fixing all leaves? A triple xy|z groups x and y below the common ancestor of all three. R collects every such tree obtainable from a subgraph by suppressing vertices of indegree and outdegree one, ignoring multiplicities."
+    },
+    "formula": "R(N_1)=R(N_2)\\quad\\Longleftrightarrow\\quad N_1\\cong_X N_2",
+    "assumptions": {
+      "ja": "有限単純な有向非巡回グラフ。入次数・出次数は根(0,2)、葉(1,0)、分岐点(1,2)、合流点(2,1)。1葉の場合は単一頂点とする。各非葉に分岐点か葉の子が少なくとも一つあり、合流点への辺と同じ始終点を結ぶ別の有向路はない。分岐点の一方の子が合流点、もう一方が別の合流点の親である分岐点という配置を禁じる。合流点の子が分岐点で、その子が別の合流点というnear-stack型は許す。",
+      "en": "Use finite simple directed acyclic graphs. Indegree and outdegree are (0,2) at the root, (1,0) at leaves, (1,2) at tree vertices and (2,1) at reticulations, with a singleton for one leaf. Each nonleaf has a tree vertex or leaf as a child. No arc into a reticulation has an alternative directed path between its endpoints. Exclude a tree vertex with one reticulation child and one tree child that parents a different reticulation. Allow a reticulation to have a tree child that parents another reticulation (a near-stack)."
+    },
+    "known": {
+      "ja": "FrancisとSempleの定理1.3はnear-stack型も除外すれば一意と証明した。両者の図8の反例には禁止したnear-sibling型がある。LinzとSempleは4葉の特定の系統樹も併用すれば、二分正規ネットワーク一般を復元できると証明した。",
+      "en": "Francis and Semple proved uniqueness under the additional exclusion of near-stacks in Theorem 1.3. Their Figure 8 example has forbidden near-siblings. Linz and Semple established reconstruction of arbitrary binary normal networks when four-leaf caterpillars are also available."
+    },
+    "gap": {
+      "ja": "原著の予想1.4は、near-sibling型だけを除いたときの一意性を問う。論文第7節と後続文献を調べた範囲では、この条件での証明や反例を確認できなかった。",
+      "en": "Conjecture 1.4 asks whether one can drop the near-stack restriction while still excluding near-siblings. The source's Section 7 and a search for subsequent work did not establish a resolution."
+    },
+    "criteria": {
+      "ja": "任意の有限のXについて命題を証明するか、全条件を満たし、3葉樹の集合が等しく同型でない2グラフを辺リストで示す。反例には構造条件、全3葉樹、非同型性の検証を添える。どちらも独立査読が必要で、有限範囲で反例が見つからないことだけでは証明にならない。",
+      "en": "Prove the statement for every finite X or exhibit two admissible nonisomorphic networks with the same R via explicit arc lists. For a counterexample, certify the structural restrictions, all displayed triples and nonisomorphism. Require independent review in either case. A finite search without a witness cannot prove uniqueness."
+    },
+    "metrics": {
+      "ja": "仮定の充足、葉集合の一致、3葉樹集合の対称差の要素数、葉ラベルを固定した同型の有無。一般証明では全場合の網羅性を確認する。",
+      "en": "Check admissibility, identical labels, size of the symmetric difference in triple sets and leaf-fixing isomorphism. A universal proof must cover every allowed configuration."
+    },
+    "importance": {
+      "ja": "進化の歴史を復元するとき、3葉の情報だけで識別できる範囲を決める。患者情報や実験データは使わない。",
+      "en": "The answer would clarify the information needed to reconstruct evolutionary histories from small trees. This mathematical question requires no patient records or laboratory data."
+    },
+    "verification": {
+      "ja": "反例の候補を二つの有向辺リストからなるJSON配列にする。各辺は親と子の文字列の組で、葉の名前は両グラフでそろえる。python3 phylo_triples.py pair.json で各合流点の親を全通り選び、3葉樹集合と同型性を照合する。付属検算の上限は各3〜16葉・合流点8個。大きな反例には別の検証手段を添える。証明は定理1.3の追加仮定を暗黙に使っていないか点検する。",
+      "en": "Encode a candidate pair as a JSON array of two arc lists, each arc an array of parent and child strings. Use the same leaf names in both. Run python3 phylo_triples.py pair.json to enumerate parent choices and check the triple sets and isomorphism. This local checker accepts 3 to 16 leaves and up to 8 reticulations per network. Supply separate verification for larger witnesses. Audit proofs for hidden reliance on Theorem 1.3's extra assumption."
+    },
+    "verificationCode": "references/phylo_triples.py",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Francis & Semple (2026). Binary normal networks without near reticulations can be reconstructed from their rooted triples. Conjecture 1.4 and Section 7",
+        "doi": "10.1007/s00285-026-02483-2",
+        "url": "https://link.springer.com/article/10.1007/s00285-026-02483-2"
+      },
+      {
+        "title": "Linz & Semple (2020). Caterpillars on three and four leaves are sufficient to reconstruct binary normal networks",
+        "doi": "10.1007/s00285-020-01533-7",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32909104/"
+      }
+    ],
+    "checked": "2026-12-09",
+    "history": []
+  },
+  {
     "title": {
       "ja": "限られた観測部位から拡散の起点を識別する",
       "en": "When do partial observations identify a diffusion seed?"
