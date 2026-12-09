@@ -5681,6 +5681,29 @@
     }
   },
   {
+    "id": "MS-L004",
+    "title": {
+      "ja": "系統樹の切断・再接続距離は最大節約距離の2倍以下か",
+      "en": "Is tree bisection and reconnection distance at most twice maximum parsimony distance?"
+    },
+    "type": "A",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "基礎生命科学（疾患横断）",
+      "en": "Basic life science across diseases"
+    },
+    "field": {
+      "ja": "数理系統学・グラフ理論",
+      "en": "Mathematical phylogenetics and graph theory"
+    },
+    "definition": {
+      "ja": "形質 χ は葉集合 X の空でないブロックへの分割で、各ブロックを一つの状態とする。内部頂点にもそのいずれかの状態を割り当て、両端の状態が異なる辺の本数を最小化した値を ℓᵢ(χ) とする。2本の木のスコアの絶対差を全分割で最大化したものが最大節約距離 d_MP である。一方、両方の木で一致する森を与える分割の最小ブロック数から1を引いた値が切断・再接続距離 d_TBR である。任意の木の対で d_TBR は d_MP の2倍以下か。",
+      "en": "A character χ partitions the leaf set X into nonempty blocks, one per state. Let ℓᵢ(χ) be the fewest edges with different endpoint states when internal vertices of tree i are assigned states used on the leaves. The largest absolute score difference over all partitions is d_MP. The minimum number of blocks in an agreement forest minus one is the tree bisection and reconnection distance d_TBR. Is d_TBR always at most twice d_MP?"
+    }
+  },
+  {
     "id": "MS-N001",
     "title": {
       "ja": "限られた観測部位から拡散の起点を識別する",

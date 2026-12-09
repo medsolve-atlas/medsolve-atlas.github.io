@@ -23172,6 +23172,79 @@
     "history": []
   },
   {
+    "id": "MS-L004",
+    "type": "A",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "title": {
+      "ja": "系統樹の切断・再接続距離は最大節約距離の2倍以下か",
+      "en": "Is tree bisection and reconnection distance at most twice maximum parsimony distance?"
+    },
+    "disease": {
+      "ja": "基礎生命科学（疾患横断）",
+      "en": "Basic life science across diseases"
+    },
+    "field": {
+      "ja": "数理系統学・グラフ理論",
+      "en": "Mathematical phylogenetics and graph theory"
+    },
+    "background": {
+      "ja": "同じ分類群について提案された二つの系統樹の違いは、木の組み替えに必要な手数でも、ある形質を説明するのに必要な変化の回数の差でも測れる。この二つの尺度がどこまで離れ得るかを問う。",
+      "en": "Two evolutionary trees for the same taxa can be compared by the rearrangements needed to transform one into the other or by how differently they explain a trait. How far apart can those measures be?"
+    },
+    "definition": {
+      "ja": "形質 χ は葉集合 X の空でないブロックへの分割で、各ブロックを一つの状態とする。内部頂点にもそのいずれかの状態を割り当て、両端の状態が異なる辺の本数を最小化した値を ℓᵢ(χ) とする。2本の木のスコアの絶対差を全分割で最大化したものが最大節約距離 d_MP である。一方、両方の木で一致する森を与える分割の最小ブロック数から1を引いた値が切断・再接続距離 d_TBR である。任意の木の対で d_TBR は d_MP の2倍以下か。",
+      "en": "A character χ partitions the leaf set X into nonempty blocks, one per state. Let ℓᵢ(χ) be the fewest edges with different endpoint states when internal vertices of tree i are assigned states used on the leaves. The largest absolute score difference over all partitions is d_MP. The minimum number of blocks in an agreement forest minus one is the tree bisection and reconnection distance d_TBR. Is d_TBR always at most twice d_MP?"
+    },
+    "formula": "d_{\\mathrm{TBR}}(T_1,T_2) \\le 2 d_{\\mathrm{MP}}(T_1,T_2) = 2 \\max_{\\chi} |\\ell_1(\\chi)-\\ell_2(\\chi)|",
+    "assumptions": {
+      "ja": "共通の有限集合 X で葉を一対一にラベル付けした2本の無根二分木を考える。各頂点の次数は1または3で、形質の変化のコストは1。状態数に固定上限を設けない。一致する森とは、各木の中で各ブロックを結ぶ最小部分木が互いに頂点を共有せず、各ブロックについて次数2の頂点を縮約すると2本の部分木が葉ラベルを保って同型になる分割をいう。単独の葉も一つの部分木とする。",
+      "en": "Use two unrooted binary trees with vertices of degree one or three and leaves bijectively labeled by the same finite X. Changes cost one, with no fixed alphabet bound. An agreement forest partitions X so that the minimal subtrees spanning the blocks are pairwise vertex-disjoint within each tree. For each block, the two corresponding subtrees must be label-preserving isomorphic after suppressing degree-two vertices. A singleton spans just its leaf."
+    },
+    "known": {
+      "ja": "Jones らの定理5により d_MP は d_TBR 以下で、逆向きにも定数倍の上界がある。図1と第4.2節の例は d_MP が1、d_TBR が2なので、係数を2より小さくすることはできない。",
+      "en": "Theorem 5 of Jones and colleagues bounds d_MP by d_TBR and gives a constant-factor bound in the reverse direction. Figure 1 and Section 4.2 give a pair with d_MP equal to one and d_TBR equal to two, ruling out any smaller universal factor."
+    },
+    "gap": {
+      "ja": "Kelk らは第6節で係数2の先行証明に誤りがあると指摘した。その後 Jones らは第5節でこの係数の成立を未解決の予想としている。調査範囲では成立を示す一般証明も反例も確認できなかった。",
+      "en": "Kelk and colleagues identify a flaw in an earlier proof of the factor two in Section 6. Jones and colleagues later list this factor as conjectural in Section 5. The search found neither a general proof nor a counterexample."
+    },
+    "criteria": {
+      "ja": "任意の有限の葉集合と該当する全ての木の対について不等式を証明するか、d_TBR が d_MP の2倍を超える一対を提示し、その厳密な不等式を証明する。どちらにも独立査読を必要とする。",
+      "en": "Prove the inequality for every eligible tree pair over every finite leaf set, or exhibit a pair and certify that its d_TBR strictly exceeds twice its d_MP. Require independent review in either case."
+    },
+    "metrics": {
+      "ja": "二つの整数距離と差 d_TBR − 2d_MP を記録する。差が正のときに限り反例となり、等号は反例にならない。",
+      "en": "Record both integer distances and the gap d_TBR − 2d_MP. Only a strictly positive gap refutes the claim. Equality is allowed."
+    },
+    "importance": {
+      "ja": "形質の変化から測った隔たりを使って、系統樹の組み替えに必要な最小手数をどこまで正確に制限できるかが分かる。",
+      "en": "A sharp comparison would show how tightly a distance based on trait changes can constrain the number of tree rearrangements."
+    },
+    "verification": {
+      "ja": "反例候補は2本の辺リストと共通の葉ラベルで示す。構造を確認し、葉の全分割について各木の任意の1辺に仮の根を置いてフィッチ法で両スコアを求め、絶対差の最大値を得る。別に、全分割から一致する森の条件を満たすものを選び、最小ブロック数を求める。網羅的な検算が困難な場合は d_TBR の下界が d_MP の上界の2倍を超えることの証明でもよい。有限例の一致だけでは一般証明にならない。",
+      "en": "For a proposed counterexample, supply two edge lists and common leaf labels. Validate both trees. For each leaf partition, root each tree by subdividing an edge and compute both scores by the Fitch algorithm. Maximize their absolute difference. Separately minimize block count over partitions that pass both agreement-forest tests. Alternatively, prove a lower bound on d_TBR exceeding twice a certified upper bound on d_MP. Passing finite tests cannot establish the general claim."
+    },
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Jones, Kelk and Stougie (2021). Maximum parsimony distance on phylogenetic trees. A linear kernel and constant factor approximation algorithm. Journal of Computer and System Sciences 117, 165–181",
+        "doi": "10.1016/j.jcss.2020.10.003",
+        "url": "https://doi.org/10.1016/j.jcss.2020.10.003"
+      },
+      {
+        "title": "Kelk, Fischer, Moulton and Wu (2016). Reduction rules for the maximum parsimony distance on phylogenetic trees. Theoretical Computer Science 646, 1–15",
+        "doi": "10.1016/j.tcs.2016.07.010",
+        "url": "https://doi.org/10.1016/j.tcs.2016.07.010"
+      }
+    ],
+    "checked": "2026-12-09",
+    "history": [],
+    "curationUrl": "api/v1/curation/MS-L004.json",
+    "verificationCode": "api/verification.md"
+  },
+  {
     "title": {
       "ja": "限られた観測部位から拡散の起点を識別する",
       "en": "When do partial observations identify a diffusion seed?"
