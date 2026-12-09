@@ -4693,6 +4693,25 @@
     }
   },
   {
+    "id": "MS-L004",
+    "title": {
+      "ja": "系統樹の切断・再接続距離は最大節約距離の2倍以下か",
+      "en": "Is tree bisection and reconnection distance at most twice maximum parsimony distance?"
+    },
+    "type": "A",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "基礎生命科学（疾患横断）",
+      "en": "Basic life science across diseases"
+    },
+    "field": {
+      "ja": "数理系統学・グラフ理論",
+      "en": "Mathematical phylogenetics and graph theory"
+    }
+  },
+  {
     "id": "MS-N001",
     "title": {
       "ja": "限られた観測部位から拡散の起点を識別する",

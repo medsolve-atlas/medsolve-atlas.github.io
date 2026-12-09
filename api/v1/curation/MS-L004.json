@@ -1,0 +1,45 @@
+{
+  "audit": {
+    "problem_id": "MS-L004",
+    "source_url": "https://doi.org/10.1016/j.jcss.2020.10.003",
+    "locator": "Section 5, Conclusion, p. 179, paragraph comparing d_MP and d_TBR. See also Section 4.2, Theorem 5 and Figure 1.",
+    "open_statement": "For unrooted binary trees on a common set of taxa, must unrestricted maximum parsimony distance be at least half the tree bisection and reconnection distance?",
+    "search": {
+      "date": "2026-12-09",
+      "databases": [
+        "OpenAlex",
+        "DataCite",
+        "arXiv",
+        "web search"
+      ],
+      "terms": [
+        "OpenAlex citations of W3014417621",
+        "TBR distance",
+        "parsimony distance",
+        "tree bisection",
+        "dTBR dMP conjecture factor 2 phylogenetics counterexample",
+        "10.1016/j.jcss.2020.10.003 erratum correction"
+      ],
+      "notes": "The earlier factor-two argument is explicitly disputed in Section 6 of Kelk et al. (2016). Jones et al. (2021) still describe this as a conjecture after proving constant-factor equivalence. Searched citing records and recent titles, including repository preprints. The 2026 results and claims on optimal alphabet size for convex characters address a different bound. Neither a corrected general proof nor a counterexample to the distance ratio was found in the records checked. Search coverage and indexing are incomplete.",
+      "conclusion": "no_resolution_found"
+    }
+  },
+  "review": {
+    "kind": "ai_screening",
+    "decision": "admit_open",
+    "date": "2026-12-09",
+    "proposal_sha256": "62b71096c276f1bd3c52b3f986aae8df74b0d007d35057222f0a5c309adb06b9",
+    "audit_sha256": "72d820c905147005ab46fdc5e7207f05c4d915ca99f5803c0a66c58b58cbd8cf",
+    "rationale": "The unrestricted distance ratio in Section 5 matches this formulation. The earlier disputed argument and the later constant-factor theorem do not settle the factor two. The character-state bound is a separate question. Both distances can be checked over finite partitions without patient records or experiments. No general resolution was identified in the searches described. This is an AI catalog review only.",
+    "checks": {
+      "source": true,
+      "later_work": true,
+      "distinct": true,
+      "verifiable": true,
+      "nonclinical": true,
+      "data_rights": true,
+      "privacy": true,
+      "safety": true
+    }
+  }
+}
