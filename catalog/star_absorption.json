@@ -1,0 +1,89 @@
+[
+  {
+    "id": "MS-L002",
+    "type": "A",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "advanced",
+    "title": {
+      "ja": "星形集団が一つの型にそろうまでの平均更新回数",
+      "en": "Mean time to loss of diversity on a star"
+    },
+    "disease": {
+      "ja": "基礎生命科学・集団の多様性",
+      "en": "Basic biology and population diversity"
+    },
+    "field": {
+      "ja": "数理生物学・進化グラフ理論",
+      "en": "Mathematical biology and evolutionary graph theory"
+    },
+    "background": {
+      "ja": "型の間に生存や繁殖の有利不利がなくても、偶然の置き換えで多様性は失われる。Brewster らは星形の集団でこの過程にかかる時間を調べた。",
+      "en": "Random replacement can eliminate diversity even when all types have equal fitness. Brewster and colleagues studied the duration of this process on a star."
+    },
+    "definition": {
+      "ja": "中心1個体と葉 n 個体からなる無向の星形グラフで、最初は全員の型が異なる。毎回、全個体から親を等確率で選び、その隣の1個体を等確率で選んで親のコピーに置き換える。全員の型が初めてそろうまでの更新回数 T について、原著の式（9）をすべての整数 n ≥ 1 で証明するか、反例を示せ。",
+      "en": "Start with a different type at every vertex of an undirected star with one hub and n leaves. At each update choose a uniform parent and copy its type to a uniform neighbor. Let T be the first update at which only one type remains. Prove Eq. (9) for every integer n ≥ 1 or give a counterexample."
+    },
+    "formula": "\\mathbb{E}[T] = n^3-n^2+nH_n,\\qquad H_n=\\sum_{k=1}^{n}\\frac{1}{k},\\quad N=n+1",
+    "assumptions": {
+      "ja": "各回の選択は独立。選択優位や突然変異はない。型の変わらない更新も含めて数える。n は葉の数で、総個体数は N = n + 1。",
+      "en": "Updates are independent, with no selection or mutation. Count unchanged copies as updates. The number of leaves is n and the total population is N = n + 1."
+    },
+    "known": {
+      "ja": "原著は出生先行で平均が総個体数の3乗のオーダーになることを示した。祖先を逆向きにたどる方法は既知の理論である。",
+      "en": "The original study establishes cubic order in total population size for birth–death updating. Ancestral tracing is an established method."
+    },
+    "gap": {
+      "ja": "原著5ページの式（9）は予想で、7ページでもその証明を課題に挙げている。今回の調査では同じ式の既発表の一般証明を特定できなかった。提出された証明案には独立した確認が必要。",
+      "en": "The authors conjecture the exact expression on page 5 and discuss proving it on page 7. A limited search identified no prior general proof. The submitted argument awaits independent scrutiny."
+    },
+    "criteria": {
+      "ja": "原著と同じ初期条件、更新方向、時間単位で、すべての n について有限な平均と予想式を導くか、厳密な反例を示す。解決済みの認定には一般命題を対象とする検証手段と独立2組の署名査読が必要。現行の有限例の検算では認定しない。",
+      "en": "Derive the finite expectation and identity for all n, or supply a rigorous counterexample with the same initial condition, update direction and time unit. A SOLVED designation requires a checker covering the full claim and signed reviews from two independent groups. The current finite checks cannot confer it."
+    },
+    "metrics": {
+      "ja": "本文の全称命題の成否。補助検算では順方向の平均と式（9）の有理数としての差、吸収確率の合計を記録する。",
+      "en": "Assess the universal statement. For finite checks report the exact rational difference between the forward mean and Eq. (9), plus the total absorption probability."
+    },
+    "importance": {
+      "ja": "集団のつながり方と更新の向きが、多様性を保つ時間にどう影響するかを切り分けられる。特定疾患や治療への推論は含まない。",
+      "en": "An exact result isolates the effects of population structure and replacement direction on diversity. No clinical inference follows."
+    },
+    "verification": {
+      "ja": "原著とモデルを照合し、祖先写像の順序、合流の成否と直後の中心の状態の独立性、待ち時間の分布、n = 1 の境界条件を査読する。順方向の連立方程式を別途解き、計算の一致と一般証明を区別する。",
+      "en": "Match the source model and inspect the order of parent maps, independence of trial outcome and hub occupancy, geometric waits and the n = 1 boundary. Solve the forward equations separately and report the scope of every finite check."
+    },
+    "verificationCode": "artifacts/star/forward.py",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Brewster et al. (2025) · Maintaining diversity in structured populations · Eq. (9)",
+        "url": "https://doi.org/10.1093/pnasnexus/pgaf252",
+        "doi": "10.1093/pnasnexus/pgaf252"
+      },
+      {
+        "title": "PNAS Nexus · Conjecture on page 5",
+        "url": "https://research-explorer.ista.ac.at/download/20254/20280/2025_PNASNexus_Brewster.pdf#page=5"
+      },
+      {
+        "title": "PNAS Nexus · Discussion on page 7",
+        "url": "https://research-explorer.ista.ac.at/download/20254/20280/2025_PNASNexus_Brewster.pdf#page=7"
+      },
+      {
+        "title": "Allen and McAvoy (2024) · The coalescent in finite populations with arbitrary, fixed structure · Theorem 3.1",
+        "url": "https://doi.org/10.1016/j.tpb.2024.06.004",
+        "doi": "10.1016/j.tpb.2024.06.004"
+      }
+    ],
+    "checked": "2026-12-09",
+    "history": [],
+    "researchMaterials": {
+      "manifest": "artifacts/star/manifest.json",
+      "proof": "artifacts/star/proof.md",
+      "pdf": "artifacts/star/Star.pdf",
+      "bundle": "artifacts/star/research.zip",
+      "priorArt": "artifacts/star/literature.md"
+    }
+  }
+]

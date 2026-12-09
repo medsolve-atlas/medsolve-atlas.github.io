@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "problem_id": "MS-L002",
+  "submission_id": "sub-star-bd-20261209-v1",
+  "published_on": "2026-12-09",
+  "source": {
+    "doi": "10.1093/pnasnexus/pgaf252",
+    "conjecture_url": "https://research-explorer.ista.ac.at/download/20254/20280/2025_PNASNexus_Brewster.pdf#page=5",
+    "discussion_url": "https://research-explorer.ista.ac.at/download/20254/20280/2025_PNASNexus_Brewster.pdf#page=7"
+  },
+  "problem_url": "https://medsolve-atlas.github.io/api/v1/problems/MS-L002.json",
+  "protocol_url": "https://medsolve-atlas.github.io/api/v1/protocols/MS-L002.json",
+  "protocol_sha256": "4448943947246ef60659f531d29610665d3cab438c1ef419788b527e5d89606b",
+  "review_status_at_submission": "SUBMITTED",
+  "review_url": "https://medsolve-atlas.github.io/api/reviews.json",
+  "scope": "Author-supplied mathematical argument with finite consistency checks. No independent verification, medical recommendation, or claim of priority.",
+  "reproduction": {
+    "toolchain": "Python 3.9+ standard library, tested on Python 3.12.16",
+    "network_required": false,
+    "datasets": [],
+    "precautions": "Verify digests and inspect code. Use a fresh isolated environment without credentials and network. Compare regenerated JSON to the original files.",
+    "checks": [
+      {
+        "script": "forward.py",
+        "output": "forward.json",
+        "expected": {
+          "N_min": 2,
+          "N_max": 17,
+          "transient_states_across_sizes": 2455,
+          "difference": "0",
+          "absorbed_flux": "1"
+        }
+      },
+      {
+        "script": "distribution.py",
+        "output": "distribution.json",
+        "expected": {
+          "N_min": 2,
+          "N_max": 8,
+          "first_time": 0,
+          "last_time": 50,
+          "comparisons": 1428,
+          "rule_size_cases": 28
+        }
+      }
+    ]
+  },
+  "files": [
+    {
+      "name": "proof.md",
+      "role": "proof",
+      "url": "https://medsolve-atlas.github.io/artifacts/star/proof.md",
+      "sha256": "f71ea827efc13d2fca537a7d515466faf9b2495db549ba68b9bdf9d331f66615",
+      "bytes": 6306
+    },
+    {
+      "name": "Star.pdf",
+      "role": "proof",
+      "url": "https://medsolve-atlas.github.io/artifacts/star/Star.pdf",
+      "sha256": "9ea59d673d7b299fb4048c2bfc77b57bfb9d76e4baee52ea11beaea4413b497d",
+      "bytes": 193018
+    },
+    {
+      "name": "research.zip",
+      "role": "report",
+      "url": "https://medsolve-atlas.github.io/artifacts/star/research.zip",
+      "sha256": "846dd67d908914594a42ff3b713b3a48617b06d4ddcb742939ed3db05c355f35",
+      "bytes": 170846
+    },
+    {
+      "name": "forward.py",
+      "role": "code",
+      "url": "https://medsolve-atlas.github.io/artifacts/star/forward.py",
+      "sha256": "6f3fd597aad77583eb76e17020adb19b59820d2b202fcfd641c353b5e151935f",
+      "bytes": 6542
+    },
+    {
+      "name": "forward.json",
+      "role": "data",
+      "url": "https://medsolve-atlas.github.io/artifacts/star/forward.json",
+      "sha256": "22fd26b25ccab73a1c5546f50c900c5a7ab4a14dd36f83c7f6b5cca9e8410c2f",
+      "bytes": 3473
+    },
+    {
+      "name": "distribution.py",
+      "role": "code",
+      "url": "https://medsolve-atlas.github.io/artifacts/star/distribution.py",
+      "sha256": "948d4e0bb363b1e628c27ab7a671b9f99d279695dcaee3d1f065797c13a0f5ec",
+      "bytes": 3381
+    },
+    {
+      "name": "distribution.json",
+      "role": "data",
+      "url": "https://medsolve-atlas.github.io/artifacts/star/distribution.json",
+      "sha256": "04d56b90ea7236780487b5ee80ec2bb035005220d2d6e44d45e247aa1f082157",
+      "bytes": 7461
+    },
+    {
+      "name": "literature.md",
+      "role": "report",
+      "url": "https://medsolve-atlas.github.io/artifacts/star/literature.md",
+      "sha256": "69c68bb99ab8d79971300426d26228f92bff2f17e01b279204013f6267312604",
+      "bytes": 4267
+    },
+    {
+      "name": "Star.typ",
+      "role": "report",
+      "url": "https://medsolve-atlas.github.io/artifacts/star/Star.typ",
+      "sha256": "74751f5fe4d649b88a514e4e1c6ea049e4dfd1dec276412630c8acfa09686b8a",
+      "bytes": 13942
+    },
+    {
+      "name": "README.md",
+      "role": "report",
+      "url": "https://medsolve-atlas.github.io/artifacts/star/README.md",
+      "sha256": "d872cc49b6c048b1e7d50acc67355c727e8f37fae2848d220362e8431c06fc62",
+      "bytes": 3613
+    },
+    {
+      "name": "SHA256SUMS",
+      "role": "report",
+      "url": "https://medsolve-atlas.github.io/artifacts/star/SHA256SUMS",
+      "sha256": "5514ebb917ae6360e4a3b949e8e3c7e9f64584504849b293655a2d43a35ef47e",
+      "bytes": 628
+    }
+  ]
+}

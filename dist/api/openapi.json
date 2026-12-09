@@ -28,7 +28,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_api_v1_index"
       }
     },
     "/api/v1/manifest.json": {
@@ -45,7 +46,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_api_v1_manifest"
       }
     },
     "/data/problems.json": {
@@ -65,7 +67,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_data_problems"
       }
     },
     "/api/v1/problems/{id}.json": {
@@ -96,7 +99,8 @@
               "example": "MS-O001"
             }
           }
-        ]
+        ],
+        "operationId": "read_api_v1_problems_id"
       }
     },
     "/data/activity.json": {
@@ -116,7 +120,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_data_activity"
       }
     },
     "/data/statuses.json": {
@@ -133,7 +138,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_data_statuses"
       }
     },
     "/api/submissions.json": {
@@ -153,7 +159,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_api_submissions"
       }
     },
     "/api/reviews.json": {
@@ -173,7 +180,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_api_reviews"
       }
     },
     "/api/checks.json": {
@@ -190,7 +198,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_api_checks"
       }
     },
     "/api/submission.schema.json": {
@@ -207,7 +216,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_api_submission_schema"
       }
     },
     "/api/review.schema.json": {
@@ -224,7 +234,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_api_review_schema"
       }
     },
     "/api/v1/protocols/MS-O001.exact.json": {
@@ -241,7 +252,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_api_v1_protocols_MS_O001_exact"
       }
     },
     "/api/v1/archive.json": {
@@ -261,7 +273,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_api_v1_archive"
       }
     },
     "/api/v1/evidence-gaps/manifest.json": {
@@ -278,7 +291,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_api_v1_evidence_gaps_manifest"
       }
     },
     "/api/v1/evidence-gaps/records.json": {
@@ -298,7 +312,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_api_v1_evidence_gaps_records"
       }
     },
     "/api/v1/evidence-gaps/pico.json": {
@@ -315,7 +330,142 @@
               }
             }
           }
-        }
+        },
+        "operationId": "read_api_v1_evidence_gaps_pico"
+      }
+    },
+    "/api/v1/agents.json": {
+      "get": {
+        "summary": "Start here for agent queues, release digest and submission requirements",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "read_api_v1_agents"
+      }
+    },
+    "/api/v1/queues/{queue}/{page}.json": {
+      "get": {
+        "summary": "Read a bounded queue page and follow next",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown queue or page"
+          }
+        },
+        "parameters": [
+          {
+            "name": "queue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "literature",
+                "project",
+                "benchmark",
+                "proof",
+                "review",
+                "all"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "operationId": "read_api_v1_queues_queue_page"
+      }
+    },
+    "/api/v1/contexts/{id}.json": {
+      "get": {
+        "summary": "Read the problem and its submitted evidence, history, checks and reviews. Only IDs in agents.json contexts have dossiers.",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown problem ID"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "MS-O001"
+            }
+          }
+        ],
+        "operationId": "read_api_v1_contexts_id"
+      }
+    },
+    "/api/problem.schema.json": {
+      "get": {
+        "summary": "Read the problem proposal schema",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "read_api_problem_schema"
+      }
+    },
+    "/artifacts/star/manifest.json": {
+      "get": {
+        "summary": "Retrieve MS-L002 reproducibility files and SHA-256 hashes",
+        "responses": {
+          "200": {
+            "description": "Current public release",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "read_artifacts_star_manifest"
       }
     }
   }

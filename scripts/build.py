@@ -116,6 +116,8 @@ def build(as_of):
     for name in ('AGENTS.md','SKILL.md'):
         if (ROOT/name).is_file():
             shutil.copyfile(ROOT/name,WEB/name)
+    from agent_feed import build as build_agent_feed
+    build_agent_feed(WEB)
     print(json.dumps(summary))
 
 if __name__=='__main__':

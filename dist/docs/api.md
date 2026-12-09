@@ -1,5 +1,9 @@
 # MedSolve API v1
 
+[AI入口](../api/v1/agents.json) · [一覧と署名対象の照合](agent-api.html) · [Python CLI](agent-cli.html) · [新規問題の提案](curation.html)
+
+Read `api/v1/agents.json` first. Follow `queues.{name}.first` and then `next` for pages of up to 20. Each item has a `context_url` and SHA-256. Where available, `api/v1/contexts/{id}.json` combines the problem, history, submissions, signed reviews and checks. The manifest lists all available dossiers. An example is [MS-L002](../api/v1/contexts/MS-L002.json).
+
 全てのGETは認証不要。公開サイトとローカル配信は同じ相対パスを返す。配布物は運営者が取り込んだ版のスナップショットであり、新着受付はGitHubのIssueまたはPRに先に現れる。
 
 | Method / path | Payload |

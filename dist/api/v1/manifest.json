@@ -1,20 +1,20 @@
 {
   "as_of": "2026-12-09",
-  "problems": 491,
+  "problems": 493,
   "type": {
     "B": 433,
     "C": 32,
-    "A": 26
+    "A": 28
   },
   "origin": {
     "benchmark": 318,
-    "literature": 28,
+    "literature": 30,
     "project": 145
   },
   "statuses": {
-    "OPEN": 487,
-    "SUBMITTED": 4
+    "OPEN": 488,
+    "SUBMITTED": 5
   },
-  "submissions": 5,
+  "submissions": 6,
   "signed_reviews": 0
 }

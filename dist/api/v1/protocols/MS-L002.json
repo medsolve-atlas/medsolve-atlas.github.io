@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "problem_id": "MS-L002",
+  "method": "manual_proof_review",
+  "full_criterion": false,
+  "max_state": "PARTIAL",
+  "reference": {
+    "doi": "10.1093/pnasnexus/pgaf252",
+    "url": "https://doi.org/10.1093/pnasnexus/pgaf252",
+    "location": "Equation (9), p. 5 and Discussion, p. 7"
+  },
+  "primary_claim": "\\mathbb{E}[T] = n^3-n^2+nH_n,\\qquad H_n=\\sum_{k=1}^{n}\\frac{1}{k},\\quad N=n+1",
+  "population": "Undirected star with n >= 1 leaves, one hub, all types initially distinct.",
+  "time_unit": "One independent neutral birth–death update, including unchanged copies. The parent is uniform and its replaced neighbor is uniform conditional on the parent.",
+  "review_tasks": [
+    {
+      "id": "source",
+      "question": "Does the statement match the article, including N = n + 1 and the order of birth and replacement? Check for earlier work under other terminology."
+    },
+    {
+      "id": "duality",
+      "question": "Does reversing a fixed horizon of independent arrows give equality in law of the two hitting times? Check the role of distinct labels."
+    },
+    {
+      "id": "trial",
+      "question": "Condition on the set before a trial. Verify the merger probability and whether the direction is independent of success and elapsed waits, including at level changes."
+    },
+    {
+      "id": "mean",
+      "question": "Derive the conditional return wait, verify finite expectations and sum the level durations. Check n = 1 and at least one larger case."
+    },
+    {
+      "id": "refutation",
+      "question": "For a counterexample, give the smallest known n, exact transition probabilities, linear-system residuals, and nonzero exact difference. A flaw in a proof need not refute the formula."
+    },
+    {
+      "id": "extension",
+      "question": "Assess the general p and probability-generating-function extensions separately. The original conjecture covers only the birth–death mean."
+    }
+  ],
+  "scope": "Version 1 binds a manual review checklist. Only artifact evidence is accepted. Finite checks and signed feedback do not formally verify this universal assertion. No automatic scientific promotion is available.",
+  "checklist_timing": "Recorded with the proof submission. No prospective registration is claimed."
+}

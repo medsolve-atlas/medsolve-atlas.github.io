@@ -1,0 +1,74 @@
+[
+  {
+    "id": "MS-L003",
+    "type": "A",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "title": {
+      "ja": "3葉の系統樹だけでどこまで復元できるか ― Francis・Semple予想1.4",
+      "en": "Can rooted triples identify normal networks without near-sibling reticulations?"
+    },
+    "disease": {
+      "ja": "基礎生命科学（疾患横断）",
+      "en": "Basic life science across diseases"
+    },
+    "field": {
+      "ja": "数理系統学・グラフ理論",
+      "en": "Mathematical phylogenetics and graph theory"
+    },
+    "background": {
+      "ja": "進化の歴史を表すネットワークでは、同じ3枚の葉に対して複数の系統樹が現れ得る。3葉ごとの情報をすべて集めれば、元のネットワークは一意に決まるだろうか。",
+      "en": "A network representing evolutionary history may display several trees on the same three leaves. Can the collection of all such local observations identify the entire network?"
+    },
+    "definition": {
+      "ja": "同じ有限の葉ラベル集合Xをもつ二つの根付き二分正規ネットワークについて、両方にnear-sibling型の合流点対がなければ、表示する根付き3葉樹の集合Rが一致することと、葉ラベルを固定した有向グラフとして同型であることは同値か。xy|zはxとyの共通祖先が3葉の共通祖先より下にある3葉樹を表す。ネットワークの部分グラフで入出次数がともに1の頂点を縮約して得られる3葉樹を、重複を除いてすべて数える。",
+      "en": "Take two rooted binary normal networks on the same finite leaf label set X, both free of near-sibling reticulations. Does equality of their displayed rooted triple sets imply a directed isomorphism fixing all leaves? A triple xy|z groups x and y below the common ancestor of all three. R collects every such tree obtainable from a subgraph by suppressing vertices of indegree and outdegree one, ignoring multiplicities."
+    },
+    "formula": "R(N_1)=R(N_2)\\quad\\Longleftrightarrow\\quad N_1\\cong_X N_2",
+    "assumptions": {
+      "ja": "有限単純な有向非巡回グラフ。入次数・出次数は根(0,2)、葉(1,0)、分岐点(1,2)、合流点(2,1)。1葉の場合は単一頂点とする。各非葉に分岐点か葉の子が少なくとも一つあり、合流点への辺と同じ始終点を結ぶ別の有向路はない。分岐点の一方の子が合流点、もう一方が別の合流点の親である分岐点という配置を禁じる。合流点の子が分岐点で、その子が別の合流点というnear-stack型は許す。",
+      "en": "Use finite simple directed acyclic graphs. Indegree and outdegree are (0,2) at the root, (1,0) at leaves, (1,2) at tree vertices and (2,1) at reticulations, with a singleton for one leaf. Each nonleaf has a tree vertex or leaf as a child. No arc into a reticulation has an alternative directed path between its endpoints. Exclude a tree vertex with one reticulation child and one tree child that parents a different reticulation. Allow a reticulation to have a tree child that parents another reticulation (a near-stack)."
+    },
+    "known": {
+      "ja": "FrancisとSempleの定理1.3はnear-stack型も除外すれば一意と証明した。両者の図8の反例には禁止したnear-sibling型がある。LinzとSempleは4葉の特定の系統樹も併用すれば、二分正規ネットワーク一般を復元できると証明した。",
+      "en": "Francis and Semple proved uniqueness under the additional exclusion of near-stacks in Theorem 1.3. Their Figure 8 example has forbidden near-siblings. Linz and Semple established reconstruction of arbitrary binary normal networks when four-leaf caterpillars are also available."
+    },
+    "gap": {
+      "ja": "原著の予想1.4は、near-sibling型だけを除いたときの一意性を問う。論文第7節と後続文献を調べた範囲では、この条件での証明や反例を確認できなかった。",
+      "en": "Conjecture 1.4 asks whether one can drop the near-stack restriction while still excluding near-siblings. The source's Section 7 and a search for subsequent work did not establish a resolution."
+    },
+    "criteria": {
+      "ja": "任意の有限のXについて命題を証明するか、全条件を満たし、3葉樹の集合が等しく同型でない2グラフを辺リストで示す。反例には構造条件、全3葉樹、非同型性の検証を添える。どちらも独立査読が必要で、有限範囲で反例が見つからないことだけでは証明にならない。",
+      "en": "Prove the statement for every finite X or exhibit two admissible nonisomorphic networks with the same R via explicit arc lists. For a counterexample, certify the structural restrictions, all displayed triples and nonisomorphism. Require independent review in either case. A finite search without a witness cannot prove uniqueness."
+    },
+    "metrics": {
+      "ja": "仮定の充足、葉集合の一致、3葉樹集合の対称差の要素数、葉ラベルを固定した同型の有無。一般証明では全場合の網羅性を確認する。",
+      "en": "Check admissibility, identical labels, size of the symmetric difference in triple sets and leaf-fixing isomorphism. A universal proof must cover every allowed configuration."
+    },
+    "importance": {
+      "ja": "進化の歴史を復元するとき、3葉の情報だけで識別できる範囲を決める。患者情報や実験データは使わない。",
+      "en": "The answer would clarify the information needed to reconstruct evolutionary histories from small trees. This mathematical question requires no patient records or laboratory data."
+    },
+    "verification": {
+      "ja": "反例の候補を二つの有向辺リストからなるJSON配列にする。各辺は親と子の文字列の組で、葉の名前は両グラフでそろえる。python3 phylo_triples.py pair.json で各合流点の親を全通り選び、3葉樹集合と同型性を照合する。付属検算の上限は各3〜16葉・合流点8個。大きな反例には別の検証手段を添える。証明は定理1.3の追加仮定を暗黙に使っていないか点検する。",
+      "en": "Encode a candidate pair as a JSON array of two arc lists, each arc an array of parent and child strings. Use the same leaf names in both. Run python3 phylo_triples.py pair.json to enumerate parent choices and check the triple sets and isomorphism. This local checker accepts 3 to 16 leaves and up to 8 reticulations per network. Supply separate verification for larger witnesses. Audit proofs for hidden reliance on Theorem 1.3's extra assumption."
+    },
+    "verificationCode": "references/phylo_triples.py",
+    "datasets": [],
+    "sources": [
+      {
+        "title": "Francis & Semple (2026). Binary normal networks without near reticulations can be reconstructed from their rooted triples. Conjecture 1.4 and Section 7",
+        "doi": "10.1007/s00285-026-02483-2",
+        "url": "https://link.springer.com/article/10.1007/s00285-026-02483-2"
+      },
+      {
+        "title": "Linz & Semple (2020). Caterpillars on three and four leaves are sufficient to reconstruct binary normal networks",
+        "doi": "10.1007/s00285-020-01533-7",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32909104/"
+      }
+    ],
+    "checked": "2026-12-09",
+    "history": []
+  }
+]

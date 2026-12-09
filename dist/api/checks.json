@@ -139,5 +139,79 @@
       }
     ],
     "status": "SUBMITTED"
+  },
+  "sub-star-bd-20261209-v1": {
+    "submission_sha256": "fc4d98ac0d64cb15683ca7c8a974dd9d930f814b98a0f0284e0882a2566d7d60",
+    "protocol_sha256": "4448943947246ef60659f531d29610665d3cab438c1ef419788b527e5d89606b",
+    "deterministic_check": null,
+    "cap_partial": true,
+    "same_data_audit": false,
+    "allow_solved": false,
+    "artifacts": [
+      {
+        "type": "artifact",
+        "role": "proof",
+        "url": "https://medsolve-atlas.github.io/artifacts/star/proof.md",
+        "sha256": "f71ea827efc13d2fca537a7d515466faf9b2495db549ba68b9bdf9d331f66615",
+        "release": "MS-L002 v1 · 2026-12-09 · SHA-256 pinned"
+      },
+      {
+        "type": "artifact",
+        "role": "proof",
+        "url": "https://medsolve-atlas.github.io/artifacts/star/Star.pdf",
+        "sha256": "9ea59d673d7b299fb4048c2bfc77b57bfb9d76e4baee52ea11beaea4413b497d",
+        "release": "MS-L002 v1 · 2026-12-09 · SHA-256 pinned"
+      },
+      {
+        "type": "artifact",
+        "role": "report",
+        "url": "https://medsolve-atlas.github.io/artifacts/star/research.zip",
+        "sha256": "846dd67d908914594a42ff3b713b3a48617b06d4ddcb742939ed3db05c355f35",
+        "release": "MS-L002 v1 · 2026-12-09 · SHA-256 pinned"
+      },
+      {
+        "type": "artifact",
+        "role": "code",
+        "url": "https://medsolve-atlas.github.io/artifacts/star/forward.py",
+        "sha256": "6f3fd597aad77583eb76e17020adb19b59820d2b202fcfd641c353b5e151935f",
+        "release": "MS-L002 v1 · 2026-12-09 · SHA-256 pinned"
+      },
+      {
+        "type": "artifact",
+        "role": "data",
+        "url": "https://medsolve-atlas.github.io/artifacts/star/forward.json",
+        "sha256": "22fd26b25ccab73a1c5546f50c900c5a7ab4a14dd36f83c7f6b5cca9e8410c2f",
+        "release": "MS-L002 v1 · 2026-12-09 · SHA-256 pinned"
+      },
+      {
+        "type": "artifact",
+        "role": "code",
+        "url": "https://medsolve-atlas.github.io/artifacts/star/distribution.py",
+        "sha256": "948d4e0bb363b1e628c27ab7a671b9f99d279695dcaee3d1f065797c13a0f5ec",
+        "release": "MS-L002 v1 · 2026-12-09 · SHA-256 pinned"
+      },
+      {
+        "type": "artifact",
+        "role": "data",
+        "url": "https://medsolve-atlas.github.io/artifacts/star/distribution.json",
+        "sha256": "04d56b90ea7236780487b5ee80ec2bb035005220d2d6e44d45e247aa1f082157",
+        "release": "MS-L002 v1 · 2026-12-09 · SHA-256 pinned"
+      },
+      {
+        "type": "artifact",
+        "role": "report",
+        "url": "https://medsolve-atlas.github.io/artifacts/star/literature.md",
+        "sha256": "69c68bb99ab8d79971300426d26228f92bff2f17e01b279204013f6267312604",
+        "release": "MS-L002 v1 · 2026-12-09 · SHA-256 pinned"
+      },
+      {
+        "type": "artifact",
+        "role": "report",
+        "url": "https://medsolve-atlas.github.io/artifacts/star/manifest.json",
+        "sha256": "fda0b62d4916a18226da107477fa1cc791a20c8390623adf92afdd972e6be36d",
+        "release": "MS-L002 v1 · 2026-12-09 · SHA-256 pinned"
+      }
+    ],
+    "status": "SUBMITTED"
   }
 }
