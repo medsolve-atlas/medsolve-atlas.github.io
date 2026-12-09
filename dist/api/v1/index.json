@@ -4712,6 +4712,25 @@
     }
   },
   {
+    "id": "MS-L005",
+    "title": {
+      "ja": "同時発火が最大3個の神経符号で、1語の追加が閉凸実現を壊すか",
+      "en": "Can one added word destroy closed convexity in a 3-sparse neural code?"
+    },
+    "type": "A",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "基礎神経科学（疾患横断）",
+      "en": "Basic neuroscience across diseases"
+    },
+    "field": {
+      "ja": "数理神経科学・凸幾何",
+      "en": "Mathematical neuroscience and convex geometry"
+    }
+  },
+  {
     "id": "MS-N001",
     "title": {
       "ja": "限られた観測部位から拡散の起点を識別する",

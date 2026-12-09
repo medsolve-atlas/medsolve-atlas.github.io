@@ -5704,6 +5704,29 @@
     }
   },
   {
+    "id": "MS-L005",
+    "title": {
+      "ja": "同時発火が最大3個の神経符号で、1語の追加が閉凸実現を壊すか",
+      "en": "Can one added word destroy closed convexity in a 3-sparse neural code?"
+    },
+    "type": "A",
+    "origin": "literature",
+    "status": "OPEN",
+    "difficulty": "expert",
+    "disease": {
+      "ja": "基礎神経科学（疾患横断）",
+      "en": "Basic neuroscience across diseases"
+    },
+    "field": {
+      "ja": "数理神経科学・凸幾何",
+      "en": "Mathematical neuroscience and convex geometry"
+    },
+    "definition": {
+      "ja": "n個のニューロンで、刺激点を含む領域の添字集合を符号語とする。全刺激点から得る符号語の族がちょうどCなら実現と呼ぶ。nが5以上で、各語の大きさが3以下の閉凸実現可能なCと、既存の語の真部分集合でCにないwが存在し、wだけを加えると閉凸実現が不可能になるか。",
+      "en": "At each stimulus take the set of indices of fields containing it. A realization produces exactly C as the family of these sets. For some n at least five, is there a closed convex realizable C with every word of size at most three and a missing proper subset w of a word of C such that adding just w destroys closed convex realizability?"
+    }
+  },
+  {
     "id": "MS-N001",
     "title": {
       "ja": "限られた観測部位から拡散の起点を識別する",
