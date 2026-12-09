@@ -3,9 +3,33 @@
   "python": "3.12.16",
   "platform": "Linux",
   "counts": {
-    "passed": 100
+    "passed": 109
   },
   "checks": [
+    {
+      "test": "test_admit_literature.Admission.test_bound_inputs_and_all_checks_required",
+      "status": "passed"
+    },
+    {
+      "test": "test_admit_literature.Admission.test_full_replay_and_receipt_tampering",
+      "status": "passed"
+    },
+    {
+      "test": "test_admit_literature.Admission.test_input_bounds_and_no_error_echo",
+      "status": "passed"
+    },
+    {
+      "test": "test_admit_literature.Admission.test_output_cannot_overwrite_or_follow_links",
+      "status": "passed"
+    },
+    {
+      "test": "test_admit_literature.Admission.test_reject_overlaps_even_with_new_id",
+      "status": "passed"
+    },
+    {
+      "test": "test_admit_literature.Admission.test_scope_schema_privacy_and_markup",
+      "status": "passed"
+    },
     {
       "test": "test_agent_feed.AgentFeed.test_dossiers_bind_all_versions_and_reviews",
       "status": "passed"
@@ -80,6 +104,18 @@
     },
     {
       "test": "test_clinical_metrics.ClinicalMetrics.test_texture_orientation",
+      "status": "passed"
+    },
+    {
+      "test": "test_curated_release.BatchTests.test_batch_bounds_expiry_and_replay",
+      "status": "passed"
+    },
+    {
+      "test": "test_curated_release.BatchTests.test_preserve_ledger",
+      "status": "passed"
+    },
+    {
+      "test": "test_curation_receipts.CurationReceipts.test_only_bound_public_receipts",
       "status": "passed"
     },
     {

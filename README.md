@@ -94,3 +94,7 @@ python3 scripts/package_source.py
 ```
 
 The publication workflow is separate from intake. The reviewed public tree is exactly the dist directory. Verify the release hashes after publication.
+
+## Reviewed question releases
+
+The [AI curation procedure](dist/docs/curation.md) adds evidenced, nonclinical literature questions to the open queue. It cannot approve answers. See [the release workflow](.github/workflows/curated-pages.yml). Only repository maintainers can supply a public packet. Use the standard Linux runner on this public repository and the GitHub Actions source for Pages. No persistent deploy key, paid model endpoint or third-party hosting account is required. The source and Pages branches advance together after testing. A separate, short-lived Pages job deploys the committed dist tree. If delivery stalls, compare the deployed manifest with main, pause intake and rerun the trusted workflow. The publishing workflow is maintained only in Git.

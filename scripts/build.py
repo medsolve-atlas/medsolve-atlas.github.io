@@ -11,6 +11,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
+from admit_literature import verify_existing
 from verify import ROOT, assess, read, release, write_json
 
 WEB = ROOT / 'dist'
@@ -52,10 +53,33 @@ def render(rows):
     return dict(zip((p['id'] for p in rows),math))
 
 
+def project_curation(rows, as_of):
+    """Only verified registration receipts can supply the public AI screening label."""
+    count = verify_existing(ROOT, date.fromisoformat(as_of))
+    target = WEB / 'api/v1/curation'
+    if target.is_symlink() or any('curationUrl' in p for p in rows):
+        raise ValueError('Unsafe curation output or unverified curation URL')
+    by_id = {p['id']: p for p in rows}
+    emitted = set()
+    for source in sorted((ROOT / 'provenance/ai-curation').glob('*.json')):
+        pid = source.stem
+        if pid not in by_id:
+            raise ValueError('Missing registered question for literature receipt')
+        by_id[pid]['curationUrl'] = 'api/v1/curation/' + source.name
+        write_json(target / source.name, read(source))
+        emitted.add(source.name)
+    if len(emitted) != count:
+        raise ValueError('Inconsistent literature receipt count')
+    for stale in target.glob('*.json'):
+        if stale.name not in emitted:
+            stale.unlink()
+
+
 def build(as_of):
     if sys.flags.optimize:
         raise RuntimeError("Run the validation build without -O")
     rows=load_catalog()
+    project_curation(rows, as_of)
     formulas=render(rows)
     data_path=WEB/'data/problems.json'
     write_json(data_path,rows)
