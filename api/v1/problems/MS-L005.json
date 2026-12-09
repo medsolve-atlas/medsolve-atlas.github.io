@@ -1,0 +1,72 @@
+{
+  "id": "MS-L005",
+  "type": "A",
+  "origin": "literature",
+  "status": "OPEN",
+  "difficulty": "expert",
+  "title": {
+    "ja": "同時発火が最大3個の神経符号で、1語の追加が閉凸実現を壊すか",
+    "en": "Can one added word destroy closed convexity in a 3-sparse neural code?"
+  },
+  "disease": {
+    "ja": "基礎神経科学（疾患横断）",
+    "en": "Basic neuroscience across diseases"
+  },
+  "field": {
+    "ja": "数理神経科学・凸幾何",
+    "en": "Mathematical neuroscience and convex geometry"
+  },
+  "background": {
+    "ja": "各ニューロンが応答する刺激領域を閉凸集合で表す。観測可能な発火パターンを一つ増やすと、この表現が不可能になるかを問う。",
+    "en": "Model each receptive field by a closed convex set. Can allowing one more firing pattern make such a model impossible?"
+  },
+  "definition": {
+    "ja": "n個のニューロンで、刺激点を含む領域の添字集合を符号語とする。全刺激点から得る符号語の族がちょうどCなら実現と呼ぶ。nが5以上で、各語の大きさが3以下の閉凸実現可能なCと、既存の語の真部分集合でCにないwが存在し、wだけを加えると閉凸実現が不可能になるか。",
+    "en": "At each stimulus take the set of indices of fields containing it. A realization produces exactly C as the family of these sets. For some n at least five, is there a closed convex realizable C with every word of size at most three and a missing proper subset w of a word of C such that adding just w destroys closed convex realizability?"
+  },
+  "formula": "\\exists n\\ge5,\\quad \\emptyset\\in C\\subseteq 2^{[n]},\\quad w\\in\\Delta(C),\\quad \\neg(w\\in C),\\quad \\max_{c\\in C}|c|\\le3,\\quad CC(C)\\land\\neg CC(C\\cup\\{w\\})",
+  "assumptions": {
+    "ja": "Δ(C)は全符号語の部分集合を集めた族。空語を含める。CCはある有限次元d≥1の実数空間全体で、閉凸集合により実現できることを表す。追加後は次元も全領域も選び直せる。",
+    "en": "Δ(C) is the downward closure. Include the empty word. CC means realizable by closed convex sets on all of real d-space for some finite d at least one. Both dimension and fields may change after addition."
+  },
+  "known": {
+    "ja": "原典のプレプリントの定理1.2は5個のニューロンでの例を報告するが、語2345は大きさ4である。",
+    "en": "Theorem 1.2 of the source preprint reports a five-neuron example. Its word 2345 has size four."
+  },
+  "gap": {
+    "ja": "ニューロン総数は固定せず、どの点でも同時に応答する数が3以下の場合を調べる。",
+    "en": "The neuron count is unbounded. At each point at most three neurons may respond."
+  },
+  "criteria": {
+    "ja": "肯定には具体的なCとw、追加前の閉凸実現と追加後の全次元での不可能性の証明が必要。否定には全対象で追加後も実現可能と証明する。",
+    "en": "For yes, supply C and w, a closed convex realization before addition and an impossibility proof in every dimension afterwards. For no, prove preservation for every admissible pair."
+  },
+  "metrics": {
+    "ja": "前提の充足、実現の完全一致、証明の量化範囲。",
+    "en": "Hypothesis checks, exact code equality and quantifier coverage."
+  },
+  "importance": {
+    "ja": "疎な発火パターンから受容野の幾何を推定する際の理論的限界を調べる。",
+    "en": "Tests the limits of inferring receptive field geometry from sparse firing patterns."
+  },
+  "verification": {
+    "ja": "全ての部分集合について指定した領域だけに属する点の有無を検査する。有理多面体なら内外の条件を線形不等式に分け境界も含めて厳密に判定する。有限探索では全次元の不可能性は示せない。",
+    "en": "For every subset test whether a point belongs to precisely those fields. For rational polyhedra branch over violated inequalities and solve exact linear feasibility with strict inequalities where needed. Finite searches cannot exclude every dimension."
+  },
+  "datasets": [],
+  "sources": [
+    {
+      "title": "Sharp Threshold for Non-Monotonicity of Closed Convexity and Locally Good Non-Convex Neural Codes (preprint, v1)",
+      "url": "https://arxiv.org/abs/2612.03391v1"
+    },
+    {
+      "title": "Non-Monotonicity of Closed Convexity in Neural Codes",
+      "url": "https://doi.org/10.1007/s10013-021-00521-8",
+      "doi": "10.1007/s10013-021-00521-8"
+    }
+  ],
+  "checked": "2026-12-09",
+  "history": [],
+  "curationUrl": "api/v1/curation/MS-L005.json",
+  "verificationCode": "api/verification.md"
+}

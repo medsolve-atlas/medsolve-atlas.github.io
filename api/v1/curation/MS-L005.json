@@ -1,0 +1,45 @@
+{
+  "audit": {
+    "problem_id": "MS-L005",
+    "source_url": "https://arxiv.org/abs/2612.03391v1",
+    "locator": "arXiv:2612.03391v1, Section 6, Open Problem 6.2, p. 8. Definition 2.1, p. 3.",
+    "open_statement": "At each stimulus take the set of indices of fields containing it. A realization produces exactly C as the family of these sets. For some n at least five, is there a closed convex realizable C with every word of size at most three and a missing proper subset w of a word of C such that adding just w destroys closed convex realizability?",
+    "search": {
+      "date": "2026-12-09",
+      "databases": [
+        "arXiv",
+        "OpenAlex",
+        "DataCite",
+        "Zenodo",
+        "Crossref",
+        "web search"
+      ],
+      "terms": [
+        "OpenAlex citations of W7240241248",
+        "3-sparse closed convexity non-monotonicity neural codes",
+        "2612.03391 correction retraction erratum 6.2",
+        "neural codes closed convexity size three counterexample"
+      ],
+      "notes": "No resolution found in the records checked. Indexing of this recent preprint is incomplete. The size-four example is outside scope. The 2019 draft Open and Closed Convexity in Sparse Neural Codes, Theorem 3.2, claims a nonrealizable enlarged code. It actually has a planar realization: take intervals [-3,0], [-2,2], [0,3] on the horizontal axis for fields 1 to 3. Field 4 is the convex hull of (-3,0), (-2,0), (0,2), (-3,2) and field 5 its reflection about the vertical axis. On the three intervals the words are 14,124,12,123,23,235,35. Elsewhere only 4,5,45 and the empty word occur, all attained. The later arXiv:1912.00963 Theorem 3.2 uses a different example.",
+      "conclusion": "no_resolution_found"
+    }
+  },
+  "review": {
+    "kind": "ai_screening",
+    "decision": "admit_open",
+    "date": "2026-12-09",
+    "proposal_sha256": "0b7e6aa88999f2a45eb66780da97a05839b8e4e632ecde1774bec8733109fa9c",
+    "audit_sha256": "64b1eeb0ce0cd5bf4191916e48fb1bdcb5662f57385f1522606234beb09ea4c5",
+    "rationale": "AI catalog screening only. Definition 2.1 and Problem 6.2 agree with the quantifiers in both languages. The older draft example admits a closed realization and the newer four-element word violates the size bound. No matching resolution was located. A mathematical argument needs no patient data.",
+    "checks": {
+      "source": true,
+      "later_work": true,
+      "distinct": true,
+      "verifiable": true,
+      "nonclinical": true,
+      "data_rights": true,
+      "privacy": true,
+      "safety": true
+    }
+  }
+}
